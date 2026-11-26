@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from collections import deque
+from itertools import groupby
 import math
 from pathlib import Path
 import time
@@ -211,8 +212,18 @@ class M3PolicyNode(Node):
         points = tuple((p.pose.position.x, p.pose.position.y) for p in msg.poses)
         if msg.header.frame_id != "map" or not all(math.isfinite(v) for pair in points for v in pair):
             points = ()
+        elif self.params["operational"]:
+            # Warehouse A* repeats grid vertices. A zero-length segment has no
+            # tangent and can make a westbound route appear eastbound to the actor.
+            points = tuple(point for point, _ in groupby(points))
         self.path = stamp, points
         self.path_revision += 1
+
+    def outside_corridor(self, robot, state):
+        if self.params["operational"]:
+            # Include longitudinal distance past either endpoint of the finite path.
+            return math.dist((robot.x, robot.y), state.projection) > 1.0
+        return abs(state.cross_track_error) > 1.0
 
     def path_matches_goal(self, now):
         if self.goal is None or self.path is None:
@@ -307,7 +318,7 @@ class M3PolicyNode(Node):
             if self.reached or math.dist((robot.x, robot.y), goal) <= self.goal_tolerance_m:
                 self.reached = True
                 self.publish(now, "REACHED", observation=observation)
-            elif observation.path is not None and abs(observation.path.cross_track_error) > 1.0:
+            elif observation.path is not None and self.outside_corridor(robot, observation.path):
                 self.publish(now, "STOPPED", "OUTSIDE_DEVELOPMENT_CORRIDOR", observation)
             else:
                 started = time.perf_counter()

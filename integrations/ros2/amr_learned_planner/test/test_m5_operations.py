@@ -1,5 +1,6 @@
 """Operational ROS callbacks driven by stamped development fixtures."""
 import json
+import math
 
 import pytest
 
@@ -270,6 +271,39 @@ def test_refresh_same_destination_keeps_scans_but_requires_a_new_path():
     msg.pose.position.x = 4.
     policy.receive_goal(msg)
     policy.reset_history.assert_called_once()
+
+
+def test_return_path_uses_real_heading_and_finite_corridor():
+    from amr_lite.envs.dynamics import RobotState
+    from amr_lite.planning.path_utils import path_state
+    from amr_learned_planner.m3_policy_node import M3PolicyNode
+
+    policy = M3PolicyNode.__new__(M3PolicyNode)
+    policy.params = {"operational": True}
+    fake_ros.Clock.time = 2.
+    policy.clock_time = lambda: 2.
+    policy.goal = (1., (0., 0.), "map:1.000000000")
+    policy.path = None
+    policy.path_revision = 0
+    msg = fake_ros.Path()
+    msg.header.frame_id = "map"
+    for x in (6., 6., 6., 5.95, 5.95, 0., 0.):
+        pose = fake_ros.PoseStamped()
+        pose.pose.position.x = x
+        msg.poses.append(pose)
+    policy.receive_path(msg)
+    assert policy.path_matches_goal(2.)
+    assert policy.path[1] == ((6., 0.), (5.95, 0.), (0., 0.))
+    for x, outside in ((6.1, False), (7.1, True), (-1.1, True)):
+        robot = RobotState(x, 0., 0., 0., 0.)
+        state = path_state(policy.path[1], robot, 0.65)
+        assert math.cos(state.heading_error) == pytest.approx(-1.)
+        assert state.cross_track_error == pytest.approx(0.)
+        assert policy.outside_corridor(robot, state) is outside
+
+    msg.poses = msg.poses[-2:]
+    policy.receive_path(msg)
+    assert not policy.path_matches_goal(2.)
 
 
 @pytest.mark.parametrize("hit", [False, True])
