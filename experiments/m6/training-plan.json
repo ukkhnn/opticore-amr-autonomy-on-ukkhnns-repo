@@ -1,0 +1,18 @@
+{
+  "task": "M6-L1",
+  "scope": "training",
+  "training_revision": "f252685b14092f757e6f0e1dab5f2da1095dba64",
+  "training_source_sha256": "b2043d117ec122e0603a20596d60fec9b6cc33fe56fc5936bad5b35d0d619893",
+  "m4_training_report": "experiments/m4/followup/mixed.json",
+  "m4_training_report_sha256": "40cf9246713f80de197053517cf40fd33660f0ea8d241bc43cf91a9416632870",
+  "reuse_seeds": [7, 19, 31],
+  "additional_seeds": [43, 55],
+  "variant": "full",
+  "randomization": "nominal_measured_50_50",
+  "workers_per_seed": 4,
+  "cpu_threads_per_seed": 1,
+  "transitions_per_stage": 65536,
+  "stages": 3,
+  "preserve_checkpoints": ["stage-1.zip", "stage-2.zip", "final.zip"],
+  "splits_used": ["train"]
+}
