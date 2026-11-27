@@ -33,6 +33,6 @@ python -m pytest -q integrations/ros2/amr_learned_planner/test/test_m5_operation
 | `ros2 param set /amr1/m3_policy diagnostic_drop_scans true` | 정책 노드가 새 스캔을 버린다. 마지막 유효 스캔 후 0.5초가 지나면 두 주행기의 명령이 차단된다. 필터링된 odometry로 실제 정지를 측정한다. | `ros2 param set /amr1/m3_policy diagnostic_drop_scans false` 후 새 스캔 이력이 차고 learned 명령이 복귀하는지 확인한다. |
 | `ros2 param set /amr1/m3_policy diagnostic_inference_delay_ms 35.0` | 추론 구간에 실제 대기를 넣는다. 건강 보고의 `inference_ms`가 25ms 기한을 넘고, 같은 목표의 상태가 `FALLBACK_HOLD`를 거쳐 신선한 DWA 명령을 선택하는지 확인한다. | `ros2 param set /amr1/m3_policy diagnostic_inference_delay_ms 0.0` 후 1초 연속 정상 보고와 learned 명령 복귀를 확인한다. |
 
-경로가 비거나 로봇이 개발 주행 범위(경로 횡방향 오차 1m)를 이탈하면 정지한다. 이 상태가 3초 지속되면 A*에 새 경로를 요청한다. 요청 당시보다 이후에 발행된 현재 목표의 경로가 도착해야 재출발할 수 있다. 이전 경로를 늦게 수신하거나 정지 중 위치 추정치가 움직여도 재계획 대기는 유지된다.
+운용 모드는 A*가 연속으로 발행한 같은 좌표를 한 점으로 합친 뒤 경로 방향을 구한다. 서로 다른 점이 두 개 미만이면 유효한 경로를 기다린다. 경로가 비거나 로봇과 가장 가까운 경로 선분 사이의 거리가 1m를 넘으면 정지한다. 경로의 시작점 뒤나 끝점 너머로 진행한 거리도 이 판정에 포함된다. 이 상태가 3초 지속되면 A*에 새 경로를 요청한다. 요청 이후에 발행된 현재 목표의 경로가 도착해야 재출발할 수 있다. 이전 경로를 늦게 수신하거나 정지 중 위치 추정치가 움직여도 재계획 대기는 유지된다.
 
 운용 검증을 중단할 때는 활성 목표 ID를 담아 `cancel_goal`을 보내고, `cmd_arbiter/state`의 `CANCELLED`, 최종 `cmd_vel`의 0, 정지한 odometry를 확인한다. 같은 launch를 종료한 뒤 새 기본 주행 세션은 `planner:=b1 command:=pass`로 시작한다. 재시작할 때는 새 기록 경로와 새 목표를 사용한다.
