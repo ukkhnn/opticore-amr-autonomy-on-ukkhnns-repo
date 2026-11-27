@@ -1,0 +1,347 @@
+{
+  "scope": "Frozen actor on recorded M5 development states, before and after removing adjacent duplicate path vertices",
+  "inventory_sha256": "536fb87c86f17118722ea4a1fb1451b92b5c4fd8d19fe603e6e94629dad2c5f4",
+  "trials": [
+    {
+      "case": "baseline",
+      "seed": 7,
+      "run_id": "a5856ee2873845e9be3b138b67dbc945",
+      "replay_sha256": "60f543e6d1e6fb50dd8af0b78ba50afcd001b8968a3adbd977e633f0e4c624b0",
+      "legs": [
+        {
+          "goal_id": "map:1.228000000",
+          "recorded_outcome": "TIMEOUT",
+          "ticks": 892,
+          "zero_length_edge_ticks": 678,
+          "heading_change_over_90deg_ticks": 663,
+          "archived_actor_max_abs_error": 1.043081283569336e-07,
+          "normalized_action_change_over_0.05_ticks": 173,
+          "mean_action_on_heading_changes_over_90deg": {
+            "recorded": [
+              1.0,
+              0.000904
+            ],
+            "deduplicated_path": [
+              1.0,
+              0.048713
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "baseline",
+      "seed": 19,
+      "run_id": "0f4a82e518504d038961545426a87af1",
+      "replay_sha256": "c751077c1a240ba9c28a9724bb4811a05b18db3839a55265ddcc63d030fe24f2",
+      "legs": [
+        {
+          "goal_id": "map:15.876000000",
+          "recorded_outcome": "TIMEOUT",
+          "ticks": 877,
+          "zero_length_edge_ticks": 653,
+          "heading_change_over_90deg_ticks": 652,
+          "archived_actor_max_abs_error": 1.1920928955078125e-07,
+          "normalized_action_change_over_0.05_ticks": 652,
+          "mean_action_on_heading_changes_over_90deg": {
+            "recorded": [
+              0.947859,
+              0.008153
+            ],
+            "deduplicated_path": [
+              0.800343,
+              -0.172031
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "baseline",
+      "seed": 31,
+      "run_id": "70bfbb02f90c43e09bf6269ef0a26be3",
+      "replay_sha256": "96c1c9c8d783954517ae3f471f1fa77c3f59e643f52b706ed7b6844381d8c11c",
+      "legs": [
+        {
+          "goal_id": "map:16.224000000",
+          "recorded_outcome": "ARRIVED",
+          "ticks": 204,
+          "zero_length_edge_ticks": 1,
+          "heading_change_over_90deg_ticks": 0,
+          "archived_actor_max_abs_error": 1.1920928955078125e-07,
+          "normalized_action_change_over_0.05_ticks": 1
+        }
+      ]
+    },
+    {
+      "case": "blockage",
+      "seed": 19,
+      "run_id": "1643c8d9f66249f0b7d3c0e08003dbea",
+      "replay_sha256": "41bf752f54ea3c971d4fbedefa7afeb1aa2a46d874b45fcb80379092d1456716",
+      "legs": [
+        {
+          "goal_id": "map:16.128000000",
+          "recorded_outcome": "TIMEOUT",
+          "ticks": 882,
+          "zero_length_edge_ticks": 482,
+          "heading_change_over_90deg_ticks": 0,
+          "archived_actor_max_abs_error": 1.1920928955078125e-07,
+          "normalized_action_change_over_0.05_ticks": 50
+        }
+      ]
+    },
+    {
+      "case": "blockage",
+      "seed": 31,
+      "run_id": "28e736be72ab4899bd3adaa6e99de6b8",
+      "replay_sha256": "aed1b5fdee1b85f10c8f6f0beaab536eb9459f017fdc95192a6eb2be02f2015c",
+      "legs": [
+        {
+          "goal_id": "map:15.588000000",
+          "recorded_outcome": "TIMEOUT",
+          "ticks": 815,
+          "zero_length_edge_ticks": 402,
+          "heading_change_over_90deg_ticks": 211,
+          "archived_actor_max_abs_error": 2.384185791015625e-07,
+          "normalized_action_change_over_0.05_ticks": 228,
+          "mean_action_on_heading_changes_over_90deg": {
+            "recorded": [
+              0.905862,
+              0.033799
+            ],
+            "deduplicated_path": [
+              0.813351,
+              0.025735
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "sequence",
+      "seed": 7,
+      "run_id": "26151f3875814cfe99ab57559e45af17",
+      "replay_sha256": "172f2cabd799a99ba682caf257662296a39cc4040075d2a37a815655ca80643d",
+      "legs": [
+        {
+          "goal_id": "map:1.232000000",
+          "recorded_outcome": "TIMEOUT",
+          "ticks": 892,
+          "zero_length_edge_ticks": 682,
+          "heading_change_over_90deg_ticks": 664,
+          "archived_actor_max_abs_error": 1.1920928955078125e-07,
+          "normalized_action_change_over_0.05_ticks": 179,
+          "mean_action_on_heading_changes_over_90deg": {
+            "recorded": [
+              1.0,
+              0.001304
+            ],
+            "deduplicated_path": [
+              1.0,
+              0.051803
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "sequence",
+      "seed": 19,
+      "run_id": "6ce068852ae04c2a8536842b6c329961",
+      "replay_sha256": "f9c1396884446c041029eb5d9df77eb2cb6e32fc63987cc6968d15b8e8450c76",
+      "legs": [
+        {
+          "goal_id": "map:16.048000000",
+          "recorded_outcome": "TIMEOUT",
+          "ticks": 892,
+          "zero_length_edge_ticks": 681,
+          "heading_change_over_90deg_ticks": 673,
+          "archived_actor_max_abs_error": 1.1920928955078125e-07,
+          "normalized_action_change_over_0.05_ticks": 677,
+          "mean_action_on_heading_changes_over_90deg": {
+            "recorded": [
+              0.960278,
+              0.002712
+            ],
+            "deduplicated_path": [
+              0.830359,
+              -0.176386
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "blockage",
+      "seed": 7,
+      "run_id": "8072cf089f41478f8151f7935a841b5b",
+      "replay_sha256": "33e90eac022363b4dbe4bc97811bed00823b5d58760852bcb8d1246065e3176a",
+      "legs": [
+        {
+          "goal_id": "map:1.312000000",
+          "recorded_outcome": "TIMEOUT",
+          "ticks": 894,
+          "zero_length_edge_ticks": 541,
+          "heading_change_over_90deg_ticks": 386,
+          "archived_actor_max_abs_error": 1.4156103134155273e-07,
+          "normalized_action_change_over_0.05_ticks": 304,
+          "mean_action_on_heading_changes_over_90deg": {
+            "recorded": [
+              0.93432,
+              0.060343
+            ],
+            "deduplicated_path": [
+              0.93399,
+              0.121449
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "sequence",
+      "seed": 31,
+      "run_id": "e335e4cf78754d908b2c1d92ce8d7e6f",
+      "replay_sha256": "0929d67f599ed72e377d4ea8b7a49fb1657f207f7ad489066af22ae07645ce5c",
+      "legs": [
+        {
+          "goal_id": "map:1.232000000",
+          "recorded_outcome": "ARRIVED",
+          "ticks": 201,
+          "zero_length_edge_ticks": 3,
+          "heading_change_over_90deg_ticks": 0,
+          "archived_actor_max_abs_error": 1.1920928955078125e-07,
+          "normalized_action_change_over_0.05_ticks": 2
+        },
+        {
+          "goal_id": "map:12.000000000",
+          "recorded_outcome": "ARRIVED",
+          "ticks": 130,
+          "zero_length_edge_ticks": 2,
+          "heading_change_over_90deg_ticks": 0,
+          "archived_actor_max_abs_error": 1.1920928955078125e-07,
+          "normalized_action_change_over_0.05_ticks": 0
+        },
+        {
+          "goal_id": "map:19.000000000",
+          "recorded_outcome": "TIMEOUT",
+          "ticks": 894,
+          "zero_length_edge_ticks": 879,
+          "heading_change_over_90deg_ticks": 879,
+          "archived_actor_max_abs_error": 1.1920928955078125e-07,
+          "normalized_action_change_over_0.05_ticks": 439,
+          "mean_action_on_heading_changes_over_90deg": {
+            "recorded": [
+              1.0,
+              0.001001
+            ],
+            "deduplicated_path": [
+              0.991285,
+              -0.02361
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "transport",
+      "seed": 7,
+      "run_id": "6a744f76c7a145edb07d95d331e9ab85",
+      "replay_sha256": "8a201ed8c003220bc079a393d5be022456c9b8024679153ee2781e1bc5909cd4",
+      "legs": [
+        {
+          "goal_id": "map:1.172000000",
+          "recorded_outcome": "BLOCKED_TIMEOUT",
+          "ticks": 2792,
+          "zero_length_edge_ticks": 531,
+          "heading_change_over_90deg_ticks": 527,
+          "archived_actor_max_abs_error": 1.1920928955078125e-07,
+          "normalized_action_change_over_0.05_ticks": 527,
+          "mean_action_on_heading_changes_over_90deg": {
+            "recorded": [
+              -0.223163,
+              0.037286
+            ],
+            "deduplicated_path": [
+              -0.410477,
+              0.427059
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "transport",
+      "seed": 19,
+      "run_id": "4b82b803fbd34178b53792a7465eb987",
+      "replay_sha256": "da52a201387d840aa2f45669354b9d8ff249c8f92b69044db71293cff6738b0b",
+      "legs": [
+        {
+          "goal_id": "map:17.348000000",
+          "recorded_outcome": "ARRIVED",
+          "ticks": 2396,
+          "zero_length_edge_ticks": 48,
+          "heading_change_over_90deg_ticks": 48,
+          "archived_actor_max_abs_error": 1.7881393432617188e-07,
+          "normalized_action_change_over_0.05_ticks": 48,
+          "mean_action_on_heading_changes_over_90deg": {
+            "recorded": [
+              -0.94529,
+              -0.599129
+            ],
+            "deduplicated_path": [
+              -0.880315,
+              -0.748656
+            ]
+          }
+        },
+        {
+          "goal_id": "map:138.000000000",
+          "recorded_outcome": "BLOCKED_TIMEOUT",
+          "ticks": 602,
+          "zero_length_edge_ticks": 1,
+          "heading_change_over_90deg_ticks": 1,
+          "archived_actor_max_abs_error": 1.1920928955078125e-07,
+          "normalized_action_change_over_0.05_ticks": 1,
+          "mean_action_on_heading_changes_over_90deg": {
+            "recorded": [
+              1.0,
+              -0.60988
+            ],
+            "deduplicated_path": [
+              1.0,
+              -0.454664
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "transport",
+      "seed": 31,
+      "run_id": "6acadc75795c4dc1b1e04ab59d5167b7",
+      "replay_sha256": "aa58b025b3b0d4c6f3778d3074ecbe5c95794a5480de3812d2c55b3f6fdb42b5",
+      "legs": [
+        {
+          "goal_id": "map:15.692000000",
+          "recorded_outcome": "TIMEOUT",
+          "ticks": 3569,
+          "zero_length_edge_ticks": 729,
+          "heading_change_over_90deg_ticks": 448,
+          "archived_actor_max_abs_error": 2.384185791015625e-07,
+          "normalized_action_change_over_0.05_ticks": 487,
+          "mean_action_on_heading_changes_over_90deg": {
+            "recorded": [
+              0.338723,
+              -0.180113
+            ],
+            "deduplicated_path": [
+              0.195197,
+              -0.223221
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
