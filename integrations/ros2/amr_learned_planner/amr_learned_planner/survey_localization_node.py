@@ -1,0 +1,171 @@
+"""Publish a survey-corrected map-to-odom transform for the warehouse navigation stack."""
+from collections import deque
+from copy import deepcopy
+import math
+
+import rclpy
+from nav_msgs.msg import Odometry
+from rclpy.node import Node
+from sensor_msgs.msg import LaserScan
+from tf2_msgs.msg import TFMessage
+
+from amr_learned_planner.core.survey_registration import register_scan
+from amr_learned_planner.ros_common import SENSOR_QOS, now_seconds, stamp_seconds, yaw_from_quaternion
+
+
+def compose(parent, child):
+    x, y, yaw = parent
+    c, s = math.cos(yaw), math.sin(yaw)
+    return x + c * child[0] - s * child[1], y + s * child[0] + c * child[1], yaw + child[2]
+
+
+def inverse(pose):
+    x, y, yaw = pose
+    c, s = math.cos(yaw), math.sin(yaw)
+    return -c * x - s * y, s * x - c * y, -yaw
+
+
+def planar_pose(position, rotation):
+    if not all(math.isfinite(v) for v in (position.x, position.y, position.z, rotation.x,
+                                          rotation.y, rotation.z, rotation.w)):
+        return None
+    if abs(rotation.x**2 + rotation.y**2 + rotation.z**2 + rotation.w**2 - 1.0) > 0.01:
+        return None
+    return position.x, position.y, yaw_from_quaternion(rotation)
+
+
+def odom_at(history, stamp):
+    """Interpolate only between measured EKF samples in the same epoch."""
+    previous = None
+    for t, pose in history:
+        if t == stamp:
+            return pose
+        if t > stamp:
+            if previous is None:
+                return None
+            t0, first = previous
+            if t - t0 > 0.15:
+                return None
+            fraction = (stamp - t0) / (t - t0)
+            dyaw = math.remainder(pose[2] - first[2], 2.0 * math.pi)
+            return (first[0] + fraction * (pose[0] - first[0]),
+                    first[1] + fraction * (pose[1] - first[1]), first[2] + fraction * dyaw)
+        previous = t, pose
+    return None
+
+
+class SurveyLocalizationNode(Node):
+    def __init__(self):
+        super().__init__("survey_localization")
+        robot = self.get_namespace().strip("/")
+        self.local_frame = f"{robot}/odom_filtered"
+        self.base_frame = f"{robot}/base_footprint"
+        self.scan_frames = (f"{robot}/lidar_link", f"{self.base_frame}/lidar_sensor")
+        self.tolerance = float(self.declare_parameter("amcl_transform_tolerance", 1.0).value)
+        if not math.isfinite(self.tolerance) or self.tolerance < 0.0:
+            raise ValueError("AMCL transform tolerance must be finite and nonnegative")
+        self.odom = deque(maxlen=80)
+        self.scans = deque(maxlen=10)
+        self.priors = deque(maxlen=16)
+        self.last_clock = None
+        self.fit = None
+        self.last_fitted_stamp = -math.inf
+        self.public = self.create_publisher(TFMessage, "/tf", 100)
+        self.private = self.create_publisher(TFMessage, "amcl_prior_tf", 100)
+        self.create_subscription(TFMessage, "/tf", self.forward_to_amcl, 100)
+        self.create_subscription(TFMessage, "amcl_prior_tf", self.receive_prior, 100)
+        self.create_subscription(Odometry, "odometry/filtered", self.receive_odom, 20)
+        self.create_subscription(LaserScan, "lidar", self.receive_scan, SENSOR_QOS)
+
+    def clock_time(self):
+        now = now_seconds(self)
+        if self.last_clock is not None and now < self.last_clock:
+            self.odom.clear()
+            self.scans.clear()
+            self.priors.clear()
+            self.fit = None
+            self.last_fitted_stamp = -math.inf
+        self.last_clock = now
+        return now
+
+    def own_map_edge(self, tr):
+        return tr.header.frame_id == "map" and tr.child_frame_id == self.local_frame
+
+    def forward_to_amcl(self, msg):
+        # Public copies of our own corrected transforms never reach the AMCL listener.
+        other = [tr for tr in msg.transforms if not self.own_map_edge(tr)]
+        if other:
+            self.private.publish(TFMessage(transforms=other))
+
+    def receive_odom(self, msg):
+        now = self.clock_time()
+        stamp = stamp_seconds(msg.header.stamp)
+        if (msg.header.frame_id != self.local_frame or msg.child_frame_id != self.base_frame
+                or not now - 0.5 <= stamp <= now + 0.1 or self.odom and stamp <= self.odom[-1][0]):
+            return
+        pose = planar_pose(msg.pose.pose.position, msg.pose.pose.orientation)
+        if pose is not None:
+            self.odom.append((stamp, pose))
+
+    def receive_scan(self, msg):
+        now = self.clock_time()
+        stamp = stamp_seconds(msg.header.stamp)
+        if (msg.header.frame_id not in self.scan_frames or not now - 0.5 <= stamp <= now + 0.1
+                or self.scans and stamp <= self.scans[-1][0]):
+            return
+        self.scans.append((stamp, msg))
+
+    def update_fit(self, now, capture):
+        # AMCL future-dates map->odom by transform_tolerance. Match scans against
+        # the original estimated transforms' acquisition times, before correction.
+        for stamp, scan in reversed(self.scans):
+            if stamp <= self.last_fitted_stamp or now - stamp > 0.35:
+                break
+            if stamp > min(now + 0.025, capture + 0.025):
+                continue
+            odom = odom_at(self.odom, stamp)
+            if odom is None:
+                continue
+            prior_stamp, prior = min(self.priors, key=lambda item: abs(item[0] - stamp))
+            if abs(prior_stamp - stamp) > 0.11:
+                continue
+            self.last_fitted_stamp = stamp
+            pose = register_scan(scan.ranges, scan.angle_min, scan.angle_increment,
+                                 scan.range_min, scan.range_max, compose(prior, odom))
+            self.fit = ((stamp, compose(pose, inverse(odom)))
+                        if pose is not None and all(map(math.isfinite, pose)) else None)
+            break
+
+    def receive_prior(self, msg):
+        for tr in msg.transforms:
+            if not self.own_map_edge(tr):
+                continue
+            now = self.clock_time()
+            stamp = stamp_seconds(tr.header.stamp)
+            capture = stamp - self.tolerance
+            if (stamp < now - 0.10 or capture > now + 0.1
+                    or self.priors and capture <= self.priors[-1][0]):
+                continue
+            prior = planar_pose(tr.transform.translation, tr.transform.rotation)
+            if prior is None:
+                continue
+            self.priors.append((capture, prior))
+            self.update_fit(now, capture)
+            if self.fit is not None and 0 <= capture - self.fit[0] <= 0.35 and now - self.fit[0] <= 0.35:
+                tr = deepcopy(tr)
+                x, y, yaw = self.fit[1]
+                tr.transform.translation.x, tr.transform.translation.y = x, y
+                q = tr.transform.rotation
+                q.x = q.y = 0.0
+                q.z, q.w = math.sin(yaw / 2.0), math.cos(yaw / 2.0)
+            self.public.publish(TFMessage(transforms=[tr]))
+
+
+def main(args=None):
+    rclpy.init(args=args)
+    node = SurveyLocalizationNode()
+    try:
+        rclpy.spin(node)
+    finally:
+        node.destroy_node()
+        rclpy.shutdown()

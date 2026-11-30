@@ -1,0 +1,174 @@
+{
+  "format": "opticore-learned-planner-bundle",
+  "format_version": 1,
+  "created_at_utc": "2026-11-30T01:27:13.599056+00:00",
+  "observation_contract": {
+    "version": "amr-lite-obs-v1",
+    "size": 296,
+    "history_frames": 4,
+    "frame_order": "oldest_to_newest",
+    "history_mode": "stack",
+    "lidar_rays": 72,
+    "lidar_fov_deg": 270.0,
+    "lidar_max_range": 8.0,
+    "resample_rule": "resample-v1",
+    "tail": [
+      "goal_distance",
+      "goal_sin",
+      "goal_cos",
+      "linear_velocity",
+      "angular_velocity",
+      "cross_track_error",
+      "path_heading_sin",
+      "path_heading_cos"
+    ],
+    "goal_distance_scale": 8.0,
+    "max_cross_track_error": 2.0,
+    "lookahead_distance": 0.65,
+    "acquisition_contract": "post-m1-policy-io-v1"
+  },
+  "action_contract": {
+    "version": "amr-lite-act-v1",
+    "size": 2,
+    "v_target": "(a_v + 1) / 2 * v_max",
+    "w_target": "a_w * w_max",
+    "v_max": 1.5,
+    "w_max": 1.5
+  },
+  "robot_profile": {
+    "name": "opticore_gazebo",
+    "source": "training",
+    "values": {
+      "robot_profile": "opticore_gazebo",
+      "robot_radius": 0.36,
+      "v_max": 1.5,
+      "w_max": 1.5,
+      "accel_max": 1.0,
+      "decel_max": 2.0,
+      "angular_accel_max": 1.5,
+      "policy_dt": 0.05,
+      "lidar_rays": 72,
+      "lidar_fov_deg": 270.0,
+      "lidar_max_range": 8.0,
+      "lidar_model": {
+        "type": "raw",
+        "raw_samples": 720,
+        "raw_angle_min": -3.14159,
+        "raw_angle_max": 3.14159,
+        "raw_range_min": 0.12,
+        "raw_range_max": 25.0,
+        "mount_x": 0.25,
+        "mount_y": 0.0,
+        "mount_yaw": 0.0
+      },
+      "sensor_model": {
+        "scan_period": 0.1,
+        "range_noise_std": 0.03,
+        "dropout_probability": 0.0,
+        "angular_bias_deg": 0.0,
+        "observation_delay_steps": 0,
+        "action_delay_steps": 0,
+        "v_scale": 1.0,
+        "w_scale": 1.0,
+        "actuator_time_constant": 0.0,
+        "collision_radius_margin": 0.0,
+        "localization_bias_xy": 0.0,
+        "localization_bias_theta": 0.0,
+        "localization_noise_xy": 0.0,
+        "localization_noise_theta": 0.0,
+        "path_resample_spacing": 0.0,
+        "path_lateral_noise": 0.0
+      },
+      "lookahead_distance": 0.65,
+      "goal_tolerance": 0.4
+    }
+  },
+  "normalization": {
+    "observations": "fixed_contract_scales",
+    "rewards": "none"
+  },
+  "policy": {
+    "kind": "sb3_ppo",
+    "mode": "direct",
+    "network": {
+      "type": "mlp",
+      "layers": [
+        {
+          "op": "linear",
+          "weight": "w0",
+          "bias": "w1"
+        },
+        {
+          "op": "relu"
+        },
+        {
+          "op": "linear",
+          "weight": "w2",
+          "bias": "w3"
+        },
+        {
+          "op": "relu"
+        },
+        {
+          "op": "linear",
+          "weight": "w4",
+          "bias": "w5"
+        },
+        {
+          "op": "relu"
+        },
+        {
+          "op": "linear",
+          "weight": "w6",
+          "bias": "w7"
+        }
+      ],
+      "output": "clip"
+    }
+  },
+  "safety": {
+    "scan_shield": {
+      "horizon": 0.7,
+      "sim_dt": 0.05,
+      "static_margin": 0.03,
+      "dynamic_horizon": 1.5,
+      "dynamic_margin": 0.08,
+      "slow_scales": [
+        0.5,
+        0.2
+      ],
+      "evade_v_fraction": 0.45,
+      "evade_w_fraction": 0.65,
+      "reverse_enabled": false,
+      "reverse_max": 0.35,
+      "reverse_w": 0.8,
+      "max_point_range": 4.0,
+      "use_tracks": true,
+      "track_min_speed": 0.15
+    },
+    "scan_tracker": {
+      "cluster_gap": 0.35,
+      "min_points": 3,
+      "max_radius": 0.85,
+      "association_distance": 0.9,
+      "timeout": 1.0,
+      "velocity_alpha": 0.5,
+      "max_speed": 2.0,
+      "static_filter_distance": 0.0
+    },
+    "shield_strategy": "scan"
+  },
+  "provenance": {
+    "method": "behavior_cloning_dagger",
+    "split": "train",
+    "seed": 43,
+    "parent_bundle_sha256": "5425c744ce097ec30c1b5930b1e327fbf8fe4182a82f5d2bf1587a21d825acf5",
+    "training_source_sha256": "1215e478f47be254c66c0cb3598ff9f1910048eb10427679724e65c87c4a7095",
+    "checkpoint": "final.zip",
+    "checkpoint_sha256": "3a435f6c71c94490c6fca1d9c7214b0525c1c9ce05415d2b74db082126cc71fb"
+  },
+  "files": {
+    "weights.npz": "ca0f1a4c2e49c358eb5e2530cc9578053c6c6af713b6e8b68f6d58a87e9d978e",
+    "golden.npz": "3d410f2a264553cb5347d50c1c6819e6a48e6b153fd0ab2bada6d7e80f948991"
+  }
+}

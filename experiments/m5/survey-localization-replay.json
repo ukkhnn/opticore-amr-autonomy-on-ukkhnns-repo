@@ -1,0 +1,240 @@
+{
+  "scope": "M5 development-only localization replay",
+  "host": "arm64",
+  "reader": "ROS2 Humble message definitions, rosbags 0.10.11",
+  "protocol": "Recorded delivery order. Each sensor acquisition uses only previously delivered map TF and odometry. Odometry may lag by up to 50 ms. Position reference is interpolated separately. Abstentions retain the AMCL prior. Docks use a 2 m scoring radius.",
+  "replay_sha256": "3e638b52ed4795bc080688ac823c1fa42f77afe6300a352b61639fd1c8cfdb16",
+  "matcher_sha256": "5eb3e7cc90cd8ae7245860607e00c8e828feb3b03976b53745fff47c8ff1b1cb",
+  "trials": [
+    {
+      "case": "m5-train-sequence",
+      "run_id": "f19206f4a7f94d2e9a52b8cc3511d788",
+      "seed": 31,
+      "source_commit": "e011feb03e0a53b1a85c91857d97de4f32c9fab5",
+      "run_sha256": "ffb2234bdffd9d016355a0e48dc27d7c8aad2300ab27b7c566dcda07a79cd77d",
+      "bags": {
+        "bag_0.db3": "c1b1233f05c01ffcb1c5db43118b4269ff144400d0cc6cb2b7453f1dd544e055"
+      },
+      "missing": {},
+      "all": {
+        "scored_scans": 1148,
+        "accepted": 1148,
+        "abstained": 0,
+        "amcl_position_error_m": {
+          "p50": 0.17848,
+          "p95": 0.33043,
+          "max": 0.46149
+        },
+        "registered_or_amcl_position_error_m": {
+          "p50": 0.00399,
+          "p95": 0.00937,
+          "max": 0.01514
+        },
+        "accepted_fix_position_error_m": {
+          "p50": 0.00399,
+          "p95": 0.00937,
+          "max": 0.01514
+        },
+        "prior_error_on_abstention_m": {},
+        "registration_ms": {
+          "p50": 0.68671,
+          "p95": 0.86899,
+          "max": 4.42742
+        }
+      },
+      "docks": {
+        "dock1": {
+          "scored_scans": 333,
+          "accepted": 333,
+          "abstained": 0,
+          "amcl_position_error_m": {
+            "p50": 0.20163,
+            "p95": 0.40345,
+            "max": 0.46149
+          },
+          "registered_or_amcl_position_error_m": {
+            "p50": 0.00365,
+            "p95": 0.00824,
+            "max": 0.01329
+          },
+          "accepted_fix_position_error_m": {
+            "p50": 0.00365,
+            "p95": 0.00824,
+            "max": 0.01329
+          },
+          "prior_error_on_abstention_m": {},
+          "registration_ms": {
+            "p50": 0.70625,
+            "p95": 0.86135,
+            "max": 4.42742
+          }
+        },
+        "dockA": {
+          "scored_scans": 0,
+          "accepted": 0,
+          "abstained": 0,
+          "amcl_position_error_m": {},
+          "registered_or_amcl_position_error_m": {},
+          "accepted_fix_position_error_m": {},
+          "prior_error_on_abstention_m": {},
+          "registration_ms": {}
+        }
+      },
+      "arrivals": [
+        {
+          "stamp": 12.0,
+          "before": 0.17865,
+          "after": 0.00314,
+          "accepted": true,
+          "termination": "ARRIVED"
+        },
+        {
+          "stamp": 18.5,
+          "before": 0.10971,
+          "after": 0.00559,
+          "accepted": true,
+          "termination": "ARRIVED"
+        },
+        {
+          "stamp": 53.4,
+          "before": 0.38548,
+          "after": 0.00331,
+          "accepted": true,
+          "termination": "ARRIVED"
+        },
+        {
+          "stamp": 75.7,
+          "before": 0.11787,
+          "after": 0.00148,
+          "accepted": true,
+          "termination": "ARRIVED"
+        },
+        {
+          "stamp": 87.8,
+          "before": 0.12217,
+          "after": 0.00227,
+          "accepted": true,
+          "termination": "ARRIVED"
+        },
+        {
+          "stamp": 116.0,
+          "before": 0.22167,
+          "after": 0.00466,
+          "accepted": true,
+          "termination": "ARRIVED"
+        }
+      ]
+    },
+    {
+      "case": "m5-train-transport",
+      "run_id": "aa0ece05c3d44e168afa1d99a1bf3bc8",
+      "seed": 19,
+      "source_commit": "8716ec117eb3e8d10719dd2c2f8641856c57575b",
+      "run_sha256": "5d8d8cbd2fef2747c0532a2c0da98d56f413e915487e1ba0e04d38afb5bb5e65",
+      "bags": {
+        "bag_0.db3": "a027e25b439256686141f2ae7d1421c5e4376733ea17d3615db6e77fb73362ec"
+      },
+      "missing": {},
+      "all": {
+        "scored_scans": 1529,
+        "accepted": 1065,
+        "abstained": 464,
+        "amcl_position_error_m": {
+          "p50": 0.15169,
+          "p95": 1.09331,
+          "max": 1.21487
+        },
+        "registered_or_amcl_position_error_m": {
+          "p50": 0.00629,
+          "p95": 1.09331,
+          "max": 1.21487
+        },
+        "accepted_fix_position_error_m": {
+          "p50": 0.00453,
+          "p95": 0.01078,
+          "max": 0.02129
+        },
+        "prior_error_on_abstention_m": {
+          "p50": 0.95858,
+          "p95": 1.16062,
+          "max": 1.21487
+        },
+        "registration_ms": {
+          "p50": 0.64413,
+          "p95": 0.77986,
+          "max": 2.28975
+        }
+      },
+      "docks": {
+        "dock1": {
+          "scored_scans": 59,
+          "accepted": 59,
+          "abstained": 0,
+          "amcl_position_error_m": {
+            "p50": 0.16804,
+            "p95": 0.18413,
+            "max": 0.18805
+          },
+          "registered_or_amcl_position_error_m": {
+            "p50": 0.00422,
+            "p95": 0.00885,
+            "max": 0.01068
+          },
+          "accepted_fix_position_error_m": {
+            "p50": 0.00422,
+            "p95": 0.00885,
+            "max": 0.01068
+          },
+          "prior_error_on_abstention_m": {},
+          "registration_ms": {
+            "p50": 0.69629,
+            "p95": 0.92442,
+            "max": 1.86429
+          }
+        },
+        "dockA": {
+          "scored_scans": 199,
+          "accepted": 199,
+          "abstained": 0,
+          "amcl_position_error_m": {
+            "p50": 0.16841,
+            "p95": 0.2657,
+            "max": 0.27726
+          },
+          "registered_or_amcl_position_error_m": {
+            "p50": 0.00357,
+            "p95": 0.00752,
+            "max": 0.01188
+          },
+          "accepted_fix_position_error_m": {
+            "p50": 0.00357,
+            "p95": 0.00752,
+            "max": 0.01188
+          },
+          "prior_error_on_abstention_m": {},
+          "registration_ms": {
+            "p50": 0.68433,
+            "p95": 0.90672,
+            "max": 1.45183
+          }
+        }
+      },
+      "arrivals": [
+        {
+          "stamp": 136.2,
+          "before": 0.20238,
+          "after": 0.00385,
+          "accepted": true,
+          "termination": "ARRIVED"
+        },
+        {
+          "stamp": 170.3,
+          "before": 0.04224,
+          "after": 0.00254,
+          "accepted": true,
+          "termination": "BLOCKED_TIMEOUT"
+        }
+      ]
+    }
+  ]
+}

@@ -15,8 +15,8 @@ M5 개발 주행을 통과한 학습 설정에서 배포 후보 한 개를 고�
 ```sh
 export PYTHONPATH=packages/amr_lite
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
-RUNS=.cowork/m5/return-bc-passing-v2
-PARENT_RUNS=.cowork/m5/return-bc-v1
+RUNS=experiments/m6/models/return-bc-passing-v2
+PARENT_RUNS=experiments/m6/models/return-bc-v1
 PARENT_SET=experiments/m5/candidates/return-bc-v1.json
 python scripts/m6/select_candidate.py --runs "$RUNS" --m5-report "$M5_REPORT" \
   --m5-revision "$M5_REVISION" --parent-stage "$PARENT_SET" "$PARENT_RUNS" --freeze "$POOL"

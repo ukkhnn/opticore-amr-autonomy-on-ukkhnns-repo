@@ -100,3 +100,16 @@ def test_two_robot_bridges_share_clock_and_keep_private_fallbacks(factory):
         assert dwa["namespace"] == robot
         assert dwa["parameters"][0]["cmd_vel_topic"] == "dwa_fallback/cmd_vel"
         assert dict(dwa["remappings"])["/dwa/status"] == f"/{robot}/dwa_fallback/status"
+
+
+def test_registration_is_shared_by_baseline_and_learned_and_isolated_per_robot(factory):
+    factory.with_name("amcl.yaml").write_text("amcl:\n  ros__parameters:\n    transform_tolerance: 0.8\n")
+    for robot in ("amr1", "amr2"):
+        ordinary = robot_nodes(factory, robot, "5", "37", "b1")
+        surveyed = robot_nodes(factory, robot, "5", "37", "b1", survey_registration=True)
+        unchanged, changed = ({n["name"]: n for n in group} for group in (ordinary, surveyed))
+        assert changed.pop("survey_localization")["parameters"] == [
+            {"use_sim_time": True, "amcl_transform_tolerance": .8}]
+        assert dict(changed["amcl"]["remappings"]).pop("/tf") == f"/{robot}/amcl_prior_tf"
+        assert "/tf" not in dict(unchanged["amcl"]["remappings"])
+        assert {k:v for k,v in changed.items() if k != "amcl"} == {k:v for k,v in unchanged.items() if k != "amcl"}

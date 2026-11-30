@@ -38,7 +38,10 @@ def start(context):
         raise ValueError("record_csv must be an unused absolute file path")
     bringup = Path(get_package_share_directory("amr_bringup"))
     simulator = warehouse_server(bringup, [robot], value("models_dir"))
-    nodes = robot_nodes(bringup / "launch" / "multi_robot.launch.py", robot, x, y, planner, tuning=value("tuning"))
+    survey = value("survey_registration")
+    use_survey = survey == "true" or (survey == "auto" and command == "operational")
+    nodes = robot_nodes(bringup / "launch" / "multi_robot.launch.py", robot, x, y, planner,
+                        tuning=value("tuning"), survey_registration=use_survey)
     actions = [simulator, *nodes]
     actions.append(TimerAction(period=10.0, actions=[
         Node(package="amr_slam", executable="fleet_localization_init.py", name="fleet_localization_init",
@@ -91,6 +94,7 @@ def generate_launch_description():
         DeclareLaunchArgument("m3_bundle", default_value=""),
         DeclareLaunchArgument("m3_trace", default_value=""),
         DeclareLaunchArgument("tuning", default_value="resolved", choices=["upstream", "resolved"]),
+        DeclareLaunchArgument("survey_registration", default_value="auto", choices=["auto", "true", "false"]),
         DeclareLaunchArgument("robot", default_value="amr1"),
         DeclareLaunchArgument("spawn_x", default_value="3.0"),
         DeclareLaunchArgument("spawn_y", default_value="13.0"),

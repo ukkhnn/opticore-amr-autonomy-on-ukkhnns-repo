@@ -21,7 +21,7 @@ def instrument_world(source: Path, target: Path, robot: str, *others: str) -> No
 
 
 def robot_nodes(factory_path: Path, robot: str, spawn_x: str, spawn_y: str, planner: str,
-                *, tuning: str = "resolved", bridge_clock: bool = True):
+                *, tuning: str = "resolved", bridge_clock: bool = True, survey_registration: bool = False):
     """Reuse the upstream per-robot factory, including timed actions and TF wiring.
 
     The upstream API has no command-remapping argument and builds navigation and
@@ -32,6 +32,8 @@ def robot_nodes(factory_path: Path, robot: str, spawn_x: str, spawn_y: str, plan
         raise ValueError(f"unknown M2 planner {planner!r}")
     if tuning not in {"resolved", "upstream"} or (tuning == "upstream" and planner != "b0"):
         raise ValueError("upstream tuning is only available for direct B0 diagnostics")
+    if survey_registration and tuning != "resolved":
+        raise ValueError("warehouse survey localization requires resolved AMCL parameters")
     spec = importlib.util.spec_from_file_location("opticore_m2_upstream_bringup", factory_path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
@@ -41,6 +43,7 @@ def robot_nodes(factory_path: Path, robot: str, spawn_x: str, spawn_y: str, plan
     expected = {"astar_planner", "dwa_planner", "amcl"} if tuning == "resolved" else set()
     suppressed_bridges = []
     seen = set()
+    localization = []
 
     def configure_node(**kwargs):
         name = kwargs.get("name")
@@ -59,6 +62,17 @@ def robot_nodes(factory_path: Path, robot: str, spawn_x: str, spawn_y: str, plan
                 # Stock files have a bare, unnamespaced node key.
                 configured = yaml.safe_load(handle)[name]["ros__parameters"]
             params = {**configured, **overrides}
+            if name == "amcl" and survey_registration:
+                remaps = dict(kwargs.get("remappings", []))
+                if "/tf" in remaps:
+                    raise ValueError("upstream AMCL already remaps its dynamic TF topic")
+                remaps["/tf"] = f"/{robot}/amcl_prior_tf"
+                kwargs["remappings"] = list(remaps.items())
+                localization.append(upstream_node(
+                    package="amr_learned_planner", executable="survey_localization", name="survey_localization",
+                    namespace=robot, output="screen", parameters=[{
+                        "use_sim_time": params["use_sim_time"],
+                        "amcl_transform_tolerance": float(params["transform_tolerance"])}]))
             if name == "dwa_planner" and planner == "b1":
                 if params.get("cmd_vel_topic") != "cmd_vel":
                     raise ValueError("upstream DWA command endpoint changed")
@@ -77,7 +91,7 @@ def robot_nodes(factory_path: Path, robot: str, spawn_x: str, spawn_y: str, plan
         raise ValueError("expected exactly one upstream bridge to suppress the duplicate clock")
     if seen != expected:
         raise ValueError(f"missing expected upstream nodes: {sorted(expected - seen)}")
-    return nodes
+    return [*nodes, *localization]
 
 
 def bag_topics(robot: str, planner: str) -> list[str]:

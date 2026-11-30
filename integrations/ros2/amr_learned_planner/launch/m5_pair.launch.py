@@ -33,7 +33,7 @@ def start(context):
     actions = [warehouse_server(bringup, spawns, value("models_dir"))]
     for robot, (x, y) in spawns.items():
         actions.extend(robot_nodes(bringup / "launch/multi_robot.launch.py", robot, x, y, "b1",
-                                   bridge_clock=robot == "amr1"))
+                                   bridge_clock=robot == "amr1", survey_registration=True))
         actions.extend(operational_nodes(robot, bundle, output / f"{robot}.jsonl"))
         actions.append(Node(package="ros_gz_bridge", executable="parameter_bridge", name="m2_contact_bridge",
                             namespace=robot, output="screen",

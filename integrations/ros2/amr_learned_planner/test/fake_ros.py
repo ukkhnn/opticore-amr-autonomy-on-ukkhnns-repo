@@ -204,6 +204,8 @@ def install() -> bool:
     module("rcl_interfaces")
     module("rcl_interfaces.msg", SetParametersResult=lambda successful=True, reason="":
            SimpleNamespace(successful=successful, reason=reason))
+    module("tf2_msgs")
+    module("tf2_msgs.msg", TFMessage=lambda transforms: SimpleNamespace(transforms=transforms))
     module("tf2_ros", Buffer=Buffer, TransformListener=lambda buffer, node: None,
            TransformException=TransformException)
     return True

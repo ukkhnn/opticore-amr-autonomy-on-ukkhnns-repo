@@ -1,0 +1,171 @@
+{
+  "method": "behavior_cloning_dagger",
+  "split": "train",
+  "seed": 43,
+  "parent_bundle_sha256": "5425c744ce097ec30c1b5930b1e327fbf8fe4182a82f5d2bf1587a21d825acf5",
+  "training_source_sha256": "1215e478f47be254c66c0cb3598ff9f1910048eb10427679724e65c87c4a7095",
+  "started_at_utc": "2026-11-30T01:26:58.283240+00:00",
+  "finished_at_utc": "2026-11-30T01:27:13.600884+00:00",
+  "training_wall_seconds": 15.31849137507379,
+  "cpu_threads": 1,
+  "dependencies": {
+    "numpy": "1.26.4",
+    "PyYAML": "6.0.3",
+    "torch": "2.7.1",
+    "matplotlib": "3.11.2",
+    "pytest": "8.4.2",
+    "gymnasium": "1.0.0",
+    "stable-baselines3": "2.4.1"
+  },
+  "episodes": [
+    {
+      "case": "train-headon",
+      "variant": 0,
+      "sensor_seed": 43000,
+      "outcome": "success",
+      "ticks": 1556,
+      "passing_labels": 118
+    },
+    {
+      "case": "train-crossing",
+      "variant": 0,
+      "sensor_seed": 43017,
+      "outcome": "success",
+      "ticks": 1499,
+      "passing_labels": 16
+    },
+    {
+      "case": "train-headon",
+      "variant": 1,
+      "sensor_seed": 43121,
+      "outcome": "success",
+      "ticks": 1719,
+      "passing_labels": 82
+    },
+    {
+      "case": "train-crossing",
+      "variant": 1,
+      "sensor_seed": 43138,
+      "outcome": "success",
+      "ticks": 1513,
+      "passing_labels": 0
+    },
+    {
+      "case": "train-headon",
+      "variant": 2,
+      "sensor_seed": 43242,
+      "outcome": "success",
+      "ticks": 1607,
+      "passing_labels": 123
+    },
+    {
+      "case": "train-crossing",
+      "variant": 2,
+      "sensor_seed": 43259,
+      "outcome": "success",
+      "ticks": 1499,
+      "passing_labels": 16
+    },
+    {
+      "case": "train-headon",
+      "variant": 3,
+      "sensor_seed": 43363,
+      "outcome": "success",
+      "ticks": 1640,
+      "passing_labels": 122
+    },
+    {
+      "case": "train-crossing",
+      "variant": 3,
+      "sensor_seed": 43380,
+      "outcome": "success",
+      "ticks": 1506,
+      "passing_labels": 0
+    },
+    {
+      "case": "train-static",
+      "variant": 0,
+      "sensor_seed": 43136,
+      "outcome": "success",
+      "ticks": 1499,
+      "passing_labels": 0
+    },
+    {
+      "case": "train-blockage",
+      "variant": 0,
+      "sensor_seed": 43153,
+      "outcome": "timeout",
+      "ticks": 2400,
+      "passing_labels": 0
+    },
+    {
+      "case": "blockage",
+      "variant": 0,
+      "sensor_seed": 43170,
+      "outcome": "success",
+      "ticks": 328,
+      "passing_labels": 0
+    },
+    {
+      "case": "sequence",
+      "variant": 0,
+      "sensor_seed": 43187,
+      "outcome": "success",
+      "ticks": 1315,
+      "passing_labels": 0
+    },
+    {
+      "case": "train-headon",
+      "variant": 4,
+      "sensor_seed": 43348,
+      "outcome": "collision",
+      "ticks": 340,
+      "passing_labels": 92
+    },
+    {
+      "case": "train-crossing",
+      "variant": 4,
+      "sensor_seed": 43365,
+      "outcome": "success",
+      "ticks": 1499,
+      "passing_labels": 24
+    },
+    {
+      "case": "train-headon",
+      "variant": 5,
+      "sensor_seed": 43435,
+      "outcome": "success",
+      "ticks": 1701,
+      "passing_labels": 148
+    },
+    {
+      "case": "train-crossing",
+      "variant": 5,
+      "sensor_seed": 43452,
+      "outcome": "success",
+      "ticks": 1505,
+      "passing_labels": 5
+    },
+    {
+      "case": "sequence",
+      "variant": 1,
+      "sensor_seed": 43121,
+      "outcome": "success",
+      "ticks": 1380,
+      "passing_labels": 0
+    },
+    {
+      "case": "blockage",
+      "variant": 1,
+      "sensor_seed": 43138,
+      "outcome": "success",
+      "ticks": 335,
+      "passing_labels": 0
+    }
+  ],
+  "optimizer_steps": 1800,
+  "batch_size": 256,
+  "supervised_examples": 460800,
+  "checkpoint_sha256": "3a435f6c71c94490c6fca1d9c7214b0525c1c9ce05415d2b74db082126cc71fb",
+  "numpy_golden_max_abs_error": 7.748603820800781e-07
+}
