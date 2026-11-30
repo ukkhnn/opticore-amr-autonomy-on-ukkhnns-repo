@@ -1,0 +1,10 @@
+{
+  "name": "return-bc-v1",
+  "split": "train",
+  "method": "behavior cloning on persistent-pose stations with a temporary frontal obstruction",
+  "training_seeds": [7,19,31],
+  "supervised_examples_per_seed": 196608,
+  "development_baseline": "M4 mixed actors with the same seeds",
+  "validation": "Lite forward, repeated return, timed stop and release, and long transport under operational caps; original M4 train controls; original M5 Gazebo scorer and scenes",
+  "runtime": "296-input SB3 direct MLP; local waypoint range and bearing plus four latest forward lidar bins. The learned rectified forward/left/right motion head can produce an exact stationary command."
+}

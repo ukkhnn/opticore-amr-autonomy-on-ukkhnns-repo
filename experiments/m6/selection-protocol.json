@@ -1,0 +1,16 @@
+{
+  "schema": "m6-lite-selection-v1",
+  "split": "selection",
+  "missions": ["selection-static", "selection-crossing", "selection-headon", "selection-blockage"],
+  "mission_manifest_sha256": "905bd935b6a384c885f0a771bc447e526303ab6e22fb26a84a3f1dca26a1e2c5",
+  "sensor_seeds": [912230, 912231],
+  "profiles": ["nominal", "measured"],
+  "profile_seed": 912232,
+  "training_seeds": [7, 19, 31, 43, 55],
+  "checkpoint_role": "final",
+  "deadline_seconds": 120,
+  "arrival_radius_m": 0.10,
+  "speed_cap_m_s": 0.45,
+  "yaw_cap_rad_s": 0.60,
+  "ranking": ["dynamic_success_desc", "collisions_asc", "static_success_desc", "static_timeouts_asc", "common_success_time_asc", "seed_asc"]
+}
