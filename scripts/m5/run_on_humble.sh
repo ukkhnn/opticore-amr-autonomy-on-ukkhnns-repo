@@ -60,6 +60,7 @@ ctest --test-dir "$monitor" --output-on-failure --no-tests=error -R '^m2_(physic
 phase=trials
 cd "$repo"
 candidate_args=()
+if [[ -n ${M5_CANDIDATE_SET:-} ]]; then candidate_args+=(--candidate-set "$M5_CANDIDATE_SET"); fi
 if [[ -n ${M5_SEED:-} ]]; then candidate_args+=(--seed "$M5_SEED"); fi
 python3 experiments/m5/run_batch.py --candidates "$candidates" --out "$out/development" --suite "$suite" "${candidate_args[@]}"
 phase=complete

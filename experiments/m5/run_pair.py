@@ -16,6 +16,7 @@ import uuid
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "experiments/m2"))
+from candidate_set import candidate_identity, load_candidate_set
 from mission_spec import digest, load_cases
 from run_mission import child, seconds, write_status
 from scene import world_xy
@@ -295,25 +296,25 @@ def run(args, report, stack):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--candidate-set", help="repository-relative path to a committed M5 development manifest")
     parser.add_argument("--bundle", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--domain", type=int, required=True, choices=range(102), metavar="0..101")
     args = parser.parse_args()
     args.bundle, args.out = args.bundle.resolve(), args.out.resolve()
-    actors = json.loads((ROOT / "experiments/m4/followup/mixed.json").read_text())["training"]
-    bundle_hash = digest(args.bundle / "bundle.json")
-    candidate = next((x for x in actors if x["bundle_sha256"] == bundle_hash), None)
-    if candidate is None:
-        parser.error("expected one of the three selected M4 bundles")
+    selected = load_candidate_set(args.candidate_set)
+    seed, hashes = candidate_identity(args.bundle, selected)
     args.out.mkdir(parents=True, exist_ok=False)
     partition = "m5_pair_" + uuid.uuid4().hex
     os.environ.update(ROS_DOMAIN_ID=str(args.domain), ROS_LOCALHOST_ONLY="1", IGN_PARTITION=partition)
     report = {"status": "starting", "phase": "launch", "goals": [], "phases_passed": [],
               "ros_domain": args.domain, "ign_partition": partition,
-              "fleet_input": "stamped goal replacement issued by probe", "seed": candidate["seed"],
-              "bundle_sha256": bundle_hash, "started_at_utc": datetime.now(timezone.utc).isoformat(),
+              "fleet_input": "stamped goal replacement issued by probe", "seed": seed,
+              "bundle_sha256": hashes["bundle.json"], "candidate_hashes": hashes, "started_at_utc": datetime.now(timezone.utc).isoformat(),
               "autonomy_commit": subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"],
                                                         text=True).strip()}
+    if selected:
+        report["candidate_set"] = selected.evidence
     write_status(args.out, report)
     try:
         with ExitStack() as stack:

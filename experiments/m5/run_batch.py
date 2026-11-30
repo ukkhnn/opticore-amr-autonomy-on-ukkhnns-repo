@@ -7,7 +7,8 @@ from pathlib import Path
 import subprocess
 import sys
 
-SEEDS = (7, 19, 31)
+from candidate_set import SEEDS, candidate_identity, load_candidate_set
+
 SINGLE_CASES = ("baseline", "blockage", "sequence", "faults", "transport")
 GOAL_TOLERANCE_M = 0.25
 BLOCKAGE_EVENTS = {"moving_before_obstacle", "stopped_before_release", "actor_removed", "advanced_after_release"}
@@ -51,12 +52,14 @@ def assess_single(report, case):
     return {"checks": checks, "passed": all(checks.values()), "leg_outcomes": statuses}
 
 
-def run_case(folder, candidates, case, seed, index):
+def run_case(folder, candidates, case, seed, index, selected=None):
     here = Path(__file__).resolve().parent
     two_robots = case in ("pair", "fleet")
     command = [sys.executable, str(here / (f"run_{case}.py" if two_robots else "run_single.py")),
                "--bundle", str(candidates / str(seed) / "bundle"), "--out", str(folder),
                "--domain", str(70 + index)]
+    if selected:
+        command.extend(("--candidate-set", selected.evidence["path"]))
     if not two_robots:
         command.extend(("--case", case))
     with folder.with_suffix(".log").open("x") as log:
@@ -67,6 +70,10 @@ def run_case(folder, candidates, case, seed, index):
         return {**result, "status": "invalid", "error": "missing run.json"}
     try:
         report = json.loads(path.read_text())
+        if selected and (report.get("candidate_set") != selected.evidence
+                         or report.get("training_seed", report.get("seed")) != seed
+                         or report.get("candidate_hashes", report.get("bundle_sha256")) != selected.models[str(seed)]):
+            raise ValueError("driver candidate identity differs from frozen batch")
         if not two_robots and rc == 0 and report["status"] == "recorded":
             assessment = assess_single(report, case)
             if not report["legs"] or any(leg["row"]["collision_known"] != "1" for leg in report["legs"]):
@@ -92,6 +99,7 @@ def verdict(results):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--candidate-set", help="repository-relative path to a committed M5 development manifest")
     parser.add_argument("--candidates", required=True, type=Path)
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--suite", choices=("all", "paired", *SINGLE_CASES, "pair", "fleet"), default="all")
@@ -101,14 +109,22 @@ def main():
             if args.seed is None or seed == args.seed]
     if not jobs:
         parser.error("this suite has no trial for the requested seed")
+    selected = load_candidate_set(args.candidate_set)
+    if selected:
+        for seed in SEEDS:
+            bundle_seed, _ = candidate_identity(args.candidates / str(seed) / "bundle", selected)
+            if bundle_seed != seed:
+                raise ValueError(f"candidate directory {seed} contains another training seed")
     args.out.mkdir(parents=True, exist_ok=False)
     output = args.out.resolve()
     report = {"suite": args.suite, "expected_trials": len(jobs), "started_at_utc": datetime.now(timezone.utc).isoformat(),
               "results": []}
+    if selected:
+        report["candidate_set"] = selected.evidence
     for index, case, seed in jobs:
         name = f"{index+1:02d}-{case}-{seed}"
         print(f"Starting {name}", flush=True)
-        result = run_case(output / name, args.candidates.resolve(), case, seed, index)
+        result = run_case(output / name, args.candidates.resolve(), case, seed, index, selected)
         report["results"].append(result)
         report["finished_trials"] = len(report["results"])
         report["finished_at_utc"] = datetime.now(timezone.utc).isoformat() if len(report["results"]) == len(jobs) else None

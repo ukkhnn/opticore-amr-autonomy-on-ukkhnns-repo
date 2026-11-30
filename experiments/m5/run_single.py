@@ -20,6 +20,7 @@ import uuid
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "experiments/m3"))
 from run_warehouse import spin_until
+from candidate_set import candidate_identity, load_candidate_set
 from mission_spec import digest, resolve
 from run_mission import capture_params, check_evidence, child, ownership_error, parameter_response, seconds, startup, write_status
 from scene import Actor, GazeboActor, world_xy
@@ -42,19 +43,6 @@ def scenario(name, cycles):
     actor = {"knots": [[0, x + 1.6, y]], "size": [0.5, 1.8, 1.0], "remove_at": 8.0}
     return {**parent, "id": f"m5-train-{name}", "parent_mission": parent["id"], "goals": goals,
             "actor": actor if name == "blockage" else None, "timeout_sec": 180.0 if name == "transport" else 45.0}
-
-
-def candidate_identity(bundle):
-    manifest = json.loads((bundle / "bundle.json").read_text())
-    seed = manifest["provenance"]["seed"]
-    score = json.loads((ROOT / "experiments/m4/followup/mixed.json").read_text())
-    approved = {entry["seed"]: entry["bundle_sha256"] for entry in score["training"]}
-    hashes = {n: digest(bundle / n) for n in ("bundle.json", "weights.npz", "golden.npz")}
-    if not score["mixed"]["gate"]["eligible"] or approved.get(seed) != hashes["bundle.json"]:
-        raise ValueError("expected an M4 candidate from the promoted three-seed configuration")
-    if any(hashes[name] != h for name, h in manifest["files"].items()):
-        raise ValueError("candidate files differ from bundle manifest")
-    return seed, hashes
 
 
 def stopped_sample(t, signal):
@@ -371,6 +359,7 @@ def run_world(args, case, run, stack):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--case", choices=CASES, required=True)
+    parser.add_argument("--candidate-set", help="repository-relative path to a committed M5 development manifest")
     parser.add_argument("--bundle", type=lambda x: Path(x).resolve(), required=True)
     parser.add_argument("--out", type=lambda x: Path(x).resolve(), required=True)
     parser.add_argument("--domain", type=int, default=88, choices=range(102), metavar="0..101")
@@ -379,13 +368,16 @@ def main():
     if args.cycles < 1:
         parser.error("cycles must be positive")
     case = scenario(args.case, args.cycles)
-    seed, hashes = candidate_identity(args.bundle)
+    selected = load_candidate_set(args.candidate_set)
+    seed, hashes = candidate_identity(args.bundle, selected)
     args.out.mkdir(parents=True, exist_ok=False)
     token = uuid.uuid4().hex
     run = {"run_id": token, "case": case, "training_seed": seed, "bundle_sha256": hashes,
            "status": "starting", "ros_domain_id": args.domain, "ign_partition": "m5_" + token,
            "autonomy_commit": subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip(),
            "driver_sha256": digest(Path(__file__)), "wall_started_unix": time.time()}
+    if selected:
+        run["candidate_set"] = selected.evidence
     write_status(args.out, run)
     try:
         with ExitStack() as stack:

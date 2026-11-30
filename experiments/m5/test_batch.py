@@ -126,7 +126,8 @@ def test_retry_one_candidate_preserves_domain_and_finishes_subset(tmp_path, monk
     output = tmp_path / "retry"
     monkeypatch.setattr(run_batch.sys, "argv", ["run_batch", "--suite", "sequence", "--seed", "31",
                                                 "--out", str(output), "--candidates", str(tmp_path)])
-    def record(folder, candidates, case, seed, index):
+    def record(folder, candidates, case, seed, index, selected):
+        assert selected is None
         assert (folder.name, case, seed, index) == ("03-sequence-31", "sequence", 31, 2)
         return {"status": "recorded", "passed": False}
 

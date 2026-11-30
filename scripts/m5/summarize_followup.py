@@ -11,6 +11,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "experiments/m5"))
+from candidate_set import load_candidate_set
 from run_batch import assess_single, cases
 
 
@@ -51,7 +52,7 @@ def contact_witness(path):
     return contacts
 
 
-def trial(row, directory, commit, model):
+def trial(row, directory, commit, model, evidence=None):
     result = {"case": row["case"], "seed": row["seed"], "directory": display_path(directory),
               "raw_sha256": raw_hashes(directory), "outcome": "invalid"}
     if row.get("error"):
@@ -62,12 +63,14 @@ def trial(row, directory, commit, model):
             raise ValueError("driver revision missing or different from build")
         if report.get("training_seed", report.get("seed")) != row["seed"]:
             raise ValueError("driver seed differs from batch")
+        if report.get("candidate_set") != evidence:
+            raise ValueError("driver candidate set differs from batch")
         case = row["case"]
         result["bundle_sha256"] = report["bundle_sha256"]
         actual_model = report.get("candidate_hashes", report["bundle_sha256"])
         expected_model = model if isinstance(actual_model, dict) else model["bundle.json"]
-        if actual_model != expected_model:
-            raise ValueError("driver bundle differs from the original candidate")
+        if (actual_model != expected_model or (evidence and actual_model != model)):
+            raise ValueError("driver bundle differs from the frozen candidate")
         if case in ("pair", "fleet"):
             result.update({k: report[k] for k in (
                 "started_at_utc", "finished_at_utc", "phase", "phases_passed", "hold",
@@ -118,12 +121,21 @@ def summarize(outputs):
         summary_path = base / "development/summary.json"
         summary = json.loads(summary_path.read_text())
         revision = (base / "autonomy.sha").read_text().strip()
+        evidence = summary.get("candidate_set")
+        models = baseline["models"]
+        if evidence is not None:
+            selected = load_candidate_set(evidence["path"], revision)
+            if selected.evidence != evidence:
+                raise ValueError(f"{summary_path}: candidate set differs from the committed manifest")
+            models = selected.models
+        if groups[revision] and groups[revision][0].get("candidate_set") != evidence:
+            raise ValueError("summarize each candidate set separately for this revision")
         attempts = []
         for row in summary["results"]:
             if (row["case"], row["seed"]) not in original:
                 raise ValueError(f"{summary_path}: unknown condition {row}")
             directory = summary_path.parent / row["directory"]
-            attempts.append(trial(row, directory, revision, baseline["models"][str(row["seed"])]))
+            attempts.append(trial(row, directory, revision, models[str(row["seed"])], evidence))
         groups[revision].append({
             "directory": display_path(output), "suite": summary["suite"],
             "started_at_utc": summary["started_at_utc"], "finished_at_utc": summary["finished_at_utc"],
@@ -133,6 +145,8 @@ def summarize(outputs):
                                (summary_path, base / "contact-calibration.log", output / "session.log")},
             "trials": attempts,
         })
+        if evidence is not None:
+            groups[revision][-1]["candidate_set"] = evidence
     sources = {}
     for revision, sessions in groups.items():
         attempts = defaultdict(list)
