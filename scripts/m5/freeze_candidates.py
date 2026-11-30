@@ -11,8 +11,9 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def freeze(source, runs):
+def freeze(source, runs, parent_path=None):
     digest = sha(source)
+    parent = json.loads(parent_path.read_text()) if parent_path is not None else None
     models = {}
     evidence = {}
     for seed in (7, 19, 31):
@@ -28,9 +29,13 @@ def freeze(source, runs):
         model = {name: sha(run / "bundle" / name) for name in ("bundle.json", "golden.npz", "weights.npz")}
         if any(model[name] != expected for name, expected in manifest["files"].items()):
             raise ValueError(f"invalid actor files in {run}")
+        parent_digest = origin.get("parent_bundle_sha256")
+        if parent_digest != (parent["models"][str(seed)]["bundle.json"] if parent is not None else None):
+            raise ValueError(f"parent checkpoint lineage differs in {run}")
         models[str(seed)] = model
         evidence[str(seed)] = {**record, "training_record_sha256": sha(run / "training.json")}
-    return {"format": "m5-development-candidates-v1", "split": "train",
+    lineage = {"parent_candidate_set": str(parent_path.resolve().relative_to(ROOT))} if parent else {}
+    return {**lineage, "format": "m5-development-candidates-v1", "split": "train",
             "training_source": {"path": str(source.resolve().relative_to(ROOT)), "sha256": digest},
             "models": models, "training": evidence}
 
@@ -40,8 +45,9 @@ def main():
     parser.add_argument("--source", type=Path, required=True)
     parser.add_argument("--runs", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--parent-set", type=Path)
     args = parser.parse_args()
-    payload = freeze(args.source, args.runs)
+    payload = freeze(args.source, args.runs, args.parent_set)
     with args.out.open("x") as stream:
         json.dump(payload, stream, indent=2, allow_nan=False)
         stream.write("\n")

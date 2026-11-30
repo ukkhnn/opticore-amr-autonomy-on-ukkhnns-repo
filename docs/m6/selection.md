@@ -1,6 +1,6 @@
 # M6 모델 선정 규약
 
-M5 개발 주행을 통과한 학습 설정에서 배포 후보 한 개를 고른다. 이 규약은 선정 결과를 열기 전에 정했다. 고정된 단일 최종 체크포인트를 저장하는 행동 복제 학습에는 같은 설정과 예산으로 학습한 seed 7·19·31·43·55의 최종 모델 다섯 개를 사용한다. 중간 체크포인트가 없으므로 학습 시점별 best와 final의 차이는 추정할 수 없다. [선정 설정](../../experiments/m6/selection-protocol.json)
+M5 개발 주행을 통과한 학습 설정에서 배포 후보 한 개를 고른다. 이 규약은 선정 결과를 열기 전에 정했다. 같은 설정과 예산으로 학습한 seed 7·19·31·43·55의 최종 모델 다섯 개를 비교한다. 2단계 학습의 첫 체크포인트는 이동 장애물 시연을 추가하기 전의 부모 모델이므로 학습 계보에 보존한다. 단계별 학습 목적이 달라 마지막 단계가 끝난 모델만 순위에 넣는다. 마지막 단계 내의 중간 체크포인트가 없으므로 학습 시점별 best와 final의 차이는 추정할 수 없다. [선정 설정](../../experiments/m6/selection-protocol.json)
 
 ## 평가 조건
 
@@ -10,15 +10,26 @@ M5 개발 주행을 통과한 학습 설정에서 배포 후보 한 개를 고�
 
 ## 실행
 
-먼저 M5 재검증 보고서에서 17개 조건이 모두 유효하고 통과한 소스 커밋을 확인한다. `RUNS/{7,19,31,43,55}`에 동일 설정의 `bundle/`, `final.zip`, `training.json`이 있어야 한다. 아래 첫 명령은 M5 보고서와 원본 후보 세 개를 대조하고, 학습 설정과 체크포인트 해시를 동결한다. 학습 환경과 동일한 Python을 활성화하고 저장소 루트에서 실행한다.
+먼저 M5 재검증 보고서에서 17개 조건이 모두 유효하고 통과한 소스 커밋을 확인한다. 각 단계의 `{7,19,31,43,55}` 디렉터리에 `bundle/`, `final.zip`, `training.json`이 있어야 한다. 아래 첫 명령은 M5 보고서와 원본 후보 세 개를 대조하고, 다섯 seed 각각에서 부모와 자식의 실행 파일·번들·학습 기록 및 소스 해시를 검증한다. 학습 환경과 동일한 Python을 활성화하고 저장소 루트에서 실행한다.
 
 ```sh
 export PYTHONPATH=packages/amr_lite
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+RUNS=.cowork/m5/return-bc-passing-v2
+PARENT_RUNS=.cowork/m5/return-bc-v1
+PARENT_SET=experiments/m5/candidates/return-bc-v1.json
 python scripts/m6/select_candidate.py --runs "$RUNS" --m5-report "$M5_REPORT" \
-  --m5-revision "$M5_REVISION" --freeze "$POOL"
+  --m5-revision "$M5_REVISION" --parent-stage "$PARENT_SET" "$PARENT_RUNS" --freeze "$POOL"
 python scripts/m6/select_candidate.py --runs "$RUNS" --m5-report "$M5_REPORT" \
-  --m5-revision "$M5_REVISION" --pool "$POOL" --out "$SELECTION_REPORT"
+  --m5-revision "$M5_REVISION" --parent-stage "$PARENT_SET" "$PARENT_RUNS" \
+  --pool "$POOL" --out "$SELECTION_REPORT"
 ```
 
-첫 명령으로 만든 풀을 보존한 뒤 두 번째 명령을 실행한다. 판정은 Lite 모델 선정에 한정한다. B1 대비 동적 완료율 +5%p, 접촉과 정적 회귀 허용폭 0%p에 대한 채택 판단은 모델과 지원 계층을 동결한 뒤 별도 Gazebo 비교·독립 시험 결과로 내린다. [채택 지표와 Gazebo 예산](../m2/evaluation.md)
+첫 명령으로 만든 풀을 보존한 뒤 두 번째 명령을 실행한다. 풀과 선정 보고서를 같은 디렉터리에 커밋한다. 이어서 `SELECTION_REPORT`에 저장소 기준 상대 경로를 지정하고, 선정된 단일 모델로 M5 일곱 조건(기본·장애물·연속 목적지·장애 주입·운송·로봇 두 대·fleet)을 새 Gazebo 세션에서 확인한다. 실행 경로의 `output`을 `SESSION_OUTPUT`으로 사용한다.
+
+```sh
+M6_SELECTION_REPORT="$SELECTION_REPORT" M5_RUNS="$PWD/$RUNS" bash scripts/m5/run_local.sh selected
+python scripts/m6/summarize_selected.py "$SESSION_OUTPUT" --out "$OPERATIONS_REPORT"
+```
+
+이 실행은 고정된 M5 개발 17조건과 독립적으로 기록한다. B1 대비 동적 완료율 +5%p, 접촉과 정적 회귀 허용폭 0%p에 대한 채택 판단은 모델과 지원 계층을 동결한 뒤 별도 Gazebo 비교·독립 시험 결과로 내린다. [채택 지표와 Gazebo 예산](../m2/evaluation.md)

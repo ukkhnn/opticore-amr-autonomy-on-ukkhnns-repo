@@ -13,7 +13,7 @@ import tempfile
 import time
 import uuid
 
-from candidate_set import candidate_identity, load_candidate_set
+from candidate_set import add_candidate_arguments, candidate_identity, load_requested_candidates
 from run_pair import ProtocolFailure, authority_graph, child, digest, load_cases, near_zero, seconds, world_xy, write_status
 
 HERE = Path(__file__).resolve().parent
@@ -357,7 +357,7 @@ def run(args, result, stack):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--candidate-set", help="repository-relative path to a committed M5 development manifest")
+    add_candidate_arguments(parser)
     parser.add_argument("--bundle", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--domain", type=int, choices=range(102), metavar="0..101", required=True)
@@ -372,7 +372,7 @@ def main():
               "fleet_input": "pinned upstream deadlock manager", "separation_stop_m": MIN_SEPARATION}
     write_status(args.out, result)
     try:
-        selected = load_candidate_set(args.candidate_set)
+        selected = load_requested_candidates(args)
         seed, hashes = candidate_identity(args.bundle, selected)
         if selected:
             result["candidate_set"] = selected.evidence

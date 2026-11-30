@@ -22,8 +22,11 @@ from amr_lite.experiments.manifest import REPOSITORY_ROOT as ROOT, sha256_file
 from amr_lite.planning.astar import astar
 
 sys.path.insert(0, str(ROOT / "experiments/m5"))
-from candidate_set import FILES, load_candidate_set
+from candidate_set import FILES, committed_file, load_candidate_set
 from run_batch import cases
+
+sys.path.insert(0, str(ROOT / "experiments/m6"))
+from selection_scores import rank
 
 PROTOCOL = ROOT / "experiments/m6/selection-protocol.json"
 
@@ -39,7 +42,47 @@ def write_new(path, data):
         stream.write("\n")
 
 
-def freeze_pool(runs, report_path, revision, protocol):
+def freeze_stage(runs, candidates, revision, seeds, parent=None):
+    source = candidates.evidence["training_source"]
+    registry = json.loads(committed_file(revision, candidates.evidence["path"]))
+    expected_parent = registry.get("parent_candidate_set")
+    if expected_parent is not None and expected_parent != (parent["candidate_set"]["path"] if parent else None):
+        raise ValueError("supplied parent stage differs from the frozen training lineage")
+    models = {}
+    recipe = None
+    for seed in seeds:
+        key = str(seed)
+        directory = runs / key
+        bundle = directory / "bundle"
+        hashes = {name: sha256_file(bundle / name) for name in FILES}
+        record_hash = sha256_file(directory / "training.json")
+        if key in candidates.models and (candidates.models[key] != hashes
+                or registry["training"][key]["training_record_sha256"] != record_hash):
+            raise ValueError(f"seed {seed} differs from its frozen M5 training record or actor")
+        manifest = PolicyRuntime.load(bundle).manifest
+        history = read(directory / "training.json")
+        provenance = manifest["provenance"]
+        checkpoint = sha256_file(directory / "final.zip")
+        parent_hash = parent["models"][key]["bundle.json"] if parent else None
+        if (provenance["checkpoint"] != "final.zip" or any(
+                doc["seed"] != seed or doc["split"] != "train" or doc["checkpoint_sha256"] != checkpoint
+                or doc["training_source_sha256"] != source["sha256"] or doc.get("parent_bundle_sha256") != parent_hash
+                for doc in (provenance, history))):
+            raise ValueError(f"seed {seed} has inconsistent training provenance or parent lineage")
+        common = {k: manifest[k] for k in ("observation_contract", "action_contract", "policy",
+                                            "robot_profile", "normalization", "safety")}
+        common["training"] = {k: v for k, v in provenance.items() if k not in {
+            "seed", "checkpoint_sha256", "parent_bundle_sha256"}}
+        for field in ("dependencies", "cpu_threads", "optimizer_steps", "batch_size", "supervised_examples"):
+            common[field] = history[field]
+        if recipe is not None and recipe != common:
+            raise ValueError(f"seed {seed} has a different training recipe")
+        recipe = common
+        models[key] = {**hashes, "checkpoint_sha256": checkpoint, "training_record_sha256": record_hash}
+    return models
+
+
+def freeze_pool(runs, report_path, revision, protocol, parent_stages=()):
     source = read(report_path)["by_source"][revision]
     expected = set(cases("all"))
     conditions = source["conditions"]
@@ -57,38 +100,19 @@ def freeze_pool(runs, report_path, revision, protocol):
     if sha256_file(MANIFEST) != protocol["mission_manifest_sha256"]:
         raise ValueError("warehouse mission manifest differs from the frozen selection protocol")
 
-    models = {}
-    recipe = None
-    for seed in protocol["training_seeds"]:
-        directory = runs / str(seed)
-        bundle = directory / "bundle"
-        hashes = {name: sha256_file(bundle / name) for name in FILES}
-        if str(seed) in selected.models and selected.models[str(seed)] != hashes:
-            raise ValueError(f"seed {seed} differs from the M5 actor")
-        manifest = PolicyRuntime.load(bundle).manifest
-        history = read(directory / "training.json")
-        provenance = manifest["provenance"]
-        checkpoint = sha256_file(directory / "final.zip")
-        if (provenance["seed"] != seed or history["seed"] != seed or provenance["split"] != "train"
-                or provenance["checkpoint"] != "final.zip"
-                or checkpoint != provenance["checkpoint_sha256"] or checkpoint != history["checkpoint_sha256"]
-                or provenance["training_source_sha256"] != selected.evidence["training_source"]["sha256"]
-                or history["training_source_sha256"] != provenance["training_source_sha256"]):
-            raise ValueError(f"seed {seed} has inconsistent training provenance")
-        common = {k: manifest[k] for k in ("observation_contract", "action_contract", "policy",
-                                            "robot_profile", "normalization", "safety")}
-        common.update(training={k: v for k, v in provenance.items() if k not in {
-            "seed", "checkpoint_sha256"}}, dependencies=history["dependencies"],
-                      optimizer_steps=history["optimizer_steps"], batch_size=history["batch_size"])
-        if recipe is not None and recipe != common:
-            raise ValueError(f"seed {seed} has a different training recipe")
-        recipe = common
-        models[str(seed)] = {**hashes, "checkpoint_sha256": checkpoint,
-                             "training_record_sha256": sha256_file(directory / "training.json")}
+    parent = None
+    lineage = []
+    for manifest_path, parent_runs in parent_stages:
+        stage = load_candidate_set(manifest_path, revision)
+        frozen_models = freeze_stage(Path(parent_runs), stage, revision, protocol["training_seeds"], parent)
+        parent = {"candidate_set": stage.evidence, "models": frozen_models}
+        lineage.append(parent)
+    models = freeze_stage(runs, selected, revision, protocol["training_seeds"], parent)
     return {"schema": "m6-selection-pool-v1", "m5_revision": revision, "m5_candidate_set": selected.evidence,
             "m5_report_sha256": sha256_file(report_path), "protocol_sha256": sha256_file(PROTOCOL),
             "map_sha256": sha256_file(MAP_ASSET), "evaluator_sha256": sha256_file(Path(__file__)),
-            "checkpoint_role": protocol["checkpoint_role"], "models": models}
+            "checkpoint_role": protocol["checkpoint_role"], "parent_stages": lineage,
+            "ranking_code_sha256": sha256_file(ROOT / "experiments/m6/selection_scores.py"), "models": models}
 
 
 @lru_cache(maxsize=4)
@@ -140,47 +164,11 @@ def run_episode(policy, mission, sensor_seed, dynamics, protocol):
         env.close()
 
 
-def rank(rows, protocol):
-    seeds = protocol["training_seeds"]
-    keys = {(m, s, p) for m in protocol["missions"] for s in protocol["sensor_seeds"] for p in protocol["profiles"]}
-    by_seed = {s: {} for s in seeds}
-    for row in rows:
-        key = row["mission"], row["sensor_seed"], row["profile"]
-        target = by_seed[row["training_seed"]]
-        if key not in keys or key in target:
-            raise ValueError("unexpected or duplicate selection trial")
-        target[key] = row
-    if any(set(trials) != keys for trials in by_seed.values()):
-        raise ValueError("selection matrix incomplete")
-    if any(r["outcome"] not in {"success", "collision", "timeout"} for r in rows):
-        return [], None
-    common = sorted(k for k in keys if all(t[k]["outcome"] == "success" for t in by_seed.values()))
-    scores = []
-    for seed, trials in by_seed.items():
-        scores.append({
-            "seed": seed,
-            "dynamic_success": sum(t["outcome"] == "success" for k, t in trials.items() if k[0] != "selection-static"),
-            "collisions": sum(t["outcome"] == "collision" for t in trials.values()),
-            "static_success": sum(t["outcome"] == "success" for k, t in trials.items() if k[0] == "selection-static"),
-            "static_timeouts": sum(t["outcome"] == "timeout" for k, t in trials.items() if k[0] == "selection-static"),
-            "common_successes": len(common),
-            "common_success_time": sum(trials[k]["elapsed_s"] for k in common),
-        })
-
-    def sort_key(score):
-        ordered = []
-        for criterion in protocol["ranking"]:
-            name, direction = criterion.rsplit("_", 1)
-            ordered.append(-score[name] if direction == "desc" else score[name])
-        return ordered
-
-    scores.sort(key=sort_key)
-    return scores, scores[0]["seed"]
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--runs", required=True, type=Path)
+    parser.add_argument("--parent-stage", nargs=2, action="append", default=[], metavar=("COMMITTED_SET", "RUNS"),
+                        help="add a frozen parent stage, earliest first")
     parser.add_argument("--m5-report", required=True, type=Path)
     parser.add_argument("--m5-revision", required=True, help="full hash of the passing operational run")
     mode = parser.add_mutually_exclusive_group(required=True)
@@ -193,7 +181,7 @@ def main():
     if (args.freeze or args.out).exists():
         parser.error("supply a new output file")
     protocol = read(PROTOCOL)
-    pool = freeze_pool(args.runs, args.m5_report, args.m5_revision, protocol)
+    pool = freeze_pool(args.runs, args.m5_report, args.m5_revision, protocol, args.parent_stage)
     if args.freeze:
         write_new(args.freeze, pool)
         return
@@ -202,7 +190,7 @@ def main():
     profiles = {"nominal": DynamicsProfile(),
                 "measured": measured_variation(np.random.default_rng(protocol["profile_seed"]))}
     report = {"scope": "M6 Lite selection", "started_at_utc": datetime.now(timezone.utc).isoformat(),
-              "pool_sha256": sha256_file(args.pool), "pool": pool,
+              "pool_file": args.pool.name, "pool_sha256": sha256_file(args.pool), "pool": pool,
               "profiles": {name: asdict(value) for name, value in profiles.items()}, "rows": []}
     for seed in protocol["training_seeds"]:
         policy = PolicyRuntime.load(args.runs / str(seed) / "bundle")

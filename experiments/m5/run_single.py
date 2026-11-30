@@ -20,7 +20,7 @@ import uuid
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "experiments/m3"))
 from run_warehouse import spin_until
-from candidate_set import candidate_identity, load_candidate_set
+from candidate_set import add_candidate_arguments, candidate_identity, load_requested_candidates
 from mission_spec import digest, resolve
 from run_mission import capture_params, check_evidence, child, ownership_error, parameter_response, seconds, startup, write_status
 from scene import Actor, GazeboActor, world_xy
@@ -359,7 +359,7 @@ def run_world(args, case, run, stack):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--case", choices=CASES, required=True)
-    parser.add_argument("--candidate-set", help="repository-relative path to a committed M5 development manifest")
+    add_candidate_arguments(parser)
     parser.add_argument("--bundle", type=lambda x: Path(x).resolve(), required=True)
     parser.add_argument("--out", type=lambda x: Path(x).resolve(), required=True)
     parser.add_argument("--domain", type=int, default=88, choices=range(102), metavar="0..101")
@@ -368,7 +368,7 @@ def main():
     if args.cycles < 1:
         parser.error("cycles must be positive")
     case = scenario(args.case, args.cycles)
-    selected = load_candidate_set(args.candidate_set)
+    selected = load_requested_candidates(args)
     seed, hashes = candidate_identity(args.bundle, selected)
     args.out.mkdir(parents=True, exist_ok=False)
     token = uuid.uuid4().hex

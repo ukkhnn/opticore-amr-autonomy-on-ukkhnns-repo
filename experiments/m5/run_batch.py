@@ -7,7 +7,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-from candidate_set import SEEDS, candidate_identity, load_candidate_set
+from candidate_set import SEEDS, add_candidate_arguments, candidate_identity, load_requested_candidates
 
 SINGLE_CASES = ("baseline", "blockage", "sequence", "faults", "transport")
 GOAL_TOLERANCE_M = 0.25
@@ -59,7 +59,8 @@ def run_case(folder, candidates, case, seed, index, selected=None):
                "--bundle", str(candidates / str(seed) / "bundle"), "--out", str(folder),
                "--domain", str(70 + index)]
     if selected:
-        command.extend(("--candidate-set", selected.evidence["path"]))
+        flag = "--selection-report" if "selected_seed" in selected.evidence else "--candidate-set"
+        command.extend((flag, selected.evidence["path"]))
     if not two_robots:
         command.extend(("--case", case))
     with folder.with_suffix(".log").open("x") as log:
@@ -99,19 +100,25 @@ def verdict(results):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--candidate-set", help="repository-relative path to a committed M5 development manifest")
+    add_candidate_arguments(parser)
     parser.add_argument("--candidates", required=True, type=Path)
     parser.add_argument("--out", required=True, type=Path)
-    parser.add_argument("--suite", choices=("all", "paired", *SINGLE_CASES, "pair", "fleet"), default="all")
+    parser.add_argument("--suite", choices=("all", "paired", *SINGLE_CASES, "pair", "fleet", "selected"), default="all")
     parser.add_argument("--seed", choices=SEEDS, type=int, help="rerun only this candidate")
     args = parser.parse_args()
-    jobs = [(i, case, seed) for i, (case, seed) in enumerate(cases(args.suite))
-            if args.seed is None or seed == args.seed]
+    if (args.suite == "selected") != bool(args.selection_report) or (args.selection_report and args.seed is not None):
+        parser.error("the selected suite requires --selection-report and chooses its seed from that report")
+    selected = load_requested_candidates(args)
+    if args.selection_report:
+        seed = selected.evidence["selected_seed"]
+        jobs = [(i, case, seed) for i, case in enumerate((*SINGLE_CASES, "pair", "fleet"))]
+    else:
+        jobs = [(i, case, seed) for i, (case, seed) in enumerate(cases(args.suite))
+                if args.seed is None or seed == args.seed]
     if not jobs:
         parser.error("this suite has no trial for the requested seed")
-    selected = load_candidate_set(args.candidate_set)
     if selected:
-        for seed in SEEDS:
+        for seed in map(int, selected.models):
             bundle_seed, _ = candidate_identity(args.candidates / str(seed) / "bundle", selected)
             if bundle_seed != seed:
                 raise ValueError(f"candidate directory {seed} contains another training seed")

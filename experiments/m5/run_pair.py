@@ -16,7 +16,7 @@ import uuid
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "experiments/m2"))
-from candidate_set import candidate_identity, load_candidate_set
+from candidate_set import add_candidate_arguments, candidate_identity, load_requested_candidates
 from mission_spec import digest, load_cases
 from run_mission import child, seconds, write_status
 from scene import world_xy
@@ -296,13 +296,13 @@ def run(args, report, stack):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--candidate-set", help="repository-relative path to a committed M5 development manifest")
+    add_candidate_arguments(parser)
     parser.add_argument("--bundle", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--domain", type=int, required=True, choices=range(102), metavar="0..101")
     args = parser.parse_args()
     args.bundle, args.out = args.bundle.resolve(), args.out.resolve()
-    selected = load_candidate_set(args.candidate_set)
+    selected = load_requested_candidates(args)
     seed, hashes = candidate_identity(args.bundle, selected)
     args.out.mkdir(parents=True, exist_ok=False)
     partition = "m5_pair_" + uuid.uuid4().hex

@@ -1,0 +1,9 @@
+{
+  "name": "return-bc-passing-v2",
+  "split": "train",
+  "parent": "return-bc-v1",
+  "training_seeds": [7,19,31],
+  "method": "Distill a clearance-preserving lateral passing demonstration on compact actors into learned ReLU correction heads. Keep parent weights fixed. Teacher labels can use simulation geometry; the learned actor receives only its stamped observation.",
+  "budget": "Two 900-update fits, each batch 256; include a DAgger pass on learner-generated states. Per-seed 460800 supervised draws plus parent training.",
+  "validation": "Same transfer, M4-primary and Gazebo gates as v1."
+}

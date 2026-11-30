@@ -4,7 +4,14 @@ set -euo pipefail
 repo=$(cd "$(dirname "$0")/../.." && pwd -P)
 suite=${1:-all}
 [[ $# -le 1 ]] || { echo "Expected at most one suite name." >&2; exit 2; }
-case "$suite" in paired|baseline|blockage|all|faults|pair|fleet|transport|sequence) ;; *) echo "Usage: $0 [paired|baseline|blockage|all|faults|pair|fleet|transport|sequence]" >&2; exit 2;; esac
+case "$suite" in paired|baseline|blockage|all|faults|pair|fleet|transport|sequence|selected) ;; *) echo "Usage: $0 [paired|baseline|blockage|all|faults|pair|fleet|transport|sequence|selected]" >&2; exit 2;; esac
+if [[ $suite == selected ]]; then
+  [[ -n ${M6_SELECTION_REPORT:-} && -z ${M5_SEED:-} && -z ${M5_CANDIDATE_SET:-} ]] || {
+    echo "Set M6_SELECTION_REPORT to the committed winner report for the selected suite." >&2; exit 2;
+  }
+elif [[ -n ${M6_SELECTION_REPORT:-} ]]; then
+  echo "M6_SELECTION_REPORT requires the selected suite." >&2; exit 2
+fi
 kit=${M5_PILOT_KIT:-"$repo/.cowork/m5/input/kit.tgz"}
 candidates=${M5_RUNS:-"$repo/.cowork/m4-mixed/runs"}
 image=${M5_IMAGE:-opticore-m2-local:humble-fortress}
@@ -19,7 +26,7 @@ runs_dir="$repo/.cowork/m5"
 mkdir -p "$runs_dir"
 run=$(mktemp -d "$runs_dir/live-XXXXXXXX")
 mkdir "$run/input" "$run/output"
-if [[ $suite == all || $suite == fleet ]]; then
+if [[ $suite == all || $suite == fleet || $suite == selected ]]; then
   if [[ -n ${M5_UPSTREAM_REPO:-} ]]; then
     git -C "$M5_UPSTREAM_REPO" archive --format=tar --output="$run/input/fleet.tar" \
       e8c9197ac2801c2770c83a7ee696b2b992d473b8 ros2_ws/src/amr_fleet
@@ -34,7 +41,13 @@ if [[ $suite == all || $suite == fleet ]]; then
 fi
 git -C "$repo" bundle create "$run/input/autonomy.bundle" HEAD
 git -C "$repo" rev-parse HEAD > "$run/input/revision"
-for seed in 7 19 31; do
+if [[ $suite == selected ]]; then
+  winner=$(git -C "$repo" cat-file blob "HEAD:$M6_SELECTION_REPORT" | python3 -c 'import json, sys; print(json.load(sys.stdin)["selected_seed"])')
+  case "$winner" in 7|19|31|43|55) seeds=("$winner");; *) echo "Invalid selected seed." >&2; exit 2;; esac
+else
+  seeds=(7 19 31)
+fi
+for seed in "${seeds[@]}"; do
   mkdir -p "$run/input/candidates/$seed"
   cp -R "$candidates/$seed/bundle" "$run/input/candidates/$seed/"
 done
@@ -44,7 +57,7 @@ docker run --rm --init --shm-size=1g \
   --mount "type=bind,source=$kit,target=/pilot.tgz,readonly" \
   --mount "type=bind,source=$run/input,target=/input,readonly" \
   --mount "type=bind,source=$run/output,target=/results" \
-  -e M5_SEED="${M5_SEED:-}" -e M5_CANDIDATE_SET="${M5_CANDIDATE_SET:-}" \
+  -e M6_SELECTION_REPORT="${M6_SELECTION_REPORT:-}" -e M5_SEED="${M5_SEED:-}" -e M5_CANDIDATE_SET="${M5_CANDIDATE_SET:-}" \
   -e LIBGL_ALWAYS_SOFTWARE=1 -e GALLIUM_DRIVER=llvmpipe \
   "$image_id" bash -ec '
     cd /tmp

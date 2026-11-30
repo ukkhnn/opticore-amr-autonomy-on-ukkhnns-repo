@@ -2,14 +2,14 @@
 # Build and calibrate once, then run serially in isolated ROS domains and Gazebo partitions.
 set -eo pipefail
 if [[ $# != 4 ]]; then
-  echo "Usage: $0 UPSTREAM CANDIDATES NEW_RESULTS {all|paired|baseline|blockage|faults|pair|fleet|transport|sequence}" >&2
+  echo "Usage: $0 UPSTREAM CANDIDATES NEW_RESULTS {all|paired|baseline|blockage|faults|pair|fleet|transport|sequence|selected}" >&2
   exit 2
 fi
 repo=$(cd "$(dirname "$0")/../.." && pwd -P)
 upstream=$(cd "$1" && pwd -P)
 candidates=$(cd "$2" && pwd -P)
 suite=$4
-case "$suite" in all|paired|baseline|blockage|faults|pair|fleet|transport|sequence) ;; *) exit 2;; esac
+case "$suite" in all|paired|baseline|blockage|faults|pair|fleet|transport|sequence|selected) ;; *) exit 2;; esac
 mkdir -p "$(dirname "$3")"
 mkdir "$3"
 out=$(cd "$3" && pwd -P)
@@ -35,7 +35,7 @@ build=$(mktemp -d /tmp/opticore-m5-build-XXXXXXXX)
 mkdir "$build/underlay" "$build/overlay"
 cd "$build/underlay"
 packages=(amr_slam amr_navigation amr_bringup)
-if [[ $suite == all || $suite == fleet ]]; then
+if [[ $suite == all || $suite == fleet || $suite == selected ]]; then
   test "$(sha256sum "$upstream/ros2_ws/src/amr_fleet/src/deadlock_manager.py" | cut -d' ' -f1)" = 62ad7e3142c8469a806e6ef9d17d6c855c5c9390e4cd600ede5f41a085893692
   packages+=(amr_fleet)
 fi
@@ -60,6 +60,7 @@ ctest --test-dir "$monitor" --output-on-failure --no-tests=error -R '^m2_(physic
 phase=trials
 cd "$repo"
 candidate_args=()
+if [[ -n ${M6_SELECTION_REPORT:-} ]]; then candidate_args+=(--selection-report "$M6_SELECTION_REPORT"); fi
 if [[ -n ${M5_CANDIDATE_SET:-} ]]; then candidate_args+=(--candidate-set "$M5_CANDIDATE_SET"); fi
 if [[ -n ${M5_SEED:-} ]]; then candidate_args+=(--seed "$M5_SEED"); fi
 python3 experiments/m5/run_batch.py --candidates "$candidates" --out "$out/development" --suite "$suite" "${candidate_args[@]}"

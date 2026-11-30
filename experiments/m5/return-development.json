@@ -1982,6 +1982,995 @@
           "passed": true
         }
       ]
+    },
+    "return-bc-passing-v2": {
+      "raw_reports": [
+        {
+          "report": ".cowork/m5/transfer-eval/return-bc-passing-v2-transfer-7.json",
+          "sha256": "dafc336b9e6712aad509ee9a31af5122ba854f78d2b80c5a54b90b17b5c07e11",
+          "bundle_sha256": "af9ff8dc913d7a8b3cece4e3dd07e7c2f517bc7f139d5bb5421100926c4fffb4",
+          "evaluator_sha256": "b5687aef4d58a3256b1e6e24df793e19c2081b89d5a6070f12654a14e7c574be",
+          "suite": "transfer",
+          "training_seed": 7,
+          "started_at_utc": "2026-11-30T01:24:39.724541+00:00",
+          "finished_at_utc": "2026-11-30T01:25:03.861692+00:00"
+        },
+        {
+          "report": ".cowork/m5/transfer-eval/return-bc-passing-v2-m4-primary-7.json",
+          "sha256": "66cf8d52a6c2238b9ac554284c869cc9ff1fed42eb012bc291ffa44e3b3d7b29",
+          "bundle_sha256": "af9ff8dc913d7a8b3cece4e3dd07e7c2f517bc7f139d5bb5421100926c4fffb4",
+          "evaluator_sha256": "b5687aef4d58a3256b1e6e24df793e19c2081b89d5a6070f12654a14e7c574be",
+          "suite": "m4-primary",
+          "training_seed": 7,
+          "started_at_utc": "2026-11-30T01:25:04.081998+00:00",
+          "finished_at_utc": "2026-11-30T01:25:24.068939+00:00"
+        },
+        {
+          "report": ".cowork/m5/transfer-eval/return-bc-passing-v2-transfer-19.json",
+          "sha256": "d42310a783cdacd58273de60b3223d5da9a0812900f0692d3bbfae37e2c04b97",
+          "bundle_sha256": "86b710ba1d1bfd713fcc40e4e5c2f477446e262f6738892d12d3fca77b5c9be7",
+          "evaluator_sha256": "b5687aef4d58a3256b1e6e24df793e19c2081b89d5a6070f12654a14e7c574be",
+          "suite": "transfer",
+          "training_seed": 19,
+          "started_at_utc": "2026-11-30T01:24:39.724540+00:00",
+          "finished_at_utc": "2026-11-30T01:25:03.157860+00:00"
+        },
+        {
+          "report": ".cowork/m5/transfer-eval/return-bc-passing-v2-m4-primary-19.json",
+          "sha256": "6265699f3232928837f493e02c0e1cfdbaf652c30c7b6ec6ffd5c802f605a5bb",
+          "bundle_sha256": "86b710ba1d1bfd713fcc40e4e5c2f477446e262f6738892d12d3fca77b5c9be7",
+          "evaluator_sha256": "b5687aef4d58a3256b1e6e24df793e19c2081b89d5a6070f12654a14e7c574be",
+          "suite": "m4-primary",
+          "training_seed": 19,
+          "started_at_utc": "2026-11-30T01:25:24.321286+00:00",
+          "finished_at_utc": "2026-11-30T01:25:47.115529+00:00"
+        },
+        {
+          "report": ".cowork/m5/transfer-eval/return-bc-passing-v2-transfer-31.json",
+          "sha256": "6c5a15b3b0c75602fed53037767a7f87726b981cf4e2a06668336e541130e188",
+          "bundle_sha256": "1feca18c0a899b5f90b66a95490af568403fb2375768c75d7b0bbd603187d7f3",
+          "evaluator_sha256": "b5687aef4d58a3256b1e6e24df793e19c2081b89d5a6070f12654a14e7c574be",
+          "suite": "transfer",
+          "training_seed": 31,
+          "started_at_utc": "2026-11-30T01:25:03.383109+00:00",
+          "finished_at_utc": "2026-11-30T01:25:33.247006+00:00"
+        },
+        {
+          "report": ".cowork/m5/transfer-eval/return-bc-passing-v2-m4-primary-31.json",
+          "sha256": "8f01b5478e0922249a5fb7ded668d50b31d075ff078e55433946012a9daa51c0",
+          "bundle_sha256": "1feca18c0a899b5f90b66a95490af568403fb2375768c75d7b0bbd603187d7f3",
+          "evaluator_sha256": "b5687aef4d58a3256b1e6e24df793e19c2081b89d5a6070f12654a14e7c574be",
+          "suite": "m4-primary",
+          "training_seed": 31,
+          "started_at_utc": "2026-11-30T01:25:33.477053+00:00",
+          "finished_at_utc": "2026-11-30T01:25:53.241007+00:00"
+        }
+      ],
+      "by_case": {
+        "baseline": {
+          "trials": 12,
+          "passed": 12,
+          "outcomes": {
+            "success": 12
+          }
+        },
+        "blockage": {
+          "trials": 12,
+          "passed": 12,
+          "outcomes": {
+            "success": 12
+          }
+        },
+        "sequence": {
+          "trials": 12,
+          "passed": 12,
+          "outcomes": {
+            "success": 12
+          }
+        },
+        "transport": {
+          "trials": 12,
+          "passed": 12,
+          "outcomes": {
+            "success": 12
+          }
+        },
+        "train-static": {
+          "trials": 12,
+          "passed": 12,
+          "outcomes": {
+            "success": 12
+          }
+        },
+        "train-crossing": {
+          "trials": 12,
+          "passed": 12,
+          "outcomes": {
+            "success": 12
+          }
+        },
+        "train-headon": {
+          "trials": 12,
+          "passed": 12,
+          "outcomes": {
+            "success": 12
+          }
+        },
+        "train-blockage": {
+          "trials": 12,
+          "passed": 4,
+          "outcomes": {
+            "timeout": 8,
+            "success": 4
+          }
+        }
+      },
+      "rows": [
+        {
+          "training_seed": 7,
+          "sensor_seed": 100,
+          "suite": "transfer",
+          "profile": "nominal",
+          "case": "baseline",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 7,
+          "sensor_seed": 100,
+          "suite": "transfer",
+          "profile": "measured",
+          "case": "baseline",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 7,
+          "sensor_seed": 200,
+          "suite": "transfer",
+          "profile": "nominal",
+          "case": "baseline",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 7,
+          "sensor_seed": 200,
+          "suite": "transfer",
+          "profile": "measured",
+          "case": "baseline",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 7,
+          "sensor_seed": 100,
+          "suite": "transfer",
+          "profile": "nominal",
+          "case": "blockage",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 7,
+          "sensor_seed": 100,
+          "suite": "transfer",
+          "profile": "measured",
+          "case": "blockage",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 7,
+          "sensor_seed": 200,
+          "suite": "transfer",
+          "profile": "nominal",
+          "case": "blockage",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 7,
+          "sensor_seed": 200,
+          "suite": "transfer",
+          "profile": "measured",
+          "case": "blockage",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 7,
+          "sensor_seed": 100,
+          "suite": "transfer",
+          "profile": "nominal",
+          "case": "sequence",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 7,
+          "sensor_seed": 100,
+          "suite": "transfer",
+          "profile": "measured",
+          "case": "sequence",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 7,
+          "sensor_seed": 200,
+          "suite": "transfer",
+          "profile": "nominal",
+          "case": "sequence",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 7,
+          "sensor_seed": 200,
+          "suite": "transfer",
+          "profile": "measured",
+          "case": "sequence",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 7,
+          "sensor_seed": 100,
+          "suite": "transfer",
+          "profile": "nominal",
+          "case": "transport",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 7,
+          "sensor_seed": 100,
+          "suite": "transfer",
+          "profile": "measured",
+          "case": "transport",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 7,
+          "sensor_seed": 200,
+          "suite": "transfer",
+          "profile": "nominal",
+          "case": "transport",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 7,
+          "sensor_seed": 200,
+          "suite": "transfer",
+          "profile": "measured",
+          "case": "transport",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 7,
+          "sensor_seed": 100,
+          "suite": "m4-primary",
+          "profile": "nominal",
+          "case": "train-static",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 7,
+          "sensor_seed": 100,
+          "suite": "m4-primary",
+          "profile": "measured",
+          "case": "train-static",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 7,
+          "sensor_seed": 200,
+          "suite": "m4-primary",
+          "profile": "nominal",
+          "case": "train-static",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 7,
+          "sensor_seed": 200,
+          "suite": "m4-primary",
+          "profile": "measured",
+          "case": "train-static",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 7,
+          "sensor_seed": 100,
+          "suite": "m4-primary",
+          "profile": "nominal",
+          "case": "train-crossing",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 7,
+          "sensor_seed": 100,
+          "suite": "m4-primary",
+          "profile": "measured",
+          "case": "train-crossing",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 7,
+          "sensor_seed": 200,
+          "suite": "m4-primary",
+          "profile": "nominal",
+          "case": "train-crossing",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 7,
+          "sensor_seed": 200,
+          "suite": "m4-primary",
+          "profile": "measured",
+          "case": "train-crossing",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 7,
+          "sensor_seed": 100,
+          "suite": "m4-primary",
+          "profile": "nominal",
+          "case": "train-headon",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 7,
+          "sensor_seed": 100,
+          "suite": "m4-primary",
+          "profile": "measured",
+          "case": "train-headon",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 7,
+          "sensor_seed": 200,
+          "suite": "m4-primary",
+          "profile": "nominal",
+          "case": "train-headon",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 7,
+          "sensor_seed": 200,
+          "suite": "m4-primary",
+          "profile": "measured",
+          "case": "train-headon",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 7,
+          "sensor_seed": 100,
+          "suite": "m4-primary",
+          "profile": "nominal",
+          "case": "train-blockage",
+          "outcome": "timeout",
+          "passed": false
+        },
+        {
+          "training_seed": 7,
+          "sensor_seed": 100,
+          "suite": "m4-primary",
+          "profile": "measured",
+          "case": "train-blockage",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 7,
+          "sensor_seed": 200,
+          "suite": "m4-primary",
+          "profile": "nominal",
+          "case": "train-blockage",
+          "outcome": "timeout",
+          "passed": false
+        },
+        {
+          "training_seed": 7,
+          "sensor_seed": 200,
+          "suite": "m4-primary",
+          "profile": "measured",
+          "case": "train-blockage",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 19,
+          "sensor_seed": 100,
+          "suite": "transfer",
+          "profile": "nominal",
+          "case": "baseline",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 19,
+          "sensor_seed": 100,
+          "suite": "transfer",
+          "profile": "measured",
+          "case": "baseline",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 19,
+          "sensor_seed": 200,
+          "suite": "transfer",
+          "profile": "nominal",
+          "case": "baseline",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 19,
+          "sensor_seed": 200,
+          "suite": "transfer",
+          "profile": "measured",
+          "case": "baseline",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 19,
+          "sensor_seed": 100,
+          "suite": "transfer",
+          "profile": "nominal",
+          "case": "blockage",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 19,
+          "sensor_seed": 100,
+          "suite": "transfer",
+          "profile": "measured",
+          "case": "blockage",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 19,
+          "sensor_seed": 200,
+          "suite": "transfer",
+          "profile": "nominal",
+          "case": "blockage",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 19,
+          "sensor_seed": 200,
+          "suite": "transfer",
+          "profile": "measured",
+          "case": "blockage",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 19,
+          "sensor_seed": 100,
+          "suite": "transfer",
+          "profile": "nominal",
+          "case": "sequence",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 19,
+          "sensor_seed": 100,
+          "suite": "transfer",
+          "profile": "measured",
+          "case": "sequence",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 19,
+          "sensor_seed": 200,
+          "suite": "transfer",
+          "profile": "nominal",
+          "case": "sequence",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 19,
+          "sensor_seed": 200,
+          "suite": "transfer",
+          "profile": "measured",
+          "case": "sequence",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 19,
+          "sensor_seed": 100,
+          "suite": "transfer",
+          "profile": "nominal",
+          "case": "transport",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 19,
+          "sensor_seed": 100,
+          "suite": "transfer",
+          "profile": "measured",
+          "case": "transport",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 19,
+          "sensor_seed": 200,
+          "suite": "transfer",
+          "profile": "nominal",
+          "case": "transport",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 19,
+          "sensor_seed": 200,
+          "suite": "transfer",
+          "profile": "measured",
+          "case": "transport",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 19,
+          "sensor_seed": 100,
+          "suite": "m4-primary",
+          "profile": "nominal",
+          "case": "train-static",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 19,
+          "sensor_seed": 100,
+          "suite": "m4-primary",
+          "profile": "measured",
+          "case": "train-static",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 19,
+          "sensor_seed": 200,
+          "suite": "m4-primary",
+          "profile": "nominal",
+          "case": "train-static",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 19,
+          "sensor_seed": 200,
+          "suite": "m4-primary",
+          "profile": "measured",
+          "case": "train-static",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 19,
+          "sensor_seed": 100,
+          "suite": "m4-primary",
+          "profile": "nominal",
+          "case": "train-crossing",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 19,
+          "sensor_seed": 100,
+          "suite": "m4-primary",
+          "profile": "measured",
+          "case": "train-crossing",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 19,
+          "sensor_seed": 200,
+          "suite": "m4-primary",
+          "profile": "nominal",
+          "case": "train-crossing",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 19,
+          "sensor_seed": 200,
+          "suite": "m4-primary",
+          "profile": "measured",
+          "case": "train-crossing",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 19,
+          "sensor_seed": 100,
+          "suite": "m4-primary",
+          "profile": "nominal",
+          "case": "train-headon",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 19,
+          "sensor_seed": 100,
+          "suite": "m4-primary",
+          "profile": "measured",
+          "case": "train-headon",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 19,
+          "sensor_seed": 200,
+          "suite": "m4-primary",
+          "profile": "nominal",
+          "case": "train-headon",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 19,
+          "sensor_seed": 200,
+          "suite": "m4-primary",
+          "profile": "measured",
+          "case": "train-headon",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 19,
+          "sensor_seed": 100,
+          "suite": "m4-primary",
+          "profile": "nominal",
+          "case": "train-blockage",
+          "outcome": "timeout",
+          "passed": false
+        },
+        {
+          "training_seed": 19,
+          "sensor_seed": 100,
+          "suite": "m4-primary",
+          "profile": "measured",
+          "case": "train-blockage",
+          "outcome": "timeout",
+          "passed": false
+        },
+        {
+          "training_seed": 19,
+          "sensor_seed": 200,
+          "suite": "m4-primary",
+          "profile": "nominal",
+          "case": "train-blockage",
+          "outcome": "timeout",
+          "passed": false
+        },
+        {
+          "training_seed": 19,
+          "sensor_seed": 200,
+          "suite": "m4-primary",
+          "profile": "measured",
+          "case": "train-blockage",
+          "outcome": "timeout",
+          "passed": false
+        },
+        {
+          "training_seed": 31,
+          "sensor_seed": 100,
+          "suite": "transfer",
+          "profile": "nominal",
+          "case": "baseline",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 31,
+          "sensor_seed": 100,
+          "suite": "transfer",
+          "profile": "measured",
+          "case": "baseline",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 31,
+          "sensor_seed": 200,
+          "suite": "transfer",
+          "profile": "nominal",
+          "case": "baseline",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 31,
+          "sensor_seed": 200,
+          "suite": "transfer",
+          "profile": "measured",
+          "case": "baseline",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 31,
+          "sensor_seed": 100,
+          "suite": "transfer",
+          "profile": "nominal",
+          "case": "blockage",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 31,
+          "sensor_seed": 100,
+          "suite": "transfer",
+          "profile": "measured",
+          "case": "blockage",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 31,
+          "sensor_seed": 200,
+          "suite": "transfer",
+          "profile": "nominal",
+          "case": "blockage",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 31,
+          "sensor_seed": 200,
+          "suite": "transfer",
+          "profile": "measured",
+          "case": "blockage",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 31,
+          "sensor_seed": 100,
+          "suite": "transfer",
+          "profile": "nominal",
+          "case": "sequence",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 31,
+          "sensor_seed": 100,
+          "suite": "transfer",
+          "profile": "measured",
+          "case": "sequence",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 31,
+          "sensor_seed": 200,
+          "suite": "transfer",
+          "profile": "nominal",
+          "case": "sequence",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 31,
+          "sensor_seed": 200,
+          "suite": "transfer",
+          "profile": "measured",
+          "case": "sequence",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 31,
+          "sensor_seed": 100,
+          "suite": "transfer",
+          "profile": "nominal",
+          "case": "transport",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 31,
+          "sensor_seed": 100,
+          "suite": "transfer",
+          "profile": "measured",
+          "case": "transport",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 31,
+          "sensor_seed": 200,
+          "suite": "transfer",
+          "profile": "nominal",
+          "case": "transport",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 31,
+          "sensor_seed": 200,
+          "suite": "transfer",
+          "profile": "measured",
+          "case": "transport",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 31,
+          "sensor_seed": 100,
+          "suite": "m4-primary",
+          "profile": "nominal",
+          "case": "train-static",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 31,
+          "sensor_seed": 100,
+          "suite": "m4-primary",
+          "profile": "measured",
+          "case": "train-static",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 31,
+          "sensor_seed": 200,
+          "suite": "m4-primary",
+          "profile": "nominal",
+          "case": "train-static",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 31,
+          "sensor_seed": 200,
+          "suite": "m4-primary",
+          "profile": "measured",
+          "case": "train-static",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 31,
+          "sensor_seed": 100,
+          "suite": "m4-primary",
+          "profile": "nominal",
+          "case": "train-crossing",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 31,
+          "sensor_seed": 100,
+          "suite": "m4-primary",
+          "profile": "measured",
+          "case": "train-crossing",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 31,
+          "sensor_seed": 200,
+          "suite": "m4-primary",
+          "profile": "nominal",
+          "case": "train-crossing",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 31,
+          "sensor_seed": 200,
+          "suite": "m4-primary",
+          "profile": "measured",
+          "case": "train-crossing",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 31,
+          "sensor_seed": 100,
+          "suite": "m4-primary",
+          "profile": "nominal",
+          "case": "train-headon",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 31,
+          "sensor_seed": 100,
+          "suite": "m4-primary",
+          "profile": "measured",
+          "case": "train-headon",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 31,
+          "sensor_seed": 200,
+          "suite": "m4-primary",
+          "profile": "nominal",
+          "case": "train-headon",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 31,
+          "sensor_seed": 200,
+          "suite": "m4-primary",
+          "profile": "measured",
+          "case": "train-headon",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 31,
+          "sensor_seed": 100,
+          "suite": "m4-primary",
+          "profile": "nominal",
+          "case": "train-blockage",
+          "outcome": "timeout",
+          "passed": false
+        },
+        {
+          "training_seed": 31,
+          "sensor_seed": 100,
+          "suite": "m4-primary",
+          "profile": "measured",
+          "case": "train-blockage",
+          "outcome": "success",
+          "passed": true
+        },
+        {
+          "training_seed": 31,
+          "sensor_seed": 200,
+          "suite": "m4-primary",
+          "profile": "nominal",
+          "case": "train-blockage",
+          "outcome": "timeout",
+          "passed": false
+        },
+        {
+          "training_seed": 31,
+          "sensor_seed": 200,
+          "suite": "m4-primary",
+          "profile": "measured",
+          "case": "train-blockage",
+          "outcome": "success",
+          "passed": true
+        }
+      ]
     }
   }
 }

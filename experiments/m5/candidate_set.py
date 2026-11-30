@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import sys
 from typing import NamedTuple
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -41,6 +42,56 @@ def load_candidate_set(path, revision="HEAD"):
         raise ValueError("training source differs from candidate-set manifest")
     return CandidateSet(models, {"path": str(path), "sha256": hashlib.sha256(raw).hexdigest(),
                                  "training_source": source})
+
+
+def add_candidate_arguments(parser):
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--candidate-set", help="repository-relative committed M5 development manifest")
+    group.add_argument("--selection-report", help="repository-relative committed M6 selection result")
+
+
+def load_requested_candidates(args):
+    if args.selection_report is None:
+        return load_candidate_set(args.candidate_set)
+    return load_selected_report(args.selection_report)
+
+
+def load_selected_report(path, revision="HEAD"):
+    sys.path.insert(0, str(ROOT / "experiments/m6"))
+    from selection_scores import rank
+
+    raw = committed_file(revision, path)
+    report = json.loads(raw)
+    pool_name = report["pool_file"]
+    if Path(pool_name).name != pool_name or report["scope"] != "M6 Lite selection":
+        raise ValueError("expected the M6 selection report and adjacent frozen pool")
+    pool_raw = committed_file(revision, Path(path).with_name(pool_name))
+    pool = json.loads(pool_raw)
+    if (pool["schema"] != "m6-selection-pool-v1" or pool != report["pool"]
+            or hashlib.sha256(pool_raw).hexdigest() != report["pool_sha256"]):
+        raise ValueError("selection report differs from the frozen five-model pool")
+    protocol_raw = committed_file(revision, "experiments/m6/selection-protocol.json")
+    for code, key in (("scripts/m6/select_candidate.py", "evaluator_sha256"),
+                      ("experiments/m6/selection_scores.py", "ranking_code_sha256")):
+        if hashlib.sha256(committed_file(revision, code)).hexdigest() != pool[key]:
+            raise ValueError("selection source differs from the frozen pool")
+    protocol = json.loads(protocol_raw)
+    if (hashlib.sha256(protocol_raw).hexdigest() != pool["protocol_sha256"]
+            or set(pool["models"]) != set(map(str, protocol["training_seeds"]))):
+        raise ValueError("selection protocol or models differ from the frozen pool")
+    ranking, seed = rank(report["rows"], protocol)
+    if seed is None or seed != report["selected_seed"] or ranking != report["ranking"]:
+        raise ValueError("reported winner differs from the frozen selection ranking")
+    candidates = load_candidate_set(pool["m5_candidate_set"]["path"], pool["m5_revision"])
+    if candidates.evidence != pool["m5_candidate_set"]:
+        raise ValueError("M5 development evidence differs from the selection pool")
+    subprocess.run(["git", "-C", str(ROOT), "diff", "--quiet", pool["m5_revision"], revision, "--",
+                    "packages/amr_lite", "integrations/ros2/amr_learned_planner"], check=True)
+    key = str(seed)
+    return CandidateSet({key: {name: pool["models"][key][name] for name in FILES}}, {
+        "path": str(path), "sha256": hashlib.sha256(raw).hexdigest(), "pool_sha256": report["pool_sha256"],
+        "selected_seed": seed, "training_source": candidates.evidence["training_source"],
+    })
 
 
 def candidate_identity(bundle, candidate_set=None):

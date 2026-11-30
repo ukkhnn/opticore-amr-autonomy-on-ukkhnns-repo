@@ -92,3 +92,48 @@ def test_batch_forwards_manifest_and_rejects_wrong_driver_seed(frozen, monkeypat
     report = run_case(out, runs, scenario, 7, 0, selection)
     assert report["status"] == "invalid"
     assert "candidate identity differs" in report["error"]
+
+
+def test_selected_suite_recomputes_ranking_and_sends_only_winner_to_all_seven(frozen, monkeypatch):
+    import run_batch
+    runs, blobs = frozen
+    spec_path = "experiments/m6/selection-protocol.json"
+    files = [spec_path, "scripts/m6/select_candidate.py", "experiments/m6/selection_scores.py"]
+    blobs.update({p: (candidate_set.ROOT / p).read_bytes() for p in files})
+    monkeypatch.setattr(candidate_set, "committed_file", lambda rev, path: blobs[str(path)])
+    monkeypatch.setattr(candidate_set.subprocess, "run", lambda *a, **k: None)
+    base = load_candidate_set("set.json")
+    protocol = json.loads(blobs[spec_path])
+    pool = {"schema": "m6-selection-pool-v1", "m5_revision": "dev", "m5_candidate_set": base.evidence,
+            "evaluator_sha256": sha(blobs[files[1]]), "ranking_code_sha256": sha(blobs[files[2]]),
+            "protocol_sha256": sha(blobs[spec_path]),
+            "models": {str(seed): base.models["7"] for seed in protocol["training_seeds"]}}
+    rows = [{"training_seed": seed, "mission": mission, "sensor_seed": sensor, "profile": profile,
+             "outcome": "success", "elapsed_s": float(100 - seed)}
+            for seed in protocol["training_seeds"] for mission in protocol["missions"]
+            for sensor in protocol["sensor_seeds"] for profile in protocol["profiles"]]
+    monkeypatch.syspath_prepend(str(candidate_set.ROOT / "experiments/m6"))
+    from selection_scores import rank
+    ranking, winner = rank(rows, protocol)
+    assert winner == 55
+    blobs["pool.json"] = json.dumps(pool).encode()
+    report = {"scope": "M6 Lite selection", "pool": pool, "pool_file": "pool.json",
+              "pool_sha256": sha(blobs["pool.json"]), "ranking": ranking, "rows": rows,
+              "selected_seed": winner}
+    blobs["report.json"] = json.dumps(report).encode()
+    winner_set = candidate_set.load_selected_report("report.json")
+    assert winner_set.evidence["selected_seed"] == winner and set(winner_set.models) == {"55"}
+    seen = []
+    def record(folder, candidates, case, seed, index, selected):
+        assert selected == winner_set
+        seen.append((case, seed))
+        return {"status": "recorded", "passed": True}
+    monkeypatch.setattr(run_batch, "run_case", record)
+    monkeypatch.setattr(run_batch, "candidate_identity", lambda *a: (winner, None))
+    monkeypatch.setattr(run_batch.sys, "argv", ["batch", "--suite", "selected", "--selection-report",
+            "report.json", "--out", str(runs / "work"), "--candidates", str(runs)])
+    assert run_batch.main() == 0
+    assert seen == [(name, winner) for name in (*run_batch.SINGLE_CASES, "pair", "fleet")]
+    blobs["report.json"] = json.dumps({**report, "selected_seed": 7}).encode()
+    with pytest.raises(ValueError, match="reported winner"):
+        candidate_set.load_selected_report("report.json")
