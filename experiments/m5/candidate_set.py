@@ -1,6 +1,7 @@
 """Verify frozen candidate identities for the M5 train-split warehouse trials."""
 import hashlib
 import json
+import math
 from pathlib import Path
 import re
 import subprocess
@@ -56,6 +57,30 @@ def load_requested_candidates(args):
     return load_selected_report(args.selection_report)
 
 
+def rankings_match(computed, reported, rows):
+    """Preserve every rank and integer count across Python 3.10/3.12 float sums."""
+    if computed == reported:
+        return True
+    if len(computed) != len(reported):
+        return False
+    by_case = {}
+    for row in rows:
+        key = row["mission"], row["sensor_seed"], row["profile"]
+        by_case.setdefault(key, {})[row["training_seed"]] = row
+    common = [by_case[k] for k in sorted(by_case)
+              if all(row["outcome"] == "success" for row in by_case[k].values())]
+    for actual, saved in zip(computed, reported):
+        times = [case[actual["seed"]]["elapsed_s"] for case in common]
+        # Humble adds left-to-right. Newer CPython uses compensated summation.
+        sequential = 0.0
+        for time_s in times:
+            sequential += time_s
+        if (saved.get("common_success_time") not in (sequential, math.fsum(times))
+                or {**actual, "common_success_time": saved["common_success_time"]} != saved):
+            return False
+    return True
+
+
 def load_selected_report(path, revision="HEAD"):
     sys.path.insert(0, str(ROOT / "experiments/m6"))
     from selection_scores import rank
@@ -80,7 +105,7 @@ def load_selected_report(path, revision="HEAD"):
             or set(pool["models"]) != set(map(str, protocol["training_seeds"]))):
         raise ValueError("selection protocol or models differ from the frozen pool")
     ranking, seed = rank(report["rows"], protocol)
-    if seed is None or seed != report["selected_seed"] or ranking != report["ranking"]:
+    if seed is None or seed != report["selected_seed"] or not rankings_match(ranking, report["ranking"], report["rows"]):
         raise ValueError("reported winner differs from the frozen selection ranking")
     candidates = load_candidate_set(pool["m5_candidate_set"]["path"], pool["m5_revision"])
     if candidates.evidence != pool["m5_candidate_set"]:

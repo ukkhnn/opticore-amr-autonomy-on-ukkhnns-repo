@@ -137,3 +137,19 @@ def test_selected_suite_recomputes_ranking_and_sends_only_winner_to_all_seven(fr
     blobs["report.json"] = json.dumps({**report, "selected_seed": 7}).encode()
     with pytest.raises(ValueError, match="reported winner"):
         candidate_set.load_selected_report("report.json")
+
+
+def test_selection_receipt_accepts_exact_sums_from_both_python_runtimes():
+    import math
+
+    times = [100.] + [1e-15] * 10
+    compensated = math.fsum(times)
+    rows = [{"mission": "s", "profile": "p", "sensor_seed": i, "training_seed": 7,
+             "outcome": "success", "elapsed_s": t} for i, t in enumerate(times)]
+    computed = [{"seed": 7, "common_success_time": 100., "dynamic_success": 4}]
+    reported = [{**computed[0], "common_success_time": compensated}]
+    assert compensated != 100.
+    assert candidate_set.rankings_match(computed, reported, rows)
+    assert candidate_set.rankings_match(reported, computed, rows)
+    assert not candidate_set.rankings_match(computed, [{**reported[0], "dynamic_success": 5}], rows)
+    assert not candidate_set.rankings_match(computed, [{**reported[0], "common_success_time": 100.05}], rows)
