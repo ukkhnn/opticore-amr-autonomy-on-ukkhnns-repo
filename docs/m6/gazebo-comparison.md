@@ -37,13 +37,13 @@ bash scripts/m5/run_local.sh m6-smoke
 독립 시험을 개봉하기 전에 같은 컨테이너에서 준비 상태만 검증할 수 있다. 아래 명령은 두 접촉 보정 시험을 실행하고 7개 운용 조건의 보고서와 선정 모델을 대조한다. 세션 출력의 `study/preflight/readiness.json`에는 소스·이미지·가중치·운용 보고서·보정 로그 해시와 독립 임무 발행 건수 0이 기록된다.
 
 ```sh
-M6_OPERATIONS_REPORT="$OPERATIONS_REPORT" bash scripts/m5/run_local.sh m6-preflight
+M6_OPERATIONS_REPORT=experiments/m6/return-selected-warehouse.json bash scripts/m5/run_local.sh m6-preflight
 ```
 
 독립 비교를 시작할 때 아래 두 명령을 실행한다.
 
 ```sh
-export M6_OPERATIONS_REPORT="$OPERATIONS_REPORT"
+export M6_OPERATIONS_REPORT=experiments/m6/return-selected-warehouse.json
 bash scripts/m5/run_local.sh m6-primary
 bash scripts/m5/run_local.sh m6-reference
 ```
@@ -53,3 +53,6 @@ bash scripts/m5/run_local.sh m6-reference
 ## 학습용 임무에서의 실기동
 
 11월 30일 소스 `cf0fad1`에서 학습용 횡단 임무로 세 구성의 기동·행위자·센서·접촉·실제 위치 기록을 확인했다. seed 7의 학습 구성은 실제 목표 오차 0.060m로 도착했다. B1과 B0는 120초 후 각각 0.454m·0.443m에서 시간 초과됐다. 세 시행의 계측 무결성 오류는 0개였다. 이 한 임무는 비교 실행기 검증용이며 독립 평가에는 포함하지 않는다. [원시 파일·구성 해시와 세 시행의 판정](../../experiments/m6/gazebo-train-smoke.json)
+
+
+선정 모델의 새 창고 운용 7/7 검증 후 위 사전 점검을 실제 실행했다. 컨테이너 종료 코드는 0이었고 독립 임무 발행은 0회였다. [선정 모델 운용 재검증](../../experiments/m6/return-selected-warehouse.json) · [사전 점검 기록](../../experiments/m6/return-readiness.json)

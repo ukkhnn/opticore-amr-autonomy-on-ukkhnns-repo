@@ -1,0 +1,30 @@
+{
+  "scope": "M6 independent Gazebo readiness",
+  "verified": true,
+  "independent_trials_dispatched": 0,
+  "contact_calibration_sha256": "277fbf6c5eae384f17222ea221bc6d7f231e8cc15634366f1bc56405d569b862",
+  "autonomy_revision": "14fc9d227456fb3d1dacb74d56580b0449689c5e",
+  "docker_image_id": "sha256:80c1de731d0aa032aec28e2ab6d49a819326ae1a5aec6557f250c356f67f388b",
+  "upstream": "e8c9197ac2801c2770c83a7ee696b2b992d473b8",
+  "protocol_sha256": "f08c835ea2352892eb96f82205fa2d6290bed73ca7898f24d96c7a10abd07cea",
+  "operations_report": {
+    "path": "experiments/m6/return-selected-warehouse.json",
+    "sha256": "bac99ea0750e804ec7a46041ed5bb3a1795f1181e862d5681a6a090ef3c49e26"
+  },
+  "model_source": {
+    "path": "experiments/m6/return-selection.json",
+    "sha256": "1da30d938bcf1172f039f60efd93658f0cf9e50c7dcc772bb75e1f5912f0e256",
+    "pool_sha256": "98a45c2cd62d944ca69b6f3c29f5b445ce5382dfd8ceb4c03bc88ec181c9129a",
+    "selected_seed": 7,
+    "training_source": {
+      "path": "scripts/m5/train_passing_actor.py",
+      "sha256": "1215e478f47be254c66c0cb3598ff9f1910048eb10427679724e65c87c4a7095"
+    }
+  },
+  "seed": 7,
+  "hashes": {
+    "bundle.json": "af9ff8dc913d7a8b3cece4e3dd07e7c2f517bc7f139d5bb5421100926c4fffb4",
+    "weights.npz": "f71c048c5c6b41214ff760e415225f9407727fb76f0071d3b89c01e1d0dbd7b3",
+    "golden.npz": "4352a86d76879d71eb752874d2afcc7f573dc2aed45f4325d424b51eb9034146"
+  }
+}
