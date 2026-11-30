@@ -85,3 +85,32 @@ def test_train_smoke_uses_shared_localization_and_only_candidate_gets_bundle(mon
     for _, kw in recorded:
         assert "survey_registration:=true" in kw["extra_launch"] and "survey_localization" in kw["extra_nodes"]
         assert ("m3_policy" in kw["extra_nodes"]) == (kw["evidence"]["arm"] == "operational")
+
+
+def test_preflight_verifies_winner_without_creating_schedule_or_dispatching(monkeypatch, tmp_path):
+    env = tmp_path / "trials"
+    env.mkdir()
+    (env / "contact-calibration.log").write_text("calibration fixture")
+    out = tmp_path / "study" / "preflight"
+    args = ["comparison", "preflight", "--environment", str(env), "--out", str(out),
+            "--operations-report", "winner.json"]
+    calls = []
+    evidence = {"autonomy_revision": "source", "docker_image_id": "image", "hashes": {"weights.npz": "weights"},
+                "operations_report": {"path": "winner.json", "sha256": "ops"}}
+    def setup(options, policy):
+        calls.append((options.mode, options.operations_report))
+        return evidence, tmp_path / "bundle"
+    monkeypatch.setattr(runner, "setup", setup)
+    for name in ("jobs", "execute", "acquire_one", "score", "summarize"):
+        monkeypatch.setattr(runner, name, lambda *a: pytest.fail("entered study scheduling, dispatch or scoring"))
+    monkeypatch.setattr(runner.sys, "argv", args)
+    runner.main()
+    assert calls == [("preflight", "winner.json")]
+    report = runner.read(out / "readiness.json")
+    assert report["verified"] and report["independent_trials_dispatched"] == 0
+    assert all(report[k] == v for k, v in evidence.items())
+    assert list(out.iterdir()) == [out / "readiness.json"] and not (out.parent / "primary").exists()
+    monkeypatch.setattr(runner.sys, "argv", args + ["--trial", "0"])
+    with pytest.raises(SystemExit):
+        runner.main()
+    assert len(calls) == 1

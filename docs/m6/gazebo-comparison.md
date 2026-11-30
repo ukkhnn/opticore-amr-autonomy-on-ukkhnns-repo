@@ -34,6 +34,14 @@ bash scripts/m5/run_local.sh m6-smoke
 
 독립 시험은 M5의 17조건을 통과한 학습 설정, 다섯 최종 모델의 선정 결과와 풀, 선정된 단일 모델의 7개 운용 조건 통과 보고서가 커밋된 뒤 진행한다. 보고서의 저장소 상대 경로를 지정한다. 실행기는 보고서·순위·세 번들 파일·운용 소스·컨테이너 이미지가 일치하는지 검사한 후 독립 일정을 읽는다. [모델 선정 및 운용 증거 생성](selection.md)
 
+독립 시험을 개봉하기 전에 같은 컨테이너에서 준비 상태만 검증할 수 있다. 아래 명령은 두 접촉 보정 시험을 실행하고 7개 운용 조건의 보고서와 선정 모델을 대조한다. 세션 출력의 `study/preflight/readiness.json`에는 소스·이미지·가중치·운용 보고서·보정 로그 해시와 독립 임무 발행 건수 0이 기록된다.
+
+```sh
+M6_OPERATIONS_REPORT="$OPERATIONS_REPORT" bash scripts/m5/run_local.sh m6-preflight
+```
+
+독립 비교를 시작할 때 아래 두 명령을 실행한다.
+
 ```sh
 export M6_OPERATIONS_REPORT="$OPERATIONS_REPORT"
 bash scripts/m5/run_local.sh m6-primary

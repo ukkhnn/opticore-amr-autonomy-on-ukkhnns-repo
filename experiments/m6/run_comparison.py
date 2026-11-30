@@ -300,15 +300,23 @@ def execute(args, policy, evidence, bundle, schedule):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("smoke", "primary", "reference"))
+    parser.add_argument("mode", choices=("smoke", "preflight", "primary", "reference"))
     parser.add_argument("--operations-report", help="committed operational evidence for the selected winner")
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--environment", required=True, type=Path, help="calibrated run_on_humble trials directory")
     parser.add_argument("--trial", type=int, help=argparse.SUPPRESS)
     parser.add_argument("--attempt", type=int, default=0, help=argparse.SUPPRESS)
     args = parser.parse_args()
+    if args.mode == "preflight" and (args.trial is not None or args.attempt):
+        parser.error("preflight does not accept a trial or attempt")
     policy = read(PROTOCOL)
     evidence, bundle = setup(args, policy)
+    if args.mode == "preflight":
+        args.out.mkdir(parents=True, exist_ok=False)
+        save(args.out / "readiness.json", {"scope": "M6 independent Gazebo readiness", "verified": True,
+            "independent_trials_dispatched": 0, "contact_calibration_sha256": digest(args.environment / "contact-calibration.log"),
+            **evidence})
+        return
     schedule = jobs(args.mode, policy)
     if args.trial is None:
         return execute(args, policy, evidence, bundle, schedule)

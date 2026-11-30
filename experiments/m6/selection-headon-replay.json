@@ -1,0 +1,522 @@
+{
+  "scope": "M6 Lite selection-headon, plus one M4 train-headon control",
+  "selection_revision": "12b0139a75924b6812e6247d6f1d2698f13c817d",
+  "selection_sha256": "1da30d938bcf1172f039f60efd93658f0cf9e50c7dcc772bb75e1f5912f0e256",
+  "selection_pool_sha256": "98a45c2cd62d944ca69b6f3c29f5b445ce5382dfd8ceb4c03bc88ec181c9129a",
+  "selection_protocol_sha256": "8e63e980105ee32b162405e1858d98065d3718697bbc88428d5c93800a28cfde",
+  "development_reference_sha256": "35863199a56cb9660bf5893fe269a6855eff3013ffb1bec5e09023ced9b3f0ca",
+  "replay_source_sha256": "d261d88ebca4281fd7f52605b188036fccfb5ca2b4f693dfb89445aa4f30799e",
+  "geometry": "Map coordinates in metres. Signed route offset is positive to the left of start-to-goal. Actor separation is absolute and perpendicular to the same line. Clearances subtract the AMR radius.",
+  "selection_trials": 20,
+  "stopped_at_contact": 19,
+  "selection_contacts": [
+    {
+      "training_seed": 7,
+      "sensor_seed": 912230,
+      "profile": "nominal",
+      "first_shield_intervention_s": 20.05,
+      "elapsed_s": 22.860000000000003,
+      "robot_map_xy_m": [
+        42.7278382630484,
+        21.011162101288527
+      ],
+      "actor_map_xy_m": [
+        42.11909090909091,
+        21.0
+      ],
+      "heading_deg": 172.22969164802103,
+      "route_progress_m": 7.2721617369516025,
+      "route_lateral_offset_m": -0.011162101288526571,
+      "actor_lateral_separation_m": 0.011162101288526571,
+      "linear_speed_m_s": 0.0,
+      "yaw_rate_rad_s": 0.0,
+      "actor_clearance_m": -0.001252646042509853,
+      "static_clearance_m": 3.528837898711478,
+      "shield_mode": "STOP"
+    },
+    {
+      "training_seed": 7,
+      "sensor_seed": 912230,
+      "profile": "measured",
+      "first_shield_intervention_s": 20.150000000000002,
+      "elapsed_s": 22.890000000000008,
+      "robot_map_xy_m": [
+        42.745629431654166,
+        21.012346074966047
+      ],
+      "actor_map_xy_m": [
+        42.14227272727273,
+        21.0
+      ],
+      "heading_deg": 173.9582011501726,
+      "route_progress_m": 7.254370568345833,
+      "route_lateral_offset_m": -0.012346074966046672,
+      "actor_lateral_separation_m": 0.012346074966046672,
+      "linear_speed_m_s": 0.0,
+      "yaw_rate_rad_s": 0.0,
+      "actor_clearance_m": -0.0066432956185670244,
+      "static_clearance_m": 3.527653925033958,
+      "shield_mode": "STOP"
+    },
+    {
+      "training_seed": 7,
+      "sensor_seed": 912231,
+      "profile": "nominal",
+      "first_shield_intervention_s": 20.1,
+      "elapsed_s": 22.820000000000004,
+      "robot_map_xy_m": [
+        42.690805630209894,
+        21.00678586670319
+      ],
+      "actor_map_xy_m": [
+        42.088181818181816,
+        21.0
+      ],
+      "heading_deg": 187.69994280954265,
+      "route_progress_m": 7.309194369790106,
+      "route_lateral_offset_m": -0.0067858667031899245,
+      "actor_lateral_separation_m": 0.0067858667031899245,
+      "linear_speed_m_s": 0.0,
+      "yaw_rate_rad_s": 0.0,
+      "actor_clearance_m": -0.007376187971921966,
+      "static_clearance_m": 3.5332141332968146,
+      "shield_mode": "STOP"
+    },
+    {
+      "training_seed": 7,
+      "sensor_seed": 912231,
+      "profile": "measured",
+      "first_shield_intervention_s": 20.150000000000002,
+      "elapsed_s": 22.900000000000002,
+      "robot_map_xy_m": [
+        42.753489530405794,
+        21.011341466972574
+      ],
+      "actor_map_xy_m": [
+        42.15,
+        21.0
+      ],
+      "heading_deg": 173.09764971787476,
+      "route_progress_m": 7.246510469594206,
+      "route_lateral_offset_m": -0.01134146697257421,
+      "actor_lateral_separation_m": 0.01134146697257421,
+      "linear_speed_m_s": 0.0,
+      "yaw_rate_rad_s": 0.0,
+      "actor_clearance_m": -0.006510469594204538,
+      "static_clearance_m": 3.5286585330274303,
+      "shield_mode": "STOP"
+    },
+    {
+      "training_seed": 19,
+      "sensor_seed": 912230,
+      "profile": "nominal",
+      "first_shield_intervention_s": 20.05,
+      "elapsed_s": 22.840000000000007,
+      "robot_map_xy_m": [
+        42.71279188336425,
+        21.01074962947782
+      ],
+      "actor_map_xy_m": [
+        42.10363636363637,
+        21.0
+      ],
+      "heading_deg": 174.6867171317118,
+      "route_progress_m": 7.287208116635753,
+      "route_lateral_offset_m": -0.010749629477821543,
+      "actor_lateral_separation_m": 0.010749629477821543,
+      "linear_speed_m_s": 0.0,
+      "yaw_rate_rad_s": 0.0,
+      "actor_clearance_m": -0.0008444802721220279,
+      "static_clearance_m": 3.529250370522183,
+      "shield_mode": "STOP"
+    },
+    {
+      "training_seed": 19,
+      "sensor_seed": 912230,
+      "profile": "measured",
+      "first_shield_intervention_s": 20.150000000000002,
+      "elapsed_s": 22.920000000000005,
+      "robot_map_xy_m": [
+        42.77498809453838,
+        21.00940165788083
+      ],
+      "actor_map_xy_m": [
+        42.165454545454544,
+        21.0
+      ],
+      "heading_deg": 175.71878296112797,
+      "route_progress_m": 7.225011905461621,
+      "route_lateral_offset_m": -0.009401657880829362,
+      "actor_lateral_separation_m": 0.009401657880829362,
+      "linear_speed_m_s": 0.0,
+      "yaw_rate_rad_s": 0.0,
+      "actor_clearance_m": -0.0004664509161648178,
+      "static_clearance_m": 3.530598342119175,
+      "shield_mode": "STOP"
+    },
+    {
+      "training_seed": 19,
+      "sensor_seed": 912231,
+      "profile": "nominal",
+      "first_shield_intervention_s": 20.05,
+      "elapsed_s": 22.810000000000002,
+      "robot_map_xy_m": [
+        42.68442002911447,
+        21.00543413963969
+      ],
+      "actor_map_xy_m": [
+        42.08045454545455,
+        21.0
+      ],
+      "heading_deg": 190.13197570499307,
+      "route_progress_m": 7.31557997088553,
+      "route_lateral_offset_m": -0.005434139639689306,
+      "actor_lateral_separation_m": 0.005434139639689306,
+      "linear_speed_m_s": 0.0,
+      "yaw_rate_rad_s": 0.0,
+      "actor_clearance_m": -0.0060345163400802315,
+      "static_clearance_m": 3.534565860360315,
+      "shield_mode": "STOP"
+    },
+    {
+      "training_seed": 19,
+      "sensor_seed": 912231,
+      "profile": "measured",
+      "first_shield_intervention_s": 20.200000000000003,
+      "elapsed_s": 22.870000000000005,
+      "robot_map_xy_m": [
+        42.73485347206061,
+        21.007448920020508
+      ],
+      "actor_map_xy_m": [
+        42.12681818181819,
+        21.0
+      ],
+      "heading_deg": 182.58365004738664,
+      "route_progress_m": 7.265146527939392,
+      "route_lateral_offset_m": -0.007448920020507899,
+      "actor_lateral_separation_m": 0.007448920020507899,
+      "linear_speed_m_s": 0.0,
+      "yaw_rate_rad_s": 0.0,
+      "actor_clearance_m": -0.0019647097575804517,
+      "static_clearance_m": 3.5325510799794966,
+      "shield_mode": "STOP"
+    },
+    {
+      "training_seed": 31,
+      "sensor_seed": 912230,
+      "profile": "nominal",
+      "first_shield_intervention_s": 20.05,
+      "elapsed_s": 22.810000000000002,
+      "robot_map_xy_m": [
+        42.6867028826904,
+        21.004300277764145
+      ],
+      "actor_map_xy_m": [
+        42.08045454545455,
+        21.0
+      ],
+      "heading_deg": 174.02629359610535,
+      "route_progress_m": 7.3132971173096015,
+      "route_lateral_offset_m": -0.0043002777641447665,
+      "actor_lateral_separation_m": 0.0043002777641447665,
+      "linear_speed_m_s": 0.0,
+      "yaw_rate_rad_s": 0.0,
+      "actor_clearance_m": -0.003751662764152841,
+      "static_clearance_m": 3.5356997222358597,
+      "shield_mode": "STOP"
+    },
+    {
+      "training_seed": 31,
+      "sensor_seed": 912230,
+      "profile": "measured",
+      "first_shield_intervention_s": 20.150000000000002,
+      "elapsed_s": 22.890000000000008,
+      "robot_map_xy_m": [
+        42.74702487985178,
+        21.004990470975642
+      ],
+      "actor_map_xy_m": [
+        42.14227272727273,
+        21.0
+      ],
+      "heading_deg": 169.40432679242375,
+      "route_progress_m": 7.252975120148221,
+      "route_lateral_offset_m": -0.00499047097564187,
+      "actor_lateral_separation_m": 0.00499047097564187,
+      "linear_speed_m_s": 0.0,
+      "yaw_rate_rad_s": 0.0,
+      "actor_clearance_m": -0.005247847420954188,
+      "static_clearance_m": 3.5350095290243626,
+      "shield_mode": "STOP"
+    },
+    {
+      "training_seed": 31,
+      "sensor_seed": 912231,
+      "profile": "nominal",
+      "first_shield_intervention_s": 19.950000000000003,
+      "elapsed_s": 22.530000000000005,
+      "robot_map_xy_m": [
+        42.471929962511524,
+        21.079620124720783
+      ],
+      "actor_map_xy_m": [
+        41.86409090909091,
+        21.0
+      ],
+      "heading_deg": 151.30925597813663,
+      "route_progress_m": 7.528070037488476,
+      "route_lateral_offset_m": -0.07962012472078328,
+      "actor_lateral_separation_m": 0.07962012472078328,
+      "linear_speed_m_s": 0.38999999999999063,
+      "yaw_rate_rad_s": -0.5549999999999929,
+      "actor_clearance_m": -0.0021609465793878124,
+      "static_clearance_m": 3.460379875279221,
+      "shield_mode": "STOP"
+    },
+    {
+      "training_seed": 31,
+      "sensor_seed": 912231,
+      "profile": "measured",
+      "first_shield_intervention_s": 20.05,
+      "elapsed_s": 22.890000000000008,
+      "robot_map_xy_m": [
+        42.74795993443931,
+        21.00378379513809
+      ],
+      "actor_map_xy_m": [
+        42.14227272727273,
+        21.0
+      ],
+      "heading_deg": 175.03709991226435,
+      "route_progress_m": 7.252040065560692,
+      "route_lateral_offset_m": -0.0037837951380907953,
+      "actor_lateral_separation_m": 0.0037837951380907953,
+      "linear_speed_m_s": 0.0,
+      "yaw_rate_rad_s": 0.0,
+      "actor_clearance_m": -0.004312792833424894,
+      "static_clearance_m": 3.5362162048619137,
+      "shield_mode": "STOP"
+    },
+    {
+      "training_seed": 43,
+      "sensor_seed": 912230,
+      "profile": "nominal",
+      "first_shield_intervention_s": 20.1,
+      "elapsed_s": 22.820000000000004,
+      "robot_map_xy_m": [
+        42.69635503547995,
+        20.994093614354078
+      ],
+      "actor_map_xy_m": [
+        42.088181818181816,
+        21.0
+      ],
+      "heading_deg": 188.33814933985218,
+      "route_progress_m": 7.303644964520053,
+      "route_lateral_offset_m": 0.00590638564592183,
+      "actor_lateral_separation_m": 0.00590638564592183,
+      "linear_speed_m_s": 0.0,
+      "yaw_rate_rad_s": 0.0,
+      "actor_clearance_m": -0.0018267827018695337,
+      "static_clearance_m": 3.5459063856459263,
+      "shield_mode": "STOP"
+    },
+    {
+      "training_seed": 43,
+      "sensor_seed": 912230,
+      "profile": "measured",
+      "first_shield_intervention_s": 20.150000000000002,
+      "elapsed_s": 22.900000000000002,
+      "robot_map_xy_m": [
+        42.75857708482841,
+        20.996372123300738
+      ],
+      "actor_map_xy_m": [
+        42.15,
+        21.0
+      ],
+      "heading_deg": 186.81463446352348,
+      "route_progress_m": 7.24142291517159,
+      "route_lateral_offset_m": 0.0036278766992623446,
+      "actor_lateral_separation_m": 0.0036278766992623446,
+      "linear_speed_m_s": 0.0,
+      "yaw_rate_rad_s": 0.0,
+      "actor_clearance_m": -0.0014229151715886568,
+      "static_clearance_m": 3.543627876699267,
+      "shield_mode": "STOP"
+    },
+    {
+      "training_seed": 43,
+      "sensor_seed": 912231,
+      "profile": "nominal",
+      "first_shield_intervention_s": 20.150000000000002,
+      "elapsed_s": 22.8,
+      "robot_map_xy_m": [
+        42.68149651808234,
+        21.000128017877074
+      ],
+      "actor_map_xy_m": [
+        42.07272727272727,
+        21.0
+      ],
+      "heading_deg": 166.8416240033199,
+      "route_progress_m": 7.318503481917658,
+      "route_lateral_offset_m": -0.00012801787707417134,
+      "actor_lateral_separation_m": 0.00012801787707417134,
+      "linear_speed_m_s": 0.0,
+      "yaw_rate_rad_s": 0.0,
+      "actor_clearance_m": -0.0012307546449298323,
+      "static_clearance_m": 3.5398719821229303,
+      "shield_mode": "STOP"
+    },
+    {
+      "training_seed": 43,
+      "sensor_seed": 912231,
+      "profile": "measured",
+      "first_shield_intervention_s": 20.150000000000002,
+      "elapsed_s": 22.890000000000008,
+      "robot_map_xy_m": [
+        42.75218142113495,
+        20.997651231152922
+      ],
+      "actor_map_xy_m": [
+        42.14227272727273,
+        21.0
+      ],
+      "heading_deg": 180.57670841955235,
+      "route_progress_m": 7.24781857886505,
+      "route_lateral_offset_m": 0.00234876884707802,
+      "actor_lateral_separation_m": 0.00234876884707802,
+      "linear_speed_m_s": 0.0,
+      "yaw_rate_rad_s": 0.0,
+      "actor_clearance_m": -9.130613778352004e-05,
+      "static_clearance_m": 3.5423487688470825,
+      "shield_mode": "STOP"
+    },
+    {
+      "training_seed": 55,
+      "sensor_seed": 912230,
+      "profile": "nominal",
+      "first_shield_intervention_s": 20.05,
+      "elapsed_s": 22.8,
+      "robot_map_xy_m": [
+        42.68101325998308,
+        21.014201511685613
+      ],
+      "actor_map_xy_m": [
+        42.07272727272727,
+        21.0
+      ],
+      "heading_deg": 167.478999933035,
+      "route_progress_m": 7.318986740016918,
+      "route_lateral_offset_m": -0.0142015116856129,
+      "actor_lateral_separation_m": 0.0142015116856129,
+      "linear_speed_m_s": 0.0,
+      "yaw_rate_rad_s": 0.0,
+      "actor_clearance_m": -0.0017140127441882536,
+      "static_clearance_m": 3.5257984883143916,
+      "shield_mode": "STOP"
+    },
+    {
+      "training_seed": 55,
+      "sensor_seed": 912230,
+      "profile": "measured",
+      "first_shield_intervention_s": 20.150000000000002,
+      "elapsed_s": 22.860000000000003,
+      "robot_map_xy_m": [
+        42.726305009507335,
+        21.015046974497032
+      ],
+      "actor_map_xy_m": [
+        42.11909090909091,
+        21.0
+      ],
+      "heading_deg": 167.50025976454,
+      "route_progress_m": 7.273694990492665,
+      "route_lateral_offset_m": -0.015046974497032295,
+      "actor_lateral_separation_m": 0.015046974497032295,
+      "linear_speed_m_s": 0.0,
+      "yaw_rate_rad_s": 0.0,
+      "actor_clearance_m": -0.0027858995835720046,
+      "static_clearance_m": 3.524953025502972,
+      "shield_mode": "STOP"
+    },
+    {
+      "training_seed": 55,
+      "sensor_seed": 912231,
+      "profile": "nominal",
+      "first_shield_intervention_s": 20.0,
+      "elapsed_s": 22.810000000000002,
+      "robot_map_xy_m": [
+        42.68412852715488,
+        21.006613262857826
+      ],
+      "actor_map_xy_m": [
+        42.08045454545455,
+        21.0
+      ],
+      "heading_deg": 187.24027714356365,
+      "route_progress_m": 7.315871472845117,
+      "route_lateral_offset_m": -0.00661326285782593,
+      "actor_lateral_separation_m": 0.00661326285782593,
+      "linear_speed_m_s": 0.0,
+      "yaw_rate_rad_s": 0.0,
+      "actor_clearance_m": -0.006326018299667724,
+      "static_clearance_m": 3.5333867371421785,
+      "shield_mode": "STOP"
+    },
+    {
+      "training_seed": 55,
+      "sensor_seed": 912231,
+      "profile": "measured",
+      "first_shield_intervention_s": 20.150000000000002,
+      "elapsed_s": 22.920000000000005,
+      "robot_map_xy_m": [
+        42.77227696653999,
+        21.01157800870584
+      ],
+      "actor_map_xy_m": [
+        42.165454545454544,
+        21.0
+      ],
+      "heading_deg": 169.62501643072804,
+      "route_progress_m": 7.22772303346001,
+      "route_lateral_offset_m": -0.011578008705839693,
+      "actor_lateral_separation_m": 0.011578008705839693,
+      "linear_speed_m_s": 0.0,
+      "yaw_rate_rad_s": 0.0,
+      "actor_clearance_m": -0.0031775789145532807,
+      "static_clearance_m": 3.528421991294165,
+      "shield_mode": "STOP"
+    }
+  ],
+  "development_control": {
+    "training_seed": 7,
+    "sensor_seed": 100,
+    "profile": "nominal",
+    "outcome": "success",
+    "elapsed_s": 77.44999999999989,
+    "first_shield_intervention_s": 15.649999999999702,
+    "closest_actor_at_control_sample": {
+      "elapsed_s": 16.89999999999989,
+      "robot_map_xy_m": [
+        12.411383507189235,
+        20.895900452644902
+      ],
+      "actor_map_xy_m": [
+        12.825000000000085,
+        22.0
+      ],
+      "heading_deg": 330.63739028242435,
+      "route_progress_m": 10.411383507189235,
+      "route_lateral_offset_m": -1.1040995473550979,
+      "actor_lateral_separation_m": 1.1040995473550979,
+      "linear_speed_m_s": 0.4395519196987152,
+      "yaw_rate_rad_s": -0.24994828999042196,
+      "actor_clearance_m": 0.5096300325494203,
+      "static_clearance_m": 3.544099547355101,
+      "shield_mode": "PASS"
+    }
+  }
+}

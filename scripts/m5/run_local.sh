@@ -4,7 +4,7 @@ set -euo pipefail
 repo=$(cd "$(dirname "$0")/../.." && pwd -P)
 suite=${1:-all}
 [[ $# -le 1 ]] || { echo "Expected at most one suite name." >&2; exit 2; }
-case "$suite" in paired|baseline|blockage|all|faults|pair|fleet|transport|sequence|selected|m6-smoke|m6-primary|m6-reference) ;; *) echo "Usage: $0 [paired|baseline|blockage|all|faults|pair|fleet|transport|sequence|selected|m6-smoke|m6-primary|m6-reference]" >&2; exit 2;; esac
+case "$suite" in paired|baseline|blockage|all|faults|pair|fleet|transport|sequence|selected|m6-smoke|m6-preflight|m6-primary|m6-reference) ;; *) echo "Usage: $0 [paired|baseline|blockage|all|faults|pair|fleet|transport|sequence|selected|m6-smoke|m6-preflight|m6-primary|m6-reference]" >&2; exit 2;; esac
 if [[ $suite == selected ]]; then
   [[ -n ${M6_SELECTION_REPORT:-} && -z ${M5_SEED:-} && -z ${M5_CANDIDATE_SET:-} ]] || {
     echo "Set M6_SELECTION_REPORT to the committed winner report for the selected suite." >&2; exit 2;
@@ -12,7 +12,7 @@ if [[ $suite == selected ]]; then
 elif [[ -n ${M6_SELECTION_REPORT:-} ]]; then
   echo "M6_SELECTION_REPORT requires the selected suite." >&2; exit 2
 fi
-if [[ $suite == m6-primary || $suite == m6-reference ]]; then
+if [[ $suite == m6-preflight || $suite == m6-primary || $suite == m6-reference ]]; then
   [[ -n ${M6_OPERATIONS_REPORT:-} ]] || { echo "Set M6_OPERATIONS_REPORT to the selected winner's committed seven-condition report." >&2; exit 2; }
 fi
 kit=${M5_PILOT_KIT:-"$repo/.cowork/m5/input/kit.tgz"}
@@ -49,7 +49,7 @@ printf '%s\n' "$revision" > "$run/input/revision"
 study_mount=()
 if [[ $suite == m6-* ]]; then
   seeds=()
-  if [[ $suite == m6-smoke ]]; then
+  if [[ $suite == m6-smoke || $suite == m6-preflight ]]; then
     study_dir="$run/output/study"
   else
     study_dir="$repo/.cowork/m6/gazebo"
