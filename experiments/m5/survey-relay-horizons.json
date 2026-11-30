@@ -1,0 +1,1272 @@
+{
+  "scope": "M5 development-only causal public TF query replay",
+  "reader": "rosbags 0.10.11",
+  "protocol": "On each recorded filtered odometry delivery, query the public map transform at its stamp with interpolation and no extrapolation. Numeric horizons restamp raw and corrected messages uniformly while published uses actual output stamps. The age metric uses the older contributing measurement at each available query.",
+  "source_sha256": {
+    "replay_survey_relay.py": "d74086c62d43536c09e5afbdc48497ef25627e226597fe46ab36eb441a0c6a8f",
+    "survey_localization_node.py": "78ba05ecc555a0b77aa69da1d8acc776db9262ab8f8fd0a14b04607aa0a1edbf",
+    "survey_registration.py": "5eb3e7cc90cd8ae7245860607e00c8e828feb3b03976b53745fff47c8ff1b1cb"
+  },
+  "trials": [
+    {
+      "trial": "03-sequence-31",
+      "run_id": "f19206f4a7f94d2e9a52b8cc3511d788",
+      "run_sha256": "ffb2234bdffd9d016355a0e48dc27d7c8aad2300ab27b7c566dcda07a79cd77d",
+      "bag_sha256": {
+        "bag_0.db3": "c1b1233f05c01ffcb1c5db43118b4269ff144400d0cc6cb2b7453f1dd544e055"
+      },
+      "sources": {
+        "amcl": {
+          "1.0": {
+            "all": {
+              "queries": 5739,
+              "available": 5739,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.1787,
+                "p95": 0.33062,
+                "max": 0.46068
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.12773,
+                "p95": 0.22041,
+                "max": 0.37162
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.10099,
+                "p95": 0.25605,
+                "max": 0.29691
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 1.044,
+                "p95": 1.084,
+                "max": 1.084
+              }
+            },
+            "dock1": {
+              "queries": 1663,
+              "available": 1663,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.20363,
+                "p95": 0.40362,
+                "max": 0.46068
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.17039,
+                "p95": 0.29611,
+                "max": 0.37162
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.11229,
+                "p95": 0.27971,
+                "max": 0.29691
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 1.044,
+                "p95": 1.084,
+                "max": 1.084
+              }
+            }
+          },
+          "0.25": {
+            "all": {
+              "queries": 5739,
+              "available": 5739,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.17315,
+                "p95": 0.31273,
+                "max": 0.42457
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.13132,
+                "p95": 0.21941,
+                "max": 0.32406
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.09613,
+                "p95": 0.24696,
+                "max": 0.29565
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 0.304,
+                "p95": 0.344,
+                "max": 0.344
+              }
+            },
+            "dock1": {
+              "queries": 1663,
+              "available": 1663,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.19728,
+                "p95": 0.36318,
+                "max": 0.42457
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.16997,
+                "p95": 0.25613,
+                "max": 0.32406
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.12204,
+                "p95": 0.26207,
+                "max": 0.29565
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 0.304,
+                "p95": 0.344,
+                "max": 0.344
+              }
+            }
+          },
+          "0.2": {
+            "all": {
+              "queries": 5739,
+              "available": 5739,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.1728,
+                "p95": 0.311,
+                "max": 0.4219
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.13153,
+                "p95": 0.21885,
+                "max": 0.32078
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.09546,
+                "p95": 0.24451,
+                "max": 0.29526
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 0.244,
+                "p95": 0.284,
+                "max": 0.284
+              }
+            },
+            "dock1": {
+              "queries": 1663,
+              "available": 1663,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.19788,
+                "p95": 0.35996,
+                "max": 0.4219
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.16942,
+                "p95": 0.25245,
+                "max": 0.32078
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.12248,
+                "p95": 0.26093,
+                "max": 0.29526
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 0.244,
+                "p95": 0.284,
+                "max": 0.284
+              }
+            }
+          },
+          "0.18": {
+            "all": {
+              "queries": 5739,
+              "available": 5739,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.17248,
+                "p95": 0.31036,
+                "max": 0.42102
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.13161,
+                "p95": 0.21839,
+                "max": 0.31971
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.09551,
+                "p95": 0.24372,
+                "max": 0.29512
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 0.224,
+                "p95": 0.264,
+                "max": 0.264
+              }
+            },
+            "dock1": {
+              "queries": 1663,
+              "available": 1663,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.19807,
+                "p95": 0.35835,
+                "max": 0.42102
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.1693,
+                "p95": 0.25121,
+                "max": 0.31971
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.12267,
+                "p95": 0.2609,
+                "max": 0.29512
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 0.224,
+                "p95": 0.264,
+                "max": 0.264
+              }
+            }
+          }
+        },
+        "survey": {
+          "1.0": {
+            "all": {
+              "queries": 5739,
+              "available": 5739,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.04156,
+                "p95": 0.08677,
+                "max": 0.16797
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.01488,
+                "p95": 0.06757,
+                "max": 0.12676
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.02929,
+                "p95": 0.07707,
+                "max": 0.13406
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 1.044,
+                "p95": 1.084,
+                "max": 1.184
+              }
+            },
+            "dock1": {
+              "queries": 1663,
+              "available": 1663,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.0448,
+                "p95": 0.08592,
+                "max": 0.14551
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.01619,
+                "p95": 0.06686,
+                "max": 0.08395
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.03264,
+                "p95": 0.08116,
+                "max": 0.13406
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 1.044,
+                "p95": 1.084,
+                "max": 1.184
+              }
+            }
+          },
+          "0.25": {
+            "all": {
+              "queries": 5739,
+              "available": 5739,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.01124,
+                "p95": 0.02499,
+                "max": 0.16847
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.00473,
+                "p95": 0.01968,
+                "max": 0.12495
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.00762,
+                "p95": 0.0208,
+                "max": 0.12831
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 0.304,
+                "p95": 0.344,
+                "max": 0.444
+              }
+            },
+            "dock1": {
+              "queries": 1663,
+              "available": 1663,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.01199,
+                "p95": 0.0251,
+                "max": 0.13962
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.00465,
+                "p95": 0.01998,
+                "max": 0.05503
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.00871,
+                "p95": 0.02188,
+                "max": 0.12831
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 0.304,
+                "p95": 0.344,
+                "max": 0.444
+              }
+            }
+          },
+          "0.2": {
+            "all": {
+              "queries": 5739,
+              "available": 5739,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.00926,
+                "p95": 0.02077,
+                "max": 0.17177
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.00412,
+                "p95": 0.01621,
+                "max": 0.12714
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.00618,
+                "p95": 0.01722,
+                "max": 0.13021
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 0.244,
+                "p95": 0.284,
+                "max": 0.384
+              }
+            },
+            "dock1": {
+              "queries": 1663,
+              "available": 1663,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.00987,
+                "p95": 0.02128,
+                "max": 0.14166
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.00402,
+                "p95": 0.01652,
+                "max": 0.0558
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.00703,
+                "p95": 0.01781,
+                "max": 0.13021
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 0.244,
+                "p95": 0.284,
+                "max": 0.384
+              }
+            }
+          },
+          "0.18": {
+            "all": {
+              "queries": 5739,
+              "available": 5739,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.00852,
+                "p95": 0.0191,
+                "max": 0.17184
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.00387,
+                "p95": 0.01499,
+                "max": 0.12715
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.00563,
+                "p95": 0.0158,
+                "max": 0.13003
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 0.224,
+                "p95": 0.264,
+                "max": 0.364
+              }
+            },
+            "dock1": {
+              "queries": 1663,
+              "available": 1663,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.00895,
+                "p95": 0.01976,
+                "max": 0.1415
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.00383,
+                "p95": 0.01536,
+                "max": 0.0558
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.00636,
+                "p95": 0.01629,
+                "max": 0.13003
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 0.224,
+                "p95": 0.264,
+                "max": 0.364
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "trial": "14-transport-19",
+      "run_id": "aa0ece05c3d44e168afa1d99a1bf3bc8",
+      "run_sha256": "5d8d8cbd2fef2747c0532a2c0da98d56f413e915487e1ba0e04d38afb5bb5e65",
+      "bag_sha256": {
+        "bag_0.db3": "a027e25b439256686141f2ae7d1421c5e4376733ea17d3615db6e77fb73362ec"
+      },
+      "sources": {
+        "amcl": {
+          "1.0": {
+            "all": {
+              "queries": 7407,
+              "available": 7407,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.15187,
+                "p95": 1.09345,
+                "max": 1.21307
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.13728,
+                "p95": 1.0932,
+                "max": 1.21216
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.02662,
+                "p95": 0.12119,
+                "max": 0.1742
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 1.056,
+                "p95": 1.096,
+                "max": 1.096
+              }
+            },
+            "dock1": {
+              "queries": 287,
+              "available": 287,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.16808,
+                "p95": 0.1832,
+                "max": 0.18676
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.0688,
+                "p95": 0.12594,
+                "max": 0.12852
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.1257,
+                "p95": 0.1684,
+                "max": 0.1742
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 1.056,
+                "p95": 1.096,
+                "max": 1.096
+              }
+            },
+            "dockA": {
+              "queries": 963,
+              "available": 963,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.16605,
+                "p95": 0.26604,
+                "max": 0.27554
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.11923,
+                "p95": 0.23095,
+                "max": 0.23888
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.05134,
+                "p95": 0.15359,
+                "max": 0.16029
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 1.056,
+                "p95": 1.096,
+                "max": 1.096
+              }
+            },
+            "central_aisle": {
+              "queries": 2161,
+              "available": 2161,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.32234,
+                "p95": 1.10354,
+                "max": 1.17627
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.32233,
+                "p95": 1.10349,
+                "max": 1.17595
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.00738,
+                "p95": 0.02425,
+                "max": 0.03364
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 1.056,
+                "p95": 1.096,
+                "max": 1.096
+              }
+            }
+          },
+          "0.25": {
+            "all": {
+              "queries": 7407,
+              "available": 7407,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.15163,
+                "p95": 1.09272,
+                "max": 1.21377
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.1356,
+                "p95": 1.09257,
+                "max": 1.21309
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.02664,
+                "p95": 0.10685,
+                "max": 0.17429
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 0.296,
+                "p95": 0.336,
+                "max": 0.336
+              }
+            },
+            "dock1": {
+              "queries": 287,
+              "available": 287,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.17052,
+                "p95": 0.19056,
+                "max": 0.19293
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.09438,
+                "p95": 0.12492,
+                "max": 0.12745
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.13448,
+                "p95": 0.17152,
+                "max": 0.17429
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 0.296,
+                "p95": 0.336,
+                "max": 0.336
+              }
+            },
+            "dockA": {
+              "queries": 963,
+              "available": 963,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.14007,
+                "p95": 0.25336,
+                "max": 0.26075
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.11527,
+                "p95": 0.22557,
+                "max": 0.23859
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.04222,
+                "p95": 0.14107,
+                "max": 0.15044
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 0.296,
+                "p95": 0.336,
+                "max": 0.336
+              }
+            },
+            "central_aisle": {
+              "queries": 2161,
+              "available": 2161,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.34528,
+                "p95": 1.10391,
+                "max": 1.17633
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.34521,
+                "p95": 1.10352,
+                "max": 1.17595
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.00718,
+                "p95": 0.02435,
+                "max": 0.03503
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 0.296,
+                "p95": 0.336,
+                "max": 0.336
+              }
+            }
+          },
+          "0.2": {
+            "all": {
+              "queries": 7407,
+              "available": 7407,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.15163,
+                "p95": 1.09274,
+                "max": 1.21378
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.13529,
+                "p95": 1.0924,
+                "max": 1.2131
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.02662,
+                "p95": 0.10586,
+                "max": 0.17395
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 0.256,
+                "p95": 0.296,
+                "max": 0.296
+              }
+            },
+            "dock1": {
+              "queries": 287,
+              "available": 287,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.17005,
+                "p95": 0.19107,
+                "max": 0.19339
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.09438,
+                "p95": 0.12477,
+                "max": 0.12743
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.13499,
+                "p95": 0.17118,
+                "max": 0.17395
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 0.256,
+                "p95": 0.296,
+                "max": 0.296
+              }
+            },
+            "dockA": {
+              "queries": 963,
+              "available": 963,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.13707,
+                "p95": 0.25218,
+                "max": 0.26
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.11485,
+                "p95": 0.22533,
+                "max": 0.23839
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.04222,
+                "p95": 0.14011,
+                "max": 0.14961
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 0.256,
+                "p95": 0.296,
+                "max": 0.296
+              }
+            },
+            "central_aisle": {
+              "queries": 2161,
+              "available": 2161,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.34642,
+                "p95": 1.1034,
+                "max": 1.17633
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.34642,
+                "p95": 1.10328,
+                "max": 1.17595
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.00717,
+                "p95": 0.02434,
+                "max": 0.03503
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 0.256,
+                "p95": 0.296,
+                "max": 0.296
+              }
+            }
+          },
+          "0.18": {
+            "all": {
+              "queries": 7407,
+              "available": 7407,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.15155,
+                "p95": 1.09274,
+                "max": 1.21378
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.13529,
+                "p95": 1.0924,
+                "max": 1.21311
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.0266,
+                "p95": 0.1057,
+                "max": 0.17377
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 0.236,
+                "p95": 0.276,
+                "max": 0.276
+              }
+            },
+            "dock1": {
+              "queries": 287,
+              "available": 287,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.17006,
+                "p95": 0.19135,
+                "max": 0.19363
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.09449,
+                "p95": 0.12474,
+                "max": 0.12743
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.13549,
+                "p95": 0.17106,
+                "max": 0.17377
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 0.236,
+                "p95": 0.276,
+                "max": 0.276
+              }
+            },
+            "dockA": {
+              "queries": 963,
+              "available": 963,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.13619,
+                "p95": 0.25186,
+                "max": 0.25963
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.1147,
+                "p95": 0.22533,
+                "max": 0.23828
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.04222,
+                "p95": 0.13959,
+                "max": 0.14923
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 0.236,
+                "p95": 0.276,
+                "max": 0.276
+              }
+            },
+            "central_aisle": {
+              "queries": 2161,
+              "available": 2161,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.34717,
+                "p95": 1.1034,
+                "max": 1.17634
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.34715,
+                "p95": 1.10328,
+                "max": 1.17595
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.00717,
+                "p95": 0.02434,
+                "max": 0.03503
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 0.236,
+                "p95": 0.276,
+                "max": 0.276
+              }
+            }
+          }
+        },
+        "survey": {
+          "1.0": {
+            "all": {
+              "queries": 7407,
+              "available": 7407,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.01216,
+                "p95": 1.09345,
+                "max": 1.21307
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.00688,
+                "p95": 1.0932,
+                "max": 1.21216
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.0056,
+                "p95": 0.0456,
+                "max": 0.0681
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 1.056,
+                "p95": 1.096,
+                "max": 1.196
+              }
+            },
+            "dock1": {
+              "queries": 287,
+              "available": 287,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.0068,
+                "p95": 0.02726,
+                "max": 0.02976
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.0024,
+                "p95": 0.00724,
+                "max": 0.01371
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.00465,
+                "p95": 0.0272,
+                "max": 0.0297
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 1.056,
+                "p95": 1.096,
+                "max": 1.196
+              }
+            },
+            "dockA": {
+              "queries": 963,
+              "available": 963,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.03281,
+                "p95": 0.09821,
+                "max": 0.10704
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.00927,
+                "p95": 0.08961,
+                "max": 0.10703
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.02188,
+                "p95": 0.05723,
+                "max": 0.0681
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 1.056,
+                "p95": 1.096,
+                "max": 1.196
+              }
+            },
+            "central_aisle": {
+              "queries": 2161,
+              "available": 2161,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.32234,
+                "p95": 1.10354,
+                "max": 1.17627
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.32233,
+                "p95": 1.10349,
+                "max": 1.17595
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.00362,
+                "p95": 0.02425,
+                "max": 0.03364
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 1.056,
+                "p95": 1.096,
+                "max": 1.196
+              }
+            }
+          },
+          "0.25": {
+            "all": {
+              "queries": 7407,
+              "available": 7407,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.00748,
+                "p95": 1.09272,
+                "max": 1.21377
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.00544,
+                "p95": 1.09257,
+                "max": 1.21309
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.00323,
+                "p95": 0.03796,
+                "max": 0.05736
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 0.296,
+                "p95": 0.336,
+                "max": 0.436
+              }
+            },
+            "dock1": {
+              "queries": 287,
+              "available": 287,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.00435,
+                "p95": 0.00999,
+                "max": 0.01171
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.0023,
+                "p95": 0.00719,
+                "max": 0.01077
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.00192,
+                "p95": 0.009,
+                "max": 0.01136
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 0.296,
+                "p95": 0.336,
+                "max": 0.336
+              }
+            },
+            "dockA": {
+              "queries": 963,
+              "available": 963,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.0093,
+                "p95": 0.02558,
+                "max": 0.03151
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.00381,
+                "p95": 0.02385,
+                "max": 0.03092
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.00584,
+                "p95": 0.01558,
+                "max": 0.01993
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 0.296,
+                "p95": 0.336,
+                "max": 0.436
+              }
+            },
+            "central_aisle": {
+              "queries": 2161,
+              "available": 2161,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.34528,
+                "p95": 1.10391,
+                "max": 1.17633
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.34521,
+                "p95": 1.10352,
+                "max": 1.17595
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.00383,
+                "p95": 0.02435,
+                "max": 0.03503
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 0.296,
+                "p95": 0.336,
+                "max": 0.436
+              }
+            }
+          },
+          "0.2": {
+            "all": {
+              "queries": 7407,
+              "available": 7407,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.00699,
+                "p95": 1.09274,
+                "max": 1.21378
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.00536,
+                "p95": 1.0924,
+                "max": 1.2131
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.00307,
+                "p95": 0.03809,
+                "max": 0.05676
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 0.256,
+                "p95": 0.296,
+                "max": 0.396
+              }
+            },
+            "dock1": {
+              "queries": 287,
+              "available": 287,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.00422,
+                "p95": 0.00898,
+                "max": 0.0112
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.00231,
+                "p95": 0.00722,
+                "max": 0.01091
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.00181,
+                "p95": 0.00783,
+                "max": 0.0102
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 0.256,
+                "p95": 0.296,
+                "max": 0.296
+              }
+            },
+            "dockA": {
+              "queries": 963,
+              "available": 963,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.00794,
+                "p95": 0.02104,
+                "max": 0.02627
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.00342,
+                "p95": 0.01936,
+                "max": 0.02574
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.00469,
+                "p95": 0.0127,
+                "max": 0.01654
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 0.256,
+                "p95": 0.296,
+                "max": 0.396
+              }
+            },
+            "central_aisle": {
+              "queries": 2161,
+              "available": 2161,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.34642,
+                "p95": 1.1034,
+                "max": 1.17633
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.34642,
+                "p95": 1.10328,
+                "max": 1.17595
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.00382,
+                "p95": 0.02434,
+                "max": 0.03503
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 0.256,
+                "p95": 0.296,
+                "max": 0.396
+              }
+            }
+          },
+          "0.18": {
+            "all": {
+              "queries": 7407,
+              "available": 7407,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.00683,
+                "p95": 1.09274,
+                "max": 1.21378
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.0053,
+                "p95": 1.0924,
+                "max": 1.21311
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.00294,
+                "p95": 0.03804,
+                "max": 0.05649
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 0.236,
+                "p95": 0.276,
+                "max": 0.376
+              }
+            },
+            "dock1": {
+              "queries": 287,
+              "available": 287,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.00426,
+                "p95": 0.00858,
+                "max": 0.01116
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.00237,
+                "p95": 0.00722,
+                "max": 0.01091
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.00182,
+                "p95": 0.00736,
+                "max": 0.00959
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 0.236,
+                "p95": 0.276,
+                "max": 0.276
+              }
+            },
+            "dockA": {
+              "queries": 963,
+              "available": 963,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.00724,
+                "p95": 0.01905,
+                "max": 0.02422
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.00332,
+                "p95": 0.01742,
+                "max": 0.0237
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.00421,
+                "p95": 0.01168,
+                "max": 0.01526
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 0.236,
+                "p95": 0.276,
+                "max": 0.376
+              }
+            },
+            "central_aisle": {
+              "queries": 2161,
+              "available": 2161,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.34717,
+                "p95": 1.1034,
+                "max": 1.17634
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.34715,
+                "p95": 1.10328,
+                "max": 1.17595
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.00385,
+                "p95": 0.02434,
+                "max": 0.03503
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 0.236,
+                "p95": 0.276,
+                "max": 0.376
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

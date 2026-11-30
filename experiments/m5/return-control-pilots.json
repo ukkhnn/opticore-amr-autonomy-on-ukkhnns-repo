@@ -1,0 +1,795 @@
+{
+  "scope": "M5 development",
+  "original": {
+    "path": "experiments/m5/live-development.json",
+    "sha256": "536fb87c86f17118722ea4a1fb1451b92b5c4fd8d19fe603e6e94629dad2c5f4",
+    "counts": {
+      "planned": 17,
+      "final_valid": 17,
+      "final_passed": 4,
+      "attempts": 33,
+      "valid_attempts": 23
+    }
+  },
+  "by_source": {
+    "d60215f56c199d6b099ddb31ff64ba644c421a1d": {
+      "conditions": [
+        {
+          "case": "baseline",
+          "seed": 7,
+          "original_outcome": "failed",
+          "followup_outcome": "missing",
+          "attempts": {}
+        },
+        {
+          "case": "baseline",
+          "seed": 19,
+          "original_outcome": "failed",
+          "followup_outcome": "missing",
+          "attempts": {}
+        },
+        {
+          "case": "baseline",
+          "seed": 31,
+          "original_outcome": "passed",
+          "followup_outcome": "missing",
+          "attempts": {}
+        },
+        {
+          "case": "blockage",
+          "seed": 7,
+          "original_outcome": "failed",
+          "followup_outcome": "missing",
+          "attempts": {}
+        },
+        {
+          "case": "blockage",
+          "seed": 19,
+          "original_outcome": "failed",
+          "followup_outcome": "missing",
+          "attempts": {}
+        },
+        {
+          "case": "blockage",
+          "seed": 31,
+          "original_outcome": "failed",
+          "followup_outcome": "missing",
+          "attempts": {}
+        },
+        {
+          "case": "sequence",
+          "seed": 7,
+          "original_outcome": "failed",
+          "followup_outcome": "failed",
+          "attempts": {
+            "failed": 1
+          }
+        },
+        {
+          "case": "sequence",
+          "seed": 19,
+          "original_outcome": "failed",
+          "followup_outcome": "failed",
+          "attempts": {
+            "failed": 1
+          }
+        },
+        {
+          "case": "sequence",
+          "seed": 31,
+          "original_outcome": "failed",
+          "followup_outcome": "failed",
+          "attempts": {
+            "failed": 1
+          }
+        },
+        {
+          "case": "faults",
+          "seed": 7,
+          "original_outcome": "failed",
+          "followup_outcome": "missing",
+          "attempts": {}
+        },
+        {
+          "case": "faults",
+          "seed": 19,
+          "original_outcome": "failed",
+          "followup_outcome": "missing",
+          "attempts": {}
+        },
+        {
+          "case": "faults",
+          "seed": 31,
+          "original_outcome": "passed",
+          "followup_outcome": "missing",
+          "attempts": {}
+        },
+        {
+          "case": "transport",
+          "seed": 7,
+          "original_outcome": "failed",
+          "followup_outcome": "missing",
+          "attempts": {}
+        },
+        {
+          "case": "transport",
+          "seed": 19,
+          "original_outcome": "failed",
+          "followup_outcome": "missing",
+          "attempts": {}
+        },
+        {
+          "case": "transport",
+          "seed": 31,
+          "original_outcome": "failed",
+          "followup_outcome": "missing",
+          "attempts": {}
+        },
+        {
+          "case": "pair",
+          "seed": 7,
+          "original_outcome": "passed",
+          "followup_outcome": "missing",
+          "attempts": {}
+        },
+        {
+          "case": "fleet",
+          "seed": 7,
+          "original_outcome": "passed",
+          "followup_outcome": "missing",
+          "attempts": {}
+        }
+      ],
+      "counts": {
+        "missing": 14,
+        "failed": 3
+      },
+      "sessions": [
+        {
+          "directory": ".cowork/m5/live-3sqvC41X/output",
+          "suite": "sequence",
+          "started_at_utc": "2026-11-30T01:18:40.345360+00:00",
+          "finished_at_utc": "2026-11-30T01:22:26.986599+00:00",
+          "batch_verdict": "failed",
+          "upstream": "e8c9197ac2801c2770c83a7ee696b2b992d473b8",
+          "docker_image_id": "sha256:80c1de731d0aa032aec28e2ab6d49a819326ae1a5aec6557f250c356f67f388b",
+          "session_sha256": {
+            "trials/development/summary.json": "5bb1eace42f6c5a20e628985c804b4706c743113318ed0967e19c9c641be9b95",
+            "trials/contact-calibration.log": "92a7e22d557379eb76021422ac9c0ac04f12cdaba04bc491dd75d1a840616134",
+            "session.log": "d4daa978b1fa605eec6668ddde9b12c690702377a87ecff218c048837c2b897e"
+          },
+          "trials": [
+            {
+              "case": "sequence",
+              "seed": 7,
+              "directory": ".cowork/m5/live-3sqvC41X/output/trials/development/01-sequence-7",
+              "raw_sha256": {
+                "run.json": "4f1daacf5b00eeec360dc0d3c0aa04f82c3d5f6bd97b4fb3456dd5fff76851c7",
+                "control.jsonl": "1bb0cc64ef98a9ee11b28a54824c5ff4b08516f362dd35cd54ca87e97edc63c7",
+                "episodes.csv": "6e4ae49eb4b6ca31fdf722901f822515f7d0a8a717f3de0dd268e7e299ef556f",
+                "episodes.events.jsonl": "72ddc1f5f27a75d4e74431ac24a0815e78c6454eccb31fb9a45f82b2a8052904",
+                "replay.jsonl": "c0096ae700900baaf90c165ed959b8fd9e9b390c23410791384362acddfedbb6",
+                "launch.log": "8d7d8f361ccf8bd43e82ea05c91c1ee96e1142f66f9b03eb560716a961bcd7e1",
+                "bag/bag_0.db3": "88d7050f42d3ed2eee496291a41b469ab056b49419545fa393d53b594dd586e1",
+                "bag/metadata.yaml": "b171a899015957bafa6497b590fd2c776884cee5bead8052f08dcae098881ad2"
+              },
+              "outcome": "failed",
+              "bundle_sha256": {
+                "bundle.json": "f38425b2143df04edaebae46c7917b71349c8ce57a1da3ae028acf9b5634ef43",
+                "weights.npz": "c3f3d518ea15f3106b162d8ab81959a9331344dddb4d508d9c52ddf2f5a89270",
+                "golden.npz": "c7915af0e4ce740330b0335f862f0c8c6900f2963c328be93cef308aad6b99a6"
+              },
+              "started_at_utc": "2026-11-30T01:18:40.382937+00:00",
+              "finished_at_utc": "2026-11-30T01:19:55.441188+00:00",
+              "planned_legs": 6,
+              "legs": [
+                {
+                  "goal_id": "map:1.240000000",
+                  "termination": "TIMEOUT",
+                  "collision": false,
+                  "physical_goal_error_m": 14.729092344826217,
+                  "learned_ticks": 867,
+                  "events": []
+                }
+              ],
+              "checks": {
+                "all_legs_recorded": false,
+                "collision_free_arrivals": false
+              }
+            },
+            {
+              "case": "sequence",
+              "seed": 19,
+              "directory": ".cowork/m5/live-3sqvC41X/output/trials/development/02-sequence-19",
+              "raw_sha256": {
+                "run.json": "ed4f9096e70f59b8d0ae93813ff9b85d950835f2c9b9b4d407271b15d57a7a8f",
+                "control.jsonl": "55f3b37237f561b501ebe8b49d367b49cd1ed3f7588845f3081026b7b71f1d3a",
+                "episodes.csv": "c549138a7dc99a994a683a3d1d264a92a558cb4d66d56b32228a863f9f4b9955",
+                "episodes.events.jsonl": "47a5a1a47bd78d02639e09e765073e1d674ce7c48ea0171637c979d158b4d05f",
+                "replay.jsonl": "56f4522f213827b8a39b9088ff780c4a21679ffd104144e110cf21dd09aca891",
+                "launch.log": "179af084f3adab5bb63c6eaa19b47ab2230ab5778345c9c4357b6448454241f3",
+                "bag/bag_0.db3": "ead556bd656ffad5f6dc709baff4d1021a1ffd449972af7f5bf5a9d2a9319a77",
+                "bag/metadata.yaml": "0f75e158baf4f2296d63bc61ac410ae5088356f9ffc7f7765082a52d19d0b5ad"
+              },
+              "outcome": "failed",
+              "bundle_sha256": {
+                "bundle.json": "93316698a120af48752e5268a787aafa736dbfc6600625c35cf8d0352ff4ca78",
+                "weights.npz": "dbff92cb0a8d267239ed86c6fc79c9cd8afa649201553852df801e6553158856",
+                "golden.npz": "fe164d48ed184993ecb477ed4d709fc26ba40430dd6079b40c8757b1e05f12e6"
+              },
+              "started_at_utc": "2026-11-30T01:19:55.614251+00:00",
+              "finished_at_utc": "2026-11-30T01:21:11.044179+00:00",
+              "planned_legs": 6,
+              "legs": [
+                {
+                  "goal_id": "map:15.624000000",
+                  "termination": "TIMEOUT",
+                  "collision": false,
+                  "physical_goal_error_m": 9.270093596186989,
+                  "learned_ticks": 876,
+                  "events": []
+                }
+              ],
+              "checks": {
+                "all_legs_recorded": false,
+                "collision_free_arrivals": false
+              }
+            },
+            {
+              "case": "sequence",
+              "seed": 31,
+              "directory": ".cowork/m5/live-3sqvC41X/output/trials/development/03-sequence-31",
+              "raw_sha256": {
+                "run.json": "3bd23dbd7b81637b6825bbe2f91a43d1c15b608b7de01202e17f81bc6e54d5ed",
+                "control.jsonl": "486de3238ed1b7651cf2ba1973f2136ed8d85317910213aa36eda1ded6be6fd2",
+                "episodes.csv": "198796341c9c36972e2903da35c7b92f0989bd347a02285bbded735113308fed",
+                "episodes.events.jsonl": "2be27bac55a76f014a2bf1c6bb9ba55678710fe4b60007e936f8fa7e7ff41415",
+                "replay.jsonl": "0daee82301cca7bd1d07aa1255cd35ac336d4497b61e2b9252ee69450b415f46",
+                "launch.log": "838699c00345943ca5a978b61ea1ed919adb7806ad68cf9d8e72e4e3fbe6ccbe",
+                "bag/bag_0.db3": "ff29e7d1facca4686014ea892e24ac87b8250f3dd612cd6afd5a9f4f3b473c5b",
+                "bag/metadata.yaml": "61ecf3010f533d9b3ba72705364c50e4c35b653ade449b88278beb5bd8563a36"
+              },
+              "outcome": "failed",
+              "bundle_sha256": {
+                "bundle.json": "3e1c49176569d28ce753d6beb5d1dbdf077fbe3ace3acc579d1e6cc61765a533",
+                "weights.npz": "88df74106ec65ec8533e5999b4b83dd81c785fa099f282df2bc9b7185c975f0a",
+                "golden.npz": "a9c50b08f49aec550d732b0f4ea326eae477e24c35773a2a0fc89bf3afe81ad9"
+              },
+              "started_at_utc": "2026-11-30T01:21:11.205893+00:00",
+              "finished_at_utc": "2026-11-30T01:22:26.856933+00:00",
+              "planned_legs": 6,
+              "legs": [
+                {
+                  "goal_id": "map:15.940000000",
+                  "termination": "TIMEOUT",
+                  "collision": false,
+                  "physical_goal_error_m": 15.508100713817873,
+                  "learned_ticks": 892,
+                  "events": []
+                }
+              ],
+              "checks": {
+                "all_legs_recorded": false,
+                "collision_free_arrivals": false
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "e011feb03e0a53b1a85c91857d97de4f32c9fab5": {
+      "conditions": [
+        {
+          "case": "baseline",
+          "seed": 7,
+          "original_outcome": "failed",
+          "followup_outcome": "missing",
+          "attempts": {}
+        },
+        {
+          "case": "baseline",
+          "seed": 19,
+          "original_outcome": "failed",
+          "followup_outcome": "missing",
+          "attempts": {}
+        },
+        {
+          "case": "baseline",
+          "seed": 31,
+          "original_outcome": "passed",
+          "followup_outcome": "missing",
+          "attempts": {}
+        },
+        {
+          "case": "blockage",
+          "seed": 7,
+          "original_outcome": "failed",
+          "followup_outcome": "passed",
+          "attempts": {
+            "passed": 1
+          }
+        },
+        {
+          "case": "blockage",
+          "seed": 19,
+          "original_outcome": "failed",
+          "followup_outcome": "missing",
+          "attempts": {}
+        },
+        {
+          "case": "blockage",
+          "seed": 31,
+          "original_outcome": "failed",
+          "followup_outcome": "missing",
+          "attempts": {}
+        },
+        {
+          "case": "sequence",
+          "seed": 7,
+          "original_outcome": "failed",
+          "followup_outcome": "missing",
+          "attempts": {}
+        },
+        {
+          "case": "sequence",
+          "seed": 19,
+          "original_outcome": "failed",
+          "followup_outcome": "missing",
+          "attempts": {}
+        },
+        {
+          "case": "sequence",
+          "seed": 31,
+          "original_outcome": "failed",
+          "followup_outcome": "failed",
+          "attempts": {
+            "failed": 1
+          }
+        },
+        {
+          "case": "faults",
+          "seed": 7,
+          "original_outcome": "failed",
+          "followup_outcome": "missing",
+          "attempts": {}
+        },
+        {
+          "case": "faults",
+          "seed": 19,
+          "original_outcome": "failed",
+          "followup_outcome": "missing",
+          "attempts": {}
+        },
+        {
+          "case": "faults",
+          "seed": 31,
+          "original_outcome": "passed",
+          "followup_outcome": "missing",
+          "attempts": {}
+        },
+        {
+          "case": "transport",
+          "seed": 7,
+          "original_outcome": "failed",
+          "followup_outcome": "missing",
+          "attempts": {}
+        },
+        {
+          "case": "transport",
+          "seed": 19,
+          "original_outcome": "failed",
+          "followup_outcome": "missing",
+          "attempts": {}
+        },
+        {
+          "case": "transport",
+          "seed": 31,
+          "original_outcome": "failed",
+          "followup_outcome": "missing",
+          "attempts": {}
+        },
+        {
+          "case": "pair",
+          "seed": 7,
+          "original_outcome": "passed",
+          "followup_outcome": "missing",
+          "attempts": {}
+        },
+        {
+          "case": "fleet",
+          "seed": 7,
+          "original_outcome": "passed",
+          "followup_outcome": "missing",
+          "attempts": {}
+        }
+      ],
+      "counts": {
+        "missing": 15,
+        "passed": 1,
+        "failed": 1
+      },
+      "sessions": [
+        {
+          "directory": ".cowork/m5/live-EqRP7ni4/output",
+          "suite": "blockage",
+          "started_at_utc": "2026-11-30T01:20:19.098569+00:00",
+          "finished_at_utc": "2026-11-30T01:21:05.394129+00:00",
+          "batch_verdict": "passed",
+          "upstream": "e8c9197ac2801c2770c83a7ee696b2b992d473b8",
+          "docker_image_id": "sha256:80c1de731d0aa032aec28e2ab6d49a819326ae1a5aec6557f250c356f67f388b",
+          "session_sha256": {
+            "trials/development/summary.json": "9145f9e9d61950e2f3ba3b48f57c9ec7f0771395930ff9e67a29e1f4e449db08",
+            "trials/contact-calibration.log": "3961d0ca9da32d53e6eb03f11a3620b236b4f4e2aa2300514fac0bbe7a922bb9",
+            "session.log": "7698182ffc1742d6a0097df2eb01e77d9757ba69075bbe21c18110037728e18b"
+          },
+          "trials": [
+            {
+              "case": "blockage",
+              "seed": 7,
+              "directory": ".cowork/m5/live-EqRP7ni4/output/trials/development/01-blockage-7",
+              "raw_sha256": {
+                "run.json": "1356c22bc89514b99410495939591338d7d3002b00b13aefeb8096b778515300",
+                "control.jsonl": "959005e4ee79c7f9f29d981583f97ae221a8dc7e1be92348edaf39d4b66708aa",
+                "episodes.csv": "835739309d7ca818140f7f242fe3cf71587283147e1058090c2413cc7d9af7ec",
+                "episodes.events.jsonl": "bd6bd3aba32d4467ce165d7e54493175358206df8e71a3fcdd7cb09746fc760c",
+                "replay.jsonl": "f08a4033b805b6a6c6ab081d8bed2ca3f4fc9a5e7e8211a5029262dd2d495441",
+                "launch.log": "a0d156a212fece731b9db45fc75bd50b52233da612bb4617827508490e353202",
+                "bag/bag_0.db3": "e3438a7d46098a76c07d3d09589c30e21a25641f3847bd9e82d1acf08a4c97db",
+                "bag/metadata.yaml": "327f090ac876d57654dcb57e09a527cc5d79e5c4a84b5589faaac92410db145d"
+              },
+              "outcome": "passed",
+              "bundle_sha256": {
+                "bundle.json": "1fb3db98eaab087820a65a81a24b45db890ca731913b2c6dc5175f95d15353f4",
+                "weights.npz": "862485e1cb94e9d25394174478daf633b73bbf56e9c9bef179248300066f954e",
+                "golden.npz": "203db34659cb4dcfcc01d1fd6ac8b89eedf7f058a366c13904bc21b2522ac361"
+              },
+              "started_at_utc": "2026-11-30T01:20:19.137094+00:00",
+              "finished_at_utc": "2026-11-30T01:21:05.271587+00:00",
+              "planned_legs": 1,
+              "legs": [
+                {
+                  "goal_id": "map:2.636000000",
+                  "termination": "ARRIVED",
+                  "collision": false,
+                  "physical_goal_error_m": 0.1458712783564412,
+                  "learned_ticks": 325,
+                  "events": [
+                    "moving_before_obstacle",
+                    "stopped_before_release",
+                    "actor_remove_requested",
+                    "actor_removed",
+                    "advanced_after_release"
+                  ]
+                }
+              ],
+              "checks": {
+                "all_legs_recorded": true,
+                "collision_free_arrivals": true,
+                "stop_and_restart_observed": true
+              }
+            }
+          ],
+          "candidate_set": {
+            "path": "experiments/m5/candidates/return-bc-v1.json",
+            "sha256": "ae02f3e964dc1e5d2f026fddc887222be351b1d33886060e89e3a4b5de2251e8",
+            "training_source": {
+              "path": "scripts/m5/train_return_actor.py",
+              "sha256": "f3c646360845d34f1bcf20c624b952ee256ada8b7a8933c433d51f18c0565e1d"
+            }
+          }
+        },
+        {
+          "directory": ".cowork/m5/live-wIskyf4p/output",
+          "suite": "sequence",
+          "started_at_utc": "2026-11-30T01:20:27.392631+00:00",
+          "finished_at_utc": "2026-11-30T01:23:04.006984+00:00",
+          "batch_verdict": "failed",
+          "upstream": "e8c9197ac2801c2770c83a7ee696b2b992d473b8",
+          "docker_image_id": "sha256:80c1de731d0aa032aec28e2ab6d49a819326ae1a5aec6557f250c356f67f388b",
+          "session_sha256": {
+            "trials/development/summary.json": "45ae1164217f10ffb5937fc577bc709f3431d9ad06fafed0dbcd01c8b243af97",
+            "trials/contact-calibration.log": "87393763b99e2d0eaef308ca1c485a707950c2f1c0b9586ade60afcd9b09b8b3",
+            "session.log": "625f96c1215ecd8788123eed23a969cae0e739892abcbc780fd200b4e1b0b70e"
+          },
+          "trials": [
+            {
+              "case": "sequence",
+              "seed": 31,
+              "directory": ".cowork/m5/live-wIskyf4p/output/trials/development/03-sequence-31",
+              "raw_sha256": {
+                "run.json": "ffb2234bdffd9d016355a0e48dc27d7c8aad2300ab27b7c566dcda07a79cd77d",
+                "control.jsonl": "d0bd8fb5a4c60757a75cf4e93ee69bf3c3cf816c4aadbeac5e5acf197e4b62f9",
+                "episodes.csv": "10102fd94ee1e2f3e06503abd89ff03a352a0bf6ccf429cf7deaa13e3b30408b",
+                "episodes.events.jsonl": "a921320f15b6fe5e30053954ff52c75d53e11aecadbc77f7b084690cf4b66761",
+                "replay.jsonl": "26e15bc42cf202ec02fca06a341afbb0114af3c110b2f9b0896c9ca09f08ac0d",
+                "launch.log": "9ba6cc436169fa46b88ea9c029c3ea8b567bf21969846bdf9d02e35f7d850a04",
+                "bag/bag_0.db3": "c1b1233f05c01ffcb1c5db43118b4269ff144400d0cc6cb2b7453f1dd544e055",
+                "bag/metadata.yaml": "e4939324b2d2999c087fa6cfd517730eb65528f02e3e63ed641dc5e03b020d9d"
+              },
+              "outcome": "failed",
+              "bundle_sha256": {
+                "bundle.json": "193b4fc966791cf8ad90f6000e7c7d7c7addb2268e285119c747cebb99fe79fc",
+                "weights.npz": "c070262329680c8fcb634a0f9d7dab19dbfcce3adbaf5ae610814d28f326fff6",
+                "golden.npz": "bb8cbf5355f2f7309ca9fe20da0109934988919302545cff49d053a4b23b8878"
+              },
+              "started_at_utc": "2026-11-30T01:20:27.435384+00:00",
+              "finished_at_utc": "2026-11-30T01:23:03.884216+00:00",
+              "planned_legs": 6,
+              "legs": [
+                {
+                  "goal_id": "map:1.232000000",
+                  "termination": "ARRIVED",
+                  "collision": false,
+                  "physical_goal_error_m": 0.11568404458887917,
+                  "learned_ticks": 205,
+                  "events": []
+                },
+                {
+                  "goal_id": "map:12.000000000",
+                  "termination": "ARRIVED",
+                  "collision": false,
+                  "physical_goal_error_m": 0.061091759465810865,
+                  "learned_ticks": 122,
+                  "events": []
+                },
+                {
+                  "goal_id": "map:19.000000000",
+                  "termination": "ARRIVED",
+                  "collision": false,
+                  "physical_goal_error_m": 0.32554124744214175,
+                  "learned_ticks": 644,
+                  "events": []
+                },
+                {
+                  "goal_id": "map:53.500000000",
+                  "termination": "ARRIVED",
+                  "collision": false,
+                  "physical_goal_error_m": 0.08693361616405022,
+                  "learned_ticks": 423,
+                  "events": []
+                },
+                {
+                  "goal_id": "map:76.000000000",
+                  "termination": "ARRIVED",
+                  "collision": false,
+                  "physical_goal_error_m": 0.13735872980340846,
+                  "learned_ticks": 226,
+                  "events": []
+                },
+                {
+                  "goal_id": "map:88.000000000",
+                  "termination": "ARRIVED",
+                  "collision": false,
+                  "physical_goal_error_m": 0.21582093454621212,
+                  "learned_ticks": 539,
+                  "events": []
+                }
+              ],
+              "checks": {
+                "all_legs_recorded": true,
+                "collision_free_arrivals": false
+              }
+            }
+          ],
+          "candidate_set": {
+            "path": "experiments/m5/candidates/return-bc-v1.json",
+            "sha256": "ae02f3e964dc1e5d2f026fddc887222be351b1d33886060e89e3a4b5de2251e8",
+            "training_source": {
+              "path": "scripts/m5/train_return_actor.py",
+              "sha256": "f3c646360845d34f1bcf20c624b952ee256ada8b7a8933c433d51f18c0565e1d"
+            }
+          }
+        }
+      ]
+    },
+    "b48d15edf62854162f2feff39609b45caecaacda": {
+      "conditions": [
+        {
+          "case": "baseline",
+          "seed": 7,
+          "original_outcome": "failed",
+          "followup_outcome": "missing",
+          "attempts": {}
+        },
+        {
+          "case": "baseline",
+          "seed": 19,
+          "original_outcome": "failed",
+          "followup_outcome": "missing",
+          "attempts": {}
+        },
+        {
+          "case": "baseline",
+          "seed": 31,
+          "original_outcome": "passed",
+          "followup_outcome": "missing",
+          "attempts": {}
+        },
+        {
+          "case": "blockage",
+          "seed": 7,
+          "original_outcome": "failed",
+          "followup_outcome": "missing",
+          "attempts": {}
+        },
+        {
+          "case": "blockage",
+          "seed": 19,
+          "original_outcome": "failed",
+          "followup_outcome": "missing",
+          "attempts": {}
+        },
+        {
+          "case": "blockage",
+          "seed": 31,
+          "original_outcome": "failed",
+          "followup_outcome": "missing",
+          "attempts": {}
+        },
+        {
+          "case": "sequence",
+          "seed": 7,
+          "original_outcome": "failed",
+          "followup_outcome": "missing",
+          "attempts": {}
+        },
+        {
+          "case": "sequence",
+          "seed": 19,
+          "original_outcome": "failed",
+          "followup_outcome": "missing",
+          "attempts": {}
+        },
+        {
+          "case": "sequence",
+          "seed": 31,
+          "original_outcome": "failed",
+          "followup_outcome": "missing",
+          "attempts": {}
+        },
+        {
+          "case": "faults",
+          "seed": 7,
+          "original_outcome": "failed",
+          "followup_outcome": "missing",
+          "attempts": {}
+        },
+        {
+          "case": "faults",
+          "seed": 19,
+          "original_outcome": "failed",
+          "followup_outcome": "missing",
+          "attempts": {}
+        },
+        {
+          "case": "faults",
+          "seed": 31,
+          "original_outcome": "passed",
+          "followup_outcome": "missing",
+          "attempts": {}
+        },
+        {
+          "case": "transport",
+          "seed": 7,
+          "original_outcome": "failed",
+          "followup_outcome": "missing",
+          "attempts": {}
+        },
+        {
+          "case": "transport",
+          "seed": 19,
+          "original_outcome": "failed",
+          "followup_outcome": "missing",
+          "attempts": {}
+        },
+        {
+          "case": "transport",
+          "seed": 31,
+          "original_outcome": "failed",
+          "followup_outcome": "failed",
+          "attempts": {
+            "failed": 1
+          }
+        },
+        {
+          "case": "pair",
+          "seed": 7,
+          "original_outcome": "passed",
+          "followup_outcome": "missing",
+          "attempts": {}
+        },
+        {
+          "case": "fleet",
+          "seed": 7,
+          "original_outcome": "passed",
+          "followup_outcome": "missing",
+          "attempts": {}
+        }
+      ],
+      "counts": {
+        "missing": 16,
+        "failed": 1
+      },
+      "sessions": [
+        {
+          "directory": ".cowork/m5/live-GDzeZIT5/output",
+          "suite": "transport",
+          "started_at_utc": "2026-11-30T01:23:24.389290+00:00",
+          "finished_at_utc": "2026-11-30T01:33:02.221114+00:00",
+          "batch_verdict": "failed",
+          "upstream": "e8c9197ac2801c2770c83a7ee696b2b992d473b8",
+          "docker_image_id": "sha256:80c1de731d0aa032aec28e2ab6d49a819326ae1a5aec6557f250c356f67f388b",
+          "session_sha256": {
+            "trials/development/summary.json": "06e6f97c6ad8ec516c76a6da2160014534896234202d91d3037f1ab997a908df",
+            "trials/contact-calibration.log": "3c56ea1779d43602d63ef70f4f1718fc207b89f8c2345258c87b5525560ff03c",
+            "session.log": "55442d072dc48245e74086cd28cd2f4234b19a138a3a14cc55843abf8f4d7d0c"
+          },
+          "trials": [
+            {
+              "case": "transport",
+              "seed": 31,
+              "directory": ".cowork/m5/live-GDzeZIT5/output/trials/development/03-transport-31",
+              "raw_sha256": {
+                "run.json": "dc33ecbccffa61a71707153e0b3defd829de7e1cf604b516b31f3b0d60e530fa",
+                "control.jsonl": "e722b6301081dbed73b6db56801b137af9c3031ea0f9e9ba041296c8c3fe7cac",
+                "episodes.csv": "b952d3d4a6198bc29b0924cd451d395c55130919b5c6ff03e7074a9613825f93",
+                "episodes.events.jsonl": "e04738c7fc907a63cbcf6a0c8be37960d8ada0b3b56d158d222fa96a6bcb280c",
+                "replay.jsonl": "6ae3cb147a30c873e29e0f73482e91ec55c1c28d7f45510edbc6ed162727f1be",
+                "launch.log": "1ef962700b0aff97fb10dec427180784311fd5a97a3cbe23b5bfb15ff2b41f01",
+                "bag/bag_0.db3": "fb313d8e87c439c78c1b9be56eac2ad4939637f9ebdef7217e046b724db4574d",
+                "bag/metadata.yaml": "f44b9da6b1b1b0db28939edf51186ba9e6099a446d43044e32448185349bb8f4"
+              },
+              "outcome": "failed",
+              "bundle_sha256": {
+                "bundle.json": "193b4fc966791cf8ad90f6000e7c7d7c7addb2268e285119c747cebb99fe79fc",
+                "weights.npz": "c070262329680c8fcb634a0f9d7dab19dbfcce3adbaf5ae610814d28f326fff6",
+                "golden.npz": "bb8cbf5355f2f7309ca9fe20da0109934988919302545cff49d053a4b23b8878"
+              },
+              "started_at_utc": "2026-11-30T01:23:24.424315+00:00",
+              "finished_at_utc": "2026-11-30T01:33:02.006635+00:00",
+              "planned_legs": 4,
+              "legs": [
+                {
+                  "goal_id": "map:1.652000000",
+                  "termination": "ARRIVED",
+                  "collision": false,
+                  "physical_goal_error_m": 0.05207946353608769,
+                  "learned_ticks": 2246,
+                  "events": []
+                },
+                {
+                  "goal_id": "map:114.504000000",
+                  "termination": "ARRIVED",
+                  "collision": false,
+                  "physical_goal_error_m": 0.19701329207444798,
+                  "learned_ticks": 3285,
+                  "events": []
+                },
+                {
+                  "goal_id": "map:284.500000000",
+                  "termination": "TIMEOUT",
+                  "collision": false,
+                  "physical_goal_error_m": 8.491749008098637,
+                  "learned_ticks": 3411,
+                  "events": []
+                }
+              ],
+              "checks": {
+                "all_legs_recorded": false,
+                "collision_free_arrivals": false
+              }
+            }
+          ],
+          "candidate_set": {
+            "path": "experiments/m5/candidates/return-bc-v1.json",
+            "sha256": "ae02f3e964dc1e5d2f026fddc887222be351b1d33886060e89e3a4b5de2251e8",
+            "training_source": {
+              "path": "scripts/m5/train_return_actor.py",
+              "sha256": "f3c646360845d34f1bcf20c624b952ee256ada8b7a8933c433d51f18c0565e1d"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

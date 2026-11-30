@@ -110,7 +110,10 @@ class OperationalArbiter(Node):
         self.cmd.publish(msg)
         self.status.publish(string_message(status))
         active = {"FALLBACK": "dwa", "LEARNED": "learned"}.get(state, "stop")
-        self.state_pub.publish(json_message({"mode": "learned", "state": state, "active": active,
+        report = self.report if active == "learned" and self.report is not None else {}
+        self.state_pub.publish(json_message({"command": [msg.linear.x, msg.angular.z],
+                                             "report_stamp": report.get("stamp"),
+                                             "shield_mode": report.get("shield_mode"), "mode": "learned", "state": state, "active": active,
                                              "goal_id": self.goal_id, "stamp": now_seconds(self)}))
 
     def clock_time(self):

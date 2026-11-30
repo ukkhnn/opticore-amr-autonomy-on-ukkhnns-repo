@@ -64,6 +64,9 @@ class SurveyLocalizationNode(Node):
         self.tolerance = float(self.declare_parameter("amcl_transform_tolerance", 1.0).value)
         if not math.isfinite(self.tolerance) or self.tolerance < 0.0:
             raise ValueError("AMCL transform tolerance must be finite and nonnegative")
+        self.public_horizon = min(self.tolerance, 0.20)
+        self.last_public_ns = -1
+        self.pending_prior = None
         self.odom = deque(maxlen=80)
         self.scans = deque(maxlen=10)
         self.priors = deque(maxlen=16)
@@ -85,6 +88,8 @@ class SurveyLocalizationNode(Node):
             self.priors.clear()
             self.fit = None
             self.last_fitted_stamp = -math.inf
+            self.last_public_ns = -1
+            self.pending_prior = None
         self.last_clock = now
         return now
 
@@ -106,6 +111,7 @@ class SurveyLocalizationNode(Node):
         pose = planar_pose(msg.pose.pose.position, msg.pose.pose.orientation)
         if pose is not None:
             self.odom.append((stamp, pose))
+            self.publish_pending(now)
 
     def receive_scan(self, msg):
         now = self.clock_time()
@@ -114,6 +120,7 @@ class SurveyLocalizationNode(Node):
                 or self.scans and stamp <= self.scans[-1][0]):
             return
         self.scans.append((stamp, msg))
+        self.publish_pending(now)
 
     def update_fit(self, now, capture):
         # AMCL future-dates map->odom by transform_tolerance. Match scans against
@@ -143,22 +150,46 @@ class SurveyLocalizationNode(Node):
             now = self.clock_time()
             stamp = stamp_seconds(tr.header.stamp)
             capture = stamp - self.tolerance
-            if (stamp < now - 0.10 or capture > now + 0.1
+            if (round((capture + self.public_horizon) * 1e9) < round(now * 1e9) or capture > now + 0.1
                     or self.priors and capture <= self.priors[-1][0]):
                 continue
             prior = planar_pose(tr.transform.translation, tr.transform.rotation)
             if prior is None:
                 continue
             self.priors.append((capture, prior))
-            self.update_fit(now, capture)
-            if self.fit is not None and 0 <= capture - self.fit[0] <= 0.35 and now - self.fit[0] <= 0.35:
-                tr = deepcopy(tr)
-                x, y, yaw = self.fit[1]
-                tr.transform.translation.x, tr.transform.translation.y = x, y
-                q = tr.transform.rotation
-                q.x = q.y = 0.0
-                q.z, q.w = math.sin(yaw / 2.0), math.cos(yaw / 2.0)
-            self.public.publish(TFMessage(transforms=[tr]))
+            self.pending_prior = tr, capture
+            self.publish_pending(now)
+
+    def publish_pending(self, now):
+        if self.pending_prior is None:
+            return
+        tr, capture = self.pending_prior
+        horizon_ns = round(self.public_horizon * 1e9)
+        capture_ns, now_ns = round(capture * 1e9), round(now * 1e9)
+        end_ns = capture_ns + horizon_ns
+        if end_ns < now_ns:
+            self.pending_prior = None
+            return
+        self.update_fit(now, capture)
+        # Wait for contemporaneous scan/odom delivery while the previously
+        # published fix is valid. The same scan cannot renew its own expiry.
+        fit_ns = round(self.fit[0] * 1e9) if self.fit is not None else None
+        use_fit = fit_ns is not None and fit_ns <= capture_ns and now_ns <= fit_ns + horizon_ns
+        if use_fit:
+            end_ns = fit_ns + horizon_ns
+        if end_ns <= self.last_public_ns:
+            return
+        tr = deepcopy(tr)
+        if use_fit:
+            x, y, yaw = self.fit[1]
+            tr.transform.translation.x, tr.transform.translation.y = x, y
+            q = tr.transform.rotation
+            q.x = q.y = 0.0
+            q.z, q.w = math.sin(yaw / 2.0), math.cos(yaw / 2.0)
+        tr.header.stamp.sec, tr.header.stamp.nanosec = divmod(end_ns, 10**9)
+        self.last_public_ns = end_ns
+        self.pending_prior = None
+        self.public.publish(TFMessage(transforms=[tr]))
 
 
 def main(args=None):

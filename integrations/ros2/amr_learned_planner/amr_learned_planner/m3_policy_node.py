@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from collections import deque
 from itertools import groupby
+import json
 import math
 from pathlib import Path
 import time
@@ -19,11 +20,12 @@ from std_msgs.msg import String
 from tf2_ros import Buffer, TransformException, TransformListener
 
 from amr_lite.deploy.runtime import PolicyRuntime
-from amr_lite.envs.dynamics import RobotState
+from amr_lite.envs.dynamics import RobotState, limit_velocity
 from amr_lite.learning.stamped_io import M3_IO_ID, StampedPolicyIO
 from amr_lite.learning.stamped_replay import ReplayTrace
 from amr_lite.planning.scan_shield import ScanObstacleTracker, ScanSafetyShield, transform_points
 from amr_lite.sensors.lidar import scan_points
+from amr_learned_planner.operational_arbiter_node import finite_number, numeric_pair
 from amr_learned_planner.ros_common import (
     RELIABLE_QOS, SENSOR_QOS, declare_parameters, json_message, now_seconds,
     stamp_seconds, string_message, yaw_from_quaternion,
@@ -101,6 +103,9 @@ class M3PolicyNode(Node):
         self.path = None
         self.path_revision = 0
         self.last_clock = None
+        self.reset_slew(-math.inf)
+        if self.params["operational"]:
+            self.create_subscription(String, "cmd_arbiter/state", self.receive_applied, RELIABLE_QOS)
         self.reached = False
         self.trace_file = (Path(self.params["replay_path"]).open("x", buffering=1)
                            if self.params["replay_path"] else None)
@@ -116,6 +121,47 @@ class M3PolicyNode(Node):
         self.health = self.create_publisher(String, "learned_planner/health", 10)
         self.create_timer(0.05, self.control)
         self.add_on_set_parameters_callback(self.update_diagnostics)
+
+    def reset_slew(self, stamp):
+        self.applied = None
+        self.slew_tick = None
+        self.slew_epoch = stamp
+        self.authority_stamp = stamp
+
+    def receive_applied(self, msg):
+        now = self.clock_time()
+        try:
+            state = json.loads(msg.data)
+        except (TypeError, ValueError):
+            state = None
+        if not isinstance(state, dict):
+            self.reset_slew(now)
+            return
+        stamp, report = state.get("stamp"), state.get("report_stamp")
+        if not finite_number(stamp) or not now - .12 <= stamp <= now + .02 or stamp < self.authority_stamp:
+            return
+        self.authority_stamp = stamp
+        cmd = state.get("command")
+        if (self.goal is None or state.get("goal_id") != self.goal[2] or state.get("state") != "LEARNED"
+                or state.get("active") != "learned" or state.get("shield_mode") != "PASS"
+                or not finite_number(report) or not self.slew_epoch < report <= stamp + .02
+                or stamp - report > .12 or not numeric_pair(cmd)
+                or not 0 <= cmd[0] <= self.speed_cap or abs(cmd[1]) > self.yaw_cap):
+            self.reset_slew(stamp)
+            return
+        self.applied = stamp, tuple(cmd)
+
+    def slew_command(self, now, command):
+        # The actuator applied the previous arbiter output. A smoothed EKF twist
+        # trails rapid yaw reversals and repeatedly re-anchors the ramp in the past.
+        previous = self.slew_tick
+        self.slew_tick = now
+        if (self.applied is None or previous is None or not 0 < now - previous <= .10
+                or not 0 <= now - self.applied[0] <= .12):
+            return command.command
+        dt = min(now - previous, .05)
+        return limit_velocity(*self.applied[1], *command.target, dt, self.speed_cap, self.yaw_cap,
+                              1.0, 2.0, 1.5)
 
     def reset_history(self):
         self.io.reset()
@@ -199,6 +245,7 @@ class M3PolicyNode(Node):
             # The fleet manager refreshes the same destination while waiting for motion.
             # Keep current sensor samples, but require a path scoped to the new timestamp.
             same_destination = self.goal is not None and point == self.goal[1] and self.params["operational"]
+            self.reset_slew(now)
             self.goal = stamp, point, goal_id
             self.reached = False
             if not same_destination:
@@ -252,6 +299,8 @@ class M3PolicyNode(Node):
 
     def publish(self, now, status, fault=None, observation=None, action=None, target=None,
                 command=(0.0, 0.0), inference_ms=None, shield=None):
+        if self.params["operational"] and (fault or shield is None or shield.mode != "PASS"):
+            self.reset_slew(now)
         msg = Twist()
         msg.linear.x, msg.angular.z = command
         self.cmd.publish(msg)
@@ -284,7 +333,12 @@ class M3PolicyNode(Node):
         points = transform_points(capture_points, capture_pose, pose)
         tracks = self.tracker.relative_tracks(pose, now, self.shield.settings["track_min_speed"])
         shield = self.shield.apply(robot, *command.target, points, tracks)
-        v, w = command.command if shield.mode == "PASS" else (shield.v, shield.w)
+        if shield.mode != "PASS":
+            v, w = shield.v, shield.w
+        elif self.params["operational"]:
+            v, w = self.slew_command(now, command)
+        else:
+            v, w = command.command
         limited = max(0.0, min(v, self.speed_cap)), max(-self.yaw_cap, min(w, self.yaw_cap))
         return None, limited, shield
 
@@ -294,6 +348,7 @@ class M3PolicyNode(Node):
             self.goal = self.path = self.odom = None
             self.reached = False
             self.odom_history.clear()
+            self.reset_slew(now)
             self.reset_history()
         self.last_clock = now
         return now

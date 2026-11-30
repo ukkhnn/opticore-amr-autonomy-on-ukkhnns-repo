@@ -50,6 +50,14 @@ def odom(node, t, x):
     node.receive_odom(msg)
 
 
+def assert_raw(node, raw, expires):
+    output = node.public.messages[-1].transforms[0]
+    assert output.header.stamp == stamp(expires)
+    assert output.header.frame_id == raw.header.frame_id and output.child_frame_id == raw.child_frame_id
+    assert output.transform.translation.x == raw.transform.translation.x
+    assert output.transform.rotation.w == raw.transform.rotation.w
+
+
 def test_private_graph_never_returns_own_correction_to_amcl(node):
     ours, theirs, ekf = tr(), tr(target="amr2/odom_filtered"), tr(source=node.local_frame, target=node.base_frame)
     node.forward_to_amcl(envelope(ours, theirs, ekf))
@@ -59,11 +67,12 @@ def test_private_graph_never_returns_own_correction_to_amcl(node):
     node.receive_prior(envelope(theirs, ekf))
     assert not node.public.messages
     node.receive_prior(envelope(ours))
-    assert node.public.messages[-1].transforms == [ours]
+    assert_raw(node, ours, 2.2)
+    assert ours.header.stamp == stamp(3.0)
     assert set(node.subscriptions) == {"/tf", "amcl_prior_tf", "odometry/filtered", "lidar"}
 
 
-def test_corrects_full_scan_at_interpolated_odometry_and_keeps_original_validity(node, monkeypatch):
+def test_corrects_full_scan_at_interpolated_odometry_and_caps_public_validity(node, monkeypatch):
     from amr_learned_planner import survey_localization_node as localization
     calls = []
     def fit(ranges, angle_min, increment, low, high, pose):
@@ -78,17 +87,27 @@ def test_corrects_full_scan_at_interpolated_odometry_and_keeps_original_validity
     assert len(calls[0][0]) == 701
     assert calls[0][1] == pytest.approx((2., 1.05, math.pi / 2))
     out = node.public.messages[-1].transforms[0]
-    assert out.header == raw.header and out.child_frame_id == raw.child_frame_id
+    assert out.header.stamp == stamp(2.2) and raw.header.stamp == stamp(3.)
+    assert out.header.frame_id == raw.header.frame_id and out.child_frame_id == raw.child_frame_id
     assert (out.transform.translation.x, out.transform.translation.y) == pytest.approx((2.25, -.1))
     assert raw.transform.translation.x == 2.
     fake_ros.Clock.time = 2.2
     node.receive_prior(envelope(tr(3.2)))
     assert len(calls) == 1
+    assert len(node.public.messages) == 1
+    assert node.public.messages[-1].transforms[0].header.stamp == stamp(2.2)
+    # The older fit cannot be extended. A delayed current scan and bracketing
+    # EKF samples may still supply a fresh measurement for the pending prior.
+    odom(node, 2.16, 1.15)
+    scan(node, 2.2)
+    fake_ros.Clock.time = 2.23
+    odom(node, 2.22, 1.22)
+    assert node.public.messages[-1].transforms[0].header.stamp == stamp(2.4)
     assert node.public.messages[-1].transforms[0].transform.translation.x == pytest.approx(2.25)
     fake_ros.Clock.time = 2.5
     raw = tr(3.5)
     node.receive_prior(envelope(raw))
-    assert node.public.messages[-1].transforms == [raw]
+    assert_raw(node, raw, 2.7)
     node.receive_prior(envelope(tr(3.1), tr(10.0)))
     assert len(node.public.messages) == 3
 
@@ -101,7 +120,8 @@ def test_rejected_registration_and_clock_reset_restore_raw(node, monkeypatch):
     scan(node, 2.)
     raw = tr()
     node.receive_prior(envelope(raw))
-    assert node.fit is None and node.public.messages[-1].transforms == [raw]
+    assert node.fit is None
+    assert_raw(node, raw, 2.2)
     bad = tr(3.02)
     bad.transform.rotation.w = float("nan")
     node.receive_prior(envelope(bad))
@@ -109,7 +129,7 @@ def test_rejected_registration_and_clock_reset_restore_raw(node, monkeypatch):
     fake_ros.Clock.time = .2
     raw = tr(1.2)
     node.receive_prior(envelope(raw))
-    assert node.public.messages[-1].transforms == [raw]
+    assert_raw(node, raw, .4)
     assert not node.odom and not node.scans and len(node.priors) == 1
 
 
@@ -119,3 +139,35 @@ def test_odometry_requires_bracketing_and_handles_yaw_wrap(node):
     assert odom_at(data, 1.05) == pytest.approx((.5, 1., math.pi))
     assert odom_at(data, .99) is None and odom_at(data, 1.11) is None
     assert odom_at([data[0], (1.7, data[-1][1])], 1.05) is None
+
+
+def test_delayed_source_cannot_cover_future_query(node):
+    fake_ros.Clock.time = 2.21
+    node.receive_prior(envelope(tr(3.0)))
+    assert not node.public.messages
+    fake_ros.Clock.time = 2.23
+    # Arrived late enough to leave 20 ms of the source's original public horizon.
+    raw = tr(3.05)
+    node.receive_prior(envelope(raw))
+    assert_raw(node, raw, 2.25)
+
+
+def test_short_original_tolerance_is_not_extended(node, monkeypatch):
+    from amr_learned_planner.survey_localization_node import SurveyLocalizationNode
+    monkeypatch.setattr(fake_ros.Node, "parameter_overrides", {"amcl_transform_tolerance": .08})
+    relay = SurveyLocalizationNode()
+    raw = tr(2.08)
+    relay.receive_prior(envelope(raw))
+    assert_raw(relay, raw, 2.08)
+
+
+def test_older_accepted_fix_has_its_own_expiry(node):
+    node.fit = (1.91, (9., 7., 0.))
+    node.receive_prior(envelope(tr()))
+    output = node.public.messages[-1].transforms[0]
+    assert output.transform.translation.x == 9.
+    assert output.header.stamp == stamp(2.11)
+    fake_ros.Clock.time = 2.15
+    raw = tr(3.1)
+    node.receive_prior(envelope(raw))
+    assert_raw(node, raw, 2.3)

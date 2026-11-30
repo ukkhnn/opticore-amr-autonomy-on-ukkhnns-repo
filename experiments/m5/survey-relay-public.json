@@ -1,0 +1,348 @@
+{
+  "scope": "M5 development-only causal public TF query replay",
+  "reader": "rosbags 0.10.11",
+  "protocol": "On each recorded filtered odometry delivery, query the public map transform at its stamp with interpolation and no extrapolation. Numeric horizons restamp raw and corrected messages uniformly while published uses actual output stamps. The age metric uses the older contributing measurement at each available query.",
+  "source_sha256": {
+    "replay_survey_relay.py": "d74086c62d43536c09e5afbdc48497ef25627e226597fe46ab36eb441a0c6a8f",
+    "survey_localization_node.py": "d49519db2aa141874dc5737f6303778748b25df539bbf2f860130f8b8e1bd04a",
+    "survey_registration.py": "5eb3e7cc90cd8ae7245860607e00c8e828feb3b03976b53745fff47c8ff1b1cb"
+  },
+  "trials": [
+    {
+      "trial": "03-sequence-31",
+      "run_id": "f19206f4a7f94d2e9a52b8cc3511d788",
+      "run_sha256": "ffb2234bdffd9d016355a0e48dc27d7c8aad2300ab27b7c566dcda07a79cd77d",
+      "bag_sha256": {
+        "bag_0.db3": "c1b1233f05c01ffcb1c5db43118b4269ff144400d0cc6cb2b7453f1dd544e055"
+      },
+      "sources": {
+        "amcl": {
+          "published": {
+            "all": {
+              "queries": 5739,
+              "available": 5739,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.1787,
+                "p95": 0.33062,
+                "max": 0.46068
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.12773,
+                "p95": 0.22041,
+                "max": 0.37162
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.10099,
+                "p95": 0.25605,
+                "max": 0.29691
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 1.044,
+                "p95": 1.084,
+                "max": 1.084
+              }
+            },
+            "dock1": {
+              "queries": 1663,
+              "available": 1663,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.20363,
+                "p95": 0.40362,
+                "max": 0.46068
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.17039,
+                "p95": 0.29611,
+                "max": 0.37162
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.11229,
+                "p95": 0.27971,
+                "max": 0.29691
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 1.044,
+                "p95": 1.084,
+                "max": 1.084
+              }
+            }
+          }
+        },
+        "survey": {
+          "published": {
+            "all": {
+              "queries": 5739,
+              "available": 5739,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.00888,
+                "p95": 0.01957,
+                "max": 0.03022
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.00402,
+                "p95": 0.01532,
+                "max": 0.02536
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.00577,
+                "p95": 0.01635,
+                "max": 0.0271
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 0.244,
+                "p95": 0.284,
+                "max": 0.284
+              }
+            },
+            "dock1": {
+              "queries": 1663,
+              "available": 1663,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.00918,
+                "p95": 0.01984,
+                "max": 0.02526
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.00402,
+                "p95": 0.01629,
+                "max": 0.02525
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.00647,
+                "p95": 0.01665,
+                "max": 0.02356
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 0.244,
+                "p95": 0.284,
+                "max": 0.284
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "trial": "14-transport-19",
+      "run_id": "aa0ece05c3d44e168afa1d99a1bf3bc8",
+      "run_sha256": "5d8d8cbd2fef2747c0532a2c0da98d56f413e915487e1ba0e04d38afb5bb5e65",
+      "bag_sha256": {
+        "bag_0.db3": "a027e25b439256686141f2ae7d1421c5e4376733ea17d3615db6e77fb73362ec"
+      },
+      "sources": {
+        "amcl": {
+          "published": {
+            "all": {
+              "queries": 7407,
+              "available": 7407,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.15187,
+                "p95": 1.09345,
+                "max": 1.21307
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.13728,
+                "p95": 1.0932,
+                "max": 1.21216
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.02662,
+                "p95": 0.12119,
+                "max": 0.1742
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 1.056,
+                "p95": 1.096,
+                "max": 1.096
+              }
+            },
+            "dock1": {
+              "queries": 287,
+              "available": 287,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.16808,
+                "p95": 0.1832,
+                "max": 0.18676
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.0688,
+                "p95": 0.12594,
+                "max": 0.12852
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.1257,
+                "p95": 0.1684,
+                "max": 0.1742
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 1.056,
+                "p95": 1.096,
+                "max": 1.096
+              }
+            },
+            "dockA": {
+              "queries": 963,
+              "available": 963,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.16605,
+                "p95": 0.26604,
+                "max": 0.27554
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.11923,
+                "p95": 0.23095,
+                "max": 0.23888
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.05134,
+                "p95": 0.15359,
+                "max": 0.16029
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 1.056,
+                "p95": 1.096,
+                "max": 1.096
+              }
+            },
+            "central_aisle": {
+              "queries": 2161,
+              "available": 2161,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.32234,
+                "p95": 1.10354,
+                "max": 1.17627
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.32233,
+                "p95": 1.10349,
+                "max": 1.17595
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.00738,
+                "p95": 0.02425,
+                "max": 0.03364
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 1.056,
+                "p95": 1.096,
+                "max": 1.096
+              }
+            }
+          }
+        },
+        "survey": {
+          "published": {
+            "all": {
+              "queries": 7407,
+              "available": 7407,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.00673,
+                "p95": 1.09274,
+                "max": 1.21378
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.00512,
+                "p95": 1.0924,
+                "max": 1.2131
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.00295,
+                "p95": 0.03804,
+                "max": 0.05676
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 0.256,
+                "p95": 0.296,
+                "max": 0.296
+              }
+            },
+            "dock1": {
+              "queries": 287,
+              "available": 287,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.00422,
+                "p95": 0.00898,
+                "max": 0.0112
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.00231,
+                "p95": 0.00722,
+                "max": 0.01091
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.00181,
+                "p95": 0.00783,
+                "max": 0.0102
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 0.256,
+                "p95": 0.296,
+                "max": 0.296
+              }
+            },
+            "dockA": {
+              "queries": 963,
+              "available": 963,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.00778,
+                "p95": 0.02104,
+                "max": 0.02627
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.00333,
+                "p95": 0.01936,
+                "max": 0.02574
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.00452,
+                "p95": 0.01258,
+                "max": 0.01591
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 0.256,
+                "p95": 0.296,
+                "max": 0.296
+              }
+            },
+            "central_aisle": {
+              "queries": 2161,
+              "available": 2161,
+              "missing": 0,
+              "position_error_m": {
+                "p50": 0.34642,
+                "p95": 1.1034,
+                "max": 1.17633
+              },
+              "along_aisle_abs_error_m": {
+                "p50": 0.34642,
+                "p95": 1.10328,
+                "max": 1.17595
+              },
+              "across_aisle_abs_error_m": {
+                "p50": 0.00377,
+                "p95": 0.02434,
+                "max": 0.03503
+              },
+              "oldest_bracket_source_age_s": {
+                "p50": 0.256,
+                "p95": 0.296,
+                "max": 0.296
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

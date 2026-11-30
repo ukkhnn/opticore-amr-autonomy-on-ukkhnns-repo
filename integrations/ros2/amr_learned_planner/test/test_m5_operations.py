@@ -320,3 +320,51 @@ def test_contact_samples_straddle_a_late_goal_callback(hit):
     row, = recorder.rows
     assert row["collision_known"] == 1
     assert row["termination_reason"] == ("COLLISION" if hit else "CANCELLED")
+
+
+def test_applied_feedback_follows_only_the_current_goal_learned_unshielded_twist(node):
+    from types import SimpleNamespace
+    from amr_learned_planner.m3_policy_node import M3PolicyNode
+
+    policy = M3PolicyNode.__new__(M3PolicyNode)
+    policy.goal = (1., (2., 0.), goal(node, 1.))
+    policy.speed_cap, policy.yaw_cap = .45, .6
+    policy.clock_time = lambda: fake_ros.Clock.time
+    policy.reset_slew(1.)
+    proposal = SimpleNamespace(command=(.09, .075), target=(.45, -.6))
+    policy.slew_command(1.05, proposal)
+    assert tick(node, 1.10, shield_mode="PASS", command=[.22, .45])[0] == "LEARNED"
+    ack = node.state_pub.messages[-1]
+    actual = node.cmd.messages[-1]
+    assert json.loads(ack.data)["command"] == [actual.linear.x, actual.angular.z]
+    policy.receive_applied(ack)
+    assert policy.slew_command(1.104, proposal) == pytest.approx((.27,.375))
+
+    # Even if the measured EKF rate stays positive, ten consecutive applied
+    # outputs carry the physical ramp through zero without exceeding 1.5 rad/s².
+    v, w = .27, .375
+    for i in range(1, 11):
+        t = 1.104 + i * .05
+        tick(node, t, shield_mode="PASS", command=[v,w])
+        policy.receive_applied(node.state_pub.messages[-1])
+        new_v, new_w = policy.slew_command(t, proposal)
+        assert -.075001 <= new_w - w <= 0
+        assert 0 <= new_v <= .45
+        v, w = new_v, new_w
+    assert w == pytest.approx(-.375)
+
+    # Fallback, shield changes, replaced goals and stale inputs all re-anchor.
+    for i, bad in enumerate([{"state":"FALLBACK", "active":"dwa"}, {"shield_mode":"BRAKE"},
+                             {"goal_id":"other"}, {"command":[.3,1.5]}]):
+        t = 2. + i * .2
+        tick(node, t, shield_mode="PASS")
+        raw = json.loads(node.state_pub.messages[-1].data)
+        policy.receive_applied(string(json.dumps({**raw,**bad})))
+        assert policy.slew_command(t, proposal) == proposal.command
+        # Reordered healthy reports generated before the fault cannot re-arm the ramp.
+        policy.receive_applied(string(json.dumps(raw)))
+        assert policy.applied is None
+    tick(node, 3., shield_mode="PASS")
+    policy.receive_applied(node.state_pub.messages[-1])
+    policy.slew_tick = 3.18
+    assert policy.slew_command(3.2, proposal) == proposal.command

@@ -1,0 +1,52 @@
+{
+  "scope": "M5 train transport, final attempted leg",
+  "run_directory": ".cowork/m5/live-GDzeZIT5/output/trials/development/03-transport-31",
+  "evidence_sha256": {
+    "episodes.csv": "b952d3d4a6198bc29b0924cd451d395c55130919b5c6ff03e7074a9613825f93",
+    "replay.jsonl": "6ae3cb147a30c873e29e0f73482e91ec55c1c28d7f45510edbc6ed162727f1be",
+    "bag/bag_0.db3": "fb313d8e87c439c78c1b9be56eac2ad4939637f9ebdef7217e046b724db4574d"
+  },
+  "legs": [
+    {
+      "duration_s": 112.748,
+      "reason": "ARRIVED",
+      "estimated_final_goal_error_m": 0.064
+    },
+    {
+      "duration_s": 169.696,
+      "reason": "ARRIVED",
+      "estimated_final_goal_error_m": 0.05
+    },
+    {
+      "duration_s": 180.0,
+      "reason": "TIMEOUT",
+      "estimated_final_goal_error_m": 7.856
+    }
+  ],
+  "velocity_lag": {
+    "/amr1/odom": {
+      "linear_mps": {
+        "mean_absolute_error": 0.002088,
+        "best_observation_lag_s": -0.01
+      },
+      "yaw_radps": {
+        "mean_absolute_error": 0.003539,
+        "best_observation_lag_s": -0.01
+      }
+    },
+    "/amr1/odometry/filtered": {
+      "linear_mps": {
+        "mean_absolute_error": 0.019632,
+        "best_observation_lag_s": 0.17
+      },
+      "yaw_radps": {
+        "mean_absolute_error": 0.050237,
+        "best_observation_lag_s": 0.36
+      }
+    }
+  },
+  "lag_search": "Whole final leg with 1 s trimmed at both ends. Interpolate at 20 Hz. Positive lag means the sensor signal follows independent Gazebo motion; minimize RMSE over -0.80..0.80 s.",
+  "actor_ticks": 3571,
+  "fraction_opposing_slew_for_abs_target_above_0p2": 0.2876,
+  "median_absolute_lookahead_bearing_degrees": 43.17
+}
