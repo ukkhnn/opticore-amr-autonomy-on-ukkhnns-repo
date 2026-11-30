@@ -2,14 +2,14 @@
 # Build and calibrate once, then run serially in isolated ROS domains and Gazebo partitions.
 set -eo pipefail
 if [[ $# != 4 ]]; then
-  echo "Usage: $0 UPSTREAM CANDIDATES NEW_RESULTS {all|paired|baseline|blockage|faults|pair|fleet|transport|sequence|selected}" >&2
+  echo "Usage: $0 UPSTREAM CANDIDATES NEW_RESULTS {all|paired|baseline|blockage|faults|pair|fleet|transport|sequence|selected|m6-smoke|m6-primary|m6-reference}" >&2
   exit 2
 fi
 repo=$(cd "$(dirname "$0")/../.." && pwd -P)
 upstream=$(cd "$1" && pwd -P)
 candidates=$(cd "$2" && pwd -P)
 suite=$4
-case "$suite" in all|paired|baseline|blockage|faults|pair|fleet|transport|sequence|selected) ;; *) exit 2;; esac
+case "$suite" in all|paired|baseline|blockage|faults|pair|fleet|transport|sequence|selected|m6-smoke|m6-primary|m6-reference) ;; *) exit 2;; esac
 mkdir -p "$(dirname "$3")"
 mkdir "$3"
 out=$(cd "$3" && pwd -P)
@@ -59,6 +59,13 @@ PY
 ctest --test-dir "$monitor" --output-on-failure --no-tests=error -R '^m2_(physics_contact_samples|fortress_contact_calibration)$' | tee "$out/contact-calibration.log"
 phase=trials
 cd "$repo"
+if [[ $suite == m6-* ]]; then
+  comparison_args=()
+  if [[ -n ${M6_OPERATIONS_REPORT:-} ]]; then comparison_args+=(--operations-report "$M6_OPERATIONS_REPORT"); fi
+  python3 experiments/m6/run_comparison.py "${suite#m6-}" --environment "$out" --out "/study/${suite#m6-}" "${comparison_args[@]}"
+  phase=complete
+  exit 0
+fi
 candidate_args=()
 if [[ -n ${M6_SELECTION_REPORT:-} ]]; then candidate_args+=(--selection-report "$M6_SELECTION_REPORT"); fi
 if [[ -n ${M5_CANDIDATE_SET:-} ]]; then candidate_args+=(--candidate-set "$M5_CANDIDATE_SET"); fi

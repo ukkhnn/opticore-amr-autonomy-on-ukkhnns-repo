@@ -1,0 +1,104 @@
+{
+  "schema": "m6-selection-pool-v1",
+  "m5_revision": "d134763d6a29321ce7395977321a396f2d5e2590",
+  "m5_candidate_set": {
+    "path": "experiments/m5/candidates/return-bc-passing-v2.json",
+    "sha256": "aa4df6ec97bc21901343cae7f2497a2c049af8da954a7cc211cf147d1e58e8ec",
+    "training_source": {
+      "path": "scripts/m5/train_passing_actor.py",
+      "sha256": "1215e478f47be254c66c0cb3598ff9f1910048eb10427679724e65c87c4a7095"
+    }
+  },
+  "m5_report_sha256": "aceeb8b71286cc33a86c6802efea150b01e718e3c36aa76cd04753cb393eb97d",
+  "protocol_sha256": "8e63e980105ee32b162405e1858d98065d3718697bbc88428d5c93800a28cfde",
+  "map_sha256": "9c05eb3ca202e7d370830ef1abf9c86a8757a12e4606bb4b3096a289d5ddc7ea",
+  "evaluator_sha256": "8d10aa975d5ddb22edd0a52ec9a8cdeea54b619f10a2a57f7495a1659435bd85",
+  "checkpoint_role": "final",
+  "parent_stages": [
+    {
+      "candidate_set": {
+        "path": "experiments/m5/candidates/return-bc-v1.json",
+        "sha256": "ae02f3e964dc1e5d2f026fddc887222be351b1d33886060e89e3a4b5de2251e8",
+        "training_source": {
+          "path": "scripts/m5/train_return_actor.py",
+          "sha256": "f3c646360845d34f1bcf20c624b952ee256ada8b7a8933c433d51f18c0565e1d"
+        }
+      },
+      "models": {
+        "7": {
+          "bundle.json": "1fb3db98eaab087820a65a81a24b45db890ca731913b2c6dc5175f95d15353f4",
+          "weights.npz": "862485e1cb94e9d25394174478daf633b73bbf56e9c9bef179248300066f954e",
+          "golden.npz": "203db34659cb4dcfcc01d1fd6ac8b89eedf7f058a366c13904bc21b2522ac361",
+          "checkpoint_sha256": "28741009ff501209c25872fbc667efd273ad1a86dc018eeb1fe6d1a7a99c4403",
+          "training_record_sha256": "f2249bbf7fda6c507f29ba902f95bcf0fca81cf3bedb7aefcd29728647ced17b"
+        },
+        "19": {
+          "bundle.json": "4455578d351ae441599a854920be16b24df410f62e673ef57ae67a1be5033949",
+          "weights.npz": "86e6e834462e6c28cb255bc2eeba833ced2f8ca98bb832746fa20af1191e8b5f",
+          "golden.npz": "628af19ffb6f45498df514eddd34d3d2cbb6e059d42c35336a41b2c0743df8c9",
+          "checkpoint_sha256": "8673749bb8a76e16f2d2d7d52e8aa81692928706664b233514329d6fe4181443",
+          "training_record_sha256": "0b8ebb24a799900ad2354651af3487824c3af29b2df061254ada5fcb2d3ed4bc"
+        },
+        "31": {
+          "bundle.json": "193b4fc966791cf8ad90f6000e7c7d7c7addb2268e285119c747cebb99fe79fc",
+          "weights.npz": "c070262329680c8fcb634a0f9d7dab19dbfcce3adbaf5ae610814d28f326fff6",
+          "golden.npz": "bb8cbf5355f2f7309ca9fe20da0109934988919302545cff49d053a4b23b8878",
+          "checkpoint_sha256": "5c242f9d7009e7b32a196217da4732ea2c8938d2878d6b22293e0087d413a916",
+          "training_record_sha256": "34f45ae6f156d87a75167b39630d82a52fc0e43fae67e6d78a10231059775488"
+        },
+        "43": {
+          "bundle.json": "5425c744ce097ec30c1b5930b1e327fbf8fe4182a82f5d2bf1587a21d825acf5",
+          "weights.npz": "11dc3a90d28257c5fecfd2cc8f58eada4b3157ecaf33033852d007160dc3de65",
+          "golden.npz": "92d2c464ad1a2510ac209bb7a4a162614815ba50e1561ed2a845cbf7401c4be6",
+          "checkpoint_sha256": "45a69634bd1d0048e243572fb744f6337dff487c34dc470dbe682741ac07e94f",
+          "training_record_sha256": "a1049611f94db78d5a708ce891860f8ecd700e3937db8e665fb1c4487aa26fe0"
+        },
+        "55": {
+          "bundle.json": "28956e2beebf530f55c52ab209d4fdb206fd61b9fcc8213b23c2a28db7c53567",
+          "weights.npz": "dd7691690e3b88e546b63475a5ac221374094d6090d846a66538bf1ddce262ef",
+          "golden.npz": "135053f62752751a3c5e6e144b1758a09fc00eea7626ef67a6de181e8da84edc",
+          "checkpoint_sha256": "40ad6b9b1348b062b95df3ff0717db6c8476dc104274b787f97b2b35510cca65",
+          "training_record_sha256": "b96d29b5257a76d279624404abbbec558a1d65ad77769d732774cfbe4842149b"
+        }
+      }
+    }
+  ],
+  "ranking_code_sha256": "93f93a8e7730066ceba81120be9f65c872636632854d3d8323999856ac993ac8",
+  "models": {
+    "7": {
+      "bundle.json": "af9ff8dc913d7a8b3cece4e3dd07e7c2f517bc7f139d5bb5421100926c4fffb4",
+      "weights.npz": "f71c048c5c6b41214ff760e415225f9407727fb76f0071d3b89c01e1d0dbd7b3",
+      "golden.npz": "4352a86d76879d71eb752874d2afcc7f573dc2aed45f4325d424b51eb9034146",
+      "checkpoint_sha256": "b482129be5b336edd2ef8ed6cfdb17260d5ad256c2e430f50dd21b767344d0fd",
+      "training_record_sha256": "9021f4537d71da9ba823b3e43f37fa05aa66e2c7ea547febb0df01304c01df6f"
+    },
+    "19": {
+      "bundle.json": "86b710ba1d1bfd713fcc40e4e5c2f477446e262f6738892d12d3fca77b5c9be7",
+      "weights.npz": "3e36b69051c01f410d4dc39a3e4be6779dd9eb22eee10258903c858eee6ef39a",
+      "golden.npz": "03c7716c24f791e6d8651b34bba0a180d9643b85d681b169a7cc352f4735e1c6",
+      "checkpoint_sha256": "2ee11b8e50717ec05d268f51c3fdffaa64810a0d819460af555c040f2f86f6f6",
+      "training_record_sha256": "c60951871c067ba3eb83217e9bdcbcc7826ca32b4cc1a14aca2cbbbdd7895d94"
+    },
+    "31": {
+      "bundle.json": "1feca18c0a899b5f90b66a95490af568403fb2375768c75d7b0bbd603187d7f3",
+      "weights.npz": "41c11f93d92e44b0dc97f7c78413662d1afdaed9ccc724e4230aee43ebbaa93a",
+      "golden.npz": "54f44f6510306d75a5d92572c3be4ab1a5473e99e07b3553e41865f4a3e9bf10",
+      "checkpoint_sha256": "353d3666d8b8e0af3bc143965f182b37dd7e4d0af569d658477cdedd11f5a4c6",
+      "training_record_sha256": "fc582624f63319c676eeb07ad3b267788d2e43c831d486f4e5af243d6cf35da7"
+    },
+    "43": {
+      "bundle.json": "53a5ea4cd972973ac143dbd07e39acefaa9fc231881af6c3bfef753ad4701f00",
+      "weights.npz": "ca0f1a4c2e49c358eb5e2530cc9578053c6c6af713b6e8b68f6d58a87e9d978e",
+      "golden.npz": "3d410f2a264553cb5347d50c1c6819e6a48e6b153fd0ab2bada6d7e80f948991",
+      "checkpoint_sha256": "3a435f6c71c94490c6fca1d9c7214b0525c1c9ce05415d2b74db082126cc71fb",
+      "training_record_sha256": "d06f5b6d3656ae6a18894050181b2ea9379933753cc9cea2a6d3773c425f6064"
+    },
+    "55": {
+      "bundle.json": "b2b1b5d8d88a793ad6fcf0874fc060266605efe04624a09545c20c243a0362eb",
+      "weights.npz": "2257a8612d1b832904280785d1f609859553bcfd609697f358de99adc06987c9",
+      "golden.npz": "3d2ca8a8051fbad6e17f71794aab33e0bc87dae5f0818c1419e52b11f838c2c4",
+      "checkpoint_sha256": "82614104f356076a583dfade9ad7bd2cc6b20c1e5499d5356b2b15314ac26896",
+      "training_record_sha256": "c0c900b609193fc84538773097b2c13ad74136259c0cf7c51c94b8bcf54ede36"
+    }
+  }
+}

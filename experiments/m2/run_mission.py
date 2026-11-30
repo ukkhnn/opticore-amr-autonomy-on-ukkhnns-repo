@@ -163,7 +163,7 @@ def verify_actor_position(trajectory, elapsed, observed):
     raise RuntimeError(f"actor missed trajectory at t={elapsed}: observed world {observed}")
 
 
-def observe(out, case, run, stack):
+def observe(out, case, run, stack, *, extra_launch=(), extra_nodes=()):
     import rclpy
     from geometry_msgs.msg import PoseStamped
     from nav_msgs.msg import Odometry
@@ -211,6 +211,7 @@ def observe(out, case, run, stack):
     csv_path = out / "episodes.csv"
     cmd.extend([f"record_csv:={csv_path}", f"scenario_id:={case['id']}", f"run_id:={run['run_id']}",
                 f"seed:={run['seed']}", f"timeout_sec:={case['timeout_sec']}"])
+    cmd.extend(extra_launch)
     run["commands"] = [cmd]
     write_status(out, run)
     launch = stack.enter_context(child(cmd, out / "launch.log"))
@@ -225,6 +226,15 @@ def observe(out, case, run, stack):
         while True:
             spin()
             why = ownership_error(node, planner) or startup(node, goal, tf=tf, case=case, **seen)
+            if why is None and extra_nodes:
+                text = (out / "launch.log").read_text(errors="replace")
+                if "[amr1.astar_planner]: 맵 수신:" not in text or "Subscribed to topic '/amr1/goal_pose'" not in text:
+                    why = "awaiting map and goal bag subscription"
+                if "m3_policy" in extra_nodes:
+                    listeners = {e.node_name for e in node.get_subscriptions_info_by_topic("/amr1/goal_pose")
+                                 if e.node_namespace == "/amr1"}
+                    if not {"m3_policy", "cmd_arbiter"} <= listeners:
+                        why = "awaiting learned goal subscriptions"
             if why is None and verify_actor:
                 if (actor_sample is None or actor_sample[1] is None or
                         math.dist(world_xy(trajectory.position(0)), actor_sample[1]) > .05):
@@ -235,7 +245,7 @@ def observe(out, case, run, stack):
                 raise RuntimeError(f"startup deadline: {why}")
 
     await_start()
-    run["effective_parameter_sha256"] = capture_params(node, out, planner)
+    run["effective_parameter_sha256"] = capture_params(node, out, planner, extra_nodes)
     obstacle = GazeboActor(trajectory) if trajectory else None
     await_start(verify_actor=bool(obstacle))
     # Stamp and dispatch only after acknowledged, measured placement in the world.
@@ -246,6 +256,8 @@ def observe(out, case, run, stack):
     msg.pose.orientation.w = 1.0
     start = seconds(msg.header.stamp)
     run["goal_stamp"] = start
+    if extra_nodes:
+        write_status(out, run)  # Preserve dispatch intent across hard process or host loss.
     wall_start = time.monotonic()
     goal.publish(msg)
     next_update, last, next_graph_check = 0.0, 0.0, 0.0
@@ -333,20 +345,26 @@ def main():
         parser.error("test missions are reserved for the frozen final evaluator")
     if args.out is None or args.seed < 0:
         parser.error("--out NEW_DIRECTORY and a nonnegative --seed are required")
+    run_trial(case, args.planner, args.seed, args.domain, args.out)
+
+
+def run_trial(case, planner, seed, domain, output, *, extra_launch=(), extra_nodes=(), evidence=None):
     if digest(MAP) != case["map_sha256"]:
         raise RuntimeError("warehouse map digest mismatch")
-    out = args.out.resolve()
+    out = output.resolve()
     out.mkdir(parents=True, exist_ok=False)
     instance = uuid.uuid4().hex
-    run = {**case, "status": "running", "planner": args.planner, "seed": args.seed,
-           "scenario_id": case["id"], "run_id": instance, "ros_domain_id": args.domain,
+    run = {**case, "status": "running", "planner": planner, "seed": seed,
+           "scenario_id": case["id"], "run_id": instance, "ros_domain_id": domain,
            "ign_partition": "m2_" + instance}
+    if evidence is not None:
+        run["comparison"] = evidence
     write_status(out, run)
     try:
         with ExitStack() as stack:
-            lock = stack.enter_context((Path(tempfile.gettempdir()) / f"opticore-m2-domain-{args.domain}.lock").open("a"))
+            lock = stack.enter_context((Path(tempfile.gettempdir()) / f"opticore-m2-domain-{domain}.lock").open("a"))
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-            os.environ.update(ROS_DOMAIN_ID=str(args.domain), ROS_LOCALHOST_ONLY="1", IGN_PARTITION=run["ign_partition"])
+            os.environ.update(ROS_DOMAIN_ID=str(domain), ROS_LOCALHOST_ONLY="1", IGN_PARTITION=run["ign_partition"])
             from ament_index_python.packages import get_package_prefix, get_package_share_directory
             share = Path(get_package_share_directory("amr_bringup"))
             live_map = digest(share / "maps/warehouse_map.pgm")
@@ -369,7 +387,7 @@ def main():
             run["autonomy_commit"] = subprocess.run(
                 ["git", "-C", str(Path(__file__).resolve().parent), "rev-parse", "HEAD"],
                 capture_output=True, text=True, check=True).stdout.strip()
-            observe(out, case, run, stack)
+            observe(out, case, run, stack, extra_launch=extra_launch, extra_nodes=extra_nodes)
         check_evidence(out)
         run["status"] = "recorded"
     except BaseException as exc:

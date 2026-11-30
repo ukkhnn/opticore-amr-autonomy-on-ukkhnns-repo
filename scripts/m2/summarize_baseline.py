@@ -105,7 +105,7 @@ def check_events(path, row, case):
 
 
 
-def recorded_result(out, run, case):
+def recorded_result(out, run, case, *, recorder_label=None, early_timeouts=()):
     require(run["map_sha256"] == case["map_sha256"] == run["installed_hashes"]["maps/warehouse_map.pgm"]
             and run["manifest_sha256"] == case["manifest_sha256"], "source digest mismatch")
     import yaml  # Same dependency used by the ROS runner to validate finalized rosbag2 metadata.
@@ -123,7 +123,7 @@ def recorded_result(out, run, case):
     require(len(rows) == 1, "runner must produce exactly one goal row")
     row = rows[0]
     require(row["version"] == "2" and row["run_id"] == run["run_id"] and row["scenario_id"] == case["id"]
-            and row["policy"] == run["planner"] and int(row["seed"]) == run["seed"] and row["frame"] == "map"
+            and row["policy"] == (recorder_label or run["planner"]) and int(row["seed"]) == run["seed"] and row["frame"] == "map"
             and row["episode_id"] and row["goal_id"], "recorder identity mismatch")
     require([float(row["goal_x"]), float(row["goal_y"])] == case["goal"] and math.isclose(
         float(row["started"]), run["goal_stamp"], abs_tol=1e-6, rel_tol=0), "goal dispatch mismatch")
@@ -145,6 +145,9 @@ def recorded_result(out, run, case):
     if reason == "COLLISION":
         require(row["collision"] == "1" and duration <= case["timeout_sec"], "unsubstantiated collision")
         return "collision", reason
+    if reason in early_timeouts:
+        require(0 <= duration <= case["timeout_sec"] and row["collision"] != "1", "bad early timeout")
+        return ("timeout" if known else "timeout_contact_unknown"), reason
     if reason == "TIMEOUT":
         require(math.isclose(duration, case["timeout_sec"]) and row["collision"] != "1", "bad timeout boundary")
         return ("timeout" if known else "timeout_contact_unknown"), reason
