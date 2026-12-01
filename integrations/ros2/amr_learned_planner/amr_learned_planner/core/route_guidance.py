@@ -3,6 +3,7 @@ import math
 
 import numpy as np
 
+from amr_learned_planner.core.scan_detour import ScanDetour
 from amr_lite.planning.path_utils import path_state, remaining_path_distance, sample_ahead
 
 
@@ -15,6 +16,7 @@ class RouteGuidance:
         self.reset()
 
     def reset(self):
+        self.detour = ScanDetour()
         self.offset = 0.0
         self.last_obstacle = -math.inf
         self.turn_sign = 0
@@ -173,9 +175,13 @@ class RouteGuidance:
         left = math.cos(heading) * (robot.y - state.projection[1]) - math.sin(heading) * (robot.x - state.projection[0])
         along = c * points[:, 0] + s * points[:, 1]
         cross = left - s * points[:, 0] + c * points[:, 1]
-        offset = self.passing_offset(now, along, cross, destination)
+        wide = self.detour.origin is not None
+        if wide and self.detour.blocked:
+            self.mode = "DETOUR_BLOCKED"
+            return 0.0, 0.0
+        offset = 0.0 if wide else self.passing_offset(now, along, cross, destination)
         passing = bool(offset)
-        if not passing and now >= self.wait_until and self.spanning_distance is None:
+        if not wide and not passing and now >= self.wait_until and self.spanning_distance is None:
             offset = self.center_in_lane(along, cross)
         if destination <= 1.0:
             aim = goal
@@ -188,7 +194,7 @@ class RouteGuidance:
             self.mode = "PASS" if passing else "CENTER"
         else:
             aim = lead
-            self.mode = "TRACK"
+            self.mode = "DETOUR" if wide else "TRACK"
 
         error = math.remainder(math.atan2(aim[1] - robot.y, aim[0] - robot.x) - robot.theta, math.tau)
         if abs(error) > 2.6:
@@ -227,6 +233,10 @@ class RouteGuidance:
         v = min(max_speed, max(0.0, proposal[0]))
         if passing:
             v = min(max_speed, max(v, .435))
+        if wide:
+            # The immediate swept segment was verified in select(). A slow
+            # positive command is sufficient for an actor facing the old wall.
+            v = min(max_speed, max(v, .20))
         if self.retained and self.spanning_distance is not None and abs(error) < .4:
             if self.spanning_distance <= .80:
                 self.mode = "WAIT_CLEARANCE"

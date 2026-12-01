@@ -1,0 +1,232 @@
+{
+  "scope": "Recorded command provenance on original train and selection missions",
+  "development_report": ".cowork/m5/live-X9rU09gi/output/study/development/report.json",
+  "development_report_sha256": "ef8a31271fee69490a44fb0d20bb0d7491683389d79ddf3b417e4d8b1cda94a4",
+  "development_verdict": "development_only",
+  "source": "3ef82fc8e415fed974198bbd81ee8a76e3f5bb11",
+  "bundle_sha256": {
+    "bundle.json": "af9ff8dc913d7a8b3cece4e3dd07e7c2f517bc7f139d5bb5421100926c4fffb4",
+    "weights.npz": "f71c048c5c6b41214ff760e415225f9407727fb76f0071d3b89c01e1d0dbd7b3",
+    "golden.npz": "4352a86d76879d71eb752874d2afcc7f573dc2aed45f4325d424b51eb9034146"
+  },
+  "health_timing": {
+    "actor_and_guided_target": true,
+    "extra_route_selection_included": false,
+    "coverage": "Excludes shared sensor acquisition, TF lookup, observation assembly, final shield, actuator slew, arbiter and DDS."
+  },
+  "target_comparison": "Compare the guided pre-shield target to the actor target clipped to 0–0.45 m/s and ±0.6 rad/s. Count ticks differing by >0.01 m/s or >0.01 rad/s.",
+  "interpretation": "Replay verifies the participating actor and applied commands on the recorded states. Mission-level causal attribution requires a closed-loop ablation.",
+  "trials": [
+    {
+      "mission": "selection-blockage",
+      "outcome": "success",
+      "run_id": "2fa184070837492398fa55c940facbea",
+      "sha256": {
+        "bag": {
+          "metadata.yaml": "e59aed6f767de5138fba32bd5c5ef8013b23d506646f12298ef507c82b47378d",
+          "bag_0.db3": "c887db4a000f40f2e22221b771da986f8b1d1ac1eccc407409ae0639fab5dc75"
+        },
+        "run.json": "a284c9f62a10ab9565c5c017f9106f7ded65edffea0cf47b788f591d4f019ca7",
+        "episodes.csv": "6ed5fa9e459987858db8c8d8f4b4dcfab3b423d1a094d384a5c26c87efc7a172",
+        "replay.jsonl": "47fef9f0f4690789db354e655610bfbcb59a2c2f8a50546f66837d469fac3894"
+      },
+      "actor_replay": {
+        "contract": "post-m1-policy-io-v1",
+        "counts": {
+          "scan": 464,
+          "path": 918,
+          "tick": 929,
+          "reset": 1,
+          "valid_observation": 909,
+          "policy_prediction": 899,
+          "physical_command": 899
+        },
+        "faults": {
+          "SCAN_WARMUP": 14,
+          "PATH_UNAVAILABLE": 6
+        },
+        "max_observation_error": 0.0,
+        "max_target_error": 0.0,
+        "max_command_error": 0.0,
+        "max_action_error": 0.0
+      },
+      "matched_episode_actor_ticks": 899,
+      "navigation_mode": {
+        "YIELD": 129,
+        "TRACK": 631,
+        "CENTER": 98,
+        "DOCK": 41
+      },
+      "shield_mode": {
+        "PASS": 897,
+        "CLAMP": 2
+      },
+      "matched_final_commands_by_authority": {
+        "stop": 76,
+        "learned": 835
+      },
+      "valid_target_comparisons": 899,
+      "guided_target_changed_beyond_threshold": 472,
+      "max_actor_ms": 0.10024999983215821,
+      "max_health_inference_ms": 1.5273750000233122,
+      "health_deadline_misses": 0
+    },
+    {
+      "mission": "train-blockage",
+      "outcome": "success",
+      "run_id": "05e471b12bc74b6ab915c2d6bb99569f",
+      "sha256": {
+        "bag": {
+          "metadata.yaml": "6c32faef99e3233d8bf5340e41a590cada5aa089074dbe67bf945cc7f9b89766",
+          "bag_0.db3": "2bb9b0974ca7234305e073ce34a685fdf49bff04d1b8f47996c2a8be974d663a"
+        },
+        "run.json": "d2f57a6971024e3f3f8dba6cd1c5b4b4e01cffadd8d9dc51d6cc74f20acdc156",
+        "episodes.csv": "5cde14e52a19d2de24e53388c16e092012603e581bdbe4ef578de5aee3be83f2",
+        "replay.jsonl": "7a0cdf55392c67015292a5ea682484e1bd6897fe265c42e43020f846a5e673ae"
+      },
+      "actor_replay": {
+        "contract": "post-m1-policy-io-v1",
+        "counts": {
+          "scan": 594,
+          "path": 841,
+          "tick": 1116,
+          "reset": 1,
+          "valid_observation": 832,
+          "policy_prediction": 822,
+          "physical_command": 822
+        },
+        "faults": {
+          "PATH_UNAVAILABLE": 276,
+          "SCAN_WARMUP": 8
+        },
+        "max_observation_error": 0.0,
+        "max_target_error": 0.0,
+        "max_command_error": 0.0,
+        "max_action_error": 0.0
+      },
+      "matched_episode_actor_ticks": 822,
+      "navigation_mode": {
+        "YIELD": 150,
+        "TRACK": 631,
+        "DOCK": 41
+      },
+      "shield_mode": {
+        "PASS": 822
+      },
+      "matched_final_commands_by_authority": {
+        "stop": 66,
+        "learned": 769
+      },
+      "valid_target_comparisons": 822,
+      "guided_target_changed_beyond_threshold": 144,
+      "max_actor_ms": 0.18208300002697797,
+      "max_health_inference_ms": 1.326750000089305,
+      "health_deadline_misses": 0
+    },
+    {
+      "mission": "selection-headon",
+      "outcome": "success",
+      "run_id": "0b70ec26ed454b0490f55d30b366ed61",
+      "sha256": {
+        "bag": {
+          "metadata.yaml": "8dd17fe2b98e9f40d3212d756bdd05c1b73f2003115ed90d2faa09f21c53d149",
+          "bag_0.db3": "83110dddb260bc9b953eae93e1cfe334cf0f2fd9d9761ca2d953838c4cbc984a"
+        },
+        "run.json": "4775994259417e69b45305e38b729d30fc3d8e8449fa7f31c56a5716cc4ae8ca",
+        "episodes.csv": "0310051a0b9d02b7d350744cffc87b908a2ee489ed3e91e0e383bf611c5c673a",
+        "replay.jsonl": "d54fec429b1284132faebbd14894e2f891aeb4799c2b17ec0a4e06ea9a6816d2"
+      },
+      "actor_replay": {
+        "contract": "post-m1-policy-io-v1",
+        "counts": {
+          "scan": 1300,
+          "path": 2050,
+          "tick": 2469,
+          "reset": 1,
+          "valid_observation": 2202,
+          "policy_prediction": 2199,
+          "physical_command": 2199
+        },
+        "faults": {
+          "PATH_UNAVAILABLE": 260,
+          "SCAN_WARMUP": 7
+        },
+        "max_observation_error": 0.0,
+        "max_target_error": 0.0,
+        "max_command_error": 0.0,
+        "max_action_error": 0.0
+      },
+      "matched_episode_actor_ticks": 2199,
+      "navigation_mode": {
+        "TRACK": 2050,
+        "PASS": 108,
+        "DOCK": 41
+      },
+      "shield_mode": {
+        "PASS": 2199
+      },
+      "matched_final_commands_by_authority": {
+        "stop": 21,
+        "learned": 2194
+      },
+      "valid_target_comparisons": 2199,
+      "guided_target_changed_beyond_threshold": 459,
+      "max_actor_ms": 0.1947910000126285,
+      "max_health_inference_ms": 2.3097499999948923,
+      "health_deadline_misses": 0
+    },
+    {
+      "mission": "selection-static",
+      "outcome": "timeout",
+      "run_id": "4502148c69a044cdbe6a27973a3cca2c",
+      "sha256": {
+        "bag": {
+          "metadata.yaml": "297a8927b7c4f7c31770dbcf4d2ec11ee112bf17836cca42e9ba4e42ab0d02f2",
+          "bag_0.db3": "e96ca57b98477efd26920779c81071f5539707abb033aa6e8f30d41ef698be9a"
+        },
+        "run.json": "122c98f9226373c5173e2854ce9e11732a0874d2f0be30af59f04e4ce6b98591",
+        "episodes.csv": "0f5900069b6b30ded2e903412a20c7381bd8cc2e94597d05426b8f69da6a18dd",
+        "replay.jsonl": "8817c9db31ab0632837a333ad5b65ea09dfc2433454ceb363b3cdf50a02e2e0b"
+      },
+      "actor_replay": {
+        "contract": "post-m1-policy-io-v1",
+        "counts": {
+          "scan": 1317,
+          "path": 2057,
+          "tick": 2598,
+          "reset": 1,
+          "valid_observation": 2294,
+          "policy_prediction": 2294,
+          "physical_command": 2294
+        },
+        "faults": {
+          "PATH_UNAVAILABLE": 296,
+          "SCAN_WARMUP": 8
+        },
+        "max_observation_error": 0.0,
+        "max_target_error": 0.0,
+        "max_command_error": 0.0,
+        "max_action_error": 0.0
+      },
+      "matched_episode_actor_ticks": 2284,
+      "navigation_mode": {
+        "TRACK": 1861,
+        "PASS": 87,
+        "CENTER": 8,
+        "YIELD": 328
+      },
+      "shield_mode": {
+        "PASS": 2284
+      },
+      "matched_final_commands_by_authority": {
+        "stop": 24,
+        "learned": 2271
+      },
+      "valid_target_comparisons": 2284,
+      "guided_target_changed_beyond_threshold": 1146,
+      "max_actor_ms": 0.28970799985472695,
+      "max_health_inference_ms": 0.645250000161468,
+      "health_deadline_misses": 0
+    }
+  ]
+}

@@ -94,3 +94,27 @@ def test_physics_evidence_epoch_change_even_within_nominal_sample_period():
     rec.on_pose(1.05, 0, 0)
     rec.on_status(1.05, "REACHED")
     assert rec.rows[-1]["failure_type"] == "CONTACT_UNKNOWN"
+
+
+def test_arbiter_before_and_after_deadline_while_terminal_contact_is_pending():
+    for stamp, reason in ((1.19, "BLOCKED_TIMEOUT"), (1.20, "TIMEOUT"), (1.212, "TIMEOUT")):
+        rec = EpisodeRecorder(timeout_sec=.2)
+        rec.on_contact(1., False, "gazebo_contacts", count=0, epoch=0)
+        rec.start(1., (0., 0.), goal_id="drive")
+        rec.on_arbiter(stamp, {"state": "BLOCKED_TIMEOUT", "mode": "learned", "goal_id": "drive"})
+        rec.tick(1.22)
+        assert not rec.rows
+        rec.on_contact(1.23, False, "gazebo_contacts", count=0, epoch=0)
+        rec.tick(1.24)
+        row, = rec.rows
+        assert (row["termination_reason"], row["ended"], row["collision_known"]) == (reason, min(stamp, 1.2), 1)
+
+
+def test_in_window_collision_after_a_late_arbiter_message_keeps_its_measured_stamp():
+    rec = EpisodeRecorder(timeout_sec=.2)
+    rec.on_contact(1., False, "gazebo_contacts", count=0, epoch=0)
+    rec.start(1., (0., 0.), goal_id="drive")
+    rec.on_arbiter(1.212, {"state": "BLOCKED_TIMEOUT", "mode": "learned", "goal_id": "drive"})
+    rec.on_contact(1.198, True, "gazebo_contacts", count=1, epoch=0)
+    row, = rec.rows
+    assert (row["termination_reason"], row["ended"], row["collision"]) == ("COLLISION", 1.198, 1)

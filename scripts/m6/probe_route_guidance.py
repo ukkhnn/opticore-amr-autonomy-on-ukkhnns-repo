@@ -36,6 +36,9 @@ class GuidanceInputs(StampedPolicyIO):
                 ranges, angle_min, angle_increment, range_min, range_max,
                 mount_x=mount.mount_x, mount_y=mount.mount_y, mount_yaw=mount.mount_yaw,
                 max_distance=RouteGuidance.scan_range)
+            values = np.asarray(ranges)
+            self.coverage = (angle_min + np.arange(len(values)) * angle_increment + mount.mount_yaw,
+                             np.isposinf(values) | ((range_min <= values) & (values <= range_max)))
         return accepted
 
 
@@ -57,12 +60,18 @@ def run(runtime, mission, seed, selection):
     try:
         obs, _ = env.reset(seed=seed)
         while True:
-            proposal = env.io.actuate(runtime.predict(obs), env.robot)
+            points = transform_points(env.io.navigation_points, env.scan_pose, env._pose())
+            angles, valid = env.io.coverage
+            coverage = angles + env.scan_pose[2] - env.robot.theta, valid
+            straight = guidance.straight_corridor(env.path, env.goal)
+            path = guidance.select_corridor(env.clock, env.robot, env.path, env.path if straight else None, points, coverage)
+            path = guidance.detour.select(env.clock, env.robot, path, env.goal, points, coverage,
+                                          allow_entry=not guidance.retained)
+            sample = env.io.observe(env.clock, env.clock, env.robot, path)
+            proposal = env.io.actuate(runtime.predict(sample.tensor), env.robot)
             if proposal.fault:
                 raise RuntimeError(proposal.fault)
-            state = env.io.observe(env.clock, env.clock, env.robot, env.path).path
-            points = transform_points(env.io.navigation_points, env.scan_pose, env._pose())
-            v, w = guidance.target(env.clock, env.robot, env.path, state, env.goal, points, proposal.target)
+            v, w = guidance.target(env.clock, env.robot, path, sample.path, env.goal, points, proposal.target)
             modes[guidance.mode] += 1
             obs, _, done, timeout, info = env.step(normalize_command(v, w, 1.5, 1.5))
             if done or timeout:
@@ -85,6 +94,7 @@ def main():
     report = {"scope": "Lite development only, exact odometry, known training and selection routes",
               "sensor_seed": args.sensor_seed, "goal_tolerance_m": .10, "linear_cap_m_s": .45,
               "angular_cap_rad_s": .60, "source_sha256": hashlib.sha256(GUIDANCE.read_bytes()).hexdigest(),
+              "detour_sha256": hashlib.sha256(GUIDANCE.with_name("scan_detour.py").read_bytes()).hexdigest(),
               "weights_sha256": hashlib.sha256((BUNDLE / "weights.npz").read_bytes()).hexdigest(),
               "trials": rows}
     encoded = json.dumps(report, indent=2, allow_nan=False) + "\n"

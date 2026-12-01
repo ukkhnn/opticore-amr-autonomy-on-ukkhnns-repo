@@ -299,6 +299,7 @@ class M3PolicyNode(Node):
         return goal_stamp <= path_stamp <= now and len(points) >= 2 and math.dist(points[-1], goal) <= 0.4
 
     def active_route(self, now):
+        self.route_compute_ms = 0.0
         if not self.path_matches_goal(now):
             return None
         try:
@@ -315,9 +316,12 @@ class M3PolicyNode(Node):
             return translation.x + c * x - s * y, translation.y + s * x + c * y
         current, goal = [to_local(p) for p in self.path[1]], to_local(self.goal[1])
         if self.guidance is not None:
+            # The shared map lookup and sensor acquisition precede this budget.
+            # Include the extra corridor, visibility and detour calculations.
+            selection_started = time.perf_counter()
             if self.previous_corridor is None and self.guidance.straight_corridor(self.path[1], self.goal[1]):
                 self.previous_corridor = self.path[1]
-            if self.previous_corridor and self.navigation_scan is not None:
+            if self.navigation_scan is not None:
                 stamp, capture_pose, captures = self.navigation_scan
                 robot = self.odom[1]
                 if 0 <= now - stamp <= .50:
@@ -327,8 +331,11 @@ class M3PolicyNode(Node):
                     # current odometry heading used for local path selection.
                     angles, valid = self.navigation_coverage
                     coverage = angles + capture_pose[2] - robot.theta, valid
-                    previous = [to_local(p) for p in self.previous_corridor]
+                    previous = [to_local(p) for p in self.previous_corridor] if self.previous_corridor else None
                     current = self.guidance.select_corridor(now, robot, current, previous, points, coverage)
+                    current = self.guidance.detour.select(now, robot, current, goal, points, coverage,
+                        allow_entry=not self.guidance.retained)
+            self.route_compute_ms = 1000.0 * (time.perf_counter() - selection_started)
         return current, goal
 
     def publish(self, now, status, fault=None, observation=None, action=None, target=None,
@@ -419,15 +426,16 @@ class M3PolicyNode(Node):
                     action = self.runtime.predict(observation.tensor)
                 except (ValueError, RuntimeError, FloatingPointError):
                     action = np.full(2, np.nan, dtype=np.float32)
-                inference_ms = actor_ms = 1000.0 * (time.perf_counter() - started)
-                command = self.io.actuate(action, robot, inference_ms=inference_ms)
-                supported = command
-                if (self.guidance and not command.fault and self.navigation_scan is not None
+                actor_ms = 1000.0 * (time.perf_counter() - started)
+                command = self.io.actuate(action, robot, inference_ms=actor_ms)
+                inference_ms = self.route_compute_ms + actor_ms
+                supported = self.io.actuate(action, robot, inference_ms=inference_ms) if self.guidance else command
+                if (self.guidance and not supported.fault and self.navigation_scan is not None
                         and self.navigation_scan[0] == observation.stamps[-1]):
                     _, captured, points = self.navigation_scan
                     current = transform_points(points, captured, (robot.x, robot.y, robot.theta))
                     v, w = self.guidance.target(now, robot, path, observation.path, goal, current, command.target)
-                    inference_ms = 1000.0 * (time.perf_counter() - started)
+                    inference_ms = self.route_compute_ms + 1000.0 * (time.perf_counter() - started)
                     supported = self.io.actuate((v / .75 - 1.0, w / 1.5), robot, inference_ms=inference_ms)
                 fault, limited, shield = self.support_command(observation, supported, robot, now)
                 self.publish(now, "STOPPED" if fault else "NORMAL", fault, observation,

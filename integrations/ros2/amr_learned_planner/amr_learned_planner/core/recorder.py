@@ -250,7 +250,11 @@ class EpisodeRecorder:
         if "goal_id" in snapshot and snapshot["goal_id"] != e.goal_id:
             return
         self.event(now, "arbiter", state=snapshot["state"], mode=snapshot["mode"])
-        if snapshot["state"] in {"CANCELLED", "BLOCKED_TIMEOUT", "PATH_TIMEOUT"} and e.terminal_at is None:
+        # The deadline timer and arbiter updates are independent ROS callbacks.
+        # A later status cannot extend the episode while its last contact sample is pending.
+        if now >= e.started + self.timeout_sec or e.terminal_at is not None:
+            return
+        if snapshot["state"] in {"CANCELLED", "BLOCKED_TIMEOUT", "PATH_TIMEOUT"}:
             self.await_terminal_contact(e, now, snapshot["state"])
             return
         fallback = snapshot.get("state") in {"FALLBACK_HOLD", "FALLBACK"} and snapshot.get("mode") == "learned"

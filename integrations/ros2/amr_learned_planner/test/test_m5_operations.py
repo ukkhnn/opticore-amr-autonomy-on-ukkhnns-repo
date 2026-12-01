@@ -388,3 +388,38 @@ def test_applied_feedback_follows_only_the_current_goal_learned_unshielded_twist
     policy.receive_applied(node.state_pub.messages[-1])
     policy.slew_tick = 3.18
     assert policy.slew_command(3.2, proposal) == proposal.command
+
+
+def test_hybrid_route_computation_counts_toward_the_command_deadline(monkeypatch):
+    from types import SimpleNamespace
+    import numpy as np
+    from amr_learned_planner import m3_policy_node as module
+    from amr_lite.envs.dynamics import RobotState
+    from amr_lite.learning.stamped_io import ObservationSample, StampedPolicyIO
+
+    node = module.M3PolicyNode.__new__(module.M3PolicyNode)
+    node.clock_time = lambda: 1.
+    node.consume_scans = lambda now: None
+    node.odom_history = [(1., RobotState(0., 0., 0.))]
+    node.hold = node.reached = False
+    node.goal = (0., (8., 0.), "goal")
+    node.goal_tolerance_m = .1
+    node.path_revision = 1
+    node.active_route = lambda now: ([(0., 0.), (8., 0.)], (8., 0.))
+    node.route_compute_ms = 24.
+    node.guidance = object()
+    node.navigation_scan = None
+    node.params = {}
+    node.io = StampedPolicyIO()
+    node.io.observe = lambda *args: ObservationSample(np.zeros(296), (1.,), None)
+    node.runtime = SimpleNamespace(predict=lambda obs: np.array([0., 0.]))
+    times = iter([100., 100.002])
+    monkeypatch.setattr(module.time, "perf_counter", lambda: next(times))
+    reports, traces = [], []
+    node.publish = lambda *args: reports.append(args)
+    node.trace = SimpleNamespace(tick=lambda *args, **kwargs: traces.append((args, kwargs)))
+    node.control()
+    assert reports[0][2] == "INFERENCE_DEADLINE" and reports[0][6] == (0., 0.)
+    assert reports[0][7] == pytest.approx(26.)
+    assert traces[0][1]["inference_ms"] == pytest.approx(2.)
+    assert traces[0][0][6].fault is None
