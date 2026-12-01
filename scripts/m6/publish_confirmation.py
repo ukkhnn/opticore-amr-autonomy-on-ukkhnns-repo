@@ -1,0 +1,330 @@
+"""Re-score completed follow-up runs and publish their native files and verified provenance."""
+from __future__ import annotations
+
+import argparse
+from collections import Counter, defaultdict
+from contextlib import closing
+from datetime import datetime, timedelta, timezone
+import hashlib
+import json
+import math
+from pathlib import Path
+import shutil
+import sqlite3
+import sys
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "experiments/m6"))
+import run_comparison as runner
+import confirmation_study as design
+
+ARTIFACTS = ("plan.json", "results.json", "assessment.json")
+SCORE_ERRORS = (ValueError, KeyError, RuntimeError, OSError, TypeError)
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def check_source(revision, gate_path, policy, image):
+    """Rebuild the identities from Git even if a subsequent publication changed HEAD."""
+    # These are the local modules and inputs used for post-acquisition scoring.
+    for name in ("experiments/m2/mission_spec.py", "experiments/m2/scene.py", "experiments/m2/run_mission.py",
+                 "scripts/m2/summarize_baseline.py", "experiments/m6/run_comparison.py",
+                 "experiments/m6/comparison_scores.py", "experiments/m6/confirmation/protocol.json",
+                 policy["mission_manifest_path"]):
+        require((ROOT/name).read_bytes() == runner.committed_file(revision, name), f"score with the acquisition version of {name}")
+    require(design.PROTOCOL.read_bytes() == runner.committed_file(design.PREREGISTERED, design.PROTOCOL.relative_to(ROOT)),
+            "protocol differs from preregistration")
+    ready = json.loads(runner.committed_file(policy["previous_release_revision"], "experiments/m6/return-readiness.json"))
+    require(image == ready["docker_image_id"], "image differs from original selection/preflight")
+    gate_raw = runner.committed_file(revision, gate_path)
+    gate = json.loads(gate_raw)
+    hashes = ready["hashes"]
+    design.validate_gate(gate, policy, hashes, image)
+    design.check_runtime(gate["autonomy_revision"], revision)
+    base = Path("experiments/m6/models/return-bc-passing-v2/7/bundle")
+    for name, checksum in hashes.items():
+        require(hashlib.sha256(runner.committed_file(revision, base/name)).hexdigest() == checksum, f"wrong frozen {name}")
+    return {"autonomy_revision": revision, "preregistered_revision": design.PREREGISTERED,
+            "docker_image_id": image, "upstream": policy["upstream_revision"], "seed": 7, "hashes": hashes,
+            "model_source": ready["model_source"], "protocol_sha256": runner.digest(design.PROTOCOL),
+            "mission_manifest_sha256": runner.digest(ROOT/policy["mission_manifest_path"]),
+            "candidate_launch": policy["candidate_launch"], "persistent_actor": policy["persistent_actor"],
+            "development_gate": {"path": gate_path, "sha256": hashlib.sha256(gate_raw).hexdigest(),
+                                 "autonomy_revision": gate["autonomy_revision"]}}
+
+
+def receipts(folder, run, target):
+    """Compare actual PoseStamped messages with the episode-qualified recorder callback."""
+    from geometry_msgs.msg import PoseStamped
+    from rclpy.serialization import deserialize_message
+
+    ros, recorder, errors = [], [], []
+    stamp = run.get("goal_stamp")
+    def matches(t, frame, x, y):
+        return (stamp is not None and math.isclose(t, stamp, rel_tol=0, abs_tol=1e-7)
+                and frame == "map" and [x, y] == target)
+    for db in sorted((folder/"bag").glob("*.db3")):
+        try:
+            if Path(str(db) + "-wal").exists():
+                raise ValueError("uncheckpointed SQLite WAL")
+            with closing(sqlite3.connect(db.resolve().as_uri() + "?mode=ro&immutable=1", uri=True)) as conn:
+                query = ("SELECT topics.type, topics.serialization_format, messages.data FROM messages "
+                         "JOIN topics ON messages.topic_id=topics.id WHERE topics.name='/amr1/goal_pose'")
+                for msg_type, encoding, payload in conn.execute(query):
+                    if (msg_type, encoding) != ("geometry_msgs/msg/PoseStamped", "cdr"):
+                        raise ValueError("unexpected goal type")
+                    msg = deserialize_message(payload, PoseStamped)
+                    t = msg.header.stamp
+                    if matches(runner.seconds(t), msg.header.frame_id, msg.pose.position.x, msg.pose.position.y):
+                        ros.append(f"map:{t.sec}.{t.nanosec:09d}")
+                    else:
+                        errors.append("unmatched ROS goal")
+        except (sqlite3.Error, OSError, RuntimeError, ValueError) as exc:
+            errors.append(f"{db.name}: {exc}")
+    path = folder/"episodes.events.jsonl"
+    if path.is_file():
+        with path.open("rb") as stream:
+            for line in stream:
+                if b'"goal"' not in line:
+                    continue
+                try:
+                    e = json.loads(line)
+                    if e["kind"] == "goal":
+                        if (e["run_id"] == run.get("run_id") and e["scenario_id"] == run.get("id")
+                                and e["seed"] == run.get("seed") and matches(e["time"], e["frame"], e["x"], e["y"])):
+                            recorder.append(e["goal_id"])
+                        else:
+                            errors.append("unmatched recorder goal")
+                except (KeyError, ValueError, TypeError) as exc:
+                    errors.append(f"recorder: {exc}")
+    if len(ros) > 1 or len(recorder) > 1 or (ros and recorder and ros != recorder):
+        errors.append("duplicate or inconsistent goal receipts")
+    return {"bag_goal_ids": ros, "recorder_goal_ids": recorder, "warnings": errors}
+
+
+def exception_hashes(folder):
+    paths = [folder/name for name in ("run.json", "episodes.csv", "episodes.events.jsonl", "actor.jsonl", "launch.log")]
+    paths.extend(sorted((folder/"bag").glob("*")))
+    hashes = {str(p.relative_to(folder)): runner.file_hash(p) for p in paths if p.is_file()}
+    for ext in (".started", ".log"):
+        path = folder.with_suffix(ext)
+        if path.is_file():
+            hashes[path.name] = runner.file_hash(path)
+    return hashes
+
+
+def verify_phase(directory, mode, policy, evidence, seen_ids, seen_bags):
+    native = {name: runner.read(directory/name) for name in ARTIFACTS}
+    schedule = runner.jobs(mode, policy)
+    plan = {"mode": mode, "evidence": evidence, "schedule": [list(j) for j in schedule]}
+    require(native["plan.json"]["plan"] == native["results.json"]["plan"] == plan, f"{mode}: wrong frozen plan")
+    rows = native["results.json"]["rows"]
+    require([(r["mission"], r["arm"], r["repeat"]) for r in rows] == schedule, f"{mode}: slot sequence")
+    markers = {p.stem for p in directory.glob("*.started")}
+    cases = {m: runner.resolve_case(m, policy) for m in dict.fromkeys(job[0] for job in schedule)}
+    counts, by_mission = Counter(), defaultdict(lambda: defaultdict(Counter))
+    confirmed_pairs, exceptions, integrity = defaultdict(set), [], []
+    op_rows = []
+    received = []
+    for index, (job, row) in enumerate(zip(schedule, rows)):
+        mission, arm, repeat = job
+        outcome = row["outcome"]
+        by_mission[mission][arm][outcome] += 1
+        seen_goal = False
+        if outcome == "missing":
+            require("attempt" not in row and "directory" not in row, "missing slot claims an attempt")
+            continue
+        attempt = row["attempt"]
+        require(0 <= attempt <= policy["pre_dispatch_retries"], f"{mode}:{index}: retry count")
+        for number in range(attempt + 1):
+            folder = directory/f"{index:03d}-{mission}-{arm}-{repeat:02d}-attempt-{number}"
+            require(folder.name in markers, f"missing attempt marker {folder}")
+            markers.remove(folder.name)
+            counts["attempts"] += 1
+            file = folder/"run.json"
+            try:
+                raw = runner.read(file)
+            except (OSError, ValueError):
+                raw = {}
+            if raw:
+                require((raw["id"], raw["seed"], raw["planner"], raw["goal"], raw["comparison"]) ==
+                        (mission, repeat, "b0" if arm == "b0" else "b1", cases[mission]["goal"],
+                         {**evidence, "arm": arm}), f"{folder}: wrong acquisition identity")
+                require(raw.get("actor_transport") == "persistent-set-pose-v1", f"{folder}: different actor transport")
+                if raw["run_id"] in seen_ids:
+                    integrity.append(f"{folder.name}: duplicate run_id")
+                seen_ids.add(raw["run_id"])
+            receipt = receipts(folder, raw, cases[mission]["goal"])
+            got = bool(receipt["bag_goal_ids"] or receipt["recorder_goal_ids"])
+            both = bool(receipt["bag_goal_ids"] and receipt["recorder_goal_ids"])
+            counts["goal_intents"] += "goal_stamp" in raw
+            if number != attempt:
+                require(raw.get("status") == "invalid" and "goal_stamp" not in raw and not got
+                        and not receipt["warnings"], f"{folder}: retry after possible dispatch")
+                counts["pre_dispatch_retries"] += 1
+            else:
+                require(row["directory"] == folder.name, f"{folder}: wrong final attempt")
+                if outcome in runner.MEASURED:
+                    require(got and both and not receipt["warnings"], f"{folder}: measured goal not corroborated")
+                seen_goal = got
+                if got:
+                    received.append({"directory": folder.name, "run_id": raw["run_id"], **receipt})
+                counts["slots_both_goal_sources"] += both
+            if number != attempt or outcome not in runner.MEASURED:
+                exceptions.append({"directory": folder.name, "run_id": raw.get("run_id"), "error": raw.get("error"),
+                                   "status": raw.get("status"), "goal_stamp": raw.get("goal_stamp"), "goal": receipt,
+                                   "native_outcome": outcome if number == attempt else "pre_dispatch_failure",
+                                   "native_detail": row.get("detail") if number == attempt else None,
+                                   "raw_sha256": exception_hashes(folder)})
+        if seen_goal:
+            confirmed_pairs[mission, repeat].add(arm)
+            counts["slots_with_goal"] += 1
+        try:
+            scored = runner.score(folder, job, policy, evidence)
+        except SCORE_ERRORS as exc:
+            scored = {"outcome": "unknown", "detail": str(exc)}
+        require(scored["outcome"] == outcome, f"{folder}: outcome differs on raw replay")
+        if outcome in runner.MEASURED:
+            stored = {k: v for k, v in row.items() if k not in ("mission", "arm", "repeat", "directory", "attempt")}
+            require(stored == scored, f"{folder}: measured values or raw SHA differ")
+            require({p.name for p in (folder/"bag").iterdir() if p.is_file()} == set(scored["bag_sha256"]),
+                    f"{folder}: extra or missing bag file")
+            for node, checksum in raw["effective_parameter_sha256"].items():
+                require(runner.digest(folder/"parameters"/(node.rsplit("/", 1)[-1]+".yaml")) == checksum,
+                        f"{folder}: changed effective parameters for {node}")
+            bag = tuple(sorted(v for k,v in scored["bag_sha256"].items() if k != "metadata.yaml"))
+            if bag in seen_bags:
+                integrity.append(f"{folder.name}: duplicate bag")
+            seen_bags.add(bag)
+            counts["measured_rows_rescored"] += 1
+            if arm == "operational":
+                op_rows.append(scored)
+    require(not markers, f"unexpected attempts outside schedule: {sorted(markers)}")
+    assess = runner.summarize(rows, schedule, mode, policy)
+    require(assess == native["assessment.json"], f"{mode}: native assessment differs from recomputation")
+    result = {"schedule_slots": len(schedule), "counts": counts, "native_assessment_reproduced": True,
+              "native_sha256": {name: runner.digest(directory/name) for name in ARTIFACTS},
+              "raw_counts_by_mission": by_mission, "goal_receipts": received, "exceptions": exceptions, "additional_integrity_findings": integrity}
+    if mode == "primary":
+        result.update(pairs_with_both_goals_confirmed=sum(len(arms) == 2 for arms in confirmed_pairs.values()),
+                      pairs_both_measured=sum(c["known_pairs"] for c in assess["metrics"]["all_contacts"]["discordant_by_mission"]),
+                      operational={"measured": len(op_rows),
+                                   "fallback_count": sum(r["fallback_count"] for r in op_rows),
+                                   "fallback_time_s": math.fsum(r["fallback_time_s"] for r in op_rows),
+                                   "trials_with_fallback": sum(bool(r["fallback_count"]) for r in op_rows),
+                                   "max_inference_ms": max((r["max_inference_ms"] for r in op_rows
+                                                           if r["max_inference_ms"] is not None), default=None),
+                                   "deadline_misses": sum(r["deadline_misses"] for r in op_rows)},
+                      metrics=assess["metrics"], arrival_radius_sensitivity=assess["arrival_radius_sensitivity"],
+                      paired_success_times=assess["paired_success_times"], native_decision=assess["decision"])
+    return result
+
+
+def check_session(env, plan, policy, mode):
+    evidence = plan["plan"]["evidence"]
+    require((env/"autonomy.sha").read_text().strip() == evidence["autonomy_revision"]
+            and (env/"upstream.sha").read_text().strip() == evidence["upstream"]
+            and (env.parent/"docker-image-id").read_text().strip() == evidence["docker_image_id"],
+            f"{mode}: environment provenance mismatch")
+    calibration = env/"contact-calibration.log"
+    require("100% tests passed, 0 tests failed out of 2" in calibration.read_text(), f"{mode}: uncalibrated")
+    started = datetime.fromisoformat((env/"started-at-utc").read_text().strip().replace("Z","+00:00")).timestamp()
+    require(plan["started_unix"] <= started, f"{mode}: session predates initial build")
+    session_log = env.parent/"session.log"
+    if started != plan["started_unix"]:
+        scheduled = {f"{i+1}/{len(plan['plan']['schedule'])} {tuple(job)} attempt"
+                     for i, job in enumerate(plan["plan"]["schedule"])}
+        logged = session_log.read_text()
+        require(any(job in logged for job in scheduled) or f"/study/{mode}/" in logged,
+                f"{mode}: resume session has no link to frozen phase")
+    return {"session": env.parent.parent.name, "started_unix": plan["started_unix"],
+            "session_started_unix": started, "budget_hours": policy[mode+"_wall_hours"],
+            "exit_status": (env/"exit-status").read_text().strip(),
+            "calibration_sha256": runner.digest(calibration), "session_log_sha256": runner.file_hash(env.parent/"session.log")}
+
+
+def markdown(report, phases):
+    main = report["primary"]
+    decision = main["native_decision"]
+    verdict = {"insufficient": "채택을 보류하고 기존 B1을 유지한다.",
+               "does_not_meet_preregistered_thresholds": "사전 기준에 미달해 기존 B1을 유지한다.",
+               "meets_preregistered_thresholds_on_this_warehouse": "이 Gazebo 창고의 확인 경로에서 학습 구성을 채택한다."}[decision]
+    if any(report[phase]["additional_integrity_findings"] for phase in phases):
+        verdict = "추가 무결성 발견 사항을 확인할 때까지 채택을 보류한다."
+    lines = ["# 후속 독립 Gazebo 확인 시험", "", f"**{verdict}** 평가기의 원본 판정은 `{decision}`이다.",
+             "", f"주 비교 {main['pairs_with_both_goals_confirmed']}/192쌍에서 양쪽 목표 수신이 확인됐다. "
+             f"양쪽 결과가 모두 유효한 쌍은 {main['pairs_both_measured']}/192쌍이다. "
+             "B0는 같은 네 경로의 별도 참조 측정이다.", "",
+             "| 단계 | 최초 빌드 시작 KST | 계획 시행 | 목표 수신 | 원본 재채점 시행 | 발행 전 재시도 |",
+             "| --- | --- | --- | --- | --- | --- |"]
+    kst = timezone(timedelta(hours=9))
+    for phase in phases:
+        r = report[phase]
+        started = datetime.fromtimestamp(r["session"]["started_unix"], kst).strftime("%Y-%m-%d %H:%M:%S")
+        c = r["counts"]
+        lines.append(f"| {phase} | {started} | {r['schedule_slots']} | {c.get('slots_with_goal',0)} | "
+                     f"{c.get('measured_rows_rescored',0)} | {c.get('pre_dispatch_retries',0)} |")
+    labels = {"dynamic_completion": "동적 완료율", "all_contacts": "전체 접촉률",
+              "static_completion": "정적 완료율", "static_timeout": "정적 시간 초과율"}
+    def pp(x):
+        return "산출 불가" if x is None else f"{100*x:+.1f}"
+    lines += ["", "학습 구성에서 B1을 뺀 차이를 퍼센트포인트(%p)로 표시한다. 동적 임무 세 종류를 같은 비중으로 집계했다.", "",
+              "| 물리 반경 | 지표 | 짝 차이 | 판정용 95% 구간 | 미측정 최악·최선 |", "| --- | --- | --- | --- | --- |"]
+    for radius, metrics in ((0.25, main["metrics"]), (0.40, main["arrival_radius_sensitivity"])):
+        for key, value in metrics.items():
+            if key not in labels:
+                continue
+            ci = value["interval_95"]
+            lo, hi = value["worst_best"]
+            interval = "산출 불가" if ci is None else f"[{pp(ci[0])}, {pp(ci[1])}]"
+            lines.append(f"| {radius:.2f}m | {labels[key]} | {pp(value['paired_estimate'])} | {interval} | [{pp(lo)}, {pp(hi)}] |")
+    op = main["operational"]
+    latency = "산출 불가" if op["max_inference_ms"] is None else f"{op['max_inference_ms']:.3f}ms"
+    lines += ["", f"학습 구성 {op['measured']}회에서 DWA 복귀 총 {op['fallback_count']}회, "
+              f"누적 {op['fallback_time_s']:.2f}초, 최대 추론 시간 {latency}, 기한 초과 {op['deadline_misses']}회였다. "
+              f"양쪽 무접촉 도착을 비교할 수 있는 운송 시간은 {len(main['paired_success_times'])}쌍에서 얻었다.", "",
+              "[주 비교 판정](primary/assessment.json) · [B0 참조 판정](reference/assessment.json) · "
+              "[임무별 집계·목표 수신·불명 기록 및 원본 재검산](verification.json)", ""]
+    return "\n".join(lines)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ("study", "primary-environment", "reference-environment", "out"):
+        parser.add_argument("--"+name, type=Path, required=True)
+    args = parser.parse_args()
+    require(not args.out.exists(), "use a new publication directory")
+    policy = runner.read(design.PROTOCOL)
+    primary = runner.read(args.study/"primary/plan.json")["plan"]["evidence"]
+    evidence = check_source(primary["autonomy_revision"], primary["development_gate"]["path"], policy,
+                            primary["docker_image_id"])
+    report = {"scope": "M6 follow-up fresh Gazebo confirmation", "evidence": evidence}
+    seen_ids, seen_bags = set(), set()
+    for mode, env in (("primary", args.primary_environment), ("reference", args.reference_environment)):
+        folder = args.study/mode
+        require((folder/"assessment.json").is_file(), f"{mode}: phase is not final")
+        session = check_session(env, runner.read(folder/"plan.json"), policy, mode)
+        report[mode] = verify_phase(folder, mode, policy, evidence, seen_ids, seen_bags)
+        report[mode]["session"] = session
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=args.out.parent) as temp:
+        publication = Path(temp)/"publication"
+        publication.mkdir()
+        for mode in ("primary", "reference"):
+            (publication/mode).mkdir()
+            for name in ARTIFACTS:
+                dest = publication/mode/name
+                shutil.copyfile(args.study/mode/name, dest)
+                require(runner.digest(dest) == report[mode]["native_sha256"][name], f"changed during audit: {name}")
+        runner.save(publication/"verification.json", report)
+        (publication/"README.md").write_text(markdown(report, ("primary", "reference")))
+        publication.rename(args.out)
+    print(f"Published {report['primary']['native_decision']} under {args.out}.")
+
+
+if __name__ == "__main__":
+    main()

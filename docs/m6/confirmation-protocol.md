@@ -26,3 +26,16 @@ export M6_DEVELOPMENT_GATE=experiments/m6/confirmation-development.json
 bash scripts/m5/run_local.sh m6-confirm-primary
 bash scripts/m5/run_local.sh m6-confirm-reference
 ```
+
+두 단계의 `assessment.json` 생성 후 두 세션의 `output/trials` 디렉터리를 지정해 최종 자료를 만든다. 검증기는 획득 시 사용한 Humble/Fortress 이미지에서 ROS 환경을 로드한 뒤 실행한다. `--out`에 새 디렉터리를 지정한다.
+
+```sh
+source /opt/ros/humble/setup.bash
+python3 scripts/m6/publish_confirmation.py \
+  --study .cowork/m6/confirmation \
+  --primary-environment "$PRIMARY_SESSION/output/trials" \
+  --reference-environment "$REFERENCE_SESSION/output/trials" \
+  --out experiments/m6/confirmation-results
+```
+
+검증기는 실제 ROS 목표 메시지와 기록기 이벤트를 대조하고, 원본 bag에서 물리 오차와 센서 범위를 다시 측정한다. 슬롯별 원시 해시 및 재채점 값을 확인해 두 단계의 최종 판정을 재계산한다. 불명 시행과 발행 전 재시도에는 사용 가능한 원본 파일 해시와 오류를 첨부한다. 출력에는 원래 `plan.json`, `results.json`, `assessment.json`과 별도 검산 보고서가 들어간다. [검증·발행 코드](../../scripts/m6/publish_confirmation.py)

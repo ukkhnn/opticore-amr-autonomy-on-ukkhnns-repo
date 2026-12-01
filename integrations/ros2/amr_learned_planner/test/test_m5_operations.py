@@ -74,6 +74,26 @@ def test_replace_cancel_and_ignore_old_reports(node):
     assert node.goal_id is None
 
 
+def test_followup_blockage_wait_requires_fresh_observation_and_expires_at_goal_deadline(node):
+    node.followup_navigation = True
+    goal(node, 1.)
+    blocked = {"navigation_mode": "WAIT_CLEARANCE", "target": [0., 0.], "shield_mode": "PASS"}
+    assert tick(node, 2., **blocked) == ("WAIT_CLEARANCE", (0., 0.))
+    assert tick(node, 22., **blocked) == ("WAIT_CLEARANCE", (0., 0.))
+    assert tick(node, 22.1, **blocked, shield_scan_stamp=21.)[0] == "WAIT_INPUT"
+    assert tick(node, 22.2, path_stamp=22.1) == ("LEARNED", (.22, -.2))
+    yielding = {**blocked, "shield_mode": "AVOID", "command": [0., .35]}
+    assert tick(node, 22.3, path_stamp=22.2, **yielding) == ("LEARNED", (0., .35))
+    assert tick(node, 121., **blocked) == ("BLOCKED_TIMEOUT", (0., 0.))
+
+
+def test_followup_wait_cannot_replace_measured_progress_by_default(node):
+    goal(node, 1.)
+    data = {"navigation_mode": "WAIT_CLEARANCE", "target": [0., 0.], "command": [0., 0.]}
+    assert tick(node, 1.1, **data)[0] == "LEARNED"
+    assert tick(node, 17., **data)[0] == "BLOCKED_TIMEOUT"
+
+
 def test_policy_fault_dwell_fallback_recovery_and_stale_hard_stop(node):
     goal(node, 1.)
     assert tick(node, 1.1)[0] == "LEARNED"

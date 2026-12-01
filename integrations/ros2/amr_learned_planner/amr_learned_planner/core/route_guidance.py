@@ -3,7 +3,7 @@ import math
 
 import numpy as np
 
-from amr_lite.planning.path_utils import sample_ahead
+from amr_lite.planning.path_utils import path_state, remaining_path_distance, sample_ahead
 
 
 class RouteGuidance:
@@ -19,7 +19,79 @@ class RouteGuidance:
         self.last_obstacle = -math.inf
         self.turn_sign = 0
         self.wait_until = -math.inf
+        self.retained = False
+        self.detour_started = None
+        self.spanning_seen = -math.inf
+        self.spanning_distance = None
         self.mode = "TRACK"
+
+    @staticmethod
+    def straight_corridor(path, goal):
+        """Only remember a surveyed A* route whose complete polyline is nearly straight."""
+        if len(path) < 2 or math.dist(path[-1], goal) > .12:
+            return False
+        route = np.asarray(path)
+        delta = route[-1] - route[0]
+        length = float(np.hypot(*delta))
+        if length < 4.0:
+            return False
+        offset = route - route[0]
+        across = (delta[0] * offset[:, 1] - delta[1] * offset[:, 0]) / length
+        projected = (offset[:, 0] * delta[0] + offset[:, 1] * delta[1]) / length
+        return bool(np.max(np.abs(across)) <= .12 and np.min(np.diff(projected)) >= -.01)
+
+    def select_corridor(self, now, robot, current, previous, points, coverage):
+        """Wait out a sensed blockage on an earlier A* corridor when a replan backtracks.
+
+        Both routes match the active goal. The current path still supplies the
+        arbiter's replan acknowledgment. Only the local reference is retained.
+        """
+        self.retained = False
+        self.spanning_distance = None
+        if not previous:
+            return current
+        x0, y0 = previous[0]
+        dx, dy = previous[-1][0] - x0, previous[-1][1] - y0
+        length = math.hypot(dx, dy)
+        c, s = dx / length, dy / length
+        progress = c * (robot.x - x0) + s * (robot.y - y0)
+        left = -s * (robot.x - x0) + c * (robot.y - y0)
+        if not -.3 <= progress <= length or abs(left) > .65:
+            return current
+        relative = math.atan2(s, c) - robot.theta
+        a, b = math.cos(relative), math.sin(relative)
+        forward = a * points[:, 0] + b * points[:, 1]
+        across = left - b * points[:, 0] + a * points[:, 1]
+        # Identify a flat surface spanning both sides of the old route. This
+        # requires multiple raw returns on each side at similar depth.
+        centre = (forward > .35) & (forward < min(7.6, length - progress)) & (np.abs(across) < .22)
+        for front in np.unique(np.floor(forward[centre] * 2.) / 2.):
+            band = (forward >= front - .20) & (forward <= front + .55)
+            if np.count_nonzero(band & (across < -.38) & (across > -.90)) >= 3 and (
+                    np.count_nonzero(band & (across > .38) & (across < .90)) >= 3):
+                self.spanning_distance = float(np.min(forward[centre & band]))
+                self.spanning_seen = now
+                break
+
+        state = path_state(current, robot, 1.4)
+        remaining = remaining_path_distance(current, state)
+        detour = remaining > 1.45 * (length - progress) and remaining > length - progress + 3.0
+        backs_up = c * (state.local_goal[0] - robot.x) + s * (state.local_goal[1] - robot.y) < .15
+        if not detour:
+            self.detour_started = None
+            return current
+        if self.detour_started is None and backs_up and now - self.spanning_seen <= .8:
+            self.detour_started = now
+        # The upstream dynamic occupancy memory is 35 s. A permanent change
+        # needs a new global route; the local preference cannot outlive it.
+        if self.detour_started is None or now - self.detour_started > 35.0:
+            return current
+        angles, valid = coverage
+        visible = np.cos(angles - relative) >= math.cos(.38)
+        if np.count_nonzero(visible) < 12 or np.mean(valid[visible]) < .90:
+            return current
+        self.retained = True
+        return previous
 
     def passing_offset(self, now, along, cross, distance):
         # A retained lane is invalid as soon as new returns occupy it. Late
@@ -129,6 +201,14 @@ class RouteGuidance:
         v = min(max_speed, max(0.0, proposal[0]))
         if offset:
             v = min(max_speed, max(v, .435))
+        if self.retained and self.spanning_distance is not None and abs(error) < .4:
+            if self.spanning_distance <= .80:
+                self.mode = "WAIT_CLEARANCE"
+                return 0.0, 0.0
+            # A broad measured surface beyond the braking corridor can make the
+            # actor stop several metres early. Approach slowly while monitoring
+            # both the measured gap and the original forward sector.
+            v = min(max_speed, max(v, min(.20, .45 * (self.spanning_distance - .80))))
         if now < self.wait_until:
             self.mode = "YIELD"
             v = 0.0

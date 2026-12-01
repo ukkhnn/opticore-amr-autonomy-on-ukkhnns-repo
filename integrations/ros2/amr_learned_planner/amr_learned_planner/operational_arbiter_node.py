@@ -28,6 +28,7 @@ class OperationalArbiter(Node):
 
     def __init__(self):
         super().__init__("cmd_arbiter")
+        self.followup_navigation = self.declare_parameter("followup_navigation", False).value
         self.params = declare_parameters(self, {
             "report_timeout": 0.20, "cmd_timeout": 0.25, "fallback_hold_sec": 0.30,
             "recover_after_sec": 1.0, "stall_distance_m": 0.12,
@@ -178,6 +179,21 @@ class OperationalArbiter(Node):
             return
 
         position = r["odom_xy"]
+        if (self.followup_navigation and healthy and r.get("status") == "NORMAL"
+                and r.get("shield_mode") == "PASS"
+                and r.get("navigation_mode") == "WAIT_CLEARANCE" and r.get("target") == [0., 0.]):
+            # A fresh scan sees a broad obstruction across the retained corridor.
+            # Deliberately waiting is not a drive stall. Keep A* replanning and
+            # bound the wait by the mission clock, including time already spent.
+            if now - self.goal_stamp >= 120.:
+                self.terminal = "BLOCKED_TIMEOUT"
+                self.emit(self.terminal, "STOPPED")
+            else:
+                self.anchor, self.anchor_stamp = position, now
+                if self.request_stamp is None:
+                    self.request_stamp = now
+                self.emit("WAIT_CLEARANCE", "DYNAMIC_BLOCKED")
+            return
         # Coasting or odometry jitter while stopped cannot acknowledge an A* request.
         if not awaiting_requested_path and (self.anchor is None
                                             or math.dist(self.anchor, position) >= self.params["stall_distance_m"]):

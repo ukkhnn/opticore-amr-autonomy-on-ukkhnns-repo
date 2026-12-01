@@ -69,3 +69,28 @@ def test_new_surface_in_selected_side_brakes_before_changing_lanes():
     assert guide.mode == "YIELD" and guide.offset == 0 and v == 0
     v, _ = guide.target(1.2, robot, path, state, path[-1], clear, (.60, 0.))
     assert v == 0
+
+
+def test_backtracking_detour_uses_previous_route_only_with_measured_blockage():
+    guide = RouteGuidance()
+    robot = RobotState(2., 0., 0.)
+    original = [(0., 0.), (15., 0.)]
+    detour = [(2., 0.), (0., 0.), (0., 6.), (15., 6.), (15., 0.)]
+    assert guide.straight_corridor(original, original[-1])
+    assert not guide.straight_corridor(detour, original[-1])
+    beams = np.linspace(-math.pi, math.pi, 720)
+    coverage = beams, np.ones_like(beams, dtype=bool)
+    empty = np.empty((0, 2))
+    assert guide.select_corridor(1., robot, detour, original, empty, coverage) is detour
+    sensor = surface(4.5, -.9, .9)
+    assert guide.select_corridor(1.1, robot, detour, original, sensor, coverage) is original
+    assert guide.select_corridor(2., robot, detour, original, empty, (beams, beams > .28)) is detour
+    assert guide.select_corridor(2.3, robot, detour, original, surface(.75, -.9, .9), coverage) is original
+    state = path_state(original, robot, .65)
+    assert guide.target(2.3, robot, original, state, original[-1], surface(.75, -.9, .9), (.6, .4)) == (0., 0.)
+    assert guide.mode == "WAIT_CLEARANCE"
+    assert guide.select_corridor(3., robot, detour, original, empty, coverage) is original
+    v, _ = guide.target(3., robot, original, state, original[-1], empty, (.6, .4))
+    assert v > .4 and guide.mode == "TRACK"
+    assert guide.select_corridor(37., robot, detour, original, sensor, coverage) is detour
+    assert not guide.retained

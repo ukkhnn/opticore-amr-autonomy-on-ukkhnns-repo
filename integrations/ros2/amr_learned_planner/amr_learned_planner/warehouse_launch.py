@@ -47,6 +47,7 @@ def operational_nodes(robot, bundle, trace, followup_navigation=False):
                                             "followup_navigation": followup_navigation}],
              on_exit=Shutdown(reason=f"{robot} operational policy exited")),
         Node(package="amr_learned_planner", executable="operational_arbiter", name="cmd_arbiter",
-             namespace=robot, output="screen", parameters=[{"use_sim_time": True}],
+             namespace=robot, output="screen", parameters=[{"use_sim_time": True,
+                                                            "followup_navigation": followup_navigation}],
              on_exit=Shutdown(reason=f"{robot} operational arbiter exited")),
     ]

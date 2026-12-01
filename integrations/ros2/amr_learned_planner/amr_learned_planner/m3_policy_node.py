@@ -97,6 +97,8 @@ class M3PolicyNode(Node):
         self.tracker = ScanObstacleTracker(safety["scan_tracker"])
         self.guidance = RouteGuidance() if self.params.get("followup_navigation") else None
         self.navigation_scan = None
+        self.navigation_coverage = None
+        self.previous_corridor = None
         self.odom_history = deque(maxlen=40)
         self.pending_scans = deque(maxlen=16)
         self.shield_scan = None
@@ -174,6 +176,8 @@ class M3PolicyNode(Node):
         if self.guidance is not None:
             self.guidance.reset()
             self.navigation_scan = None
+            self.navigation_coverage = None
+            self.previous_corridor = None
         if self.trace:
             self.trace.reset()
 
@@ -243,6 +247,10 @@ class M3PolicyNode(Node):
                 self.navigation_scan = stamp, pose, scan_points(
                     *args[3:], mount_x=mount.mount_x, mount_y=mount.mount_y, mount_yaw=mount.mount_yaw,
                     max_distance=self.guidance.scan_range)
+                values, angle_min, increment, range_min, range_max = args[3:]
+                rays = angle_min + np.arange(len(values)) * increment + mount.mount_yaw
+                valid = np.isposinf(values) | ((range_min <= values) & (values <= range_max))
+                self.navigation_coverage = rays, valid
 
     def receive_goal(self, msg):
         now = self.clock_time()
@@ -305,7 +313,23 @@ class M3PolicyNode(Node):
         def to_local(pair):
             x, y = pair
             return translation.x + c * x - s * y, translation.y + s * x + c * y
-        return [to_local(p) for p in self.path[1]], to_local(self.goal[1])
+        current, goal = [to_local(p) for p in self.path[1]], to_local(self.goal[1])
+        if self.guidance is not None:
+            if self.previous_corridor is None and self.guidance.straight_corridor(self.path[1], self.goal[1]):
+                self.previous_corridor = self.path[1]
+            if self.previous_corridor and self.navigation_scan is not None:
+                stamp, capture_pose, captures = self.navigation_scan
+                robot = self.odom[1]
+                if 0 <= now - stamp <= .50:
+                    pose = (robot.x, robot.y, robot.theta)
+                    points = transform_points(captures, capture_pose, pose)
+                    # Sector coverage was sampled at the scan pose, not at the
+                    # current odometry heading used for local path selection.
+                    angles, valid = self.navigation_coverage
+                    coverage = angles + capture_pose[2] - robot.theta, valid
+                    previous = [to_local(p) for p in self.previous_corridor]
+                    current = self.guidance.select_corridor(now, robot, current, previous, points, coverage)
+        return current, goal
 
     def publish(self, now, status, fault=None, observation=None, action=None, target=None,
                 command=(0.0, 0.0), inference_ms=None, shield=None):
@@ -328,7 +352,8 @@ class M3PolicyNode(Node):
             "support_ready": bool(observation is not None and observation.tensor is not None
                                   and observation.fault is None and self.shield_scan is not None
                                   and self.shield_scan[0] == observation.stamps[-1]),
-            **({"navigation_mode": self.guidance.mode} if self.guidance else {}),
+            **({"navigation_mode": self.guidance.mode, "retained_corridor": self.guidance.retained}
+               if self.guidance else {}),
             "action": action.tolist() if action is not None and np.isfinite(action).all() else None,
             "target": target, "command": command, "inference_ms": inference_ms,
             "shield_mode": shield.mode if shield else None, "risk": shield.risk_source if shield else None,
