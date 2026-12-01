@@ -1,0 +1,828 @@
+{
+  "scope": "Post-study description of the frozen candidate's 96 head-on and crossing slots within the completed 192-pair primary stage. The original outcomes and goal criteria are retained. Each slot uses the final attempt and is identified by mission, arm and repeat in the hash-pinned primary results.",
+  "method": "Interpolate map-frame Gazebo ground truth at recorder start/end, summing displacement between successive samples. Compute terminal speed from travel over the final 0.5 s. Actor distances pair observed Gazebo actor centres at their own stamps with interpolated robot centres. Last-five-second mode uses the most frequent recorded health mode. Progress is displacement along the actual start\u2013goal axis. Compare recorded arbiter and final cmd_vel sequences over their common bag prefix.",
+  "primary": {
+    "directory": ".cowork/m6/confirmation/primary",
+    "results_sha256": "16eb8439d8c4f26d967d7556a0100857920942b15ca3d564dcd85dfc163726ea",
+    "plan_sha256": "4827fdd8aeb753900e3d2d0c1428659e1c42182f9a7a1df545936244890576c9",
+    "assessment_sha256": "77de793d5d270d2f1481e688e997cd83cc814c44a00a26e65cab8e611501f156",
+    "acquisition_revision": "9ac8e44c6858ea67bd1c5b8262394e7beb3247e4",
+    "manifest_sha256": "28589a4de2f150f37152e20655b54a6923266721588e0a9b11bd27e82130f5c5",
+    "protocol_sha256": "1af6c4774eb1e772e83ef720653953bea6cf6ae47194eded3009fffc37385abd",
+    "operational_weights_sha256": "f71c048c5c6b41214ff760e415225f9407727fb76f0071d3b89c01e1d0dbd7b3"
+  },
+  "quantile_order": [
+    "min",
+    "p25",
+    "p50",
+    "p75",
+    "max"
+  ],
+  "mission_by_recorded_termination": {
+    "confirm-crossing": {
+      "ARRIVED": {
+        "count": 3,
+        "physical_goal_distance_m": [
+          0.0712,
+          0.0722,
+          0.0732,
+          0.0759,
+          0.0785
+        ],
+        "elapsed_s": [
+          113.988,
+          114.002,
+          114.016,
+          114.272,
+          114.528
+        ],
+        "physical_travel_m": [
+          49.6834,
+          49.7009,
+          49.7185,
+          49.747,
+          49.7754
+        ],
+        "speed_final_half_second_mps": [
+          0.3584,
+          0.3648,
+          0.3711,
+          0.3737,
+          0.3763
+        ],
+        "nearest_observed_actor_centres_m": [
+          1.4095,
+          1.5006,
+          1.5917,
+          1.6575,
+          1.7233
+        ],
+        "final_observed_actor_centres_m": [
+          38.245,
+          38.2503,
+          38.2557,
+          38.2567,
+          38.2576
+        ],
+        "time_to_15m_progress_s": {
+          "reached": 3,
+          "quantiles": [
+            38.7249,
+            38.8197,
+            38.9144,
+            39.0638,
+            39.2131
+          ]
+        },
+        "time_between_15m_and_30m_progress_s": {
+          "reached": 3,
+          "quantiles": [
+            33.4882,
+            33.5558,
+            33.6234,
+            33.6435,
+            33.6636
+          ]
+        },
+        "repeats_at_min_nearest_median_max_goal_distance": [
+          7,
+          1,
+          36
+        ],
+        "count_goal_distance_at_most_m": {
+          "0.4": 3,
+          "1": 3,
+          "2": 3,
+          "5": 3,
+          "10": 3
+        },
+        "episodes_with_terminal_speed_at_least_0p35mps": 3,
+        "episodes_with_terminal_speed_below_0p03mps": 0,
+        "episodes_travelling_under_0p10m_in_last_5s": 0,
+        "episodes_with_target_below_0p03_on_at_least_90pct_of_last_5s_ticks": 0,
+        "dominant_navigation_mode_in_last_5s": {
+          "TRACK": 3
+        },
+        "matching_common_prefix_of_bag_arbiter_and_cmd_vel": 3,
+        "last_in_episode_arbiter_state": {
+          "REACHED": 3
+        }
+      },
+      "BLOCKED_TIMEOUT": {
+        "count": 40,
+        "physical_goal_distance_m": [
+          44.3371,
+          44.5728,
+          44.6731,
+          44.9251,
+          47.9476
+        ],
+        "elapsed_s": [
+          18.524,
+          26.914,
+          28.132,
+          28.551,
+          29.376
+        ],
+        "physical_travel_m": [
+          1.1125,
+          4.6896,
+          4.9923,
+          5.2639,
+          5.5695
+        ],
+        "speed_final_half_second_mps": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0095
+        ],
+        "nearest_observed_actor_centres_m": [
+          6.0454,
+          6.2783,
+          6.3787,
+          6.6306,
+          10.2132
+        ],
+        "final_observed_actor_centres_m": [
+          6.0747,
+          6.2998,
+          6.399,
+          6.6485,
+          10.2132
+        ],
+        "repeats_at_min_nearest_median_max_goal_distance": [
+          20,
+          15,
+          10
+        ],
+        "count_goal_distance_at_most_m": {
+          "0.4": 0,
+          "1": 0,
+          "2": 0,
+          "5": 0,
+          "10": 0
+        },
+        "episodes_with_terminal_speed_at_least_0p35mps": 0,
+        "episodes_with_terminal_speed_below_0p03mps": 40,
+        "episodes_travelling_under_0p10m_in_last_5s": 40,
+        "episodes_with_target_below_0p03_on_at_least_90pct_of_last_5s_ticks": 40,
+        "dominant_navigation_mode_in_last_5s": {
+          "YIELD": 9,
+          "DETOUR_BLOCKED": 31
+        },
+        "matching_common_prefix_of_bag_arbiter_and_cmd_vel": 40,
+        "last_in_episode_arbiter_state": {
+          "BLOCKED_TIMEOUT": 40
+        }
+      },
+      "TIMEOUT": {
+        "count": 5,
+        "physical_goal_distance_m": [
+          1.0333,
+          1.678,
+          2.4206,
+          3.0327,
+          3.4498
+        ],
+        "elapsed_s": [
+          120.0,
+          120.0,
+          120.0,
+          120.0,
+          120.0
+        ],
+        "physical_travel_m": [
+          47.8497,
+          47.957,
+          48.2327,
+          48.8085,
+          49.5432
+        ],
+        "speed_final_half_second_mps": [
+          0.4466,
+          0.4494,
+          0.4496,
+          0.4496,
+          0.4497
+        ],
+        "nearest_observed_actor_centres_m": [
+          1.1078,
+          2.3676,
+          2.6074,
+          2.9322,
+          3.3094
+        ],
+        "final_observed_actor_centres_m": [
+          35.286,
+          35.6723,
+          35.8968,
+          36.6382,
+          37.2823
+        ],
+        "time_to_15m_progress_s": {
+          "reached": 5,
+          "quantiles": [
+            44.842,
+            47.3972,
+            50.2912,
+            50.3136,
+            51.4886
+          ]
+        },
+        "time_between_15m_and_30m_progress_s": {
+          "reached": 5,
+          "quantiles": [
+            33.3751,
+            33.4107,
+            33.5382,
+            33.985,
+            34.6282
+          ]
+        },
+        "repeats_at_min_nearest_median_max_goal_distance": [
+          22,
+          26,
+          17
+        ],
+        "count_goal_distance_at_most_m": {
+          "0.4": 0,
+          "1": 0,
+          "2": 2,
+          "5": 5,
+          "10": 5
+        },
+        "episodes_with_terminal_speed_at_least_0p35mps": 5,
+        "episodes_with_terminal_speed_below_0p03mps": 0,
+        "episodes_travelling_under_0p10m_in_last_5s": 0,
+        "episodes_with_target_below_0p03_on_at_least_90pct_of_last_5s_ticks": 0,
+        "dominant_navigation_mode_in_last_5s": {
+          "TRACK": 5
+        },
+        "matching_common_prefix_of_bag_arbiter_and_cmd_vel": 5,
+        "last_in_episode_arbiter_state": {
+          "LEARNED": 5
+        }
+      }
+    },
+    "confirm-head_on": {
+      "ARRIVED": {
+        "count": 8,
+        "physical_goal_distance_m": [
+          0.0707,
+          0.0733,
+          0.0774,
+          0.0806,
+          0.0845
+        ],
+        "elapsed_s": [
+          116.316,
+          118.364,
+          118.98,
+          119.204,
+          119.988
+        ],
+        "physical_travel_m": [
+          49.5226,
+          49.6235,
+          49.6584,
+          49.6786,
+          49.7617
+        ],
+        "speed_final_half_second_mps": [
+          0.3428,
+          0.3594,
+          0.3689,
+          0.3758,
+          0.3891
+        ],
+        "nearest_observed_actor_centres_m": [
+          0.7024,
+          0.7308,
+          0.7801,
+          0.8295,
+          0.8795
+        ],
+        "final_observed_actor_centres_m": [
+          42.9124,
+          42.9158,
+          42.9231,
+          42.9269,
+          42.9355
+        ],
+        "time_to_15m_progress_s": {
+          "reached": 8,
+          "quantiles": [
+            40.4848,
+            42.3584,
+            43.3124,
+            43.4846,
+            44.2916
+          ]
+        },
+        "time_between_15m_and_30m_progress_s": {
+          "reached": 8,
+          "quantiles": [
+            33.3514,
+            33.3704,
+            33.3792,
+            33.4314,
+            33.7036
+          ]
+        },
+        "repeats_at_min_nearest_median_max_goal_distance": [
+          34,
+          47,
+          15
+        ],
+        "count_goal_distance_at_most_m": {
+          "0.4": 8,
+          "1": 8,
+          "2": 8,
+          "5": 8,
+          "10": 8
+        },
+        "episodes_with_terminal_speed_at_least_0p35mps": 7,
+        "episodes_with_terminal_speed_below_0p03mps": 0,
+        "episodes_travelling_under_0p10m_in_last_5s": 0,
+        "episodes_with_target_below_0p03_on_at_least_90pct_of_last_5s_ticks": 0,
+        "dominant_navigation_mode_in_last_5s": {
+          "TRACK": 8
+        },
+        "matching_common_prefix_of_bag_arbiter_and_cmd_vel": 8,
+        "last_in_episode_arbiter_state": {
+          "REACHED": 8
+        }
+      },
+      "BLOCKED_TIMEOUT": {
+        "count": 1,
+        "physical_goal_distance_m": [
+          42.3988,
+          42.3988,
+          42.3988,
+          42.3988,
+          42.3988
+        ],
+        "elapsed_s": [
+          38.832,
+          38.832,
+          38.832,
+          38.832,
+          38.832
+        ],
+        "physical_travel_m": [
+          7.4261,
+          7.4261,
+          7.4261,
+          7.4261,
+          7.4261
+        ],
+        "speed_final_half_second_mps": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "nearest_observed_actor_centres_m": [
+          0.6464,
+          0.6464,
+          0.6464,
+          0.6464,
+          0.6464
+        ],
+        "final_observed_actor_centres_m": [
+          0.9042,
+          0.9042,
+          0.9042,
+          0.9042,
+          0.9042
+        ],
+        "count_goal_distance_at_most_m": {
+          "0.4": 0,
+          "1": 0,
+          "2": 0,
+          "5": 0,
+          "10": 0
+        },
+        "episodes_with_terminal_speed_at_least_0p35mps": 0,
+        "episodes_with_terminal_speed_below_0p03mps": 1,
+        "episodes_travelling_under_0p10m_in_last_5s": 1,
+        "episodes_with_target_below_0p03_on_at_least_90pct_of_last_5s_ticks": 1,
+        "dominant_navigation_mode_in_last_5s": {
+          "ALIGN": 1
+        },
+        "matching_common_prefix_of_bag_arbiter_and_cmd_vel": 1,
+        "last_in_episode_arbiter_state": {
+          "BLOCKED_TIMEOUT": 1
+        }
+      },
+      "COLLISION": {
+        "count": 1,
+        "physical_goal_distance_m": [
+          42.5024,
+          42.5024,
+          42.5024,
+          42.5024,
+          42.5024
+        ],
+        "elapsed_s": [
+          23.896,
+          23.896,
+          23.896,
+          23.896,
+          23.896
+        ],
+        "physical_travel_m": [
+          7.3019,
+          7.3019,
+          7.3019,
+          7.3019,
+          7.3019
+        ],
+        "speed_final_half_second_mps": [
+          0.0513,
+          0.0513,
+          0.0513,
+          0.0513,
+          0.0513
+        ],
+        "nearest_observed_actor_centres_m": [
+          0.6524,
+          0.6524,
+          0.6524,
+          0.6524,
+          0.6524
+        ],
+        "final_observed_actor_centres_m": [
+          0.6524,
+          0.6524,
+          0.6524,
+          0.6524,
+          0.6524
+        ],
+        "count_goal_distance_at_most_m": {
+          "0.4": 0,
+          "1": 0,
+          "2": 0,
+          "5": 0,
+          "10": 0
+        },
+        "episodes_with_terminal_speed_at_least_0p35mps": 0,
+        "episodes_with_terminal_speed_below_0p03mps": 0,
+        "episodes_travelling_under_0p10m_in_last_5s": 0,
+        "episodes_with_target_below_0p03_on_at_least_90pct_of_last_5s_ticks": 0,
+        "dominant_navigation_mode_in_last_5s": {
+          "TRACK": 1
+        },
+        "matching_common_prefix_of_bag_arbiter_and_cmd_vel": 1,
+        "last_in_episode_arbiter_state": {
+          "LEARNED": 1
+        }
+      },
+      "TIMEOUT": {
+        "count": 38,
+        "physical_goal_distance_m": [
+          0.1634,
+          0.4897,
+          1.4535,
+          2.6606,
+          14.412
+        ],
+        "elapsed_s": [
+          120.0,
+          120.0,
+          120.0,
+          120.0,
+          120.0
+        ],
+        "physical_travel_m": [
+          42.1103,
+          47.3121,
+          48.3974,
+          49.2948,
+          49.6421
+        ],
+        "speed_final_half_second_mps": [
+          0.4397,
+          0.4496,
+          0.4498,
+          0.4499,
+          0.45
+        ],
+        "nearest_observed_actor_centres_m": [
+          0.602,
+          0.7159,
+          0.7646,
+          0.8252,
+          1.064
+        ],
+        "final_observed_actor_centres_m": [
+          28.5727,
+          40.3397,
+          41.5919,
+          42.5138,
+          42.8351
+        ],
+        "time_to_15m_progress_s": {
+          "reached": 38,
+          "quantiles": [
+            44.4638,
+            45.3554,
+            47.483,
+            50.0798,
+            72.6008
+          ]
+        },
+        "time_between_15m_and_30m_progress_s": {
+          "reached": 38,
+          "quantiles": [
+            33.3477,
+            33.3529,
+            33.3761,
+            33.4013,
+            37.1989
+          ]
+        },
+        "repeats_at_min_nearest_median_max_goal_distance": [
+          27,
+          20,
+          31
+        ],
+        "count_goal_distance_at_most_m": {
+          "0.4": 8,
+          "1": 14,
+          "2": 23,
+          "5": 33,
+          "10": 36
+        },
+        "episodes_with_terminal_speed_at_least_0p35mps": 38,
+        "episodes_with_terminal_speed_below_0p03mps": 0,
+        "episodes_travelling_under_0p10m_in_last_5s": 0,
+        "episodes_with_target_below_0p03_on_at_least_90pct_of_last_5s_ticks": 0,
+        "dominant_navigation_mode_in_last_5s": {
+          "TRACK": 38
+        },
+        "matching_common_prefix_of_bag_arbiter_and_cmd_vel": 38,
+        "last_in_episode_arbiter_state": {
+          "LEARNED": 38
+        }
+      }
+    }
+  },
+  "candidate_contact": {
+    "directory": "021-confirm-head_on-operational-02-attempt-0",
+    "mission": "confirm-head_on",
+    "repeat": 2,
+    "run_id": "79436e7b6601406b89ca9bb6c56b9c0a",
+    "sha256": {
+      "run.json": "8640c97d94f8f3a205a10397189bb9d5ce82ff06a3147820ea5cbac63da9ed0d",
+      "episodes.events.jsonl": "e8bef488b9e2966211a3c04a37b8d579d6d98a7212d35ccaa9c5c889a9d81c4b",
+      "actor.jsonl": "e9e7dc3162ee957865288b1080b85b2e1cd0cc81abc5adfe377594dcf5e94c02",
+      "episodes.csv": "1e15f27768d391e96da04767269a2785a6ee5d5b0d384ebf7f0f80e5c74d42c8",
+      "bag": {
+        "metadata.yaml": "8d43e62ff1ce37d56e306f865ef412d153f98f1f3d0a29c0e427465a980bbc00",
+        "bag_0.db3": "0f3130c56c6cc6e0ae59322e2136899cfab5f3c79c0a0e79c97e934eeae3409a"
+      }
+    },
+    "matched_actor_observations": 465,
+    "method": "Centre separation at Gazebo contact-message stamps with interpolated robot ground truth. Robot speed and yaw rate use the preceding 0.2 s. Actor velocity averages observed set-pose motion from the last sample at least 1 s earlier. Health is joined to the published Twist through the producing report stamped by the arbiter.",
+    "actor_step_before_first_contact": {
+      "elapsed_s": 23.892,
+      "requested_map_xy_m": [
+        44.6329,
+        -13.0
+      ]
+    },
+    "matched_final_twists": 809,
+    "pairs": [
+      [
+        "amr1",
+        "m2_mission_obstacle"
+      ]
+    ],
+    "active_samples": 6,
+    "counters_before_first_last": [
+      0,
+      1,
+      1
+    ],
+    "first_last_active_elapsed_s": [
+      23.896,
+      24.156
+    ],
+    "first_observed_clear_after_last_active_s": null,
+    "final_contact_stream_elapsed_s": 24.156,
+    "continuous_zero_linear_command_before_contact_s": 1.524,
+    "minimum_centre_separation_through_episode_m": 0.6524,
+    "minimum_centre_separation_through_recording_m": 0.5837,
+    "minimum_centre_separation_elapsed_s": 24.104,
+    "samples": [
+      {
+        "elapsed_s": 20.852,
+        "robot_map_xy_yaw": [
+          44.9419,
+          -13.7368,
+          2.8697
+        ],
+        "robot_centre_speed_mps": 0.3147,
+        "robot_yaw_rate_radps": -0.5952,
+        "actor_map_xy_m": [
+          42.2256,
+          -13.0
+        ],
+        "actor_map_velocity_mps": [
+          0.7706,
+          0.0
+        ],
+        "centre_distance_m": 2.8145,
+        "actor_bearing_in_robot_deg": 0.4,
+        "contact": false,
+        "counter": 0,
+        "mode": "TRACK",
+        "shield": "PASS",
+        "arbiter": "LEARNED",
+        "target_v_w": [
+          0.3233,
+          -0.6
+        ],
+        "final_v_w": [
+          0.3233,
+          -0.6
+        ]
+      },
+      {
+        "elapsed_s": 22.88,
+        "robot_map_xy_yaw": [
+          44.9415,
+          -13.5507,
+          1.8161
+        ],
+        "robot_centre_speed_mps": 0.0746,
+        "robot_yaw_rate_radps": -0.4138,
+        "actor_map_xy_m": [
+          43.8315,
+          -13.0
+        ],
+        "actor_map_velocity_mps": [
+          0.8488,
+          0.0
+        ],
+        "centre_distance_m": 1.2391,
+        "actor_bearing_in_robot_deg": 49.56,
+        "contact": false,
+        "counter": 0,
+        "mode": "CENTER",
+        "shield": "STOP",
+        "arbiter": "LEARNED",
+        "target_v_w": [
+          0.0,
+          -0.565
+        ],
+        "final_v_w": [
+          0.0,
+          -0.3843
+        ]
+      },
+      {
+        "elapsed_s": 23.868,
+        "robot_map_xy_yaw": [
+          44.9979,
+          -13.5398,
+          1.4968
+        ],
+        "robot_centre_speed_mps": 0.0484,
+        "robot_yaw_rate_radps": -0.2698,
+        "actor_map_xy_m": [
+          44.5546,
+          -13.0
+        ],
+        "actor_map_velocity_mps": [
+          0.7736,
+          0.0
+        ],
+        "centre_distance_m": 0.6985,
+        "actor_bearing_in_robot_deg": 43.63,
+        "contact": false,
+        "counter": 0,
+        "mode": "PASS",
+        "shield": "STOP",
+        "arbiter": "LEARNED",
+        "target_v_w": [
+          0.108,
+          -0.6
+        ],
+        "final_v_w": [
+          0.0,
+          -0.2591
+        ]
+      },
+      {
+        "elapsed_s": 23.896,
+        "robot_map_xy_yaw": [
+          44.999,
+          -13.5399,
+          1.4906
+        ],
+        "robot_centre_speed_mps": 0.0467,
+        "robot_yaw_rate_radps": -0.2616,
+        "actor_map_xy_m": [
+          44.6329,
+          -13.0
+        ],
+        "actor_map_velocity_mps": [
+          0.7888,
+          0.0
+        ],
+        "centre_distance_m": 0.6524,
+        "actor_bearing_in_robot_deg": 38.74,
+        "contact": true,
+        "counter": 1,
+        "mode": "YIELD",
+        "shield": "STOP",
+        "arbiter": "LEARNED",
+        "target_v_w": [
+          0.0,
+          -0.6
+        ],
+        "final_v_w": [
+          0.0,
+          -0.2511
+        ]
+      },
+      {
+        "elapsed_s": 24.104,
+        "robot_map_xy_yaw": [
+          45.0041,
+          -13.5452,
+          1.4601
+        ],
+        "robot_centre_speed_mps": 0.0355,
+        "robot_yaw_rate_radps": -0.1452,
+        "actor_map_xy_m": [
+          44.7957,
+          -13.0
+        ],
+        "actor_map_velocity_mps": [
+          0.7919,
+          0.0
+        ],
+        "centre_distance_m": 0.5837,
+        "actor_bearing_in_robot_deg": 27.27,
+        "contact": true,
+        "counter": 1,
+        "mode": "YIELD",
+        "shield": "STOP",
+        "arbiter": "LEARNED",
+        "target_v_w": [
+          0.0,
+          -0.6
+        ],
+        "final_v_w": [
+          0.0,
+          -0.2243
+        ]
+      },
+      {
+        "elapsed_s": 24.156,
+        "robot_map_xy_yaw": [
+          45.0053,
+          -13.5464,
+          1.4529
+        ],
+        "robot_centre_speed_mps": 0.0345,
+        "robot_yaw_rate_radps": -0.1422,
+        "actor_map_xy_m": [
+          44.7957,
+          -13.0
+        ],
+        "actor_map_velocity_mps": [
+          0.7919,
+          0.0
+        ],
+        "centre_distance_m": 0.5853,
+        "actor_bearing_in_robot_deg": 27.75,
+        "contact": true,
+        "counter": 1,
+        "mode": "YIELD",
+        "shield": "STOP",
+        "arbiter": "LEARNED",
+        "target_v_w": [
+          0.0,
+          -0.6
+        ],
+        "final_v_w": [
+          0.0,
+          -0.219
+        ]
+      }
+    ]
+  },
+  "analysis_sha256": {
+    "diagnose_confirmation_motion.py": "2b5bbd356446905c2faeb41c1f9563f160416eea089a796a56c57b7bca759cea",
+    "confirmation_contact_witness.py": "0d8bc5b72ea5f72acc2d59269f72bd8efec09f013b0592e99646bba48897b81d",
+    "audit_hybrid_commands.py": "544615e9f6d172432f749f7188ec9e9f0101082527dfc3c87984fd513726692e",
+    "forklift_distance_budget.py": "95637b82dff20316b7ebc7f4c1cec2e9f5480178d2414bcf6903ce9695a0f2d5"
+  }
+}
