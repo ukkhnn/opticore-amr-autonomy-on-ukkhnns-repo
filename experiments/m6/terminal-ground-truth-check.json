@@ -1,0 +1,53 @@
+{
+  "scope": "Development-only check of post-terminal physical pose collection",
+  "autonomy_revision": "7db4672a6674aaf438c754657e4c4de00c9ff92a",
+  "upstream_revision": "e8c9197ac2801c2770c83a7ee696b2b992d473b8",
+  "docker_image_id": "sha256:80c1de731d0aa032aec28e2ab6d49a819326ae1a5aec6557f250c356f67f388b",
+  "scorer": {
+    "path": "experiments/m6/run_comparison.py",
+    "sha256": "81366519a2ed755b4f09635612a015ae95abaa69486a1ce4515da1d1c359e6d9"
+  },
+  "raw_root": ".cowork/m6/terminal-tail-7db4672",
+  "mission": "train-headon",
+  "split": "train",
+  "arm": "b1",
+  "repeat": 0,
+  "run_id": "089c13aeb2b94a7a84b2823ab41f9469",
+  "goal_id": "map:16.620000000",
+  "bag_goal_messages": 1,
+  "bag_ground_truth_messages": 1493,
+  "contact_source": "gazebo_contacts",
+  "contact_pairs": [
+    [
+      "amr1",
+      "m2_mission_obstacle"
+    ]
+  ],
+  "contact_stamp_s": 32.828,
+  "recorder_termination": "COLLISION",
+  "physical_scorer_outcome": "collision",
+  "episode_time_s": 16.208,
+  "terminal_ground_truth": {
+    "ended": 32.828,
+    "observed_at": 33.004,
+    "post_terminal_stamps": [
+      33.012,
+      33.032
+    ],
+    "recorded_bracket": [
+      32.812,
+      32.832
+    ]
+  },
+  "sha256": {
+    "environment/contact-calibration.log": "ef2f07089c4be845a2ac3a6c311eda0b23b5aa353abd69381da5cb2f9f7baae5",
+    "environment/exit-status": "532e0120b18a29772e8ee0bed0f5ef9579ea8c8e0e9fb532a7f1bf1a2a49c897",
+    "score.json": "13624e88e7caeafb86dcf242937d26d76c5a1dc650fc717bb04d1af4c3210e4e",
+    "train-headon-b1/run.json": "afd3e67507e1b1bed89086eb629a48316111c96bf14a302761d1ff4a7460a071",
+    "train-headon-b1/episodes.csv": "0d34f483f3f384a2d4bca7ee0e62cae3e09f4949269c2f46792e851b53c7a265",
+    "train-headon-b1/episodes.events.jsonl": "ca0ff0f148278792305a8589993a725dc0fafa10214f06dec0f298cd87b44c17",
+    "train-headon-b1/actor.jsonl": "bc5521b80bf3ebb553bac4337898affeaef2126a8da8ac4f3dda1f1c9eea63cf",
+    "train-headon-b1/bag/metadata.yaml": "eafa10a691bfdd004d97a5d6e9680ba920bc6b5b76792ddd9034b7e1c876e8b6",
+    "train-headon-b1/bag/bag_0.db3": "0dd54999a1a43ce26118b6e86e3f4d1ad5764d227c6041bc69b09392755a767e"
+  }
+}
