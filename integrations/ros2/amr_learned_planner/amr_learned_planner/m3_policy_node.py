@@ -149,10 +149,17 @@ class M3PolicyNode(Node):
         cmd = state.get("command")
         if (self.goal is None or state.get("goal_id") != self.goal[2] or state.get("state") != "LEARNED"
                 or state.get("active") != "learned" or state.get("shield_mode") != "PASS"
-                or not finite_number(report) or not self.slew_epoch < report <= stamp + .02
+                or not finite_number(report) or report > stamp + .02
                 or stamp - report > .12 or not numeric_pair(cmd)
                 or not 0 <= cmd[0] <= self.speed_cap or abs(cmd[1]) > self.yaw_cap):
             self.reset_slew(stamp)
+            return
+        if report <= self.slew_epoch:
+            # An acknowledgment can arrive one arbiter tick after the stop that
+            # invalidated its report. Reject it without dating the stop anew.
+            self.applied = self.slew_tick = None
+            if self.guidance is None:
+                self.slew_epoch = stamp
             return
         self.applied = stamp, tuple(cmd)
 
@@ -359,7 +366,9 @@ class M3PolicyNode(Node):
             "support_ready": bool(observation is not None and observation.tensor is not None
                                   and observation.fault is None and self.shield_scan is not None
                                   and self.shield_scan[0] == observation.stamps[-1]),
-            **({"navigation_mode": self.guidance.mode, "retained_corridor": self.guidance.retained}
+            **({"navigation_mode": self.guidance.mode, "retained_corridor": self.guidance.retained,
+                "navigation_turn_error_rad": self.guidance.turn_error,
+                "odom_yaw_rad": self.odom[1].theta if self.odom else None}
                if self.guidance else {}),
             "action": action.tolist() if action is not None and np.isfinite(action).all() else None,
             "target": target, "command": command, "inference_ms": inference_ms,

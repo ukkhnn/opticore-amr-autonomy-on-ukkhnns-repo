@@ -31,6 +31,7 @@ class ScanDetour:
         self.last_face = None
         self.return_from = None
         self.flank_from = None
+        self.dock_offset = 0.0
         self.last_adjustment = -math.inf
         self.blocked = False
 
@@ -48,8 +49,27 @@ class ScanDetour:
             axis = np.array([dx / length, dy / length])
             normal = np.array([-axis[1], axis[0]])
             remaining = np.asarray([state.projection, *path[state.segment_index + 1:]]) - start
-            if (math.dist(path[-1], goal) > .12 or np.max(np.abs(remaining @ normal)) > .18
-                    or np.min(np.diff(remaining @ axis), initial=0.) < -.02):
+            if math.dist(path[-1], goal) > .12:
+                return path
+            dock_offset = 0.
+            if np.max(np.abs(remaining @ normal)) > .18:
+                # A* can finish a straight aisle with a short diagonal into
+                # the dock. Use the aisle tangent only if every departure
+                # from its band starts and ends within half a metre of the
+                # goal (less than the 0.60 m chassis length).
+                tangent = np.asarray(state.local_goal) - start
+                span = float(np.linalg.norm(tangent))
+                if span < .35:
+                    return path
+                axis = tangent / span
+                normal = np.array([-axis[1], axis[0]])
+                near_dock = np.linalg.norm(remaining - (goal - start), axis=1) <= .50
+                dock_legs = near_dock & np.r_[False, near_dock[:-1]]
+                lateral = remaining @ normal
+                dock_offset = float((goal - start) @ normal)
+                if np.any((np.abs(lateral) > .18) & ~dock_legs) or abs(dock_offset) > .48:
+                    return path
+            if np.min(np.diff(remaining @ axis), initial=0.) < -.02:
                 return path
             heading = math.atan2(axis[1], axis[0]) - robot.theta
             if math.cos(heading) < .84:
@@ -98,6 +118,7 @@ class ScanDetour:
             self.origin, self.axis, self.normal = position, axis, normal
             self.front, self.offset = front, offset
             self.start_cross = left
+            self.dock_offset = dock_offset
 
         position = np.array([robot.x, robot.y])
         progress = float((position - self.origin) @ self.axis)
@@ -106,6 +127,8 @@ class ScanDetour:
         # when the envelope was first acquired.
         rejoin_station = min(goal_progress, max(self.front + 3.5, progress + 2.8))
         rejoin = np.asarray(goal) - self.axis * (goal_progress - rejoin_station)
+        if rejoin_station < goal_progress - .50:
+            rejoin -= self.normal * self.dock_offset
         c, s = math.cos(robot.theta), math.sin(robot.theta)
         base = np.array([[c, s], [-s, c]])
         toward = base @ (rejoin - position)
@@ -114,7 +137,7 @@ class ScanDetour:
                 self.return_from = tuple(position)
         if self.return_from is not None:
             # Once back on the original path, hand it back to route tracking.
-            if abs(float((position - np.asarray(goal)) @ self.normal)) < .24 and progress > self.front + 1.:
+            if abs(float((position - rejoin) @ self.normal)) < .24 and progress > self.front + 1.:
                 self.reset()
                 return path
             route = [self.return_from, tuple(rejoin)]

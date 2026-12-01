@@ -26,6 +26,7 @@ class RouteGuidance:
         self.spanning_seen = -math.inf
         self.spanning_distance = None
         self.mode = "TRACK"
+        self.turn_error = None
 
     @staticmethod
     def straight_corridor(path, goal):
@@ -165,6 +166,7 @@ class RouteGuidance:
         return max(-.26, min(.26, (left - right) * .5))
 
     def target(self, now, robot, path, state, goal, points, proposal):
+        self.turn_error = None
         destination = math.dist((robot.x, robot.y), goal)
         lead = sample_ahead(path, state.segment_index, state.projection, 1.35)
         dx, dy = lead[0] - state.projection[0], lead[1] - state.projection[1]
@@ -203,6 +205,13 @@ class RouteGuidance:
             error = self.turn_sign * abs(error)
         else:
             self.turn_sign = 0
+        # Complete a large route reversal as a deliberate stationary pivot.
+        # The final shield still checks the turn against current scan geometry.
+        if (self.mode == "TRACK" and abs(error) > 1.35 and not self.retained
+                and self.spanning_distance is None and now >= self.wait_until):
+            self.mode = "ALIGN"
+            self.turn_error = abs(error)
+            return 0.0, math.copysign(.6, error)
         yaw = max(-.6, min(.6, 1.9 * error))
         # Preserve the policy's proposed angular correction inside a bounded
         # tracking band. Shrink the band at the dock and during lateral transfer.

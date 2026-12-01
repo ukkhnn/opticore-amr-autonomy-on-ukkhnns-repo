@@ -57,6 +57,7 @@ class OperationalArbiter(Node):
         self.dwa = Source()
         self.fallback_since = self.healthy_since = None
         self.anchor = self.anchor_stamp = self.request_stamp = self.no_path_since = None
+        self.alignment_reference = None
         self.terminal = None
 
     def on_goal(self, msg):
@@ -124,6 +125,28 @@ class OperationalArbiter(Node):
             self.reset_authority()
         self.last_clock = now
         return now
+
+    def initial_turn_progress(self, now, report):
+        """Credit an observed turn toward the route during the initial half-turn."""
+        error, yaw = report.get("navigation_turn_error_rad"), report.get("odom_yaw_rad")
+        v, w = report["command"]
+        if (not self.followup_navigation or self.request_stamp is not None or self.fallback_since is not None
+                or not 0 <= now - self.goal_stamp <= 8.0
+                or report.get("navigation_mode") != "ALIGN" or report.get("status") != "NORMAL"
+                or report.get("healthy") is not True or report.get("faults") != []
+                or report.get("shield_mode") != "PASS" or not 0 <= v <= .10 or not .15 <= abs(w) <= .60
+                or not finite_number(yaw) or not finite_number(error) or not 1.35 <= error <= math.pi):
+            self.alignment_reference = None
+            return False
+        if self.alignment_reference is None:
+            self.alignment_reference = yaw, error
+            return False
+        prior_yaw, prior_error = self.alignment_reference
+        turned = math.remainder(yaw - prior_yaw, math.tau)
+        if prior_error - error < .18 or turned * math.copysign(1., w) < .18:
+            return False
+        self.alignment_reference = yaw, error
+        return True
 
     def tick(self):
         now = self.clock_time()
@@ -195,7 +218,8 @@ class OperationalArbiter(Node):
                 self.emit("WAIT_CLEARANCE", "DYNAMIC_BLOCKED")
             return
         # Coasting or odometry jitter while stopped cannot acknowledge an A* request.
-        if not awaiting_requested_path and (self.anchor is None
+        turning = self.initial_turn_progress(now, r)
+        if not awaiting_requested_path and (self.anchor is None or turning
                                             or math.dist(self.anchor, position) >= self.params["stall_distance_m"]):
             self.anchor, self.anchor_stamp, self.request_stamp = position, now, None
         since = self.anchor_stamp if self.anchor_stamp is not None else self.request_stamp
