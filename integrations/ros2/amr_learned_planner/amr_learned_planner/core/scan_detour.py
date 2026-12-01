@@ -6,6 +6,7 @@ import numpy as np
 from amr_learned_planner.core.aisle_rejoin import (
     approach_to_anchor, matching_suffix, obstruction_ahead, same_aisle_replacement, straight_prefix,
 )
+from amr_lite.envs.dynamics import RobotState
 from amr_lite.planning.path_utils import path_state, sample_ahead
 
 
@@ -23,6 +24,41 @@ def clearance(points, target):
     unit = np.asarray(target) / length
     t = np.clip(points @ unit, 0., length)
     return float(np.min(np.hypot(*(points - t[:, None] * unit).T), initial=8.))
+
+
+def clear_return_from_pose(points, coverage, target):
+    """Check the full finite return segment, both clearance edges and the turning footprint."""
+    length = float(np.linalg.norm(target))
+    if length < .35 or clearance(points, target) < .49:
+        return False
+    side = np.array([-target[1], target[0]]) * (.49 / length)
+    return all(visible(coverage, math.atan2(end[1], end[0])) for end in (target, target - side, target + side))
+
+
+def measured_return_target(robot, position, base, old_start, rejoin, goal, path, points, coverage):
+    """Rebase a blocked return line after the shield has moved the robot clear of it."""
+    leg = rejoin - old_start
+    length = float(np.linalg.norm(leg))
+    if length < .35:
+        return None
+    direction = leg / length
+    projection = old_start + direction * np.clip((position - old_start) @ direction, 0., length)
+    remaining = float(np.linalg.norm(rejoin - projection))
+    # Outside the 0.40 m drive envelope, a hit on the old projected line
+    # can be well clear of the robot's actual footprint and path to the dock.
+    if np.linalg.norm(position - projection) <= .40 or remaining <= .35:
+        return None
+    reference = base @ (projection - position)
+    old_lead = (base @ direction) * min(1.5, remaining)
+    if clearance(points - reference, old_lead) >= .49:
+        return None
+    target = np.asarray(goal)
+    if math.dist(rejoin, goal) > .12:
+        at_join = RobotState(float(rejoin[0]), float(rejoin[1]), robot.theta)
+        target = np.asarray(path_state(path, at_join, .65).projection)
+        if math.dist(rejoin, target) > .18:
+            return None
+    return target if clear_return_from_pose(points, coverage, base @ (target - position)) else None
 
 
 class ScanDetour:
@@ -244,6 +280,9 @@ class ScanDetour:
             if abs(float((position - rejoin) @ self.normal)) < .24 and progress > self.front + 1.:
                 self.reset()
                 return path
+            updated = measured_return_target(robot, position, base, self.return_from, rejoin, goal, path, points, coverage)
+            if updated is not None:
+                self.return_from, rejoin = tuple(position), updated
             route = [self.return_from, tuple(rejoin)]
         else:
             # Only the next section is driven. The forward edge is extended as

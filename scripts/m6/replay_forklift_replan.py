@@ -37,12 +37,13 @@ CORE = "integrations/ros2/amr_learned_planner/amr_learned_planner/core"
 CONDITIONS = ("measured", "negative_calibration_offset", "positive_calibration_offset", "blind")
 
 
-def load_controller(revision):
+def load_controller(revision, *, with_guidance=False):
     """Import the detour and its matching aisle geometry from the same Git revision."""
     revision = subprocess.check_output(["git", "rev-parse", revision + "^{commit}"], cwd=ROOT, text=True).strip()
     modules, sources = {}, {}
     with TemporaryDirectory() as temporary:
-        for name in ("aisle_rejoin", "scan_detour"):
+        names = ("aisle_rejoin", "scan_detour", "route_guidance") if with_guidance else ("aisle_rejoin", "scan_detour")
+        for name in names:
             path = CORE + "/" + name + ".py"
             data = subprocess.check_output(["git", "show", f"{revision}:{path}"], cwd=ROOT)
             sources[path] = hashlib.sha256(data).hexdigest()
@@ -54,7 +55,8 @@ def load_controller(revision):
             modules[module_name] = module
             with patch.dict(sys.modules, modules):
                 spec.loader.exec_module(module)
-    return module.ScanDetour, {"revision": revision, "source_sha256": sources}
+    cls = module.RouteGuidance if with_guidance else module.ScanDetour
+    return cls, {"revision": revision, "source_sha256": sources}
 
 
 @dataclass
@@ -69,9 +71,15 @@ class Frame:
     recorded_mode: str
     revision: int
     scan_stamp: float
+    active_path: list
+    actor_target: tuple
+    measured_target: tuple
+    retained: bool
+    shield_mode: str
+    published_command: tuple
 
 
-def frames(directory, run):
+def frames(directory, run, begin=73., end=108., *, include_retained=False):
     store = get_typestore(Stores.ROS2_HUMBLE)
     transforms, odometry, paths, health = [], [], {}, {}
     channels = {"/tf", "/amr1/odometry/filtered", "/amr1/global_path", "/amr1/learned_planner/health"}
@@ -95,23 +103,27 @@ def frames(directory, run):
     times = [t for t, _ in odometry]
     scans = {}
     mount = RawLidarSpec()
+    active_path = []
     with (directory / "replay.jsonl").open() as stream:
         for line in stream:
             tick = json.loads(line)
             if tick["event"] == "scan":
                 scans[round(tick["stamp"], 6)] = tick
                 continue
+            if tick["event"] == "path":
+                active_path = tick["points"]
+                continue
             if tick["event"] != "tick" or tick["action"] is None:
                 continue
             elapsed = tick["now"] - run["goal_stamp"]
-            if not 73. <= elapsed <= 108.:
+            if not begin <= elapsed <= end:
                 continue
             report = health[round(tick["now"], 6)]
             if report["status"] != "NORMAL":
                 continue
             # The test window uses the actual new A* route. A retained corridor
             # would require replaying the earlier corridor arbitration as well.
-            if report["retained_corridor"]:
+            if report["retained_corridor"] and not include_retained:
                 raise ValueError(f"unexpected retained corridor in {directory}")
             tr = interpolate(transforms, report["odom_stamp"])
             c, s = math.cos(tr[2]), math.sin(tr[2])
@@ -135,7 +147,9 @@ def frames(directory, run):
             angles = angle + np.arange(len(values)) * increment + mount.mount_yaw + pose[2] - robot.theta
             valid = np.isposinf(values) | ((low <= values) & (values <= high))
             yield Frame(elapsed, report["stamp"], robot, list(map(tuple, path)), tuple(goal),
-                        points, (angles, valid), report["navigation_mode"], report["path_revision"], stamp)
+                        points, (angles, valid), report["navigation_mode"], report["path_revision"], stamp,
+                        active_path, tuple(tick["command"]["target"]), tuple(report["target"]), report["retained_corridor"],
+                        report["shield_mode"], tuple(report["command"]))
 
 
 def step(controller, frame):
@@ -197,6 +211,23 @@ def reject_cases(frames, cls):
     return {"elapsed_s": round(f.elapsed, 3), "revision": f.revision, "unchanged_input": "bypass", "variants": result}
 
 
+def acquisition(name, mission="selection-static"):
+    directory = ROOT / ".cowork/m5" / name / "output/study/development" / mission
+    run = json.loads((directory / "run.json").read_text())
+    report = json.loads((directory.parent / "report.json").read_text())
+    trial, = (t for t in report["trials"] if t["mission"] == mission)
+    bag = {p.name: sha256_file(p) for p in (directory / "bag").iterdir() if p.is_file()}
+    if (run["id"] != mission or run["split"] not in {"train", "selection"} or run["status"] != "recorded"
+            or run["run_id"] != trial["run_id"] or sha256_file(directory / "run.json") != trial["run_sha256"]
+            or bag != trial["bag_sha256"]):
+        raise ValueError(f"development acquisition mismatch in {directory}")
+    row = {"directory": str(directory.relative_to(ROOT)), "run_id": run["run_id"],
+           "recorded_revision": report["autonomy_revision"], "recorded_outcome": trial["outcome"],
+           "recorded_physical_goal_error_m": trial["physical_goal_error_m"],
+           "sha256": {"bag": bag, "run.json": trial["run_sha256"], "replay.jsonl": sha256_file(directory / "replay.jsonl")}}
+    return directory, run, row
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
@@ -205,21 +236,9 @@ def main():
     new, candidate = load_controller("6534a28")
     results = []
     for name in SESSIONS:
-        directory = ROOT / ".cowork/m5" / name / "output/study/development/selection-static"
-        run = json.loads((directory / "run.json").read_text())
-        report = json.loads((directory.parent / "report.json").read_text())
-        trial, = (t for t in report["trials"] if t["mission"] == "selection-static")
-        bag = {p.name: sha256_file(p) for p in (directory / "bag").iterdir() if p.is_file()}
-        if (run["id"] != "selection-static" or run["split"] != "selection" or run["status"] != "recorded"
-                or run["run_id"] != trial["run_id"] or sha256_file(directory / "run.json") != trial["run_sha256"]
-                or bag != trial["bag_sha256"]):
-            raise ValueError(f"development acquisition mismatch in {directory}")
+        directory, run, row = acquisition(name)
         data = list(frames(directory, run))
-        row = {"directory": str(directory.relative_to(ROOT)), "run_id": run["run_id"],
-               "recorded_revision": report["autonomy_revision"], "recorded_outcome": trial["outcome"],
-               "recorded_physical_goal_error_m": trial["physical_goal_error_m"], "frames": len(data),
-               "sha256": {"bag": bag, "run.json": trial["run_sha256"], "replay.jsonl": sha256_file(directory / "replay.jsonl")},
-               "baseline": sequences(data, old), "candidate": sequences(data, new)}
+        row.update(frames=len(data), baseline=sequences(data, old), candidate=sequences(data, new))
         if name == REPEAT:
             row["candidate_rejection_checks"] = reject_cases(data, new)
             nominal = next(group["elapsed_phase_revision"] for group in row["baseline"]

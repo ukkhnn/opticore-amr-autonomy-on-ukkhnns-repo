@@ -3,6 +3,7 @@ import math
 import numpy as np
 
 from amr_learned_planner.core.route_guidance import RouteGuidance
+from amr_learned_planner.core.scan_detour import measured_return_target
 from amr_lite.envs.dynamics import RobotState
 from amr_lite.planning.path_utils import path_state
 
@@ -269,6 +270,35 @@ def test_measured_wall_still_crosses_same_aisle_replan_in_both_directions():
                 detour.select(1., robot, update, update[-1], newly_closed, coverage, True,
                               path_revision=2, scan_stamp=1.)
                 assert detour.blocked
+
+
+def test_late_return_uses_current_pose_only_for_a_measured_clear_connection():
+    angles = np.linspace(-math.pi, math.pi, 720)
+    observed = np.ones_like(angles, dtype=bool)
+    old_corner = np.array([[.1, -.86], [.2, -.86], [.3, -.86]])
+    for sign in (-1, 1):
+        robot = RobotState(sign * 7.3, sign * .70, math.pi if sign < 0 else 0.)
+        position, base = np.array([robot.x, robot.y]), sign * np.eye(2)
+        old, goal = (sign * 6., 0.), (sign * 10., 0.)
+        path = [(0., 0.), goal]
+        def target(cloud, rays=observed, join=goal, reference=old, latest=path):
+            return measured_return_target(robot, position, base, reference, np.asarray(join),
+                                          goal, latest, cloud, (angles, rays))
+
+        assert np.allclose(target(old_corner), goal)
+        assert target(np.empty((0, 2))) is None
+        assert target(np.vstack((old_corner, [1., -.25]))) is None
+        assert target(np.vstack((old_corner, [.0, .42]))) is None
+        assert target(old_corner, np.zeros_like(observed)) is None
+        # A missing outside edge also prevents taking a diagonal that looks
+        # clear at its centre. The measured route still has to reach the latest A*.
+        missing_side = observed.copy()
+        missing_side[(angles > .01) & (angles < .60)] = False
+        assert target(old_corner, missing_side) is None
+        join = (sign * 9.5, 0.)
+        assert np.allclose(target(old_corner, join=join), join)
+        other_aisle = [(sign * 4., sign * 2.), (sign * 10., sign * 2.)]
+        assert target(old_corner, join=join, latest=other_aisle) is None
 
 
 def test_only_a_distant_sparse_static_surface_defers_to_a_clear_astar_bend():

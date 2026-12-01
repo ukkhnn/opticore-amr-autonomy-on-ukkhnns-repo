@@ -1,0 +1,291 @@
+{
+  "scope": "Pre-shield target comparison on fixed original development observations, 0-120 s from dispatch. Both revisions receive the same A* route, scan, EKF pose and recorded actor target. On retained corridors verify both bypass controllers return the unmodified input and use its measured target. Changed means over 0.0002 m/s or rad/s. Counts after a changed decision describe the recorded trajectory. Physical outcomes below belong to the acquisition revisions.",
+  "baseline": {
+    "revision": "6534a28b42b273015a8e7769e3c742aef6cf3edd",
+    "source_sha256": {
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/aisle_rejoin.py": "88642dda55b9a2ac3650b9a57daf2f02564eef1ec46b84f0e3cb2d6e1def7814",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/scan_detour.py": "03333e9b9d3cee4edf3df6ac225c11d497b8d4ddee63ac0ca6ce7fa7f355f628",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/route_guidance.py": "cc33a4a5812dae5077a1fefd286fcd5850a1bd5139a84bbb652bac67e0e29c00"
+    }
+  },
+  "candidate": {
+    "revision": "db44cc6342cc84d5d49c76a0260185b7e36e45f2",
+    "source_sha256": {
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/aisle_rejoin.py": "88642dda55b9a2ac3650b9a57daf2f02564eef1ec46b84f0e3cb2d6e1def7814",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/scan_detour.py": "d90950c8749da10fd1c9913a50e91f2a3794c84cb8dafee6b9358b0c3c2ad26d",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/route_guidance.py": "cc33a4a5812dae5077a1fefd286fcd5850a1bd5139a84bbb652bac67e0e29c00"
+    }
+  },
+  "qualified_command_audit_sha256": "a3b7ddd40fe68b1e7fd18323f24a9ae4c1ebc903621885b6ccb22bde814ad0b9",
+  "replay_sha256": {
+    "replay_forklift_return.py": "e8f9622618a8a3b17e430a4930c43d834b02800a7df087e2cb994a0377fd8642",
+    "replay_forklift_replan.py": "233957eaa6160698701cde45ac1c93b985b51ae831408648b6925d2a018fb4bd"
+  },
+  "trials": [
+    {
+      "directory": ".cowork/m5/live-QJ0vWdeP/output/study/development/selection-static",
+      "run_id": "14efece1ef744f79b746113fa0e5636d",
+      "recorded_revision": "93d2ef06576d4c595cc89f06741a4af44197b69c",
+      "recorded_outcome": "success",
+      "recorded_physical_goal_error_m": 0.07557414441344153,
+      "sha256": {
+        "bag": {
+          "metadata.yaml": "83e59cb337b07b7a7484007c655d92bd8f6302182ffb051e03d2aceea7e8ad52",
+          "bag_0.db3": "37f2898c8da81aeafd966b3aa4eb057a50974fc13a4278ca05ec1422ef5f8bc9"
+        },
+        "run.json": "2ee3e0b5a824af82ea313a40d18ef3c4ae247b9ba731f09d99e861f796bcd676",
+        "replay.jsonl": "c5b6ad7eda496e488bfd16a97b54401327481a977baed3932dfbbfb2aa71a8fc"
+      },
+      "active_ticks": 2330,
+      "unchanged_retained_ticks": 0,
+      "changed_targets": 0,
+      "recorded_first_2s_return_ticks": 40,
+      "recorded_first_2s_opposing_clamp_ticks": 6,
+      "recorded_return_ticks": 154,
+      "baseline_return_speeds_matching_bag": 154,
+      "max_abs_target_change_mps_radps": [
+        0.0,
+        0.0
+      ],
+      "baseline_stops_with_new_forward_target": 0
+    },
+    {
+      "directory": ".cowork/m5/live-QJ0vWdeP/output/study/development/train-static",
+      "run_id": "58c1bdd0468f47d1bd922a60ffd87d09",
+      "recorded_revision": "93d2ef06576d4c595cc89f06741a4af44197b69c",
+      "recorded_outcome": "success",
+      "recorded_physical_goal_error_m": 0.07676586486416864,
+      "sha256": {
+        "bag": {
+          "metadata.yaml": "ca0934a411e61774f78d303b9c38eb243ac248b61b2337abb92fe85ebc641a03",
+          "bag_0.db3": "7f9cc3dac023ebead4b93b1438c6f6ef2319663b613884b5a42e00c6dcc8e044"
+        },
+        "run.json": "c7b59fb82168665fda011017c77610851a1044e19afe8d03d9d396f77bf3ff6d",
+        "replay.jsonl": "5f36a609b365eeb95aad3539364c7e678b170059e1744da5c82caeb8822b713b"
+      },
+      "active_ticks": 2228,
+      "unchanged_retained_ticks": 0,
+      "changed_targets": 0,
+      "max_abs_target_change_mps_radps": [
+        0.0,
+        0.0
+      ],
+      "baseline_stops_with_new_forward_target": 0
+    },
+    {
+      "directory": ".cowork/m5/live-QJ0vWdeP/output/study/development/selection-headon",
+      "run_id": "3d34175e85fb4f6193a38dbf94670cd2",
+      "recorded_revision": "93d2ef06576d4c595cc89f06741a4af44197b69c",
+      "recorded_outcome": "success",
+      "recorded_physical_goal_error_m": 0.07652241709313856,
+      "sha256": {
+        "bag": {
+          "metadata.yaml": "b7e1789224e691cd2ab835ea153a314c25210a69453a44805ea65f31d4021c36",
+          "bag_0.db3": "54f88dca67646292db3989452ab6081c3574b2ebb2f687fe0630fb0986671451"
+        },
+        "run.json": "85e8efd9a13b11b75524d677366cddcb27000488b3ab4a227a50713af7da6faf",
+        "replay.jsonl": "d479c7918e255cbf1aa29060eaff7fb617f5a3fea51884c07d128cf546c00c42"
+      },
+      "active_ticks": 2170,
+      "unchanged_retained_ticks": 0,
+      "changed_targets": 0,
+      "max_abs_target_change_mps_radps": [
+        0.0,
+        0.0
+      ],
+      "baseline_stops_with_new_forward_target": 0
+    },
+    {
+      "directory": ".cowork/m5/live-QJ0vWdeP/output/study/development/train-headon",
+      "run_id": "255f709bb3c2432d91c9510246f48809",
+      "recorded_revision": "93d2ef06576d4c595cc89f06741a4af44197b69c",
+      "recorded_outcome": "success",
+      "recorded_physical_goal_error_m": 0.07840312086856668,
+      "sha256": {
+        "bag": {
+          "metadata.yaml": "462f7c5dc28c0a355debbdb13eefbf921ddd089509c2bd9a7e8f7ece4c9995dd",
+          "bag_0.db3": "3aab0b8e8fbff71223a4596a3a49db3aa40a5b6cda78390127d6935d0c711251"
+        },
+        "run.json": "29d431360951425513e8ac3175a4328eb71ce971726233fded816d37f2a73081",
+        "replay.jsonl": "8648b61dcf01aac39ecdb5a5e3226f5b79c1cfe098e43bf4e650e529ef992ed8"
+      },
+      "active_ticks": 2367,
+      "unchanged_retained_ticks": 0,
+      "changed_targets": 0,
+      "max_abs_target_change_mps_radps": [
+        0.0,
+        0.0
+      ],
+      "baseline_stops_with_new_forward_target": 0
+    },
+    {
+      "directory": ".cowork/m5/live-QJ0vWdeP/output/study/development/selection-blockage",
+      "run_id": "c36d1deafc374800aeb4203753e55671",
+      "recorded_revision": "93d2ef06576d4c595cc89f06741a4af44197b69c",
+      "recorded_outcome": "success",
+      "recorded_physical_goal_error_m": 0.08027518137013723,
+      "sha256": {
+        "bag": {
+          "metadata.yaml": "8d10b3de2301530a642868873393e2542416f661c23b8df608f823d93df47728",
+          "bag_0.db3": "df200c9a71284e14f306cb3ca527aae5323a6b8e3c88082efef8504323c7505d"
+        },
+        "run.json": "5e26c79ad74029a232414ec4931e936719e6bf1038efa7495b6017d6eb024e38",
+        "replay.jsonl": "01539ff4033a9603f68e5a062cd8ea1e68b62fc2b80f705e89d39e2166a1a270"
+      },
+      "active_ticks": 853,
+      "unchanged_retained_ticks": 538,
+      "changed_targets": 0,
+      "max_abs_target_change_mps_radps": [
+        0.0,
+        0.0
+      ],
+      "baseline_stops_with_new_forward_target": 0
+    },
+    {
+      "directory": ".cowork/m5/live-QJ0vWdeP/output/study/development/train-blockage",
+      "run_id": "809c00037f784187af0b04f2df9ce32d",
+      "recorded_revision": "93d2ef06576d4c595cc89f06741a4af44197b69c",
+      "recorded_outcome": "success",
+      "recorded_physical_goal_error_m": 0.07294851056327531,
+      "sha256": {
+        "bag": {
+          "metadata.yaml": "d4412709a2c8f28b2e0b67ca61b10590510d1a5e7339cdc0d271c925ed8fab24",
+          "bag_0.db3": "da0eccde52fafe9a0e4cf0dc9c78d4b01c7f180751b363a9f30917686c1bca04"
+        },
+        "run.json": "019a24fd33d41ab00bbb37908210caaaf7602e53cd6372841e5a37120416c752",
+        "replay.jsonl": "a6c162c40d00d359f452decf9f69eff2455a22607a88a863c35b8dbb3c0b9589"
+      },
+      "active_ticks": 799,
+      "unchanged_retained_ticks": 402,
+      "changed_targets": 0,
+      "max_abs_target_change_mps_radps": [
+        0.0,
+        0.0
+      ],
+      "baseline_stops_with_new_forward_target": 0
+    },
+    {
+      "directory": ".cowork/m5/live-QJ0vWdeP/output/study/development/selection-crossing",
+      "run_id": "f02c330c0182459bb6b40abed2489395",
+      "recorded_revision": "93d2ef06576d4c595cc89f06741a4af44197b69c",
+      "recorded_outcome": "success",
+      "recorded_physical_goal_error_m": 0.07569995834357836,
+      "sha256": {
+        "bag": {
+          "metadata.yaml": "bdc526a937b91a6517bb5304312795010db9abeff6162763ee69759000648618",
+          "bag_0.db3": "768f25a01878c4b1889cc45919b6a083df7e2b231ce3f19e3f38c230869e3bbb"
+        },
+        "run.json": "151ff1b6d2ed70d586138bb0f846f32cd7cd8bf42cbf7c703fc77e22133f82a2",
+        "replay.jsonl": "3de3aaaef9c6d7af5238478a98d78062520ea6d368ceed834e66c83a63fd4bc3"
+      },
+      "active_ticks": 2120,
+      "unchanged_retained_ticks": 0,
+      "changed_targets": 0,
+      "max_abs_target_change_mps_radps": [
+        0.0,
+        0.0
+      ],
+      "baseline_stops_with_new_forward_target": 0
+    },
+    {
+      "directory": ".cowork/m5/live-QJ0vWdeP/output/study/development/train-crossing",
+      "run_id": "8d7c4d7619fe41a99c36eb66fbd54f5c",
+      "recorded_revision": "93d2ef06576d4c595cc89f06741a4af44197b69c",
+      "recorded_outcome": "success",
+      "recorded_physical_goal_error_m": 0.08056299272875936,
+      "sha256": {
+        "bag": {
+          "metadata.yaml": "bf0e6a90702323d620a756d46c816369caa3468c8e012a75f697738b01722bc5",
+          "bag_0.db3": "495f1eeab60adb2b34cd06d2e5c94ff3cf8ee0ac60437224791d0a80e59624ec"
+        },
+        "run.json": "40c343c33d3dfa34a59f1f91b59dde19721f3fa9c5433c521db24c8df02d9877",
+        "replay.jsonl": "4d757c9c936b6ee576b9122e32a146b3b80a2bfc04fc4722469290a6b6764653"
+      },
+      "active_ticks": 2228,
+      "unchanged_retained_ticks": 0,
+      "changed_targets": 0,
+      "max_abs_target_change_mps_radps": [
+        0.0,
+        0.0
+      ],
+      "baseline_stops_with_new_forward_target": 0
+    },
+    {
+      "directory": ".cowork/m5/live-EnMHU9lI/output/study/development/selection-static",
+      "run_id": "3562d4ae2aef44c9b1cd30f9897399bc",
+      "recorded_revision": "93d2ef06576d4c595cc89f06741a4af44197b69c",
+      "recorded_outcome": "timeout",
+      "recorded_physical_goal_error_m": 4.813535324163383,
+      "sha256": {
+        "bag": {
+          "metadata.yaml": "804552883024e29bcaf095bd987ae0f5b868f952cdbae5c5be5682b8ddf3f53b",
+          "bag_0.db3": "8f49b4137699e4396c3e9e3c76fa356335827a79335a556eca4e19499c358618"
+        },
+        "run.json": "b5f9cc6c1e90d2f28d6b644b4f166169f071bfa923aca81722edab55e1f19d54",
+        "replay.jsonl": "9063ffb4acb51bcdb2f7b0325dd3a318c824804be215d7e8a28637a9525b5453"
+      },
+      "active_ticks": 2306,
+      "unchanged_retained_ticks": 0,
+      "changed_targets": 0,
+      "max_abs_target_change_mps_radps": [
+        0.0,
+        0.0
+      ],
+      "baseline_stops_with_new_forward_target": 0
+    },
+    {
+      "directory": ".cowork/m5/live-5ujtHkks/output/study/development/selection-static",
+      "run_id": "53681cee24214427b04732c5f93f2bf8",
+      "recorded_revision": "6534a28b42b273015a8e7769e3c742aef6cf3edd",
+      "recorded_outcome": "timeout",
+      "recorded_physical_goal_error_m": 2.9877070060972684,
+      "sha256": {
+        "bag": {
+          "metadata.yaml": "b93ffd47252dfd4af356479d76a32fcb9d6bd87cb38011ed6346b23c972359b6",
+          "bag_0.db3": "4024cab86db54078017bb8ce65feddd3ac9f712621cb9e66766ed3f7a0dcf50f"
+        },
+        "run.json": "f31b465889a3a37e82685014311cd2f0bbcbfce67f7f7583ec23981f46ea8eb5",
+        "replay.jsonl": "a0436526b50129fa1afcacd0afba235e2f0dd93ce4550aa1ba54154cef30f57c"
+      },
+      "active_ticks": 2390,
+      "unchanged_retained_ticks": 0,
+      "changed_targets": 190,
+      "recorded_first_2s_return_ticks": 40,
+      "recorded_first_2s_opposing_clamp_ticks": 30,
+      "recorded_return_ticks": 256,
+      "baseline_return_speeds_matching_bag": 256,
+      "baseline_stops_with_new_forward_target": 147,
+      "max_abs_target_change_mps_radps": [
+        0.45,
+        0.268629
+      ],
+      "first_changed_stop": {
+        "elapsed_s": 110.808,
+        "global_route_revision": 36,
+        "global_route_points": 74,
+        "recorded_return_points": 2,
+        "recorded_mode": "YIELD",
+        "projected_corridor_half_width_m": 0.43,
+        "projected_corridor_hits": 4,
+        "projected_corridor_nearest_forward_m": 0.2127,
+        "drive_corridor_hits_in_8m_scan": 0,
+        "distance_from_stored_return_m": 0.517,
+        "old_projected_lead_clearance_m": 0.4159,
+        "current_to_rejoin_clearance_m": 0.8837,
+        "current_global_route_lead_clearance_m": 0.9587,
+        "recorded_target": [
+          0.0,
+          0.6000000089406967
+        ],
+        "baseline_target": [
+          0.0,
+          0.6
+        ],
+        "candidate_target": [
+          0.2,
+          0.6
+        ]
+      }
+    }
+  ]
+}
