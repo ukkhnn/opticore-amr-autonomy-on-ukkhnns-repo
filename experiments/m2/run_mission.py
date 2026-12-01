@@ -17,7 +17,7 @@ import time
 import uuid
 
 from mission_spec import MAP, digest, resolve
-from scene import Actor, GazeboActor, world_xy
+from scene import Actor, GazeboActor, persistent_actor_pose, world_xy
 
 
 @contextmanager
@@ -246,7 +246,10 @@ def observe(out, case, run, stack, *, extra_launch=(), extra_nodes=()):
 
     await_start()
     run["effective_parameter_sha256"] = capture_params(node, out, planner, extra_nodes)
-    obstacle = GazeboActor(trajectory) if trajectory else None
+    set_pose = None
+    if trajectory and run.get("actor_transport") == "persistent-set-pose-v1":
+        set_pose = stack.enter_context(persistent_actor_pose())
+    obstacle = GazeboActor(trajectory, set_pose) if trajectory else None
     await_start(verify_actor=bool(obstacle))
     # Stamp and dispatch only after acknowledged, measured placement in the world.
     msg = PoseStamped()
@@ -348,7 +351,8 @@ def main():
     run_trial(case, args.planner, args.seed, args.domain, args.out)
 
 
-def run_trial(case, planner, seed, domain, output, *, extra_launch=(), extra_nodes=(), evidence=None):
+def run_trial(case, planner, seed, domain, output, *, extra_launch=(), extra_nodes=(), evidence=None,
+              persistent_actor=False):
     if digest(MAP) != case["map_sha256"]:
         raise RuntimeError("warehouse map digest mismatch")
     out = output.resolve()
@@ -359,6 +363,8 @@ def run_trial(case, planner, seed, domain, output, *, extra_launch=(), extra_nod
            "ign_partition": "m2_" + instance}
     if evidence is not None:
         run["comparison"] = evidence
+    if persistent_actor:
+        run["actor_transport"] = "persistent-set-pose-v1"
     write_status(out, run)
     try:
         with ExitStack() as stack:

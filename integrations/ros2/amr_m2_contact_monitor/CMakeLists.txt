@@ -3,12 +3,18 @@ project(amr_m2_contact_monitor)
 find_package(ament_cmake REQUIRED)
 find_package(ignition-gazebo6 REQUIRED)
 find_package(ignition-plugin1 REQUIRED COMPONENTS register)
+find_package(ignition-transport11 REQUIRED)
 
 add_library(m2_contact_monitor SHARED src/contact_monitor.cc)
 target_compile_features(m2_contact_monitor PRIVATE cxx_std_17)
 target_link_libraries(m2_contact_monitor PRIVATE
   ignition-gazebo6::ignition-gazebo6 ignition-plugin1::ignition-plugin1)
 install(TARGETS m2_contact_monitor LIBRARY DESTINATION lib)
+
+add_library(m6_actor_pose SHARED src/actor_pose.cc)
+target_compile_features(m6_actor_pose PRIVATE cxx_std_17)
+target_link_libraries(m6_actor_pose PRIVATE ignition-transport11::ignition-transport11)
+install(TARGETS m6_actor_pose LIBRARY DESTINATION lib)
 
 if(BUILD_TESTING)
   enable_testing()

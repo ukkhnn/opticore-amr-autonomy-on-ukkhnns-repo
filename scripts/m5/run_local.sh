@@ -4,7 +4,7 @@ set -euo pipefail
 repo=$(cd "$(dirname "$0")/../.." && pwd -P)
 suite=${1:-all}
 [[ $# -le 1 ]] || { echo "Expected at most one suite name." >&2; exit 2; }
-case "$suite" in paired|baseline|blockage|all|faults|pair|fleet|transport|sequence|selected|m6-smoke|m6-preflight|m6-primary|m6-reference) ;; *) echo "Usage: $0 [paired|baseline|blockage|all|faults|pair|fleet|transport|sequence|selected|m6-smoke|m6-preflight|m6-primary|m6-reference]" >&2; exit 2;; esac
+case "$suite" in paired|baseline|blockage|all|faults|pair|fleet|transport|sequence|selected|m6-smoke|m6-preflight|m6-primary|m6-reference|m6-development) ;; *) echo "Usage: $0 [paired|baseline|blockage|all|faults|pair|fleet|transport|sequence|selected|m6-smoke|m6-preflight|m6-primary|m6-reference|m6-development]" >&2; exit 2;; esac
 if [[ $suite == selected ]]; then
   [[ -n ${M6_SELECTION_REPORT:-} && -z ${M5_SEED:-} && -z ${M5_CANDIDATE_SET:-} ]] || {
     echo "Set M6_SELECTION_REPORT to the committed winner report for the selected suite." >&2; exit 2;
@@ -46,10 +46,13 @@ git -C "$repo" bundle create "$run/input/autonomy.bundle" HEAD
 read -r revision bundle_ref < <(git -C "$repo" bundle list-heads "$run/input/autonomy.bundle" HEAD)
 [[ $bundle_ref == HEAD ]]
 printf '%s\n' "$revision" > "$run/input/revision"
+if [[ $suite == m6-development ]]; then
+  python3 "$repo/scripts/m6/snapshot_development.py" "$run/input"
+fi
 study_mount=()
 if [[ $suite == m6-* ]]; then
   seeds=()
-  if [[ $suite == m6-smoke || $suite == m6-preflight ]]; then
+  if [[ $suite == m6-smoke || $suite == m6-preflight || $suite == m6-development ]]; then
     study_dir="$run/output/study"
   else
     study_dir="$repo/.cowork/m6/gazebo"
@@ -78,6 +81,7 @@ echo "Results: $run/output"
     --mount "type=bind,source=$run/output,target=/results" \
     ${study_mount[@]+"${study_mount[@]}"} -e M6_OPERATIONS_REPORT="${M6_OPERATIONS_REPORT:-}" \
     -e M6_SELECTION_REPORT="${M6_SELECTION_REPORT:-}" -e M5_SEED="${M5_SEED:-}" -e M5_CANDIDATE_SET="${M5_CANDIDATE_SET:-}" \
+    -e M6_DEV_MODE="${M6_DEV_MODE:-candidate}" -e M6_DEV_MISSIONS="${M6_DEV_MISSIONS:-}" \
     -e LIBGL_ALWAYS_SOFTWARE=1 -e GALLIUM_DRIVER=llvmpipe \
     "$image_id" bash -ec '
       cd /tmp
@@ -89,6 +93,7 @@ echo "Results: $run/output"
       git fetch -q /input/autonomy.bundle HEAD
       git checkout -q --detach FETCH_HEAD
       test "$(git rev-parse HEAD)" = "$(cat /input/revision)"
+      if test "$1" = m6-development; then tar -xf /input/development.tar; fi
       exec xvfb-run -a -s "-screen 0 1280x720x24" bash scripts/m5/run_on_humble.sh /tmp/m2-pilot/upstream /input/candidates /results/trials "$1"
     ' m5 "$suite" 2>&1 | tee "$run/output/session.log"
   exit 0

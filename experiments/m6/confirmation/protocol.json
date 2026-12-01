@@ -1,0 +1,59 @@
+{
+  "schema": "m6-followup-confirmation-v1",
+  "mission_manifest_sha256": "28589a4de2f150f37152e20655b54a6923266721588e0a9b11bd27e82130f5c5",
+  "upstream_revision": "e8c9197ac2801c2770c83a7ee696b2b992d473b8",
+  "families": [
+    "static",
+    "crossing",
+    "head_on",
+    "blockage"
+  ],
+  "repeats_per_family": 48,
+  "primary_arms": [
+    "b1",
+    "operational"
+  ],
+  "reference_arm": "b0",
+  "split": "test",
+  "deadline_sim_s": 120,
+  "worker_count": 1,
+  "primary_wall_hours": 14.4,
+  "reference_wall_hours": 3,
+  "pre_dispatch_retries": 1,
+  "physical_arrival_radius_m": 0.25,
+  "sensitivity_arrival_radius_m": 0.4,
+  "b1_dwa_arrival_tolerance_m": 0.4,
+  "operational_arrival_tolerance_m": 0.1,
+  "max_truth_interpolation_span_s": 0.25,
+  "max_sensor_tf_gap_s": 1.0,
+  "localization": "survey_registration:=true",
+  "navigation_tuning": "tuning:=resolved",
+  "required_dynamic_completion_gain": 0.05,
+  "maximum_contact_increase": 0.0,
+  "maximum_static_completion_loss": 0.0,
+  "maximum_static_timeout_increase": 0.0,
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 20261123,
+  "mission_manifest_path": "experiments/m6/confirmation/missions.json",
+  "reference_repeats_per_family": 20,
+  "previous_release_revision": "4530d22225f028dab8a51415f2efba2a75d1d530",
+  "original_protocol_sha256": "f08c835ea2352892eb96f82205fa2d6290bed73ca7898f24d96c7a10abd07cea",
+  "original_manifest_sha256": "905bd935b6a384c885f0a771bc447e526303ab6e22fb26a84a3f1dca26a1e2c5",
+  "scoring_sha256": "4b9ec148549a99b24b938d79bb7087294a86c9e71f30e4c8ce3d1c033491700f",
+  "generator_sha256": "885508dc7233697d60ec202574ac91d889d37f00061ec13c2a25ee71dc49a2c0",
+  "candidate_launch": [
+    "command:=operational",
+    "followup_navigation:=true"
+  ],
+  "persistent_actor": true,
+  "gate_missions": [
+    "train-static",
+    "train-crossing",
+    "train-headon",
+    "train-blockage",
+    "selection-static",
+    "selection-crossing",
+    "selection-headon",
+    "selection-blockage"
+  ]
+}

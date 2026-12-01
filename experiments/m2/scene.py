@@ -2,11 +2,13 @@
 from __future__ import annotations
 
 from bisect import bisect_right
+from contextlib import contextmanager
 from dataclasses import dataclass
 import json
 import math
 import re
 import subprocess
+from pathlib import Path
 
 MAP_IN_WORLD = (3.0, 15.0)
 MODEL = "m2_mission_obstacle"
@@ -69,10 +71,39 @@ def ignition_service(name, kind, request):
         raise RuntimeError(f"Gazebo {name} rejected request: {result.stdout} {result.stderr}")
 
 
+@contextmanager
+def persistent_actor_pose():
+    """Keep a transport participant alive for the moving actor's 10 Hz requests."""
+    import ctypes
+    from ament_index_python.packages import get_package_prefix
+
+    prefix = Path(get_package_prefix("amr_m2_contact_monitor"))
+    library = ctypes.CDLL(str(prefix / "lib/libm6_actor_pose.so"))
+    library.m6_pose_open.argtypes = []
+    library.m6_pose_open.restype = ctypes.c_void_p
+    library.m6_pose_close.argtypes = [ctypes.c_void_p]
+    library.m6_pose_close.restype = None
+    library.m6_set_actor_pose.argtypes = [ctypes.c_void_p] + [ctypes.c_double] * 3
+    library.m6_set_actor_pose.restype = ctypes.c_bool
+    node = library.m6_pose_open()
+    if not node:
+        raise RuntimeError("Gazebo actor transport failed to start")
+
+    def update(x, y, z):
+        if not library.m6_set_actor_pose(node, x, y, z):
+            raise RuntimeError("Gazebo did not acknowledge persistent actor set_pose")
+
+    try:
+        yield update
+    finally:
+        library.m6_pose_close(node)
+
+
 class GazeboActor:
     """All mutations target the experiment's uniquely partitioned world."""
-    def __init__(self, actor):
+    def __init__(self, actor, set_pose=None):
         self.actor = actor
+        self.set_pose = set_pose
         self.last = actor.position(0)
         ignition_service("create", "EntityFactory", "sdf: " + json.dumps(actor.sdf()))
 
@@ -85,6 +116,9 @@ class GazeboActor:
         else:
             x, y = world_xy(pos)
             z = self.actor.size[2] / 2
-            ignition_service("set_pose", "Pose", f'name: "{MODEL}" position: {{x:{x} y:{y} z:{z}}} orientation: {{w:1}}')
+            if self.set_pose is None:
+                ignition_service("set_pose", "Pose", f'name: "{MODEL}" position: {{x:{x} y:{y} z:{z}}} orientation: {{w:1}}')
+            else:
+                self.set_pose(x, y, z)
         self.last = pos
         return {"elapsed": elapsed, "map_xy": pos, "action": "remove" if pos is None else "set_pose"}
