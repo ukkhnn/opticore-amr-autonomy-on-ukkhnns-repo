@@ -475,3 +475,45 @@ def test_dock_diagonal_is_registered_only_inside_the_original_finite_observed_ai
             detour.select(stamp, robot, path, path[-1], face, coverage, True, path_revision=1, scan_stamp=stamp)
         assert np.allclose(detour.fixed_anchor, [9., 0.])
         assert detour.terminal_in_aisle == expected
+
+
+def test_approaching_same_cluster_keeps_its_physical_side_after_replan():
+    beams = np.linspace(-math.pi, math.pi, 720)
+    valid = np.ones(len(beams), dtype=bool)
+    coverage = beams, valid, np.array([.25, 0.]), np.full(len(beams), 8.)
+    robot = RobotState(0., 0., 0.)
+    straight = [(0., 0.), (20., 0.)]
+    changed = [(0., 0.), (3., .32), (8., 0.), (20., 0.)]
+
+    def tick(guide, t, route, cloud, view=coverage, pose=robot):
+        return guide.target(t, pose, route, path_state(route, pose, .65), route[-1], cloud, (.45, 0.), coverage=view)
+
+    def approach(moving=True):
+        guide = RouteGuidance()
+        for t in np.arange(0., .61, .2):
+            tick(guide, t, straight, surface(6.2 - (t if moving else 0.), -.2, .2))
+        assert guide.offset == -.8
+        return guide
+
+    cloud = surface(5.5, -.2, .2)
+    guide = approach()
+    speed, yaw = tick(guide, .7, changed, cloud)
+    assert speed > 0 and yaw < 0 and guide.offset == -.8 and guide.moving_pass.active
+    stationary = approach(moving=False)
+    tick(stationary, .7, changed, surface(6.2, -.2, .2))
+    assert stationary.offset > 0 and not stationary.moving_pass.active
+    # At the sign-change tick, a different object has no authority to send
+    # the robot across the previously observed approaching object's line.
+    guide = approach()
+    assert tick(guide, .7, changed, surface(4., -.4, -.05)) == (0., 0.)
+    assert not guide.moving_pass
+    for next_cloud, next_view, route in (
+        (cloud, None, changed), (cloud, (beams, ~valid, coverage[2], coverage[3]), changed),
+        (np.vstack((cloud, surface(.7, -1.1, -.5), surface(.7, .5, 1.1))), coverage, changed),
+        (surface(3., -.15, .15), coverage, changed),
+        (cloud, coverage, [(0., 0.), (0., 8.), (20., 8.)]),
+    ):
+        guide = approach()
+        tick(guide, .7, changed, cloud)
+        assert tick(guide, .8, route, next_cloud, next_view) == (0., 0.)
+        assert guide.mode == "YIELD" and guide.moving_pass is None

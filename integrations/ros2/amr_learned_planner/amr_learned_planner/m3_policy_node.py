@@ -98,6 +98,7 @@ class M3PolicyNode(Node):
         self.guidance = RouteGuidance() if self.params.get("followup_navigation") else None
         self.navigation_scan = None
         self.navigation_coverage = None
+        self.guidance_coverage = None
         self.previous_corridor = None
         self.odom_history = deque(maxlen=40)
         self.pending_scans = deque(maxlen=16)
@@ -343,6 +344,7 @@ class M3PolicyNode(Node):
                     mount = self.io.raw_scan
                     origin = transform_points(np.array([[mount.mount_x, mount.mount_y]]), capture_pose, pose)[0]
                     coverage = (*coverage, origin, depths)
+                    self.guidance_coverage = coverage
                     current = self.guidance.detour.select(now, robot, current, goal, points, coverage,
                         allow_entry=not self.guidance.retained, path_revision=self.path_revision, scan_stamp=stamp)
             self.route_compute_ms = 1000.0 * (time.perf_counter() - selection_started)
@@ -418,6 +420,7 @@ class M3PolicyNode(Node):
         if self.odom is None:
             self.publish(now, "STOPPED", "ODOM_UNAVAILABLE")
             return
+        self.guidance_coverage = None
         route = self.active_route(now)
         odom_stamp, robot = self.odom
         path, goal = route if route else ([], None)
@@ -446,7 +449,8 @@ class M3PolicyNode(Node):
                         and self.navigation_scan[0] == observation.stamps[-1]):
                     _, captured, points = self.navigation_scan
                     current = transform_points(points, captured, (robot.x, robot.y, robot.theta))
-                    v, w = self.guidance.target(now, robot, path, observation.path, goal, current, command.target)
+                    v, w = self.guidance.target(now, robot, path, observation.path, goal, current, command.target,
+                                                coverage=self.guidance_coverage)
                     inference_ms = self.route_compute_ms + 1000.0 * (time.perf_counter() - started)
                     supported = self.io.actuate((v / .75 - 1.0, w / 1.5), robot, inference_ms=inference_ms)
                 fault, limited, shield = self.support_command(observation, supported, robot, now)

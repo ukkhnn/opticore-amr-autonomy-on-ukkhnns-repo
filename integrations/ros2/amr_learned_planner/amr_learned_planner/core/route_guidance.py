@@ -1,10 +1,54 @@
 """Constrain the learned velocity proposal using a finite route and measured scan clearance."""
 import math
+from dataclasses import dataclass
 
 import numpy as np
 
-from amr_learned_planner.core.scan_detour import ScanDetour
+from amr_learned_planner.core.scan_detour import ScanDetour, observed_passage
 from amr_lite.planning.path_utils import path_state, remaining_path_distance, sample_ahead
+
+
+def relative_geometry(robot, points, reference, tangent):
+    c, s = math.cos(tangent - robot.theta), math.sin(tangent - robot.theta)
+    cross_error = math.cos(tangent) * (robot.y - reference[1]) - math.sin(tangent) * (robot.x - reference[0])
+    return c * points[:, 0] + s * points[:, 1], cross_error - s * points[:, 0] + c * points[:, 1]
+
+
+@dataclass
+class MovingPass:
+    origin: np.ndarray
+    axis: np.ndarray
+    offset: float
+    first: np.ndarray
+    center: np.ndarray
+    stamp: float
+    active: bool = False
+
+    def aim(self, robot, distance):
+        normal = np.array([-self.axis[1], self.axis[0]])
+        progress = (np.asarray([robot.x, robot.y]) - self.origin) @ self.axis
+        return self.origin + self.axis * (progress + distance) + normal * self.offset
+
+
+    def visible_aim(self, robot, path, state, points, coverage):
+        pos = np.asarray([robot.x, robot.y])
+        if coverage is None or math.dist(pos, state.projection) > 1.:
+            return None
+        # The live A* must still lead into this aisle beyond the escape chord.
+        normal = np.array([-self.axis[1], self.axis[0]])
+        for horizon in (3., 5., 7.):
+            downstream = np.asarray(sample_ahead(path, state.segment_index, state.projection, horizon))
+            if (downstream - pos) @ self.axis >= 2.1 and abs((downstream - self.origin) @ normal) <= 1.:
+                break
+        else:
+            return None
+        c, s = math.cos(robot.theta), math.sin(robot.theta)
+        base = np.array([[c, s], [-s, c]])
+        aim = self.aim(robot, .65)
+        escape = self.aim(robot, 2.1)
+        if observed_passage(points, coverage, base @ (aim - pos), base @ (escape - pos)):
+            return aim
+        return None
 
 
 class RouteGuidance:
@@ -18,6 +62,7 @@ class RouteGuidance:
     def reset(self):
         self.detour = ScanDetour()
         self.offset = 0.0
+        self.moving_pass = None
         self.last_obstacle = -math.inf
         self.sparse_surface = None
         self.turn_sign = 0
@@ -124,16 +169,47 @@ class RouteGuidance:
         # response, and all original raw returns still reach the safety shield.
         return front <= 3.4 or now - first >= 1.25
 
-    def passing_offset(self, now, along, cross, distance, robot, path, state, points):
+    def cancel_pass(self, now):
+        self.offset = 0.
+        self.moving_pass = None
+        self.last_obstacle = -math.inf
+        self.wait_until = now + .5
+
+    def register_passing_side(self, now, choice, robot, state, surface, heading, coverage):
+        tracked = self.moving_pass
+        if tracked is None and (coverage is None or len(coverage) != 4):
+            return choice
+        c, s = math.cos(robot.theta), math.sin(robot.theta)
+        center = np.asarray([robot.x, robot.y]) + surface.mean(axis=0) @ np.array([[c, s], [-s, c]])
+        matched = (tracked is not None and 0. <= now - tracked.stamp <= .5
+                   and np.linalg.norm(center - tracked.center) < .30 + 1.5 * (now - tracked.stamp))
+        if tracked is not None and not matched:
+            approaching = (tracked.center - tracked.first) @ tracked.axis < -.30
+            if tracked.active or (approaching and now - tracked.stamp <= .5 and choice * tracked.offset < 0):
+                self.cancel_pass(now)
+                return 0.
+        if matched:
+            displacement = center - tracked.first
+            normal = np.array([-tracked.axis[1], tracked.axis[0]])
+            closing = displacement @ tracked.axis < -.30 and abs(displacement @ normal) < .52
+            if choice * tracked.offset < 0 and closing:
+                # The new path tangent can rotate through the same approaching
+                # object while its physical passing side is still clear.
+                tracked.active = True
+            tracked.center, tracked.stamp = center, now
+        if not matched or (not tracked.active and choice * tracked.offset < 0):
+            axis = np.array([math.cos(heading), math.sin(heading)])
+            self.moving_pass = MovingPass(np.asarray(state.projection), axis, choice, center, center, now)
+        return self.moving_pass.offset if self.moving_pass.active else choice
+
+    def passing_offset(self, now, along, cross, distance, robot, path, state, points, heading, coverage):
         # A retained lane is invalid as soon as new returns occupy it. Late
         # reversals across the original obstacle are unsafe. Brake first, then
         # let a later scan establish a new feasible side.
         if self.offset:
             occupied = (along > -.1) & (along < 2.0) & (np.abs(cross - self.offset) < .42)
             if np.any(occupied):
-                self.offset = 0.0
-                self.last_obstacle = -math.inf
-                self.wait_until = now + .5
+                self.cancel_pass(now)
         if now < self.wait_until:
             return 0.0
 
@@ -156,15 +232,15 @@ class RouteGuidance:
                 if sparse is None or front < sparse[0]:
                     sparse = front, low, high, group
             elif nearest is None or front < nearest[0]:
-                nearest = front, low, high
+                nearest = front, low, high, group
 
         if sparse is not None and (nearest is None or sparse[0] < nearest[0]):
             front, low, high, group = sparse
             if self.sparse_surface_on_route(now, robot, path, state, points[group], front):
-                nearest = front, low, high
+                nearest = front, low, high, group
 
         if nearest is not None:
-            front, low, high = nearest
+            front, low, high, group = nearest
             # A 0.36 m radius plus clearance must fit inside the original 1 m
             # path corridor. Keep the chosen side while alongside the surface.
             zone = (along > -.3) & (along < max(1.5, front + 1.3))
@@ -178,10 +254,12 @@ class RouteGuidance:
                     continuity = sign * self.offset > 0 and now - self.last_obstacle <= 1.2
                     candidates.append((continuity, min(float(clearance), .8), -sign, offset))
             if candidates:
-                self.offset = max(candidates)[-1]
+                self.offset = self.register_passing_side(now, max(candidates)[-1], robot, state,
+                                                         points[group], heading, coverage)
                 self.last_obstacle = now
         if now - self.last_obstacle > 1.2:
             self.offset = 0.0
+            self.moving_pass = None
         return self.offset
 
     @staticmethod
@@ -202,29 +280,52 @@ class RouteGuidance:
             return 0.0
         return max(-.26, min(.26, (left - right) * .5))
 
-    def target(self, now, robot, path, state, goal, points, proposal):
+    def target(self, now, robot, path, state, goal, points, proposal, *, coverage=None):
         self.turn_error = None
         destination = math.dist((robot.x, robot.y), goal)
         lead = sample_ahead(path, state.segment_index, state.projection, 1.35)
         dx, dy = lead[0] - state.projection[0], lead[1] - state.projection[1]
         heading = math.atan2(dy, dx) if math.hypot(dx, dy) > .02 else robot.theta + state.heading_error
-        c, s = math.cos(heading - robot.theta), math.sin(heading - robot.theta)
-        # Express the observed surfaces in route coordinates, with longitudinal
-        # distance relative to the robot and lateral distance relative to the path.
-        left = math.cos(heading) * (robot.y - state.projection[1]) - math.sin(heading) * (robot.x - state.projection[0])
-        along = c * points[:, 0] + s * points[:, 1]
-        cross = left - s * points[:, 0] + c * points[:, 1]
         wide = self.detour.origin is not None
+        if wide and self.moving_pass is not None:
+            self.moving_pass = None
+            self.offset = 0.
+        tracked = self.moving_pass
+        was_active = tracked is not None and tracked.active
+        if was_active and (coverage is None or len(coverage) != 4):
+            self.cancel_pass(now)
+            self.mode = "YIELD"
+            return 0., 0.
+        if was_active:
+            heading = math.atan2(tracked.axis[1], tracked.axis[0])
+            along, cross = relative_geometry(robot, points, tracked.origin, heading)
+        else:
+            along, cross = relative_geometry(robot, points, state.projection, heading)
         if wide and self.detour.blocked:
             self.mode = "DETOUR_BLOCKED"
             return 0.0, 0.0
-        offset = 0.0 if wide else self.passing_offset(now, along, cross, destination, robot, path, state, points)
+        offset = 0.0 if wide else self.passing_offset(now, along, cross, destination, robot, path, state, points, heading, coverage)
+        if tracked is not None and self.moving_pass is None and now < self.wait_until:
+            self.mode = "YIELD"
+            return 0., 0.
         passing = bool(offset)
         if not wide and not passing and now >= self.wait_until and self.spanning_distance is None:
             offset = self.center_in_lane(along, cross)
+        tracked = self.moving_pass
+        locked = passing and tracked is not None and tracked.active
+        if locked:
+            heading = math.atan2(tracked.axis[1], tracked.axis[0])
+            along, cross = relative_geometry(robot, points, tracked.origin, heading)
+            aim = tracked.visible_aim(robot, path, state, points, coverage)
+            if aim is None:
+                self.cancel_pass(now)
+                self.mode = "YIELD"
+                return 0., 0.
         if destination <= 1.0:
             aim = goal
             self.mode = "DOCK"
+        elif locked:
+            self.mode = "PASS"
         elif offset:
             # Look ahead on the shifted route. During lane entry a nearer point
             # gains lateral clearance before a closing pedestrian reaches us.

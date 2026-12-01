@@ -1,0 +1,456 @@
+{
+  "scope": "Replay of frozen pre-shield velocity targets on previous development poses, scans, global A* paths and actor proposals. Physical measurements describe the original runs. Branched inputs use a fixed pose, scan and controller state. New candidate acquisitions are assessed separately.",
+  "method": "Compare both components at absolute tolerance 0.0002. Reconstruct the previous straight corridor in map coordinates and select live A* and detour on each tick. The candidate also receives raw per-ray depths and validity, translated scanner origin, and scan angles in the current base. For every held side, check all beams crossing both 0.82 m wide legs to the 0.65 m aim and 2.1 m escape point.",
+  "baseline": {
+    "revision": "acab8b4e73420f311211809a0f7f606f841184e3",
+    "source_sha256": {
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/aisle_rejoin.py": "1a245e41fd7486fc6f5c220ac3b418ddc2f8018ff9ee65b828f04e76c40b2354",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/scan_detour.py": "7b0a82aef35948d91e6ab53d4cd69bcd8c8fba67ab31a6a3fe9fa807a9697d41",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/route_guidance.py": "cc33a4a5812dae5077a1fefd286fcd5850a1bd5139a84bbb652bac67e0e29c00",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/m3_policy_node.py": "6dd3c87298577ee61d592ddd455f89d0d68a9fad9b57ebe34b9d6bb1d3fd48c5"
+    }
+  },
+  "candidate": {
+    "revision": "126ac73ee78db905ce67c581c38ed357a8c76132",
+    "source_sha256": {
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/aisle_rejoin.py": "1a245e41fd7486fc6f5c220ac3b418ddc2f8018ff9ee65b828f04e76c40b2354",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/scan_detour.py": "7b0a82aef35948d91e6ab53d4cd69bcd8c8fba67ab31a6a3fe9fa807a9697d41",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/route_guidance.py": "158390c1a857b95f546269f9ad321cf41861e2a994cfad9886a4ff219ba17646",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/m3_policy_node.py": "2a20b2851be6e11c4e62d68265ed1ec6b536362e5ec4a91f69d5016680b2157b"
+    }
+  },
+  "code_sha256": {
+    "replay_moving_pass.py": "e9d620c1289d7f0dc5416e80ae7c7d4381651ce8a49389d3c8f218b39da130c3",
+    "headon_approach_measurements.py": "a56c9cff7cca688776c22b3878c3bf6530e4114f6193a97f2a3ea4f1f913183e",
+    "replay_forklift_replan.py": "72c65b1f342b0126fb41ff9335b7ad8561432b28f20605eb63ec17f6522ac168",
+    "replay_forklift_handoff.py": "67aaf6ff3cd0fc009861b86d96f5f0f87bd810a3eadc29e8728c5a6773127d99",
+    "replay_survey_reacquisition.py": "0d485667445e7548adb4e6e8715bc2f0a657c550aab45924b1559d2cde47cf28",
+    "forklift_distance_budget.py": "95637b82dff20316b7ebc7f4c1cec2e9f5480178d2414bcf6903ce9695a0f2d5"
+  },
+  "qualified_command_audit": {
+    "path": "experiments/m6/hybrid-qualified-development-command-audit.json",
+    "sha256": "a3b7ddd40fe68b1e7fd18323f24a9ae4c1ebc903621885b6ccb22bde814ad0b9"
+  },
+  "qj_columns": [
+    "mission",
+    "active_ticks",
+    "changed_targets",
+    "replay_sha256"
+  ],
+  "qj": [
+    [
+      "selection-static",
+      2330,
+      0,
+      "c5b6ad7eda496e488bfd16a97b54401327481a977baed3932dfbbfb2aa71a8fc"
+    ],
+    [
+      "train-static",
+      2228,
+      0,
+      "5f36a609b365eeb95aad3539364c7e678b170059e1744da5c82caeb8822b713b"
+    ],
+    [
+      "selection-headon",
+      2170,
+      0,
+      "d479c7918e255cbf1aa29060eaff7fb617f5a3fea51884c07d128cf546c00c42"
+    ],
+    [
+      "train-headon",
+      2367,
+      0,
+      "8648b61dcf01aac39ecdb5a5e3226f5b79c1cfe098e43bf4e650e529ef992ed8"
+    ],
+    [
+      "selection-blockage",
+      853,
+      0,
+      "01539ff4033a9603f68e5a062cd8ea1e68b62fc2b80f705e89d39e2166a1a270"
+    ],
+    [
+      "train-blockage",
+      799,
+      0,
+      "a6c162c40d00d359f452decf9f69eff2455a22607a88a863c35b8dbb3c0b9589"
+    ],
+    [
+      "selection-crossing",
+      2120,
+      0,
+      "3de3aaaef9c6d7af5238478a98d78062520ea6d368ceed834e66c83a63fd4bc3"
+    ],
+    [
+      "train-crossing",
+      2228,
+      0,
+      "4d757c9c936b6ee576b9122e32a146b3b80a2bfc04fc4722469290a6b6764653"
+    ]
+  ],
+  "original_mission_geometry": {
+    "start": [
+      2,
+      22
+    ],
+    "goal": [
+      52,
+      22
+    ],
+    "actor": {
+      "size": [
+        0.5,
+        0.5,
+        1.3
+      ],
+      "knots": [
+        [
+          0,
+          24,
+          22
+        ],
+        [
+          2,
+          24,
+          22
+        ],
+        [
+          24,
+          7.5,
+          22
+        ]
+      ]
+    }
+  },
+  "headon": [
+    {
+      "active_ticks": 2367,
+      "changed_target_ticks": 0,
+      "physical_side_held_ticks": 0,
+      "directory": ".cowork/m5/live-QJ0vWdeP/output/study/development/train-headon",
+      "run_id": "255f709bb3c2432d91c9510246f48809",
+      "recorded_revision": "93d2ef06576d4c595cc89f06741a4af44197b69c",
+      "recorded_outcome": "success",
+      "recorded_physical_goal_error_m": 0.07840312086856668,
+      "sha256": {
+        "bag": {
+          "metadata.yaml": "462f7c5dc28c0a355debbdb13eefbf921ddd089509c2bd9a7e8f7ece4c9995dd",
+          "bag_0.db3": "3aab0b8e8fbff71223a4596a3a49db3aa40a5b6cda78390127d6935d0c711251"
+        },
+        "run.json": "29d431360951425513e8ac3175a4328eb71ce971726233fded816d37f2a73081",
+        "replay.jsonl": "8648b61dcf01aac39ecdb5a5e3226f5b79c1cfe098e43bf4e650e529ef992ed8"
+      },
+      "recorded_approach": {
+        "sha256": {
+          "actor.jsonl": "8e36bf5326a49cb7d216ff55f7654cb4646c2e190302757489f04935325350f5",
+          "episodes.events.jsonl": "e68aa4c8bbf97a625812fbc79e79d89ac3ca74c1d7c37e17feef2ee9e8aa7654",
+          "episodes.csv": "2d2e3ac325d3108a187e186c906a22767b57cf2bc9d5572add09753ebddd3e0f"
+        },
+        "observed_actor_poses": 2290,
+        "closest_observed_actor": {
+          "centre_distance_m": 0.8991,
+          "elapsed_s": 21.424,
+          "robot_map_xy_m": [
+            9.5503,
+            21.1022
+          ],
+          "actor_map_xy_m": [
+            9.501,
+            22.0
+          ]
+        },
+        "contact_samples": 2292,
+        "active_contact_samples": 0,
+        "maximum_cumulative_contact_events": 0,
+        "minimum_scan_clearance_m": 0.2159,
+        "physical_goal_error_m": 0.0784,
+        "physical_sections": {
+          "x7_to_12": {
+            "time_s": 17.665,
+            "travel_m": 5.448,
+            "westward_travel_m": 0.008,
+            "speed_below_0.03_s": 2.18
+          },
+          "x12_to_47": {
+            "time_s": 77.828,
+            "travel_m": 35.006,
+            "westward_travel_m": 0.0,
+            "speed_below_0.03_s": 0.0
+          }
+        }
+      },
+      "wide_detour_ticks": 0,
+      "all_changed_targets_elapsed_baseline_candidate": []
+    },
+    {
+      "active_ticks": 2299,
+      "changed_target_ticks": 1,
+      "physical_side_held_ticks": 0,
+      "directory": ".cowork/m5/live-5ujtHkks/output/study/development/train-headon",
+      "run_id": "ba40e38b10d84b45a59c592c9bb4f343",
+      "recorded_revision": "6534a28b42b273015a8e7769e3c742aef6cf3edd",
+      "recorded_outcome": "success",
+      "recorded_physical_goal_error_m": 0.08055970797909887,
+      "sha256": {
+        "bag": {
+          "metadata.yaml": "b8e138c3fb35a740dd79e1577d8b3b500d941ef8633440adbc18a831d22d2eb5",
+          "bag_0.db3": "de57c9116834cb23f9aa49773f5bc7fa119655458d242f4adeb6fa98aefb2bf2"
+        },
+        "run.json": "4b76464c01c3cea04241bd4f7d0e066f6de4450358776b91c3a4fbe8b2a871d1",
+        "replay.jsonl": "d3f5271d65f62f5992f1e528e3caf19d3acd9599e60529c6a60b5b4c8a3c4a36"
+      },
+      "recorded_approach": {
+        "sha256": {
+          "actor.jsonl": "fc4c1aeb8b830aaab1782e793339c916854bf9f8d666aaf6137225c2163152fa",
+          "episodes.events.jsonl": "e84ff061c8ca4b926f8482a885e676d7c6601ad6f997b13786925e18f1940b85",
+          "episodes.csv": "e68ec75318fd579b4504143cbe41fecda3b386d518fc2ed2882a2a5115e919d9"
+        },
+        "observed_actor_poses": 2224,
+        "closest_observed_actor": {
+          "centre_distance_m": 1.0678,
+          "elapsed_s": 20.852,
+          "robot_map_xy_m": [
+            9.6852,
+            20.951
+          ],
+          "actor_map_xy_m": [
+            9.885,
+            22.0
+          ]
+        },
+        "contact_samples": 2226,
+        "active_contact_samples": 0,
+        "maximum_cumulative_contact_events": 0,
+        "minimum_scan_clearance_m": 0.3497,
+        "physical_goal_error_m": 0.0806,
+        "physical_sections": {
+          "x7_to_12": {
+            "time_s": 14.226,
+            "travel_m": 5.34,
+            "westward_travel_m": 0.0,
+            "speed_below_0.03_s": 0.34
+          },
+          "x12_to_47": {
+            "time_s": 77.825,
+            "travel_m": 35.006,
+            "westward_travel_m": 0.0,
+            "speed_below_0.03_s": 0.0
+          }
+        }
+      },
+      "wide_detour_ticks": 0,
+      "all_changed_targets_elapsed_baseline_candidate": [
+        [
+          18.464,
+          [
+            0.0,
+            0.5437
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      ]
+    },
+    {
+      "active_ticks": 2312,
+      "changed_target_ticks": 1,
+      "physical_side_held_ticks": 0,
+      "directory": ".cowork/m5/live-sYo8sEw4/output/study/development/train-headon",
+      "run_id": "f840f643842145559075614cadae2f0c",
+      "recorded_revision": "db44cc6342cc84d5d49c76a0260185b7e36e45f2",
+      "recorded_outcome": "success",
+      "recorded_physical_goal_error_m": 0.07439202789351974,
+      "sha256": {
+        "bag": {
+          "metadata.yaml": "176ae299d26645dcedd19ee812b19fb71cce5e55d8ea050125ae0e8f5c89e362",
+          "bag_0.db3": "b78be1100c2542a7a23fdfdf7ba5c645d1722c98d1ad560b5a189e67c1af93a1"
+        },
+        "run.json": "4892c018ea5fd2ddeeb9b58717bfb9a17937e0144c9c372257e026f4031bf950",
+        "replay.jsonl": "f435e1747fd3d7d1cb8c7115deea35bfd3c0f61328bf26fff801cf4d05f80840"
+      },
+      "recorded_approach": {
+        "sha256": {
+          "actor.jsonl": "5c6f92521fe021e48a49287e307f4d32ebcaa2ca93784dc7c2879c288080f178",
+          "episodes.events.jsonl": "ca89a0eb97f31cb4ff40a7284343401452861f8712b8bbd6b952cde56767d1e5",
+          "episodes.csv": "9affbb165b16a8318d235d018431202dda72e370e6ea9062abbac053e2425ccc"
+        },
+        "observed_actor_poses": 2237,
+        "closest_observed_actor": {
+          "centre_distance_m": 1.3085,
+          "elapsed_s": 20.852,
+          "robot_map_xy_m": [
+            9.8164,
+            20.6933
+          ],
+          "actor_map_xy_m": [
+            9.885,
+            22.0
+          ]
+        },
+        "contact_samples": 2238,
+        "active_contact_samples": 0,
+        "maximum_cumulative_contact_events": 0,
+        "minimum_scan_clearance_m": 0.6274,
+        "physical_goal_error_m": 0.0744,
+        "physical_sections": {
+          "x7_to_12": {
+            "time_s": 14.695,
+            "travel_m": 5.459,
+            "westward_travel_m": 0.0,
+            "speed_below_0.03_s": 0.34
+          },
+          "x12_to_47": {
+            "time_s": 77.825,
+            "travel_m": 35.006,
+            "westward_travel_m": 0.0,
+            "speed_below_0.03_s": 0.0
+          }
+        }
+      },
+      "wide_detour_ticks": 0,
+      "all_changed_targets_elapsed_baseline_candidate": [
+        [
+          21.832,
+          [
+            0.0,
+            -0.52
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      ]
+    },
+    {
+      "active_ticks": 2380,
+      "changed_target_ticks": 75,
+      "physical_side_held_ticks": 62,
+      "directory": ".cowork/m5/live-IeQ9Q5Od/output/study/development/train-headon",
+      "run_id": "b5469427a859410881ccffa1e23f0539",
+      "recorded_revision": "ca22394eab0ef765fd6ef7757efdae2e71d9d090",
+      "recorded_outcome": "timeout",
+      "recorded_physical_goal_error_m": 2.859836104045723,
+      "sha256": {
+        "bag": {
+          "metadata.yaml": "6e12b3eabfa37dd00dfced05fe6a8426815c30344b0c168a6dd7838c4ca60954",
+          "bag_0.db3": "45df7df3c8b960a46ea2eec13332d7f99017415b9c95d7a393e6f63dbdcc959c"
+        },
+        "run.json": "4a48fcc58fea5ce66f85457d77b67b6ee7783707267390899cc47288e8fd265a",
+        "replay.jsonl": "48b9dff1c1e2690a2dbf3003d11afd713e9778094198b4fcea3c24d13a0cb15c"
+      },
+      "recorded_approach": {
+        "sha256": {
+          "actor.jsonl": "48501b425314fce5017d17c64a26e63fa34b56539e3c523fea505f4ec1011864",
+          "episodes.events.jsonl": "85be7ce4f4f8af8989268046efe8b5c52d8e34e63613832687f218cbdd1694d8",
+          "episodes.csv": "d7112d2b4a60e147d552c9813eb9b6968a63d06e31bf9048c35cc60f4b691b04"
+        },
+        "observed_actor_poses": 2307,
+        "closest_observed_actor": {
+          "centre_distance_m": 0.7064,
+          "elapsed_s": 22.776,
+          "robot_map_xy_m": [
+            8.261,
+            22.6881
+          ],
+          "actor_map_xy_m": [
+            8.421,
+            22.0
+          ]
+        },
+        "contact_samples": 2311,
+        "active_contact_samples": 0,
+        "maximum_cumulative_contact_events": 0,
+        "minimum_scan_clearance_m": -0.024,
+        "physical_goal_error_m": 2.8598,
+        "physical_sections": {
+          "x7_to_12": {
+            "time_s": 25.176,
+            "travel_m": 8.206,
+            "westward_travel_m": 0.909,
+            "speed_below_0.03_s": 1.0
+          },
+          "x12_to_47": {
+            "time_s": 78.004,
+            "travel_m": 35.076,
+            "westward_travel_m": 0.0,
+            "speed_below_0.03_s": 0.0
+          }
+        }
+      },
+      "wide_detour_ticks": 0,
+      "first_changed_side": {
+        "elapsed_s": 16.044,
+        "previous_revision": 6,
+        "actual_revision": 7,
+        "candidate_matched_surface_points": 12,
+        "surface_lateral_m_on_new_route": [
+          -0.7741,
+          -0.323
+        ],
+        "old_same_side_required_offset_m": -1.3041,
+        "unchanged_offset_limit_m": 0.95,
+        "baseline_previous_astar": {
+          "offset_m": -0.8,
+          "aim_map_xy_m": [
+            9.0901,
+            21.175
+          ],
+          "bearing_deg": 16.888,
+          "target_v_w": [
+            0.43059,
+            0.59503
+          ]
+        },
+        "baseline_actual_astar": {
+          "offset_m": 0.8,
+          "aim_map_xy_m": [
+            8.8914,
+            22.4594
+          ],
+          "bearing_deg": 106.014,
+          "target_v_w": [
+            0.108,
+            0.6
+          ]
+        },
+        "candidate_actual_astar": {
+          "offset_m": -0.8,
+          "aim_map_xy_m": [
+            9.0959,
+            21.0839
+          ],
+          "bearing_deg": 10.694,
+          "target_v_w": [
+            0.435,
+            0.38961
+          ]
+        },
+        "recorded_pre_shield_v_w": [
+          0.108,
+          0.6
+        ],
+        "rejected_inputs_on_same_pose": [
+          "unknown_beams",
+          "occluded_at_0p6m",
+          "missing_coverage",
+          "departing_aisle"
+        ]
+      },
+      "first_release": {
+        "elapsed_s": 19.204,
+        "mode": "YIELD",
+        "baseline_v_w": [
+          0.3788,
+          0.565
+        ],
+        "candidate_v_w": [
+          0.0,
+          0.0
+        ]
+      },
+      "minimum_swept_beam_margin_m": 1.779
+    }
+  ]
+}

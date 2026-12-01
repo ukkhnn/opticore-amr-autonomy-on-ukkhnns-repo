@@ -69,15 +69,15 @@ def run(runtime, mission, seed, selection):
             path = guidance.select_corridor(env.clock, env.robot, env.path, env.path if straight else None, points, coverage)
             mount = env.io.raw_scan
             sensor_origin = transform_points(np.array([[mount.mount_x, mount.mount_y]]), env.scan_pose, env._pose())[0]
-            path = guidance.detour.select(env.clock, env.robot, path, env.goal, points,
-                                          (*coverage, sensor_origin, env.io.beam_depths),
+            coverage = (*coverage, sensor_origin, env.io.beam_depths)
+            path = guidance.detour.select(env.clock, env.robot, path, env.goal, points, coverage,
                                           allow_entry=not guidance.retained, path_revision=1,
                                           scan_stamp=env.io.navigation_stamp)
             sample = env.io.observe(env.clock, env.clock, env.robot, path)
             proposal = env.io.actuate(runtime.predict(sample.tensor), env.robot)
             if proposal.fault:
                 raise RuntimeError(proposal.fault)
-            v, w = guidance.target(env.clock, env.robot, path, sample.path, env.goal, points, proposal.target)
+            v, w = guidance.target(env.clock, env.robot, path, sample.path, env.goal, points, proposal.target, coverage=coverage)
             modes[guidance.mode] += 1
             obs, _, done, timeout, info = env.step(normalize_command(v, w, 1.5, 1.5))
             if done or timeout:
