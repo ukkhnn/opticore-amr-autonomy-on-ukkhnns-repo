@@ -2,6 +2,8 @@
 
 ## 후속 후보와 검증 범위
 
+**후속 후보 `93d2ef0`은 Gazebo 개발 임무 8/8개를 통과했고, 별도로 반복한 지게차 경로에서는 목표 4.81m 앞에서 멈췄다.** 최초 여덟 주행의 실제 도착 오차는 7.29~8.06cm였고 접촉, DWA 전환, 추론 기한 초과는 각각 0회였다. 추가 역방향 차단 임무는 두 개 모두 도착했다. [임무별 기록과 지게차 우회 경로](confirmation-development.md)
+
 첫 독립 평가에서 정면 접근과 일시 차단은 각각 0/20회 완료했다. 후속 후보는 선정된 seed 7의 속도 제안에 LiDAR와 A* 경로를 함께 사용한다. 맞은편 물체로 접근하는 동안 측면 공간을 확인해 비켜 가고, 통로 전체가 막히면 멈췄다가 새 스캔에서 여유 공간이 생겼을 때 출발한다. 경로와 스캔을 해석하는 제어 로직도 달라졌으므로 후속 비교의 대상은 **모델과 주행 제어기를 합친 구성**이다. [경로·센서 제어 코드](../../integrations/ros2/amr_learned_planner/amr_learned_planner/core/route_guidance.py)
 
 Gazebo에서 이 후보를 실행할 때는 M5 운용 명령에 `followup_navigation:=true`를 추가하고 `m3_bundle`에 `experiments/m6/models/return-bc-passing-v2/7/bundle`의 설치 경로를 지정한다. 기본 B1으로 돌아갈 때는 현재 목표를 취소하고 정지 상태를 확인한 후 `planner:=b1 command:=pass`로 새 세션을 시작한다. [단일 로봇 운용·복귀 절차](../m5/operations.md)

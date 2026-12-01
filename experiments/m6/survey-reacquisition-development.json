@@ -1,8 +1,8 @@
 {
-  "scope": "Scan-time counterfactual on fixed recorded development trajectories, using filtered odometry and the archived public TF as a proxy for the unrecorded private AMCL prior. Fresh scans are scored at acquisition stamps with bracketing EKF data. Ground truth is used only for scoring. This replay does not simulate publication timing, commands or changed physical arrivals.",
+  "scope": "The trials array contains historical scan-time counterfactuals using public TF as a proxy for the unrecorded private prior. The native_development section compares recorded private AMCL and public TF to ground truth on the measured physical runs. All mission conditions are from the original train and selection splits.",
   "reader": "rosbags 0.10.11",
   "source_sha256": {
-    "replay_survey_reacquisition.py": "b641304ce8d1da4816fe7760619f5b43fc9a9161f1d4ec41e19a672e99a86dab",
+    "replay_survey_reacquisition.py": "0d485667445e7548adb4e6e8715bc2f0a657c550aab45924b1559d2cde47cf28",
     "survey_localization_node.py": "10d4f43f47712a31a65ca9f3bfeffc7643b88826213509130dba64e6b2772e52",
     "survey_registration.py": "5eb3e7cc90cd8ae7245860607e00c8e828feb3b03976b53745fff47c8ff1b1cb"
   },
@@ -161,6 +161,471 @@
           "p50": 0.00531,
           "p95": 0.46153,
           "max": 0.91286
+        }
+      }
+    ]
+  },
+  "native_development": {
+    "method": "At each EKF stamp, interpolate the private AMCL transform at its acquisition stamp (header minus the recorded tolerance), the public TF at its published validity stamp, and independent ground truth. Pair only bracketed poses. Validate physical goal error at episode end against the acquisition report.",
+    "development_report": ".cowork/m5/live-QJ0vWdeP/output/study/development/report.json",
+    "report_sha256": "1bcfcc87da9e326da40d2dfaf32bc4a9082c94b8e42563c84064357196939b2e",
+    "revision": "93d2ef06576d4c595cc89f06741a4af44197b69c",
+    "verdict": "passed",
+    "trials": [
+      {
+        "mission": "selection-static",
+        "outcome": "success",
+        "run_id": "14efece1ef744f79b746113fa0e5636d",
+        "sha256": {
+          "run.json": "2ee3e0b5a824af82ea313a40d18ef3c4ae247b9ba731f09d99e861f796bcd676",
+          "episodes.csv": "98e5bf00ef78a511f2eb7b164b346c739487c193a699c84d75323b381bdae3dd",
+          "bag": {
+            "metadata.yaml": "83e59cb337b07b7a7484007c655d92bd8f6302182ffb051e03d2aceea7e8ad52",
+            "bag_0.db3": "37f2898c8da81aeafd966b3aa4eb057a50974fc13a4278ca05ec1422ef5f8bc9"
+          },
+          "parameters/survey_localization.yaml": "02ec34a97638fdfacc69508679067ad4c723f66d65863eab9d139247358bc8d8"
+        },
+        "samples_in_episode": {
+          "raw_amcl": 1170,
+          "public_tf": 1170,
+          "ground_truth": 5851,
+          "ekf": 5851
+        },
+        "paired_ekf_samples": 5851,
+        "longest_in_episode_sample_gap_s": {
+          "raw_amcl": 0.1,
+          "public_tf": 0.1,
+          "ground_truth": 0.02,
+          "ekf": 0.02
+        },
+        "private_transform_tolerance_s": 1.0,
+        "raw_amcl_position_error_m": {
+          "p50": 0.12133,
+          "p95": 0.23666,
+          "max": 0.29715
+        },
+        "public_position_error_m": {
+          "p50": 0.00693,
+          "p95": 0.10506,
+          "max": 0.18209
+        },
+        "terminal": {
+          "stamp": 120.75200000000001,
+          "raw_amcl_xy_m": [
+            3.9127086751335565,
+            15.117321236225859
+          ],
+          "public_xy_m": [
+            4.050563808136435,
+            15.051851588684439
+          ],
+          "ground_truth_xy_m": [
+            4.05178535970124,
+            15.05504296344163
+          ],
+          "raw_amcl_position_error_m": 0.15238407873306745,
+          "public_position_error_m": 0.003417171500864274,
+          "episode_estimated_goal_error_m": 0.07731989165906089,
+          "physical_goal_error_m": 0.07557414441344024
+        }
+      },
+      {
+        "mission": "train-static",
+        "outcome": "success",
+        "run_id": "58c1bdd0468f47d1bd922a60ffd87d09",
+        "sha256": {
+          "run.json": "c7b59fb82168665fda011017c77610851a1044e19afe8d03d9d396f77bf3ff6d",
+          "episodes.csv": "f2b06b832cfa0db97164337c9950cd7825355db3d019e1907cf24cf104a7a89e",
+          "bag": {
+            "metadata.yaml": "ca0934a411e61774f78d303b9c38eb243ac248b61b2337abb92fe85ebc641a03",
+            "bag_0.db3": "7f9cc3dac023ebead4b93b1438c6f6ef2319663b613884b5a42e00c6dcc8e044"
+          },
+          "parameters/survey_localization.yaml": "02ec34a97638fdfacc69508679067ad4c723f66d65863eab9d139247358bc8d8"
+        },
+        "samples_in_episode": {
+          "raw_amcl": 1128,
+          "public_tf": 1128,
+          "ground_truth": 5640,
+          "ekf": 5615
+        },
+        "paired_ekf_samples": 5615,
+        "longest_in_episode_sample_gap_s": {
+          "raw_amcl": 0.1,
+          "public_tf": 0.1,
+          "ground_truth": 0.02,
+          "ekf": 0.04
+        },
+        "private_transform_tolerance_s": 1.0,
+        "raw_amcl_position_error_m": {
+          "p50": 0.24645,
+          "p95": 0.94894,
+          "max": 1.00033
+        },
+        "public_position_error_m": {
+          "p50": 0.00482,
+          "p95": 0.53777,
+          "max": 0.84029
+        },
+        "terminal": {
+          "stamp": 127.7,
+          "raw_amcl_xy_m": [
+            51.92922021813727,
+            21.993413733483777
+          ],
+          "public_xy_m": [
+            51.92438837487262,
+            21.995916326800764
+          ],
+          "ground_truth_xy_m": [
+            51.92344043886756,
+            21.994375801608072
+          ],
+          "raw_amcl_position_error_m": 0.005859302303375326,
+          "public_position_error_m": 0.0018088119136631523,
+          "episode_estimated_goal_error_m": 0.07572182143346481,
+          "physical_goal_error_m": 0.07676586486416864
+        }
+      },
+      {
+        "mission": "selection-headon",
+        "outcome": "success",
+        "run_id": "3d34175e85fb4f6193a38dbf94670cd2",
+        "sha256": {
+          "run.json": "85e8efd9a13b11b75524d677366cddcb27000488b3ab4a227a50713af7da6faf",
+          "episodes.csv": "7dce7fc7b8d279a737e8ec2962e7a7f49607585f07ecc9a9e8b5e41324789880",
+          "bag": {
+            "metadata.yaml": "b7e1789224e691cd2ab835ea153a314c25210a69453a44805ea65f31d4021c36",
+            "bag_0.db3": "54f88dca67646292db3989452ab6081c3574b2ebb2f687fe0630fb0986671451"
+          },
+          "parameters/survey_localization.yaml": "02ec34a97638fdfacc69508679067ad4c723f66d65863eab9d139247358bc8d8"
+        },
+        "samples_in_episode": {
+          "raw_amcl": 1091,
+          "public_tf": 1091,
+          "ground_truth": 5450,
+          "ekf": 5424
+        },
+        "paired_ekf_samples": 5424,
+        "longest_in_episode_sample_gap_s": {
+          "raw_amcl": 0.1,
+          "public_tf": 0.1,
+          "ground_truth": 0.02,
+          "ekf": 0.04
+        },
+        "private_transform_tolerance_s": 1.0,
+        "raw_amcl_position_error_m": {
+          "p50": 0.18088,
+          "p95": 0.30514,
+          "max": 0.36338
+        },
+        "public_position_error_m": {
+          "p50": 0.00556,
+          "p95": 0.27493,
+          "max": 0.32672
+        },
+        "terminal": {
+          "stamp": 127.00000000000001,
+          "raw_amcl_xy_m": [
+            3.9596117915806275,
+            20.873411035930555
+          ],
+          "public_xy_m": [
+            4.078442944329367,
+            20.992576183388113
+          ],
+          "ground_truth_xy_m": [
+            4.076196638392028,
+            20.992946446602538
+          ],
+          "raw_amcl_position_error_m": 0.1669752703562931,
+          "public_position_error_m": 0.002276617054333137,
+          "episode_estimated_goal_error_m": 0.07692456335858472,
+          "physical_goal_error_m": 0.07652241709313856
+        }
+      },
+      {
+        "mission": "train-headon",
+        "outcome": "success",
+        "run_id": "255f709bb3c2432d91c9510246f48809",
+        "sha256": {
+          "run.json": "29d431360951425513e8ac3175a4328eb71ce971726233fded816d37f2a73081",
+          "episodes.csv": "2d2e3ac325d3108a187e186c906a22767b57cf2bc9d5572add09753ebddd3e0f",
+          "bag": {
+            "metadata.yaml": "462f7c5dc28c0a355debbdb13eefbf921ddd089509c2bd9a7e8f7ece4c9995dd",
+            "bag_0.db3": "3aab0b8e8fbff71223a4596a3a49db3aa40a5b6cda78390127d6935d0c711251"
+          },
+          "parameters/survey_localization.yaml": "02ec34a97638fdfacc69508679067ad4c723f66d65863eab9d139247358bc8d8"
+        },
+        "samples_in_episode": {
+          "raw_amcl": 1191,
+          "public_tf": 1191,
+          "ground_truth": 5955,
+          "ekf": 5955
+        },
+        "paired_ekf_samples": 5955,
+        "longest_in_episode_sample_gap_s": {
+          "raw_amcl": 0.1,
+          "public_tf": 0.1,
+          "ground_truth": 0.02,
+          "ekf": 0.02
+        },
+        "private_transform_tolerance_s": 1.0,
+        "raw_amcl_position_error_m": {
+          "p50": 0.11964,
+          "p95": 0.20371,
+          "max": 0.23982
+        },
+        "public_position_error_m": {
+          "p50": 0.00542,
+          "p95": 0.17858,
+          "max": 0.21203
+        },
+        "terminal": {
+          "stamp": 136.8,
+          "raw_amcl_xy_m": [
+            51.94908118987736,
+            21.90723419733194
+          ],
+          "public_xy_m": [
+            51.93508696210296,
+            21.957356896142954
+          ],
+          "ground_truth_xy_m": [
+            51.93537467385623,
+            21.955608372605383
+          ],
+          "raw_amcl_position_error_m": 0.05027851842311092,
+          "public_position_error_m": 0.0017720362903771276,
+          "episode_estimated_goal_error_m": 0.07411418523982971,
+          "physical_goal_error_m": 0.07840312086856668
+        }
+      },
+      {
+        "mission": "selection-blockage",
+        "outcome": "success",
+        "run_id": "c36d1deafc374800aeb4203753e55671",
+        "sha256": {
+          "run.json": "5e26c79ad74029a232414ec4931e936719e6bf1038efa7495b6017d6eb024e38",
+          "episodes.csv": "df32a5eec2a963e5cb42d34aa3740c5cb6c650abaf569b41d22222826cbde9d8",
+          "bag": {
+            "metadata.yaml": "8d10b3de2301530a642868873393e2542416f661c23b8df608f823d93df47728",
+            "bag_0.db3": "df200c9a71284e14f306cb3ca527aae5323a6b8e3c88082efef8504323c7505d"
+          },
+          "parameters/survey_localization.yaml": "02ec34a97638fdfacc69508679067ad4c723f66d65863eab9d139247358bc8d8"
+        },
+        "samples_in_episode": {
+          "raw_amcl": 454,
+          "public_tf": 454,
+          "ground_truth": 2271,
+          "ekf": 2267
+        },
+        "paired_ekf_samples": 2267,
+        "longest_in_episode_sample_gap_s": {
+          "raw_amcl": 0.1,
+          "public_tf": 0.1,
+          "ground_truth": 0.02,
+          "ekf": 0.04
+        },
+        "private_transform_tolerance_s": 1.0,
+        "raw_amcl_position_error_m": {
+          "p50": 0.06703,
+          "p95": 0.10876,
+          "max": 0.14756
+        },
+        "public_position_error_m": {
+          "p50": 0.00413,
+          "p95": 0.01829,
+          "max": 0.02735
+        },
+        "terminal": {
+          "stamp": 60.752,
+          "raw_amcl_xy_m": [
+            11.520973368069415,
+            7.355689576487971
+          ],
+          "public_xy_m": [
+            11.50698473776328,
+            7.4222349191190675
+          ],
+          "ground_truth_xy_m": [
+            11.505271664870474,
+            7.41989810056246
+          ],
+          "raw_amcl_position_error_m": 0.06610051472698075,
+          "public_position_error_m": 0.002897471260008855,
+          "episode_estimated_goal_error_m": 0.07594044669745656,
+          "physical_goal_error_m": 0.08027518137013723
+        }
+      },
+      {
+        "mission": "train-blockage",
+        "outcome": "success",
+        "run_id": "809c00037f784187af0b04f2df9ce32d",
+        "sha256": {
+          "run.json": "019a24fd33d41ab00bbb37908210caaaf7602e53cd6372841e5a37120416c752",
+          "episodes.csv": "e5af6e2a46390cb89d67e82bf08dae932ae87b97f5da8178abee33e059fab30e",
+          "bag": {
+            "metadata.yaml": "d4412709a2c8f28b2e0b67ca61b10590510d1a5e7339cdc0d271c925ed8fab24",
+            "bag_0.db3": "da0eccde52fafe9a0e4cf0dc9c78d4b01c7f180751b363a9f30917686c1bca04"
+          },
+          "parameters/survey_localization.yaml": "02ec34a97638fdfacc69508679067ad4c723f66d65863eab9d139247358bc8d8"
+        },
+        "samples_in_episode": {
+          "raw_amcl": 404,
+          "public_tf": 404,
+          "ground_truth": 2020,
+          "ekf": 2006
+        },
+        "paired_ekf_samples": 2006,
+        "longest_in_episode_sample_gap_s": {
+          "raw_amcl": 0.1,
+          "public_tf": 0.1,
+          "ground_truth": 0.02,
+          "ekf": 0.04
+        },
+        "private_transform_tolerance_s": 1.0,
+        "raw_amcl_position_error_m": {
+          "p50": 0.13131,
+          "p95": 0.23634,
+          "max": 0.25541
+        },
+        "public_position_error_m": {
+          "p50": 0.00413,
+          "p95": 0.01853,
+          "max": 0.02834
+        },
+        "terminal": {
+          "stamp": 59.852000000000004,
+          "raw_amcl_xy_m": [
+            46.560574161524016,
+            7.490378328325031
+          ],
+          "public_xy_m": [
+            46.49827916907372,
+            7.424052596402141
+          ],
+          "ground_truth_xy_m": [
+            46.500052062246795,
+            7.4270515080147455
+          ],
+          "raw_amcl_position_error_m": 0.08759686450743011,
+          "public_position_error_m": 0.003483765357103541,
+          "episode_estimated_goal_error_m": 0.08222909082475192,
+          "physical_goal_error_m": 0.07294851056327531
+        }
+      },
+      {
+        "mission": "selection-crossing",
+        "outcome": "success",
+        "run_id": "f02c330c0182459bb6b40abed2489395",
+        "sha256": {
+          "run.json": "151ff1b6d2ed70d586138bb0f846f32cd7cd8bf42cbf7c703fc77e22133f82a2",
+          "episodes.csv": "8d651dd5bf102a281b55130a5dd8f4afecf9feffcf8ff71b2c6c5b7ea62b00b2",
+          "bag": {
+            "metadata.yaml": "bdc526a937b91a6517bb5304312795010db9abeff6162763ee69759000648618",
+            "bag_0.db3": "768f25a01878c4b1889cc45919b6a083df7e2b231ce3f19e3f38c230869e3bbb"
+          },
+          "parameters/survey_localization.yaml": "02ec34a97638fdfacc69508679067ad4c723f66d65863eab9d139247358bc8d8"
+        },
+        "samples_in_episode": {
+          "raw_amcl": 1072,
+          "public_tf": 1072,
+          "ground_truth": 5356,
+          "ekf": 5356
+        },
+        "paired_ekf_samples": 5356,
+        "longest_in_episode_sample_gap_s": {
+          "raw_amcl": 0.1,
+          "public_tf": 0.1,
+          "ground_truth": 0.02,
+          "ekf": 0.02
+        },
+        "private_transform_tolerance_s": 1.0,
+        "raw_amcl_position_error_m": {
+          "p50": 0.11249,
+          "p95": 0.88675,
+          "max": 1.1112
+        },
+        "public_position_error_m": {
+          "p50": 0.00511,
+          "p95": 0.10646,
+          "max": 0.28049
+        },
+        "terminal": {
+          "stamp": 124.30000000000001,
+          "raw_amcl_xy_m": [
+            3.9431958588357103,
+            20.84469777502398
+          ],
+          "public_xy_m": [
+            4.080045989080074,
+            20.98866372448645
+          ],
+          "ground_truth_xy_m": [
+            4.075136409077409,
+            20.990780253573345
+          ],
+          "raw_amcl_position_error_m": 0.19684613112074986,
+          "public_position_error_m": 0.005346369906603758,
+          "episode_estimated_goal_error_m": 0.08192992020256458,
+          "physical_goal_error_m": 0.0756999583435788
+        }
+      },
+      {
+        "mission": "train-crossing",
+        "outcome": "success",
+        "run_id": "8d7c4d7619fe41a99c36eb66fbd54f5c",
+        "sha256": {
+          "run.json": "40c343c33d3dfa34a59f1f91b59dde19721f3fa9c5433c521db24c8df02d9877",
+          "episodes.csv": "a396c86e7bae94f390e79b661d4664d6b143c1d6d63d0c1481b14b9eb81bfad0",
+          "bag": {
+            "metadata.yaml": "bf0e6a90702323d620a756d46c816369caa3468c8e012a75f697738b01722bc5",
+            "bag_0.db3": "495f1eeab60adb2b34cd06d2e5c94ff3cf8ee0ac60437224791d0a80e59624ec"
+          },
+          "parameters/survey_localization.yaml": "02ec34a97638fdfacc69508679067ad4c723f66d65863eab9d139247358bc8d8"
+        },
+        "samples_in_episode": {
+          "raw_amcl": 1119,
+          "public_tf": 1119,
+          "ground_truth": 5597,
+          "ekf": 5597
+        },
+        "paired_ekf_samples": 5597,
+        "longest_in_episode_sample_gap_s": {
+          "raw_amcl": 0.1,
+          "public_tf": 0.1,
+          "ground_truth": 0.02,
+          "ekf": 0.02
+        },
+        "private_transform_tolerance_s": 1.0,
+        "raw_amcl_position_error_m": {
+          "p50": 0.16024,
+          "p95": 0.34187,
+          "max": 0.7846
+        },
+        "public_position_error_m": {
+          "p50": 0.00496,
+          "p95": 0.2473,
+          "max": 0.37513
+        },
+        "terminal": {
+          "stamp": 129.852,
+          "raw_amcl_xy_m": [
+            51.96645215946048,
+            21.986495331910145
+          ],
+          "public_xy_m": [
+            51.91972633167493,
+            21.99555070699648
+          ],
+          "ground_truth_xy_m": [
+            51.91963930319227,
+            21.994294370675362
+          ],
+          "raw_amcl_position_error_m": 0.047458071153909626,
+          "public_position_error_m": 0.001259347016731509,
+          "episode_estimated_goal_error_m": 0.0830220514823144,
+          "physical_goal_error_m": 0.08056299272875936
         }
       }
     ]

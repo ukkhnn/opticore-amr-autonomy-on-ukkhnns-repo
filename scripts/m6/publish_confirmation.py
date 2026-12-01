@@ -268,6 +268,16 @@ def markdown(report, phases):
         c = r["counts"]
         lines.append(f"| {phase} | {started} | {r['schedule_slots']} | {c.get('slots_with_goal',0)} | "
                      f"{c.get('measured_rows_rescored',0)} | {c.get('pre_dispatch_retries',0)} |")
+    lines += ["", "각 경로의 원본 시행을 종료 사유별로 집계했다. B0는 별도 참조다.", "",
+              "| 임무 | 구성 | 완료 | 접촉 | 시간 초과 | 도착 반경 밖 | 불명 | 발행 전 실패 | 미실행 |",
+              "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"]
+    outcomes = ("success", "collision", "timeout", "arrival_outside_radius", "unknown", "pre_dispatch_failure", "missing")
+    configurations = (("primary", "operational", "M6 후보"), ("primary", "b1", "B1"), ("reference", "b0", "B0"))
+    for mission in main["raw_counts_by_mission"]:
+        for phase, arm, label in configurations:
+            counts = report[phase]["raw_counts_by_mission"][mission][arm]
+            totals = " | ".join(str(counts.get(outcome, 0)) for outcome in outcomes)
+            lines.append(f"| `{mission}` | {label} | {totals} |")
     labels = {"dynamic_completion": "동적 완료율", "all_contacts": "전체 접촉률",
               "static_completion": "정적 완료율", "static_timeout": "정적 시간 초과율"}
     def pp(x):

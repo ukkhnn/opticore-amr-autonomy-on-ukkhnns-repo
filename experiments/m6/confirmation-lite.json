@@ -1,0 +1,248 @@
+{
+  "scope": "Original train and selection missions in Lite with exact odometry and fixed global routes.",
+  "motion_acquisition_revision": "6e77fab85e4c65f7188bf808e0190b6ff5316166",
+  "gazebo_candidate_revision": "93d2ef06576d4c595cc89f06741a4af44197b69c",
+  "probe_sha256": "23a570c6e9f07b0d97792e549646a66114aa2abb7d8c829b5e8439b6a8c0b026",
+  "runtime_files": {
+    "source_sha256": "integrations/ros2/amr_learned_planner/amr_learned_planner/core/route_guidance.py",
+    "detour_sha256": "integrations/ros2/amr_learned_planner/amr_learned_planner/core/scan_detour.py",
+    "aisle_rejoin_sha256": "integrations/ros2/amr_learned_planner/amr_learned_planner/core/aisle_rejoin.py",
+    "weights_sha256": "experiments/m6/models/return-bc-passing-v2/7/bundle/weights.npz"
+  },
+  "runs": [
+    {
+      "scope": "Lite development only, exact odometry, known training and selection routes",
+      "sensor_seed": 871,
+      "goal_tolerance_m": 0.1,
+      "linear_cap_m_s": 0.45,
+      "angular_cap_rad_s": 0.6,
+      "source_sha256": "cc33a4a5812dae5077a1fefd286fcd5850a1bd5139a84bbb652bac67e0e29c00",
+      "detour_sha256": "27ec175bae554c28cbee33c0f778d2286b2d7e1d88d0a55c354b3e4a9b506d8c",
+      "aisle_rejoin_sha256": "4073865200ac018552c501126a3216e50040377ba931fa27fb5e7d0b97da4f23",
+      "weights_sha256": "f71c048c5c6b41214ff760e415225f9407727fb76f0071d3b89c01e1d0dbd7b3",
+      "trials": [
+        {
+          "mission": "train-headon",
+          "sensor_seed": 871,
+          "outcome": "success",
+          "elapsed_s": 115.09999999999772,
+          "physical_goal_error_m": 0.09207875068639385,
+          "minimum_clearance_m": 0.3665863113251463,
+          "guide_mode_ticks": {
+            "TRACK": 2075,
+            "PASS": 185,
+            "DOCK": 42
+          }
+        },
+        {
+          "mission": "train-blockage",
+          "sensor_seed": 871,
+          "outcome": "success",
+          "elapsed_s": 39.79999999999839,
+          "physical_goal_error_m": 0.09998801915203004,
+          "minimum_clearance_m": 0.2799979012046643,
+          "guide_mode_ticks": {
+            "YIELD": 147,
+            "TRACK": 607,
+            "DOCK": 42
+          }
+        },
+        {
+          "mission": "train-static",
+          "sensor_seed": 871,
+          "outcome": "success",
+          "elapsed_s": 111.24999999999797,
+          "physical_goal_error_m": 0.09056350959597066,
+          "minimum_clearance_m": 2.340761160668259,
+          "guide_mode_ticks": {
+            "TRACK": 2182,
+            "DOCK": 43
+          }
+        },
+        {
+          "mission": "train-crossing",
+          "sensor_seed": 871,
+          "outcome": "success",
+          "elapsed_s": 112.24999999999791,
+          "physical_goal_error_m": 0.09810028205022214,
+          "minimum_clearance_m": 1.6485362026089656,
+          "guide_mode_ticks": {
+            "TRACK": 2170,
+            "PASS": 33,
+            "DOCK": 42
+          }
+        },
+        {
+          "mission": "selection-headon",
+          "sensor_seed": 871,
+          "outcome": "success",
+          "elapsed_s": 110.099999999998,
+          "physical_goal_error_m": 0.0929375467249467,
+          "minimum_clearance_m": 0.3726571132336839,
+          "guide_mode_ticks": {
+            "ALIGN": 64,
+            "TRACK": 1912,
+            "PASS": 184,
+            "DOCK": 42
+          }
+        },
+        {
+          "mission": "selection-blockage",
+          "sensor_seed": 871,
+          "outcome": "success",
+          "elapsed_s": 42.699999999997814,
+          "physical_goal_error_m": 0.09754170656288437,
+          "minimum_clearance_m": 0.3285362176965625,
+          "guide_mode_ticks": {
+            "YIELD": 204,
+            "TRACK": 608,
+            "DOCK": 42
+          }
+        },
+        {
+          "mission": "selection-static",
+          "sensor_seed": 871,
+          "outcome": "success",
+          "elapsed_s": 106.54999999999824,
+          "physical_goal_error_m": 0.09546185989830638,
+          "minimum_clearance_m": 0.46607990600477067,
+          "guide_mode_ticks": {
+            "ALIGN": 64,
+            "TRACK": 2025,
+            "DOCK": 42
+          }
+        },
+        {
+          "mission": "selection-crossing",
+          "sensor_seed": 871,
+          "outcome": "success",
+          "elapsed_s": 106.54999999999824,
+          "physical_goal_error_m": 0.09332647784891202,
+          "minimum_clearance_m": 1.3899999999999988,
+          "guide_mode_ticks": {
+            "ALIGN": 64,
+            "TRACK": 2025,
+            "DOCK": 42
+          }
+        }
+      ]
+    },
+    {
+      "scope": "Lite development only, exact odometry, known training and selection routes",
+      "sensor_seed": 1904,
+      "goal_tolerance_m": 0.1,
+      "linear_cap_m_s": 0.45,
+      "angular_cap_rad_s": 0.6,
+      "source_sha256": "cc33a4a5812dae5077a1fefd286fcd5850a1bd5139a84bbb652bac67e0e29c00",
+      "detour_sha256": "27ec175bae554c28cbee33c0f778d2286b2d7e1d88d0a55c354b3e4a9b506d8c",
+      "aisle_rejoin_sha256": "4073865200ac018552c501126a3216e50040377ba931fa27fb5e7d0b97da4f23",
+      "weights_sha256": "f71c048c5c6b41214ff760e415225f9407727fb76f0071d3b89c01e1d0dbd7b3",
+      "trials": [
+        {
+          "mission": "train-headon",
+          "sensor_seed": 1904,
+          "outcome": "success",
+          "elapsed_s": 115.24999999999774,
+          "physical_goal_error_m": 0.09196190850419214,
+          "minimum_clearance_m": 0.3680156197169049,
+          "guide_mode_ticks": {
+            "TRACK": 2078,
+            "PASS": 185,
+            "DOCK": 42
+          }
+        },
+        {
+          "mission": "train-blockage",
+          "sensor_seed": 1904,
+          "outcome": "success",
+          "elapsed_s": 39.84999999999838,
+          "physical_goal_error_m": 0.09202318257790866,
+          "minimum_clearance_m": 0.27999776632770135,
+          "guide_mode_ticks": {
+            "YIELD": 147,
+            "TRACK": 608,
+            "DOCK": 42
+          }
+        },
+        {
+          "mission": "train-static",
+          "sensor_seed": 1904,
+          "outcome": "success",
+          "elapsed_s": 111.24999999999797,
+          "physical_goal_error_m": 0.09056348509771756,
+          "minimum_clearance_m": 2.3407618520094364,
+          "guide_mode_ticks": {
+            "TRACK": 2182,
+            "DOCK": 43
+          }
+        },
+        {
+          "mission": "train-crossing",
+          "sensor_seed": 1904,
+          "outcome": "success",
+          "elapsed_s": 112.24999999999791,
+          "physical_goal_error_m": 0.0980993901602778,
+          "minimum_clearance_m": 1.6485362066648004,
+          "guide_mode_ticks": {
+            "TRACK": 2170,
+            "PASS": 33,
+            "DOCK": 42
+          }
+        },
+        {
+          "mission": "selection-headon",
+          "sensor_seed": 1904,
+          "outcome": "success",
+          "elapsed_s": 110.14999999999803,
+          "physical_goal_error_m": 0.0977661277060758,
+          "minimum_clearance_m": 0.36631611403748554,
+          "guide_mode_ticks": {
+            "ALIGN": 64,
+            "TRACK": 1909,
+            "PASS": 188,
+            "DOCK": 42
+          }
+        },
+        {
+          "mission": "selection-blockage",
+          "sensor_seed": 1904,
+          "outcome": "success",
+          "elapsed_s": 42.699999999997814,
+          "physical_goal_error_m": 0.09684953240561488,
+          "minimum_clearance_m": 0.3285362168177206,
+          "guide_mode_ticks": {
+            "YIELD": 202,
+            "TRACK": 610,
+            "DOCK": 42
+          }
+        },
+        {
+          "mission": "selection-static",
+          "sensor_seed": 1904,
+          "outcome": "success",
+          "elapsed_s": 106.54999999999824,
+          "physical_goal_error_m": 0.09544428810031355,
+          "minimum_clearance_m": 0.4670197424644552,
+          "guide_mode_ticks": {
+            "ALIGN": 64,
+            "TRACK": 2025,
+            "DOCK": 42
+          }
+        },
+        {
+          "mission": "selection-crossing",
+          "sensor_seed": 1904,
+          "outcome": "success",
+          "elapsed_s": 106.54999999999824,
+          "physical_goal_error_m": 0.09329775132333128,
+          "minimum_clearance_m": 1.3899999999999988,
+          "guide_mode_ticks": {
+            "ALIGN": 64,
+            "TRACK": 2025,
+            "DOCK": 42
+          }
+        }
+      ]
+    }
+  ]
+}

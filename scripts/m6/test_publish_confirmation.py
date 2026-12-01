@@ -49,6 +49,9 @@ def test_missing_budget_and_interrupted_retry_can_be_published(tmp_path, monkeyp
         obj["session"] = {"started_unix": 1.}
     md = publication.markdown({"primary": primary, "reference": reference}, ("primary", "reference"))
     assert "0/192" in md and "산출 불가" in md and "채택을 보류" in md
+    mission = next(iter(primary["raw_counts_by_mission"]))
+    assert f"| `{mission}` | B1 | 0 | 0 | 0 | 0 | 1 | 0 | 47 |" in md
+    assert f"| `{mission}` | B0 | 0 | 0 | 0 | 0 | 0 | 0 | 20 |" in md
     file = next(p.glob("*-attempt-0/run.json"))
     old = root.read(file)
     root.save(file, {**old, "goal_stamp": 3.})
