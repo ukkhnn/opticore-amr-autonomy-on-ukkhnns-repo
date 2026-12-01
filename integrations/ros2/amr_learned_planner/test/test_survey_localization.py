@@ -137,6 +137,8 @@ def test_odometry_requires_bracketing_and_handles_yaw_wrap(node):
     from amr_learned_planner.survey_localization_node import odom_at
     data = [(1.0, (0., 0., 3.1)), (1.1, (1., 2., -3.1))]
     assert odom_at(data, 1.05) == pytest.approx((.5, 1., math.pi))
+    with_distance = [(t, (*pose, distance)) for (t, pose), distance in zip(data, (2., 4.))]
+    assert odom_at(with_distance, 1.05) == pytest.approx((.5, 1., math.pi, 3.))
     assert odom_at(data, .99) is None and odom_at(data, 1.11) is None
     assert odom_at([data[0], (1.7, data[-1][1])], 1.05) is None
 
@@ -171,3 +173,93 @@ def test_older_accepted_fix_has_its_own_expiry(node):
     raw = tr(3.1)
     node.receive_prior(envelope(raw))
     assert_raw(node, raw, 2.3)
+
+
+def test_reacquisition_uses_original_prior_first_and_requires_a_new_accepted_scan(node, monkeypatch):
+    from amr_learned_planner import survey_localization_node as localization
+    calls = []
+    def fit(*args):
+        x, y, yaw = args[-1]
+        calls.append(x)
+        if math.isclose(fake_ros.Clock.time, 2.1) or x > 10.:
+            return None
+        return x + .1, y, yaw
+    monkeypatch.setattr(localization, "register_scan", fit)
+    def step(t, x):
+        fake_ros.Clock.time = t
+        odom(node, t, 1.)
+        scan(node, t)
+        raw = tr(t + 1., x=x)
+        node.receive_prior(envelope(raw))
+        return raw
+    step(2., 2.)
+    assert calls == [3.]
+    original = node.seed
+    raw = step(2.1, 15.)
+    assert calls[-2:] == pytest.approx([16., 3.1])
+    assert node.fit is None and node.seed is original
+    assert_raw(node, raw, 2.3)
+    step(2.2, 15.)
+    assert calls[-2:] == pytest.approx([16., 3.1])
+    assert node.seed.stamp == pytest.approx(2.2)
+    assert node.public.messages[-1].transforms[0].transform.translation.x == pytest.approx(2.2)
+    step(2.3, 4.)
+    assert calls[-1] == 5. and len(calls) == 6
+    fake_ros.Clock.time = 2.6
+    raw = tr(3.6, x=15.)
+    node.receive_prior(envelope(raw))
+    assert_raw(node, raw, 2.8)
+    assert len(calls) == 6
+
+
+@pytest.mark.parametrize("change", ["gap", "position_jump", "yaw_jump", "older_stamp", "clock_reset"])
+def test_odometry_discontinuities_discard_survey_seed(node, change):
+    from amr_learned_planner.survey_localization_node import SurveySeed
+    odom(node, 2., 0.)
+    node.seed = SurveySeed(2., 0., (5., 0., 0.))
+    node.fit = (2., node.seed.transform)
+    if change == "clock_reset":
+        fake_ros.Clock.time = 1.
+        node.clock_time()
+    elif change == "yaw_jump":
+        msg = fake_ros.Odometry()
+        msg.header.stamp, msg.header.frame_id, msg.child_frame_id = stamp(2.05), node.local_frame, node.base_frame
+        msg.pose.pose.orientation.z, msg.pose.pose.orientation.w = math.sin(.5), math.cos(.5)
+        node.receive_odom(msg)
+    else:
+        t, x = {"gap": (2.2, 0.), "position_jump": (2.05, 1.), "older_stamp": (1.99, 0.)}[change]
+        fake_ros.Clock.time = max(2., t)
+        odom(node, t, x)
+    assert node.seed is None and node.fit is None
+
+
+def test_scan_seed_expires_by_acquisition_age_or_accumulated_track_length(node):
+    from amr_learned_planner.survey_localization_node import SurveySeed
+    seed = SurveySeed(2., 0., (5., 0., 0.))
+    assert seed.usable(32., 10.)
+    assert not seed.usable(32.001, 0.) and not seed.usable(1.9, 0.)
+    # Out and back to the same location still consumes the distance budget.
+    for i in range(121):
+        t = 2. + i * .1
+        fake_ros.Clock.time = t
+        odom(node, t, min(i, 120-i) * .1)
+    t, pose = node.odom[-1]
+    assert pose[0] == pytest.approx(0.) and pose[3] == pytest.approx(12.)
+    assert not seed.usable(t, pose[3])
+
+
+def test_new_scan_must_still_constrain_both_map_axes(node):
+    from amr_learned_planner.survey_localization_node import SurveySeed, match_observation
+    from test_survey_registration import scan_at
+    pose = (52., 22., 0.)
+    raw = (50.5, 22., 0.)
+    odometry = (0., 0., 0.)
+    seed = SurveySeed(1., 0., (52.1, 22., 0.))
+    scan = SimpleNamespace(ranges=scan_at(pose), angle_min=-math.pi, angle_increment=math.tau / 720.,
+                           range_min=.12, range_max=25.)
+    assert match_observation(scan, 20., odometry, 9., raw, None) is None
+    assert match_observation(scan, 20., odometry, 9., raw, seed).transform == pytest.approx(pose, abs=.001)
+    assert match_observation(scan, 32., odometry, 9., raw, seed) is None
+    assert match_observation(scan, 20., odometry, 10.001, raw, seed) is None
+    scan.ranges = scan_at(pose, ((1, 24.9, -3., 57., -1),))
+    assert match_observation(scan, 20., odometry, 9., raw, seed) is None

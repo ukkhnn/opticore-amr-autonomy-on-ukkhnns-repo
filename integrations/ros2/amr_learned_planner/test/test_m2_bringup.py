@@ -77,6 +77,9 @@ def test_graphs_differ_only_at_dwa_output_boundary(factory):
     assert "/amr1/dwa_fallback/cmd_vel" in bag_topics("amr1", "b1")
     assert "/amr1/dwa_fallback/cmd_vel" not in bag_topics("amr1", "b0")
     assert "/amr2/m2/contacts" in bag_topics("amr2", "b1")
+    for planner in ("b0", "b1"):
+        assert "/amr2/amcl_prior_tf" in bag_topics("amr2", planner, survey_registration=True)
+        assert "/amr2/amcl_prior_tf" not in bag_topics("amr2", planner)
 
 
 def test_before_repair_retains_original_yaml_argument(factory):

@@ -94,9 +94,11 @@ def robot_nodes(factory_path: Path, robot: str, spawn_x: str, spawn_y: str, plan
     return [*nodes, *localization]
 
 
-def bag_topics(robot: str, planner: str) -> list[str]:
+def bag_topics(robot: str, planner: str, *, survey_registration: bool = False) -> list[str]:
     channels = ["map", "goal_pose", "global_path", "odometry/filtered", "odom", "lidar", "ground_truth",
                 "cmd_vel", "dwa/status", "dynamic_obstacle_layer", "m2/contacts"]
     if planner == "b1":
         channels.extend(["dwa_fallback/cmd_vel", "dwa_fallback/status", "cmd_arbiter/state"])
+    if survey_registration:
+        channels.append("amcl_prior_tf")
     return ["/clock", "/tf", "/tf_static", *(f"/{robot}/{topic}" for topic in channels)]

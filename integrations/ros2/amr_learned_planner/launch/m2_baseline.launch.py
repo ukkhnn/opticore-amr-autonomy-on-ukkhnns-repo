@@ -80,7 +80,7 @@ def start(context):
                                          "goal_tolerance": 0.4, "contact_topic": "m2/contacts",
                                          "timeout_sec": float(value("timeout_sec"))}]))
     if bag:
-        topics = bag_topics(robot, planner)
+        topics = bag_topics(robot, planner, survey_registration=use_survey)
         if m3:
             topics.extend(f"/{robot}/learned_planner/{name}" for name in ("cmd_vel", "status", "health"))
         if command == "operational":

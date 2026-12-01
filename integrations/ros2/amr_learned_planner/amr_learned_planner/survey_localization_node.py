@@ -1,6 +1,7 @@
 """Publish a survey-corrected map-to-odom transform for the warehouse navigation stack."""
 from collections import deque
 from copy import deepcopy
+from dataclasses import dataclass
 import math
 
 import rclpy
@@ -35,7 +36,7 @@ def planar_pose(position, rotation):
 
 
 def odom_at(history, stamp):
-    """Interpolate only between measured EKF samples in the same epoch."""
+    """Interpolate pose and accumulated distance between EKF samples in one epoch."""
     previous = None
     for t, pose in history:
         if t == stamp:
@@ -48,10 +49,34 @@ def odom_at(history, stamp):
                 return None
             fraction = (stamp - t0) / (t - t0)
             dyaw = math.remainder(pose[2] - first[2], 2.0 * math.pi)
-            return (first[0] + fraction * (pose[0] - first[0]),
-                    first[1] + fraction * (pose[1] - first[1]), first[2] + fraction * dyaw)
+            interpolated = (first[0] + fraction * (pose[0] - first[0]),
+                            first[1] + fraction * (pose[1] - first[1]), first[2] + fraction * dyaw)
+            if len(first) == 4:
+                return (*interpolated, first[3] + fraction * (pose[3] - first[3]))
+            return interpolated
         previous = t, pose
     return None
+
+
+@dataclass(frozen=True)
+class SurveySeed:
+    stamp: float
+    travelled: float
+    transform: tuple
+
+    def usable(self, stamp, travelled):
+        return 0 < stamp - self.stamp <= 30.0 and 0 <= travelled - self.travelled <= 10.0
+
+
+def match_observation(scan, stamp, odom, travelled, prior, seed):
+    args = scan.ranges, scan.angle_min, scan.angle_increment, scan.range_min, scan.range_max
+    pose = register_scan(*args, compose(prior, odom))
+    if pose is None and seed is not None and seed.usable(stamp, travelled):
+        # Reuse the transform solely as an initial estimate for this new scan.
+        pose = register_scan(*args, compose(seed.transform, odom))
+    if pose is None or not all(map(math.isfinite, pose)):
+        return None
+    return SurveySeed(stamp, travelled, compose(pose, inverse(odom)))
 
 
 class SurveyLocalizationNode(Node):
@@ -72,6 +97,7 @@ class SurveyLocalizationNode(Node):
         self.priors = deque(maxlen=16)
         self.last_clock = None
         self.fit = None
+        self.seed = None
         self.last_fitted_stamp = -math.inf
         self.public = self.create_publisher(TFMessage, "/tf", 100)
         self.private = self.create_publisher(TFMessage, "amcl_prior_tf", 100)
@@ -87,6 +113,7 @@ class SurveyLocalizationNode(Node):
             self.scans.clear()
             self.priors.clear()
             self.fit = None
+            self.seed = None
             self.last_fitted_stamp = -math.inf
             self.last_public_ns = -1
             self.pending_prior = None
@@ -106,12 +133,30 @@ class SurveyLocalizationNode(Node):
         now = self.clock_time()
         stamp = stamp_seconds(msg.header.stamp)
         if (msg.header.frame_id != self.local_frame or msg.child_frame_id != self.base_frame
-                or not now - 0.5 <= stamp <= now + 0.1 or self.odom and stamp <= self.odom[-1][0]):
+                or not now - 0.5 <= stamp <= now + 0.1):
             return
         pose = planar_pose(msg.pose.pose.position, msg.pose.pose.orientation)
-        if pose is not None:
-            self.odom.append((stamp, pose))
-            self.publish_pending(now)
+        if pose is None:
+            return
+        travelled = 0.0
+        if self.odom:
+            last_stamp, last_pose = self.odom[-1]
+            dt = stamp - last_stamp
+            if dt <= 0:
+                if dt < 0:
+                    self.fit = self.seed = None
+                return
+            step = math.dist(pose[:2], last_pose[:2])
+            turn = abs(math.remainder(pose[2] - last_pose[2], math.tau))
+            # Match the EKF bracket limit and nominal 1.5 m/s and rad/s bounds,
+            # allowing 3 cm / 0.03 rad of measured sample-to-sample jitter.
+            if dt > .15 or max(step, turn) > 1.5 * dt + .03:
+                self.odom.clear()
+                self.fit = self.seed = None
+            else:
+                travelled = last_pose[3] + step
+        self.odom.append((stamp, (*pose, travelled)))
+        self.publish_pending(now)
 
     def receive_scan(self, msg):
         now = self.clock_time()
@@ -130,17 +175,18 @@ class SurveyLocalizationNode(Node):
                 break
             if stamp > min(now + 0.025, capture + 0.025):
                 continue
-            odom = odom_at(self.odom, stamp)
-            if odom is None:
+            measurement = odom_at(self.odom, stamp)
+            if measurement is None:
                 continue
             prior_stamp, prior = min(self.priors, key=lambda item: abs(item[0] - stamp))
             if abs(prior_stamp - stamp) > 0.11:
                 continue
             self.last_fitted_stamp = stamp
-            pose = register_scan(scan.ranges, scan.angle_min, scan.angle_increment,
-                                 scan.range_min, scan.range_max, compose(prior, odom))
-            self.fit = ((stamp, compose(pose, inverse(odom)))
-                        if pose is not None and all(map(math.isfinite, pose)) else None)
+            fresh = match_observation(scan, stamp, measurement[:3], measurement[3], prior, self.seed)
+            self.fit = None
+            if fresh is not None:
+                self.seed = fresh
+                self.fit = (stamp, fresh.transform)
             break
 
     def receive_prior(self, msg):

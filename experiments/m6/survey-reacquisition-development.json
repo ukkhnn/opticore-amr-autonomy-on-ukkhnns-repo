@@ -1,0 +1,168 @@
+{
+  "scope": "Scan-time counterfactual on fixed recorded development trajectories, using filtered odometry and the archived public TF as a proxy for the unrecorded private AMCL prior. Fresh scans are scored at acquisition stamps with bracketing EKF data. Ground truth is used only for scoring. This replay does not simulate publication timing, commands or changed physical arrivals.",
+  "reader": "rosbags 0.10.11",
+  "source_sha256": {
+    "replay_survey_reacquisition.py": "b641304ce8d1da4816fe7760619f5b43fc9a9161f1d4ec41e19a672e99a86dab",
+    "survey_localization_node.py": "10d4f43f47712a31a65ca9f3bfeffc7643b88826213509130dba64e6b2772e52",
+    "survey_registration.py": "5eb3e7cc90cd8ae7245860607e00c8e828feb3b03976b53745fff47c8ff1b1cb"
+  },
+  "trials": [
+    {
+      "directory": ".cowork/m5/live-oIBiQyGs/output/study/development/train-static",
+      "revision": "e343249ba831be7d055936c87859b57cc3e2447e",
+      "run_id": "c5863bc62f5440bd8ae783d61dafd979",
+      "sha256": {
+        "run.json": "4618bf0fa675e2754be67ce269a2af44f116c1f72834d0a4f77a0cb55afebb82",
+        "episodes.csv": "65090d03bfd660640fc65ed7c8df994c15276373288355f17fbdf8634ffc78b2",
+        "bag/bag_0.db3": "8f751cd1b1ec883bece03f10373514654abe1639cdb69a99bb3f6fe539957ced"
+      },
+      "scans": 1136,
+      "original_fits": 440,
+      "with_seed_fits": 953,
+      "longest_continuous_abstention_s": 18.2,
+      "newly_recovered_position_error_m": {
+        "p50": 0.00515,
+        "p95": 0.01359,
+        "max": 0.02624
+      },
+      "all_accepted_position_error_m": {
+        "p50": 0.00492,
+        "p95": 0.01274,
+        "max": 0.02624
+      },
+      "last_15s_scans": 150,
+      "last_15s_original_fits": 0,
+      "last_15s_with_seed_fits": 150,
+      "last_scan_public_position_error_m": 0.72246,
+      "last_scan_registered_or_public_position_error_m": 0.00316
+    },
+    {
+      "directory": ".cowork/m5/live-RSU6ZMa5/output/study/development/train-static",
+      "revision": "ac4bcc5198f2b37733c0574ae10a78b8d0f81c7e",
+      "run_id": "1e544171e90545729dde83f526f7e760",
+      "sha256": {
+        "run.json": "6076a45e1beb68bcdbb61b971889c6971d0a92eed299d3c872b8d97632107732",
+        "episodes.csv": "a97fe5a4ff68e7f4a3af798f5db2e46999d1a87e7e6a390d4c10375d6b41f8aa",
+        "bag/bag_0.db3": "0f10bbe8ac97f46401b5f90b4ee19de49e1fffc48fe0d0229e566e945cd9b7d2"
+      },
+      "scans": 1124,
+      "original_fits": 943,
+      "with_seed_fits": 943,
+      "longest_continuous_abstention_s": 18.0,
+      "newly_recovered_position_error_m": {},
+      "all_accepted_position_error_m": {
+        "p50": 0.00504,
+        "p95": 0.01197,
+        "max": 0.0197
+      },
+      "last_15s_scans": 150,
+      "last_15s_original_fits": 150,
+      "last_15s_with_seed_fits": 150,
+      "last_scan_public_position_error_m": 0.001,
+      "last_scan_registered_or_public_position_error_m": 0.00441
+    },
+    {
+      "directory": ".cowork/m5/live-X9rU09gi/output/study/development/selection-headon",
+      "revision": "3ef82fc8e415fed974198bbd81ee8a76e3f5bb11",
+      "run_id": "0b70ec26ed454b0490f55d30b366ed61",
+      "sha256": {
+        "run.json": "4775994259417e69b45305e38b729d30fc3d8e8449fa7f31c56a5716cc4ae8ca",
+        "episodes.csv": "0310051a0b9d02b7d350744cffc87b908a2ee489ed3e91e0e383bf611c5c673a",
+        "bag/bag_0.db3": "83110dddb260bc9b953eae93e1cfe334cf0f2fd9d9761ca2d953838c4cbc984a"
+      },
+      "scans": 1107,
+      "original_fits": 787,
+      "with_seed_fits": 921,
+      "longest_continuous_abstention_s": 18.5,
+      "newly_recovered_position_error_m": {
+        "p50": 0.00513,
+        "p95": 0.0122,
+        "max": 0.01611
+      },
+      "all_accepted_position_error_m": {
+        "p50": 0.00489,
+        "p95": 0.01142,
+        "max": 0.02282
+      },
+      "last_15s_scans": 150,
+      "last_15s_original_fits": 150,
+      "last_15s_with_seed_fits": 150,
+      "last_scan_public_position_error_m": 0.00388,
+      "last_scan_registered_or_public_position_error_m": 0.00669
+    },
+    {
+      "directory": ".cowork/m5/live-X9rU09gi/output/study/development/selection-static",
+      "revision": "3ef82fc8e415fed974198bbd81ee8a76e3f5bb11",
+      "run_id": "4502148c69a044cdbe6a27973a3cca2c",
+      "sha256": {
+        "run.json": "122c98f9226373c5173e2854ce9e11732a0874d2f0be30af59f04e4ce6b98591",
+        "episodes.csv": "0f5900069b6b30ded2e903412a20c7381bd8cc2e94597d05426b8f69da6a18dd",
+        "bag/bag_0.db3": "e96ca57b98477efd26920779c81071f5539707abb033aa6e8f30d41ef698be9a"
+      },
+      "scans": 1147,
+      "original_fits": 817,
+      "with_seed_fits": 817,
+      "longest_continuous_abstention_s": 21.3,
+      "newly_recovered_position_error_m": {},
+      "all_accepted_position_error_m": {
+        "p50": 0.0058,
+        "p95": 0.01599,
+        "max": 0.04313
+      },
+      "last_15s_scans": 151,
+      "last_15s_original_fits": 51,
+      "last_15s_with_seed_fits": 51,
+      "last_scan_public_position_error_m": 0.20058,
+      "last_scan_registered_or_public_position_error_m": 0.20058
+    }
+  ],
+  "m5_raw_amcl_callback_regression": {
+    "method": "Production relay callbacks receive recorded raw AMCL map transforms from M5 runs that predate survey localization. Query public transforms on each EKF delivery.",
+    "original_reference": "experiments/m5/survey-relay-public.json",
+    "reference_sha256": "aeff5818cfb07fe298aba169559b65892ed2780f6e5ef8d758ac4e6f04845db7",
+    "trials": [
+      {
+        "directory": ".cowork/m5/live-wIskyf4p/output/trials/development/03-sequence-31",
+        "run_sha256": "ffb2234bdffd9d016355a0e48dc27d7c8aad2300ab27b7c566dcda07a79cd77d",
+        "bag_sha256": {
+          "bag_0.db3": "c1b1233f05c01ffcb1c5db43118b4269ff144400d0cc6cb2b7453f1dd544e055"
+        },
+        "original_queries": 5739,
+        "original_available": 5739,
+        "updated_queries": 5739,
+        "updated_available": 5739,
+        "original_position_error_m": {
+          "p50": 0.00888,
+          "p95": 0.01957,
+          "max": 0.03022
+        },
+        "updated_position_error_m": {
+          "p50": 0.00888,
+          "p95": 0.01957,
+          "max": 0.03022
+        }
+      },
+      {
+        "directory": ".cowork/m5/live-x7Bv6FNs/output/trials/development/14-transport-19",
+        "run_sha256": "5d8d8cbd2fef2747c0532a2c0da98d56f413e915487e1ba0e04d38afb5bb5e65",
+        "bag_sha256": {
+          "bag_0.db3": "a027e25b439256686141f2ae7d1421c5e4376733ea17d3615db6e77fb73362ec"
+        },
+        "original_queries": 7407,
+        "original_available": 7407,
+        "updated_queries": 7407,
+        "updated_available": 7407,
+        "original_position_error_m": {
+          "p50": 0.00673,
+          "p95": 1.09274,
+          "max": 1.21378
+        },
+        "updated_position_error_m": {
+          "p50": 0.00531,
+          "p95": 0.46153,
+          "max": 0.91286
+        }
+      }
+    ]
+  }
+}
