@@ -95,6 +95,7 @@ cd ../.. && python -m pytest -q integrations/ros2/amr_learned_planner/test  # RO
 - **Post-M1 M4 개발 후보 선정.** 1차 실험 이후 명목·실측 동역학을 섞어 세 seed를 다시 학습했다. Lite 기본 임무 48회 중 24회 무충돌 완료, 9회 접촉으로 M3 대비 사전 선정 기준을 통과했다. 일시 차단은 0/12, 복수 장애물은 0/12였다. 세 후보를 M5 창고 주행에서 평가했다. [M4 후속 결과](docs/m4/followup.md) · [M5 운용 코드](docs/m5/operations.md)
 - **Post-M1 M5 통과 (11월 30일).** 새 왕복·회피 정책 세 개가 Gazebo의 17개 운용 조건을 모두 통과했다. 각 모델이 50m 두 번 왕복을 마쳤고, 단일 로봇의 39회 도착에서 최대 실제 오차는 5.6cm였다. 두 로봇 운용을 포함해 접촉은 0회였다. [M5 주행과 기존 실패 기록](docs/m5/README.md)
 - **M6 독립 평가 (2026-12-01).** 선정 모델 seed 7과 B1로 80쌍을 모두 실행했다. 양쪽 결과가 유효한 비교는 79쌍이며, 별도 B0 참조는 80/80회 유효했다. 사전 기준에 따라 채택을 보류하고 기존 B1을 유지한다. [독립 평가 결과](docs/m6/independent-results.md) · [채택 판단](docs/m6/decision.md) · [모델 선정](docs/m6/selection.md)
+- **M6 후속 확인 시험.** 같은 seed 7에 LiDAR와 A* 경로를 이용한 통행 제어를 추가했다. 기존 개발 임무 여덟 개를 모두 무접촉으로 완료한 구성을 새 창고 경로 네 개에서 B1과 192쌍으로 비교한다. [개발 후보와 운용 방법](docs/m6/decision.md) · [후속 시험 규약](docs/m6/confirmation-protocol.md)
 - **2026-10-14 스파이크 로드맵 현황.** 당시 M2–M6 코드가 구현되어 학습·실기동을 기다리고 있었다. Gazebo 로봇과 같은 LiDAR·동역학 profile,
   센서 randomization, LiDAR 기반 Safety Shield, 절차적·창고 지도 시나리오, PPO v2와
   DAgger, sweep과 G4 gate, torch 없는 policy bundle, opticore-amr ROS2 통합 패키지가

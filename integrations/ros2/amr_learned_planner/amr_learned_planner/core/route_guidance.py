@@ -144,6 +144,24 @@ class RouteGuidance:
             self.offset = 0.0
         return self.offset
 
+    @staticmethod
+    def center_in_lane(along, cross):
+        """Increase lateral clearance from a shelf lip without bypassing a barrier."""
+        window = (along >= -.15) & (along <= 1.85)
+        edges = cross[window]
+        if len(edges) < 3 or np.any(np.abs(edges) < .28):
+            return 0.0
+        widths = []
+        for side in (-1, 1):
+            hits = side * edges[side * edges > 0]
+            # A surface needs at least three returns to initiate steering.
+            # Individual near hits are still checked by the command guard.
+            widths.append(min(1.20, float(np.partition(hits, 2)[2])) if len(hits) >= 3 else 1.20)
+        right, left = widths
+        if min(widths) >= .56 or left + right < .72:
+            return 0.0
+        return max(-.26, min(.26, (left - right) * .5))
+
     def target(self, now, robot, path, state, goal, points, proposal):
         destination = math.dist((robot.x, robot.y), goal)
         lead = sample_ahead(path, state.segment_index, state.projection, 1.35)
@@ -156,15 +174,18 @@ class RouteGuidance:
         along = c * points[:, 0] + s * points[:, 1]
         cross = left - s * points[:, 0] + c * points[:, 1]
         offset = self.passing_offset(now, along, cross, destination)
+        passing = bool(offset)
+        if not passing and now >= self.wait_until and self.spanning_distance is None:
+            offset = self.center_in_lane(along, cross)
         if destination <= 1.0:
             aim = goal
             self.mode = "DOCK"
         elif offset:
             # Look ahead on the shifted route. During lane entry a nearer point
             # gains lateral clearance before a closing pedestrian reaches us.
-            lead = sample_ahead(path, state.segment_index, state.projection, .65)
+            lead = sample_ahead(path, state.segment_index, state.projection, .65 if passing else .95)
             aim = lead[0] - math.sin(heading) * offset, lead[1] + math.cos(heading) * offset
-            self.mode = "PASS"
+            self.mode = "PASS" if passing else "CENTER"
         else:
             aim = lead
             self.mode = "TRACK"
@@ -188,8 +209,13 @@ class RouteGuidance:
                 max_speed = min(max_speed, .06)
         # A full-width obstruction has no visible passing lane: approach it
         # under braking distance and wait for fresh scans to show an opening.
-        if not offset and abs(error) < .7:
-            corridor = (along > 0) & (np.abs(cross) < .43)
+        # At low yaw, use the projected rectangular base including the wheels
+        # (0.30 m half-length, 0.24 m half-width) plus 7.5 cm clearance. Use
+        # the wider turning envelope as the robot turns into a new direction.
+        turn = abs(error) + .50 * abs(w)
+        envelope = .43 if turn > .35 else .24 * math.cos(turn) + .30 * math.sin(turn) + .075
+        if not passing and abs(error) < .7:
+            corridor = (along > 0) & (np.abs(cross - offset) < envelope)
             if np.count_nonzero(corridor) >= 3:
                 gap = float(along[corridor].min())
                 if gap < min(destination - .15, 1.5):
@@ -199,7 +225,7 @@ class RouteGuidance:
         # down or stop. The wider model envelope is needed only to exit an
         # oncoming obstacle's lane with a positively cleared escape path.
         v = min(max_speed, max(0.0, proposal[0]))
-        if offset:
+        if passing:
             v = min(max_speed, max(v, .435))
         if self.retained and self.spanning_distance is not None and abs(error) < .4:
             if self.spanning_distance <= .80:
@@ -219,7 +245,7 @@ class RouteGuidance:
             a, b = math.cos(bearing), math.sin(bearing)
             forward = a * points[:, 0] + b * points[:, 1]
             lateral = -b * points[:, 0] + a * points[:, 1]
-            near = (forward > 0) & (np.abs(lateral) < .40)
+            near = (forward > 0) & (np.abs(lateral) < min(.40, envelope))
             gap = float(np.min(forward[near], initial=math.inf))
             if gap < min(1.15, destination + .15):
                 v = min(v, math.sqrt(1.2 * max(0.0, gap - .62)))

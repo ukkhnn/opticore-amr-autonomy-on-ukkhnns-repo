@@ -94,3 +94,18 @@ def test_backtracking_detour_uses_previous_route_only_with_measured_blockage():
     assert v > .4 and guide.mode == "TRACK"
     assert guide.select_corridor(37., robot, detour, original, sensor, coverage) is detour
     assert not guide.retained
+
+
+def test_shelf_lip_leaves_transit_clearance_when_aligned_but_a_central_wall_stops():
+    robot = RobotState(0., 0., 0.)
+    path = [(0., 0.), (6., 0.)]
+    state = path_state(path, robot, .65)
+    guide = RouteGuidance()
+    # The original centreline has 0.12 m beyond the wheels on its left.
+    # Shift into the measured free side before reaching the corner.
+    lip = surface(.65, .36, 1.45)
+    v, w = guide.target(1., robot, path, state, path[-1], lip, (.55, 0))
+    assert v > .15 and w < -.10 and guide.mode == "CENTER"
+    wall = surface(.59, -.65, .65)
+    v, _ = guide.target(2., robot, path, state, path[-1], wall, (.55, 0))
+    assert v == 0 and guide.mode == "YIELD"

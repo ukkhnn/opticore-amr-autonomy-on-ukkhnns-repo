@@ -39,3 +39,19 @@ python3 scripts/m6/publish_confirmation.py \
 ```
 
 검증기는 실제 ROS 목표 메시지와 기록기 이벤트를 대조하고, 원본 bag에서 물리 오차와 센서 범위를 다시 측정한다. 슬롯별 원시 해시 및 재채점 값을 확인해 두 단계의 최종 판정을 재계산한다. 불명 시행과 발행 전 재시도에는 사용 가능한 원본 파일 해시와 오류를 첨부한다. 출력에는 원래 `plan.json`, `results.json`, `assessment.json`과 별도 검산 보고서가 들어간다. [검증·발행 코드](../../scripts/m6/publish_confirmation.py)
+
+### 같은 후보의 M5 운용 회귀
+
+8개 개발 임무를 통과한 후보의 동일한 가중치와 운용 코드에서 단일 로봇 5개 조건, 두 로봇 독립 운용, fleet 대기·재개를 별도로 확인한다. M5 후보 풀의 seed 7을 지정해 한 세션에서 실행한다.
+
+```sh
+export M5_FOLLOWUP_NAVIGATION=true M5_SEED=7
+export M5_CANDIDATE_SET=experiments/m5/candidates/return-bc-passing-v2.json
+export M5_RUNS="$PWD/experiments/m6/models/return-bc-passing-v2"
+bash scripts/m5/run_local.sh all
+python3 scripts/m6/summarize_confirmation_operations.py "$M5_SESSION/output" \
+  --gate experiments/m6/confirmation-development.json \
+  --out experiments/m6/confirmation-operations.json
+```
+
+발행기는 보정과 입력 번들, 기존 개발 명세의 도착·고장·차단 판정, 주행 중 각 로봇의 제어 모드를 원본 로그로 대조한다. 단일 로봇에서는 정책과 중재기의 실측 설정을 확인한다. 두 로봇에서는 각 네임스페이스의 정책 상태와 실제 명령 발행자, 접촉 기록, 운용 단계 기록을 확인한다. [M5 회귀 결과 검증 코드](../../scripts/m6/summarize_confirmation_operations.py)
