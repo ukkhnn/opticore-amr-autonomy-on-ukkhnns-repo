@@ -1,0 +1,390 @@
+{
+  "scope": "M6 development checkpoint verification",
+  "candidate_launch": [
+    "command:=operational",
+    "followup_navigation:=true"
+  ],
+  "autonomy_revision": "93d2ef06576d4c595cc89f06741a4af44197b69c",
+  "docker_image_id": "sha256:80c1de731d0aa032aec28e2ab6d49a819326ae1a5aec6557f250c356f67f388b",
+  "upstream": "e8c9197ac2801c2770c83a7ee696b2b992d473b8",
+  "protocol_sha256": "f08c835ea2352892eb96f82205fa2d6290bed73ca7898f24d96c7a10abd07cea",
+  "seed": 7,
+  "bundle_hashes": {
+    "bundle.json": "af9ff8dc913d7a8b3cece4e3dd07e7c2f517bc7f139d5bb5421100926c4fffb4",
+    "weights.npz": "f71c048c5c6b41214ff760e415225f9407727fb76f0071d3b89c01e1d0dbd7b3",
+    "golden.npz": "4352a86d76879d71eb752874d2afcc7f573dc2aed45f4325d424b51eb9034146"
+  },
+  "source_overrides": {},
+  "contact_calibration_sha256": "2439d7884d172244ccba5f9563b146d00f124a7a8a8a98fc275ed6c8a934bf23",
+  "verdict": "passed",
+  "trials": [
+    {
+      "mission": "selection-static",
+      "repeat": 0,
+      "arm": "operational",
+      "outcome": "success",
+      "detail": "ARRIVED",
+      "physical_goal_error_m": 0.07557414441344153,
+      "elapsed_s": 117.00800000000001,
+      "fallback_count": 0,
+      "fallback_time_s": 0.0,
+      "max_inference_ms": 3.1480830011787475,
+      "deadline_misses": 0,
+      "shared_configuration": {
+        "installed": {
+          "maps/warehouse_map.pgm": "9c05eb3ca202e7d370830ef1abf9c86a8757a12e4606bb4b3096a289d5ddc7ea",
+          "maps/warehouse_map.yaml": "6c8c41a2579f6c84284d5556d6ff1ff195cfd97e81a02f55b2ff67667682c363",
+          "urdf/amr_robot.urdf.xacro": "c4d33d6b0c3ae4ae1437aa516016052679ba9d10ba28b431ec0d2696af362cfe",
+          "worlds/warehouse.world": "13cc2f4a829f1a54a4e4aa23db8bff2ac333407a411425d8435c60aaf520de9a",
+          "dwa_params.yaml": "1592e249502ba842ce17bf7243a3ec4fb0b20b31c9ff9c06f7795ddaea1c1344",
+          "lib/amr_navigation/dwa_node.py": "47916661f48fef5fbf2688391517478b1ba28eb7d0980b23c5bd8cef5ae37f10",
+          "lib/amr_navigation/astar_planner": "b2ea5a927145a1ba6b85eb47e80e0b0f59538f62eb419375ec5f7eac1778ef59",
+          "share/amr_navigation/package.xml": "1bd722696a02e3910a7ad0024d7440005620be0025a13c13a9fd8bb5b028dd3f",
+          "lib/libm2_contact_monitor.so": "a8e7d1ff221328032dc14844a7fd83633f8329c62ac22b79500aaf7798577670",
+          "share/amr_m2_contact_monitor/package.xml": "09f7bb073038384de8013fef8b5dc2f2edb40c88db92e8191caf1ae02fd3e3fb",
+          "share/amr_bringup/launch/multi_robot.launch.py": "3efa7289d6465ea19e9bcaa9305a7bb5d2d577b28d2479392ae38d1984ad664c",
+          "share/amr_bringup/package.xml": "66e74f2c037cd61d9498dd8f033b54f56fd8e8a20ceb5dba4444d7e5badf7da0",
+          "share/amr_learned_planner/launch/m2_baseline.launch.py": "d46cfab8de71e3049ed2767ae012d30c1d459da54e352d3a76d6b29494931715",
+          "share/amr_learned_planner/package.xml": "1ba3c8e873722e3900496410062d3c9bee2c89e124ca4932213e2fbb01010207"
+        },
+        "parameters": {
+          "survey_localization": "02ec34a97638fdfacc69508679067ad4c723f66d65863eab9d139247358bc8d8",
+          "amcl": "dacb746e517217efcef91dc1285a3a7d86f84925ab6f4d117f0543bb36841b62",
+          "astar_planner": "64d35e1e6e39b0248909e343bf4d3b7dd8d03347f83d4e37f496c0297423439f",
+          "dwa_planner": "784611e3ed73b76c82061dbfe767519900f56dde6872a97e4072db3ad0133fef"
+        }
+      },
+      "faults": "SCAN_WARMUP",
+      "run_id": "14efece1ef744f79b746113fa0e5636d",
+      "run_sha256": "2ee3e0b5a824af82ea313a40d18ef3c4ae247b9ba731f09d99e861f796bcd676",
+      "events_sha256": "fc329a4063b0d4e49f74b8a5dc9955d0daf01f0b1302819797ef0ddc9b799953",
+      "actor_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bag_sha256": {
+        "metadata.yaml": "83e59cb337b07b7a7484007c655d92bd8f6302182ffb051e03d2aceea7e8ad52",
+        "bag_0.db3": "37f2898c8da81aeafd966b3aa4eb057a50974fc13a4278ca05ec1422ef5f8bc9"
+      }
+    },
+    {
+      "mission": "train-static",
+      "repeat": 0,
+      "arm": "operational",
+      "outcome": "success",
+      "detail": "ARRIVED",
+      "physical_goal_error_m": 0.07676586486416864,
+      "elapsed_s": 112.784,
+      "fallback_count": 0,
+      "fallback_time_s": 0.0,
+      "max_inference_ms": 2.9188329999669804,
+      "deadline_misses": 0,
+      "shared_configuration": {
+        "installed": {
+          "maps/warehouse_map.pgm": "9c05eb3ca202e7d370830ef1abf9c86a8757a12e4606bb4b3096a289d5ddc7ea",
+          "maps/warehouse_map.yaml": "6c8c41a2579f6c84284d5556d6ff1ff195cfd97e81a02f55b2ff67667682c363",
+          "urdf/amr_robot.urdf.xacro": "c4d33d6b0c3ae4ae1437aa516016052679ba9d10ba28b431ec0d2696af362cfe",
+          "worlds/warehouse.world": "13cc2f4a829f1a54a4e4aa23db8bff2ac333407a411425d8435c60aaf520de9a",
+          "dwa_params.yaml": "1592e249502ba842ce17bf7243a3ec4fb0b20b31c9ff9c06f7795ddaea1c1344",
+          "lib/amr_navigation/dwa_node.py": "47916661f48fef5fbf2688391517478b1ba28eb7d0980b23c5bd8cef5ae37f10",
+          "lib/amr_navigation/astar_planner": "b2ea5a927145a1ba6b85eb47e80e0b0f59538f62eb419375ec5f7eac1778ef59",
+          "share/amr_navigation/package.xml": "1bd722696a02e3910a7ad0024d7440005620be0025a13c13a9fd8bb5b028dd3f",
+          "lib/libm2_contact_monitor.so": "a8e7d1ff221328032dc14844a7fd83633f8329c62ac22b79500aaf7798577670",
+          "share/amr_m2_contact_monitor/package.xml": "09f7bb073038384de8013fef8b5dc2f2edb40c88db92e8191caf1ae02fd3e3fb",
+          "share/amr_bringup/launch/multi_robot.launch.py": "3efa7289d6465ea19e9bcaa9305a7bb5d2d577b28d2479392ae38d1984ad664c",
+          "share/amr_bringup/package.xml": "66e74f2c037cd61d9498dd8f033b54f56fd8e8a20ceb5dba4444d7e5badf7da0",
+          "share/amr_learned_planner/launch/m2_baseline.launch.py": "d46cfab8de71e3049ed2767ae012d30c1d459da54e352d3a76d6b29494931715",
+          "share/amr_learned_planner/package.xml": "1ba3c8e873722e3900496410062d3c9bee2c89e124ca4932213e2fbb01010207"
+        },
+        "parameters": {
+          "survey_localization": "02ec34a97638fdfacc69508679067ad4c723f66d65863eab9d139247358bc8d8",
+          "amcl": "dacb746e517217efcef91dc1285a3a7d86f84925ab6f4d117f0543bb36841b62",
+          "astar_planner": "64d35e1e6e39b0248909e343bf4d3b7dd8d03347f83d4e37f496c0297423439f",
+          "dwa_planner": "784611e3ed73b76c82061dbfe767519900f56dde6872a97e4072db3ad0133fef"
+        }
+      },
+      "faults": "PATH_UNAVAILABLE;SCAN_WARMUP",
+      "run_id": "58c1bdd0468f47d1bd922a60ffd87d09",
+      "run_sha256": "c7b59fb82168665fda011017c77610851a1044e19afe8d03d9d396f77bf3ff6d",
+      "events_sha256": "db93e2a1ac45ff0189265f2f4b1dc2af907e1167db3926445b771d51c33ee7ec",
+      "actor_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bag_sha256": {
+        "metadata.yaml": "ca0934a411e61774f78d303b9c38eb243ac248b61b2337abb92fe85ebc641a03",
+        "bag_0.db3": "7f9cc3dac023ebead4b93b1438c6f6ef2319663b613884b5a42e00c6dcc8e044"
+      }
+    },
+    {
+      "mission": "selection-headon",
+      "repeat": 0,
+      "arm": "operational",
+      "outcome": "success",
+      "detail": "ARRIVED",
+      "physical_goal_error_m": 0.07652241709313856,
+      "elapsed_s": 109.00400000000002,
+      "fallback_count": 0,
+      "fallback_time_s": 0.0,
+      "max_inference_ms": 12.156374000369397,
+      "deadline_misses": 0,
+      "shared_configuration": {
+        "installed": {
+          "maps/warehouse_map.pgm": "9c05eb3ca202e7d370830ef1abf9c86a8757a12e4606bb4b3096a289d5ddc7ea",
+          "maps/warehouse_map.yaml": "6c8c41a2579f6c84284d5556d6ff1ff195cfd97e81a02f55b2ff67667682c363",
+          "urdf/amr_robot.urdf.xacro": "c4d33d6b0c3ae4ae1437aa516016052679ba9d10ba28b431ec0d2696af362cfe",
+          "worlds/warehouse.world": "13cc2f4a829f1a54a4e4aa23db8bff2ac333407a411425d8435c60aaf520de9a",
+          "dwa_params.yaml": "1592e249502ba842ce17bf7243a3ec4fb0b20b31c9ff9c06f7795ddaea1c1344",
+          "lib/amr_navigation/dwa_node.py": "47916661f48fef5fbf2688391517478b1ba28eb7d0980b23c5bd8cef5ae37f10",
+          "lib/amr_navigation/astar_planner": "b2ea5a927145a1ba6b85eb47e80e0b0f59538f62eb419375ec5f7eac1778ef59",
+          "share/amr_navigation/package.xml": "1bd722696a02e3910a7ad0024d7440005620be0025a13c13a9fd8bb5b028dd3f",
+          "lib/libm2_contact_monitor.so": "a8e7d1ff221328032dc14844a7fd83633f8329c62ac22b79500aaf7798577670",
+          "share/amr_m2_contact_monitor/package.xml": "09f7bb073038384de8013fef8b5dc2f2edb40c88db92e8191caf1ae02fd3e3fb",
+          "share/amr_bringup/launch/multi_robot.launch.py": "3efa7289d6465ea19e9bcaa9305a7bb5d2d577b28d2479392ae38d1984ad664c",
+          "share/amr_bringup/package.xml": "66e74f2c037cd61d9498dd8f033b54f56fd8e8a20ceb5dba4444d7e5badf7da0",
+          "share/amr_learned_planner/launch/m2_baseline.launch.py": "d46cfab8de71e3049ed2767ae012d30c1d459da54e352d3a76d6b29494931715",
+          "share/amr_learned_planner/package.xml": "1ba3c8e873722e3900496410062d3c9bee2c89e124ca4932213e2fbb01010207"
+        },
+        "parameters": {
+          "survey_localization": "02ec34a97638fdfacc69508679067ad4c723f66d65863eab9d139247358bc8d8",
+          "amcl": "dacb746e517217efcef91dc1285a3a7d86f84925ab6f4d117f0543bb36841b62",
+          "astar_planner": "64d35e1e6e39b0248909e343bf4d3b7dd8d03347f83d4e37f496c0297423439f",
+          "dwa_planner": "784611e3ed73b76c82061dbfe767519900f56dde6872a97e4072db3ad0133fef"
+        }
+      },
+      "faults": "SCAN_WARMUP",
+      "run_id": "3d34175e85fb4f6193a38dbf94670cd2",
+      "run_sha256": "85e8efd9a13b11b75524d677366cddcb27000488b3ab4a227a50713af7da6faf",
+      "events_sha256": "272957e8ebcabe6328f9e887bc9267c12eb741919521baaca3a17a335485eed9",
+      "actor_sha256": "917188bd4058c9c180a504e5ab2afc4e763393c49f6803bbbf9594a3a1e7720c",
+      "bag_sha256": {
+        "metadata.yaml": "b7e1789224e691cd2ab835ea153a314c25210a69453a44805ea65f31d4021c36",
+        "bag_0.db3": "54f88dca67646292db3989452ab6081c3574b2ebb2f687fe0630fb0986671451"
+      }
+    },
+    {
+      "mission": "train-headon",
+      "repeat": 0,
+      "arm": "operational",
+      "outcome": "success",
+      "detail": "ARRIVED",
+      "physical_goal_error_m": 0.07840312086856668,
+      "elapsed_s": 119.08800000000001,
+      "fallback_count": 0,
+      "fallback_time_s": 0.0,
+      "max_inference_ms": 3.336582999509119,
+      "deadline_misses": 0,
+      "shared_configuration": {
+        "installed": {
+          "maps/warehouse_map.pgm": "9c05eb3ca202e7d370830ef1abf9c86a8757a12e4606bb4b3096a289d5ddc7ea",
+          "maps/warehouse_map.yaml": "6c8c41a2579f6c84284d5556d6ff1ff195cfd97e81a02f55b2ff67667682c363",
+          "urdf/amr_robot.urdf.xacro": "c4d33d6b0c3ae4ae1437aa516016052679ba9d10ba28b431ec0d2696af362cfe",
+          "worlds/warehouse.world": "13cc2f4a829f1a54a4e4aa23db8bff2ac333407a411425d8435c60aaf520de9a",
+          "dwa_params.yaml": "1592e249502ba842ce17bf7243a3ec4fb0b20b31c9ff9c06f7795ddaea1c1344",
+          "lib/amr_navigation/dwa_node.py": "47916661f48fef5fbf2688391517478b1ba28eb7d0980b23c5bd8cef5ae37f10",
+          "lib/amr_navigation/astar_planner": "b2ea5a927145a1ba6b85eb47e80e0b0f59538f62eb419375ec5f7eac1778ef59",
+          "share/amr_navigation/package.xml": "1bd722696a02e3910a7ad0024d7440005620be0025a13c13a9fd8bb5b028dd3f",
+          "lib/libm2_contact_monitor.so": "a8e7d1ff221328032dc14844a7fd83633f8329c62ac22b79500aaf7798577670",
+          "share/amr_m2_contact_monitor/package.xml": "09f7bb073038384de8013fef8b5dc2f2edb40c88db92e8191caf1ae02fd3e3fb",
+          "share/amr_bringup/launch/multi_robot.launch.py": "3efa7289d6465ea19e9bcaa9305a7bb5d2d577b28d2479392ae38d1984ad664c",
+          "share/amr_bringup/package.xml": "66e74f2c037cd61d9498dd8f033b54f56fd8e8a20ceb5dba4444d7e5badf7da0",
+          "share/amr_learned_planner/launch/m2_baseline.launch.py": "d46cfab8de71e3049ed2767ae012d30c1d459da54e352d3a76d6b29494931715",
+          "share/amr_learned_planner/package.xml": "1ba3c8e873722e3900496410062d3c9bee2c89e124ca4932213e2fbb01010207"
+        },
+        "parameters": {
+          "survey_localization": "02ec34a97638fdfacc69508679067ad4c723f66d65863eab9d139247358bc8d8",
+          "amcl": "dacb746e517217efcef91dc1285a3a7d86f84925ab6f4d117f0543bb36841b62",
+          "astar_planner": "64d35e1e6e39b0248909e343bf4d3b7dd8d03347f83d4e37f496c0297423439f",
+          "dwa_planner": "784611e3ed73b76c82061dbfe767519900f56dde6872a97e4072db3ad0133fef"
+        }
+      },
+      "faults": "SCAN_WARMUP",
+      "run_id": "255f709bb3c2432d91c9510246f48809",
+      "run_sha256": "29d431360951425513e8ac3175a4328eb71ce971726233fded816d37f2a73081",
+      "events_sha256": "e68aa4c8bbf97a625812fbc79e79d89ac3ca74c1d7c37e17feef2ee9e8aa7654",
+      "actor_sha256": "8e36bf5326a49cb7d216ff55f7654cb4646c2e190302757489f04935325350f5",
+      "bag_sha256": {
+        "metadata.yaml": "462f7c5dc28c0a355debbdb13eefbf921ddd089509c2bd9a7e8f7ece4c9995dd",
+        "bag_0.db3": "3aab0b8e8fbff71223a4596a3a49db3aa40a5b6cda78390127d6935d0c711251"
+      }
+    },
+    {
+      "mission": "selection-blockage",
+      "repeat": 0,
+      "arm": "operational",
+      "outcome": "success",
+      "detail": "ARRIVED",
+      "physical_goal_error_m": 0.08027518137013723,
+      "elapsed_s": 45.412000000000006,
+      "fallback_count": 0,
+      "fallback_time_s": 0.0,
+      "max_inference_ms": 3.465333999884024,
+      "deadline_misses": 0,
+      "shared_configuration": {
+        "installed": {
+          "maps/warehouse_map.pgm": "9c05eb3ca202e7d370830ef1abf9c86a8757a12e4606bb4b3096a289d5ddc7ea",
+          "maps/warehouse_map.yaml": "6c8c41a2579f6c84284d5556d6ff1ff195cfd97e81a02f55b2ff67667682c363",
+          "urdf/amr_robot.urdf.xacro": "c4d33d6b0c3ae4ae1437aa516016052679ba9d10ba28b431ec0d2696af362cfe",
+          "worlds/warehouse.world": "13cc2f4a829f1a54a4e4aa23db8bff2ac333407a411425d8435c60aaf520de9a",
+          "dwa_params.yaml": "1592e249502ba842ce17bf7243a3ec4fb0b20b31c9ff9c06f7795ddaea1c1344",
+          "lib/amr_navigation/dwa_node.py": "47916661f48fef5fbf2688391517478b1ba28eb7d0980b23c5bd8cef5ae37f10",
+          "lib/amr_navigation/astar_planner": "b2ea5a927145a1ba6b85eb47e80e0b0f59538f62eb419375ec5f7eac1778ef59",
+          "share/amr_navigation/package.xml": "1bd722696a02e3910a7ad0024d7440005620be0025a13c13a9fd8bb5b028dd3f",
+          "lib/libm2_contact_monitor.so": "a8e7d1ff221328032dc14844a7fd83633f8329c62ac22b79500aaf7798577670",
+          "share/amr_m2_contact_monitor/package.xml": "09f7bb073038384de8013fef8b5dc2f2edb40c88db92e8191caf1ae02fd3e3fb",
+          "share/amr_bringup/launch/multi_robot.launch.py": "3efa7289d6465ea19e9bcaa9305a7bb5d2d577b28d2479392ae38d1984ad664c",
+          "share/amr_bringup/package.xml": "66e74f2c037cd61d9498dd8f033b54f56fd8e8a20ceb5dba4444d7e5badf7da0",
+          "share/amr_learned_planner/launch/m2_baseline.launch.py": "d46cfab8de71e3049ed2767ae012d30c1d459da54e352d3a76d6b29494931715",
+          "share/amr_learned_planner/package.xml": "1ba3c8e873722e3900496410062d3c9bee2c89e124ca4932213e2fbb01010207"
+        },
+        "parameters": {
+          "survey_localization": "02ec34a97638fdfacc69508679067ad4c723f66d65863eab9d139247358bc8d8",
+          "amcl": "dacb746e517217efcef91dc1285a3a7d86f84925ab6f4d117f0543bb36841b62",
+          "astar_planner": "64d35e1e6e39b0248909e343bf4d3b7dd8d03347f83d4e37f496c0297423439f",
+          "dwa_planner": "784611e3ed73b76c82061dbfe767519900f56dde6872a97e4072db3ad0133fef"
+        }
+      },
+      "faults": "OUTSIDE_DEVELOPMENT_CORRIDOR;SCAN_WARMUP",
+      "run_id": "c36d1deafc374800aeb4203753e55671",
+      "run_sha256": "5e26c79ad74029a232414ec4931e936719e6bf1038efa7495b6017d6eb024e38",
+      "events_sha256": "267e8ea8028ab078a03105cc7d31f848af2539331414ff1630e051544102202d",
+      "actor_sha256": "4715b06b954863b640f4a5ea104de3156e76df643cdf3eb4245ab8b61ae702f5",
+      "bag_sha256": {
+        "metadata.yaml": "8d10b3de2301530a642868873393e2542416f661c23b8df608f823d93df47728",
+        "bag_0.db3": "df200c9a71284e14f306cb3ca527aae5323a6b8e3c88082efef8504323c7505d"
+      }
+    },
+    {
+      "mission": "train-blockage",
+      "repeat": 0,
+      "arm": "operational",
+      "outcome": "success",
+      "detail": "ARRIVED",
+      "physical_goal_error_m": 0.07294851056327531,
+      "elapsed_s": 40.396,
+      "fallback_count": 0,
+      "fallback_time_s": 0.0,
+      "max_inference_ms": 1.9044569999095984,
+      "deadline_misses": 0,
+      "shared_configuration": {
+        "installed": {
+          "maps/warehouse_map.pgm": "9c05eb3ca202e7d370830ef1abf9c86a8757a12e4606bb4b3096a289d5ddc7ea",
+          "maps/warehouse_map.yaml": "6c8c41a2579f6c84284d5556d6ff1ff195cfd97e81a02f55b2ff67667682c363",
+          "urdf/amr_robot.urdf.xacro": "c4d33d6b0c3ae4ae1437aa516016052679ba9d10ba28b431ec0d2696af362cfe",
+          "worlds/warehouse.world": "13cc2f4a829f1a54a4e4aa23db8bff2ac333407a411425d8435c60aaf520de9a",
+          "dwa_params.yaml": "1592e249502ba842ce17bf7243a3ec4fb0b20b31c9ff9c06f7795ddaea1c1344",
+          "lib/amr_navigation/dwa_node.py": "47916661f48fef5fbf2688391517478b1ba28eb7d0980b23c5bd8cef5ae37f10",
+          "lib/amr_navigation/astar_planner": "b2ea5a927145a1ba6b85eb47e80e0b0f59538f62eb419375ec5f7eac1778ef59",
+          "share/amr_navigation/package.xml": "1bd722696a02e3910a7ad0024d7440005620be0025a13c13a9fd8bb5b028dd3f",
+          "lib/libm2_contact_monitor.so": "a8e7d1ff221328032dc14844a7fd83633f8329c62ac22b79500aaf7798577670",
+          "share/amr_m2_contact_monitor/package.xml": "09f7bb073038384de8013fef8b5dc2f2edb40c88db92e8191caf1ae02fd3e3fb",
+          "share/amr_bringup/launch/multi_robot.launch.py": "3efa7289d6465ea19e9bcaa9305a7bb5d2d577b28d2479392ae38d1984ad664c",
+          "share/amr_bringup/package.xml": "66e74f2c037cd61d9498dd8f033b54f56fd8e8a20ceb5dba4444d7e5badf7da0",
+          "share/amr_learned_planner/launch/m2_baseline.launch.py": "d46cfab8de71e3049ed2767ae012d30c1d459da54e352d3a76d6b29494931715",
+          "share/amr_learned_planner/package.xml": "1ba3c8e873722e3900496410062d3c9bee2c89e124ca4932213e2fbb01010207"
+        },
+        "parameters": {
+          "survey_localization": "02ec34a97638fdfacc69508679067ad4c723f66d65863eab9d139247358bc8d8",
+          "amcl": "dacb746e517217efcef91dc1285a3a7d86f84925ab6f4d117f0543bb36841b62",
+          "astar_planner": "64d35e1e6e39b0248909e343bf4d3b7dd8d03347f83d4e37f496c0297423439f",
+          "dwa_planner": "784611e3ed73b76c82061dbfe767519900f56dde6872a97e4072db3ad0133fef"
+        }
+      },
+      "faults": "SCAN_WARMUP",
+      "run_id": "809c00037f784187af0b04f2df9ce32d",
+      "run_sha256": "019a24fd33d41ab00bbb37908210caaaf7602e53cd6372841e5a37120416c752",
+      "events_sha256": "52668e095fe9bb2ec861045a7f7ad3122f7b6ba164032110ccec2c3243666350",
+      "actor_sha256": "4e3dfe595f6bd8f52b82f134e36cac7f3fbb798b5c086df87a2f8fdc868e8dba",
+      "bag_sha256": {
+        "metadata.yaml": "d4412709a2c8f28b2e0b67ca61b10590510d1a5e7339cdc0d271c925ed8fab24",
+        "bag_0.db3": "da0eccde52fafe9a0e4cf0dc9c78d4b01c7f180751b363a9f30917686c1bca04"
+      }
+    },
+    {
+      "mission": "selection-crossing",
+      "repeat": 0,
+      "arm": "operational",
+      "outcome": "success",
+      "detail": "ARRIVED",
+      "physical_goal_error_m": 0.07569995834357836,
+      "elapsed_s": 107.11600000000001,
+      "fallback_count": 0,
+      "fallback_time_s": 0.0,
+      "max_inference_ms": 2.7322500000082073,
+      "deadline_misses": 0,
+      "shared_configuration": {
+        "installed": {
+          "maps/warehouse_map.pgm": "9c05eb3ca202e7d370830ef1abf9c86a8757a12e4606bb4b3096a289d5ddc7ea",
+          "maps/warehouse_map.yaml": "6c8c41a2579f6c84284d5556d6ff1ff195cfd97e81a02f55b2ff67667682c363",
+          "urdf/amr_robot.urdf.xacro": "c4d33d6b0c3ae4ae1437aa516016052679ba9d10ba28b431ec0d2696af362cfe",
+          "worlds/warehouse.world": "13cc2f4a829f1a54a4e4aa23db8bff2ac333407a411425d8435c60aaf520de9a",
+          "dwa_params.yaml": "1592e249502ba842ce17bf7243a3ec4fb0b20b31c9ff9c06f7795ddaea1c1344",
+          "lib/amr_navigation/dwa_node.py": "47916661f48fef5fbf2688391517478b1ba28eb7d0980b23c5bd8cef5ae37f10",
+          "lib/amr_navigation/astar_planner": "b2ea5a927145a1ba6b85eb47e80e0b0f59538f62eb419375ec5f7eac1778ef59",
+          "share/amr_navigation/package.xml": "1bd722696a02e3910a7ad0024d7440005620be0025a13c13a9fd8bb5b028dd3f",
+          "lib/libm2_contact_monitor.so": "a8e7d1ff221328032dc14844a7fd83633f8329c62ac22b79500aaf7798577670",
+          "share/amr_m2_contact_monitor/package.xml": "09f7bb073038384de8013fef8b5dc2f2edb40c88db92e8191caf1ae02fd3e3fb",
+          "share/amr_bringup/launch/multi_robot.launch.py": "3efa7289d6465ea19e9bcaa9305a7bb5d2d577b28d2479392ae38d1984ad664c",
+          "share/amr_bringup/package.xml": "66e74f2c037cd61d9498dd8f033b54f56fd8e8a20ceb5dba4444d7e5badf7da0",
+          "share/amr_learned_planner/launch/m2_baseline.launch.py": "d46cfab8de71e3049ed2767ae012d30c1d459da54e352d3a76d6b29494931715",
+          "share/amr_learned_planner/package.xml": "1ba3c8e873722e3900496410062d3c9bee2c89e124ca4932213e2fbb01010207"
+        },
+        "parameters": {
+          "survey_localization": "02ec34a97638fdfacc69508679067ad4c723f66d65863eab9d139247358bc8d8",
+          "amcl": "dacb746e517217efcef91dc1285a3a7d86f84925ab6f4d117f0543bb36841b62",
+          "astar_planner": "64d35e1e6e39b0248909e343bf4d3b7dd8d03347f83d4e37f496c0297423439f",
+          "dwa_planner": "784611e3ed73b76c82061dbfe767519900f56dde6872a97e4072db3ad0133fef"
+        }
+      },
+      "faults": "PATH_UNAVAILABLE;SCAN_WARMUP",
+      "run_id": "f02c330c0182459bb6b40abed2489395",
+      "run_sha256": "151ff1b6d2ed70d586138bb0f846f32cd7cd8bf42cbf7c703fc77e22133f82a2",
+      "events_sha256": "572808641b99c3e8a9b7f5fd864e695ed0abe6e280e0eca88769f8e433d3fb3a",
+      "actor_sha256": "19bc6da2a0d03c10599627bfea32ef5158b218d5aa0e4b730945076056897a44",
+      "bag_sha256": {
+        "metadata.yaml": "bdc526a937b91a6517bb5304312795010db9abeff6162763ee69759000648618",
+        "bag_0.db3": "768f25a01878c4b1889cc45919b6a083df7e2b231ce3f19e3f38c230869e3bbb"
+      }
+    },
+    {
+      "mission": "train-crossing",
+      "repeat": 0,
+      "arm": "operational",
+      "outcome": "success",
+      "detail": "ARRIVED",
+      "physical_goal_error_m": 0.08056299272875936,
+      "elapsed_s": 111.94800000000001,
+      "fallback_count": 0,
+      "fallback_time_s": 0.0,
+      "max_inference_ms": 3.3972080000239657,
+      "deadline_misses": 0,
+      "shared_configuration": {
+        "installed": {
+          "maps/warehouse_map.pgm": "9c05eb3ca202e7d370830ef1abf9c86a8757a12e4606bb4b3096a289d5ddc7ea",
+          "maps/warehouse_map.yaml": "6c8c41a2579f6c84284d5556d6ff1ff195cfd97e81a02f55b2ff67667682c363",
+          "urdf/amr_robot.urdf.xacro": "c4d33d6b0c3ae4ae1437aa516016052679ba9d10ba28b431ec0d2696af362cfe",
+          "worlds/warehouse.world": "13cc2f4a829f1a54a4e4aa23db8bff2ac333407a411425d8435c60aaf520de9a",
+          "dwa_params.yaml": "1592e249502ba842ce17bf7243a3ec4fb0b20b31c9ff9c06f7795ddaea1c1344",
+          "lib/amr_navigation/dwa_node.py": "47916661f48fef5fbf2688391517478b1ba28eb7d0980b23c5bd8cef5ae37f10",
+          "lib/amr_navigation/astar_planner": "b2ea5a927145a1ba6b85eb47e80e0b0f59538f62eb419375ec5f7eac1778ef59",
+          "share/amr_navigation/package.xml": "1bd722696a02e3910a7ad0024d7440005620be0025a13c13a9fd8bb5b028dd3f",
+          "lib/libm2_contact_monitor.so": "a8e7d1ff221328032dc14844a7fd83633f8329c62ac22b79500aaf7798577670",
+          "share/amr_m2_contact_monitor/package.xml": "09f7bb073038384de8013fef8b5dc2f2edb40c88db92e8191caf1ae02fd3e3fb",
+          "share/amr_bringup/launch/multi_robot.launch.py": "3efa7289d6465ea19e9bcaa9305a7bb5d2d577b28d2479392ae38d1984ad664c",
+          "share/amr_bringup/package.xml": "66e74f2c037cd61d9498dd8f033b54f56fd8e8a20ceb5dba4444d7e5badf7da0",
+          "share/amr_learned_planner/launch/m2_baseline.launch.py": "d46cfab8de71e3049ed2767ae012d30c1d459da54e352d3a76d6b29494931715",
+          "share/amr_learned_planner/package.xml": "1ba3c8e873722e3900496410062d3c9bee2c89e124ca4932213e2fbb01010207"
+        },
+        "parameters": {
+          "survey_localization": "02ec34a97638fdfacc69508679067ad4c723f66d65863eab9d139247358bc8d8",
+          "amcl": "dacb746e517217efcef91dc1285a3a7d86f84925ab6f4d117f0543bb36841b62",
+          "astar_planner": "64d35e1e6e39b0248909e343bf4d3b7dd8d03347f83d4e37f496c0297423439f",
+          "dwa_planner": "784611e3ed73b76c82061dbfe767519900f56dde6872a97e4072db3ad0133fef"
+        }
+      },
+      "faults": "SCAN_WARMUP",
+      "run_id": "8d7c4d7619fe41a99c36eb66fbd54f5c",
+      "run_sha256": "40c343c33d3dfa34a59f1f91b59dde19721f3fa9c5433c521db24c8df02d9877",
+      "events_sha256": "3edae361833b340741c10726fa47b2c8ff03177d967e7d75a51bb2fc39ad2012",
+      "actor_sha256": "7a325ccff68bf1892bfb0aa972c8cc2cd384f5fad2cc3c80f9eb8dd8e3e7b13b",
+      "bag_sha256": {
+        "metadata.yaml": "bf0e6a90702323d620a756d46c816369caa3468c8e012a75f697738b01722bc5",
+        "bag_0.db3": "495f1eeab60adb2b34cd06d2e5c94ff3cf8ee0ac60437224791d0a80e59624ec"
+      }
+    }
+  ]
+}
