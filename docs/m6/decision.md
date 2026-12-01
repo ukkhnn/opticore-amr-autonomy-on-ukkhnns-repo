@@ -6,7 +6,18 @@
 
 첫 독립 평가에서 정면 접근과 일시 차단은 각각 0/20회 완료했다. 후속 후보는 선정된 seed 7의 속도 제안에 LiDAR와 A* 경로를 함께 사용한다. 맞은편 물체로 접근하는 동안 측면 공간을 확인해 비켜 가고, 통로 전체가 막히면 멈췄다가 새 스캔에서 여유 공간이 생겼을 때 출발한다. 경로와 스캔을 해석하는 제어 로직도 달라졌으므로 후속 비교의 대상은 **모델과 주행 제어기를 합친 구성**이다. [경로·센서 제어 코드](../../integrations/ros2/amr_learned_planner/amr_learned_planner/core/route_guidance.py)
 
-Gazebo에서 이 후보를 실행할 때는 M5 운용 명령에 `followup_navigation:=true`를 추가하고 `m3_bundle`에 `experiments/m6/models/return-bc-passing-v2/7/bundle`의 설치 경로를 지정한다. 기본 B1으로 돌아갈 때는 현재 목표를 취소하고 정지 상태를 확인한 후 `planner:=b1 command:=pass`로 새 세션을 시작한다. [단일 로봇 운용·복귀 절차](../m5/operations.md)
+Gazebo 비교는 세 구성 모두 `survey_registration:=true tuning:=resolved`를 사용한다. 빌드한 Humble·Fortress 환경에서 저장소 루트로 이동해 아래 명령으로 후보의 단일 로봇 개발 세션을 시작한다. `mktemp`로 만든 디렉터리에 새 제어 기록이 남는다. [단일 로봇 운용·복귀 절차](../m5/operations.md)
+
+```sh
+trace_dir=$(mktemp -d)
+ros2 launch amr_learned_planner m2_baseline.launch.py \
+  robot:=amr1 planner:=b1 command:=operational followup_navigation:=true \
+  survey_registration:=true tuning:=resolved \
+  m3_bundle:="$PWD/experiments/m6/models/return-bc-passing-v2/7/bundle" \
+  m3_trace:="$trace_dir/replay.jsonl"
+```
+
+같은 위치추정과 튜닝으로 B1으로 돌아갈 때는 활성 목표를 취소하고 명령·오도메트리에서 정지를 확인한다. 세션을 종료한 뒤 `ros2 launch amr_learned_planner m2_baseline.launch.py robot:=amr1 planner:=b1 command:=pass survey_registration:=true tuning:=resolved`로 다시 시작한다. 시험 경로·출발점·장애물과 계측은 [사전 등록 실행기](confirmation-protocol.md)로 재현한다.
 
 개발용 물리 시험은 원래 train·selection의 여덟 임무에서 각각 제한시간 120초 이내, 접촉 0회, 실제 목표 오차 0.25m 이내를 요구한다. 이를 통과한 후보를 동결해 같은 창고의 새 경로 네 개에서 192쌍, B0 참조 80회를 측정한다. 첫 80쌍은 별도 결과로 보존한다. [새 임무·표본 수와 채택 기준](confirmation-protocol.md)
 

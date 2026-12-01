@@ -53,3 +53,55 @@ def matching_suffix(path, anchor, approach):
         return None
     suffix = [tuple(projection[index]), *path[index + 1:]]
     return suffix[1:] if len(suffix) > 1 and math.dist(suffix[0], suffix[1]) < .01 else suffix
+
+
+def same_aisle_replacement(path, origin, axis, normal, face_station, fixed_anchor):
+    """Find the latest forward return at the original station without changing aisles."""
+    route = np.asarray(path)
+    stations = (route - origin) @ axis
+    anchor_station = float((fixed_anchor - origin) @ axis)
+    if anchor_station < face_station + 1.50:
+        return None
+    crossings = []
+    for station in (face_station, anchor_station):
+        indices = np.flatnonzero((stations[:-1] < station) & (station <= stations[1:]))
+        if len(indices) != 1:
+            return None
+        i = int(indices[0])
+        f = (station - stations[i]) / (stations[i + 1] - stations[i])
+        crossings.append((i, route[i] + f * (route[i + 1] - route[i])))
+    (first, face), (last, anchor) = crossings
+    if first > last:
+        return None
+    legs = np.vstack((face, route[first + 1:last + 1], anchor))
+    advance = np.diff(legs, axis=0)
+    if (np.any(np.abs((legs - fixed_anchor) @ normal) > 1.)
+            or np.any(advance @ axis < -.02)
+            or np.linalg.norm(advance, axis=1).sum() > 1.35 * (anchor_station - face_station)):
+        return None
+    prefix = [*path[:last + 1], tuple(anchor)]
+    suffix = [tuple(anchor), *path[last + 1:]]
+    return face, anchor, approach_to_anchor(prefix), suffix
+
+
+def obstruction_ahead(path, state, robot, points):
+    """Veto a handoff if a measured return lies on the next six metres of the new path."""
+    if not len(points):
+        return False
+    vertices = np.asarray([state.projection, *path[state.segment_index + 1:]])
+    legs = np.diff(vertices, axis=0)
+    lengths = np.linalg.norm(legs, axis=1)
+    starts = np.r_[0., np.cumsum(lengths[:-1])]
+    keep = (starts < 6.) & (lengths > .001)
+    if not np.any(keep):
+        return False
+    legs = legs[keep] * np.minimum(1., (6. - starts[keep]) / lengths[keep])[:, None]
+    start = vertices[:-1][keep]
+    c, s = math.cos(robot.theta), math.sin(robot.theta)
+    hits = points @ np.array([[c, s], [-s, c]]) + [robot.x, robot.y]
+    lower = np.minimum(start, start + legs).min(axis=0) - .41
+    upper = np.maximum(start, start + legs).max(axis=0) + .41
+    hits = hits[np.all((hits >= lower) & (hits <= upper), axis=1)]
+    relative = hits[:, None, :] - start
+    fraction = np.clip(np.sum(relative * legs, axis=2) / np.sum(legs**2, axis=1), 0., 1.)
+    return bool(np.any(np.sum((relative - fraction[:, :, None] * legs)**2, axis=2) < .41**2))

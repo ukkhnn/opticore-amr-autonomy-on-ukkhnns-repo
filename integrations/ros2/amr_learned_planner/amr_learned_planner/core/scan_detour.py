@@ -3,7 +3,9 @@ import math
 
 import numpy as np
 
-from amr_learned_planner.core.aisle_rejoin import approach_to_anchor, matching_suffix, straight_prefix
+from amr_learned_planner.core.aisle_rejoin import (
+    approach_to_anchor, matching_suffix, obstruction_ahead, same_aisle_replacement, straight_prefix,
+)
 from amr_lite.planning.path_utils import path_state, sample_ahead
 
 
@@ -33,6 +35,9 @@ class ScanDetour:
         self.clear_side_since = {}
         self.aisle_anchor = None
         self.aisle_approach = None
+        self.fixed_anchor = None
+        self.aisle_revision = None
+        self.last_anchor_scan = None
         self.withdrawn = None
         self.return_from = None
         self.flank_from = None
@@ -40,7 +45,37 @@ class ScanDetour:
         self.last_adjustment = -math.inf
         self.blocked = False
 
+    def observed_replacement(self, robot, path, goal, points, coverage):
+        """A new downstream anchor requires a currently observed obstruction on the new aisle."""
+        if (self.fixed_anchor is None or self.return_from is not None or math.dist(path[-1], goal) > .12
+                or (np.array([robot.x, robot.y]) - self.origin) @ self.axis > self.front - .35):
+            return None
+        replacement = same_aisle_replacement(path, self.origin, self.axis, self.normal, self.front, self.fixed_anchor)
+        if replacement is None:
+            return None
+        face, anchor, approach, suffix = replacement
+        c, s = math.cos(robot.theta), math.sin(robot.theta)
+        base = np.array([[c, s], [-s, c]])
+        target = base @ (face - [robot.x, robot.y])
+        if np.linalg.norm(target) > 7.5 or not visible(coverage, math.atan2(target[1], target[0])):
+            return None
+        relative = points - target
+        depth = relative @ (base @ self.axis)
+        side = relative @ (base @ self.normal)
+        band = (np.abs(depth) <= .45) & (np.abs(side) < 1.0)
+        if not all(np.count_nonzero(band & mask) >= 3 for mask in (
+                np.abs(side) < .22, side > .38, side < -.38)):
+            return None
+        self.aisle_anchor, self.aisle_approach = anchor, approach
+        return suffix
+
     def select(self, now, robot, path, goal, points, coverage, allow_entry, *, path_revision=None, scan_stamp=None):
+        # Even an unchanged A* revision moves in odom when localization
+        # updates map->odom. Revalidate its live geometry on a fresh scan.
+        current_plan = (self.aisle_revision is not None and path_revision is not None
+                        and path_revision >= self.aisle_revision and scan_stamp is not None
+                        and (self.last_anchor_scan is None or scan_stamp > self.last_anchor_scan)
+                        and 0 <= now - scan_stamp <= .50)
         if self.withdrawn is not None:
             stopped, old_revision, old_scan = self.withdrawn
             if (path_revision is not None and old_revision is not None and path_revision > old_revision
@@ -52,16 +87,26 @@ class ScanDetour:
                 c, s = math.cos(robot.theta), math.sin(robot.theta)
                 target = np.array([[c, s], [-s, c]]) @ (np.asarray(state.local_goal) - position)
                 bearing = math.atan2(target[1], target[0])
-                if (math.dist(position, state.projection) <= .35 and np.linalg.norm(target) >= .35
-                        and abs(bearing) < .55 and visible(coverage, bearing) and clearance(points, target) >= .46):
+                if self.observed_replacement(robot, path, goal, points, coverage) is not None:
+                    self.withdrawn = None
+                    self.aisle_revision, self.last_anchor_scan = path_revision, scan_stamp
+                    # Hold this tick. follow() checks the new flank before moving.
+                elif (math.dist(position, state.projection) <= .35 and np.linalg.norm(target) >= .35
+                        and abs(bearing) < .55 and visible(coverage, bearing) and clearance(points, target) >= .46
+                        and not obstruction_ahead(path, state, robot, points)):
                     self.reset()
             return path
         if self.aisle_anchor is not None:
             suffix = matching_suffix(path, self.aisle_anchor, self.aisle_approach)
+            if not suffix and current_plan:
+                suffix = self.observed_replacement(robot, path, goal, points, coverage)
+                if suffix is not None:
+                    self.last_anchor_scan = scan_stamp
             if not suffix or math.dist(suffix[-1], goal) > .12:
                 self.withdrawn = now, path_revision, scan_stamp
                 self.blocked = True
                 return path
+            self.aisle_revision = path_revision
             route = self.follow(now, robot, path, self.aisle_anchor, points, coverage)
         elif self.origin is None:
             if not allow_entry:
@@ -77,6 +122,9 @@ class ScanDetour:
                     self.reset()
                     return path
                 self.aisle_anchor = np.asarray(prefix[-1])
+                self.fixed_anchor = self.aisle_anchor.copy()
+                self.aisle_revision = path_revision
+                self.last_anchor_scan = scan_stamp
                 self.aisle_approach = approach_to_anchor(prefix)
         else:
             return self.follow(now, robot, path, goal, points, coverage)

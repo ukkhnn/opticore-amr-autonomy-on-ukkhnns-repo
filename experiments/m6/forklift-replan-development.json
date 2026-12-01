@@ -1,0 +1,872 @@
+{
+  "scope": "Fixed recorded approaches only. Each 73-108 s window begins with an empty bypass state. At active policy ticks, reconstruct the measured map route in EKF coordinates, and transform the captured 8 m LiDAR cloud to the tick pose. Apply four input variations to both Git revisions. Only bypass state transitions are replayed. Later poses and scans remain from the recorded trajectory after the first changed decision. Physical outcomes belong to the original recordings.",
+  "variations": "Measured input, paired lateral +/-0.02 m and angular +/-0.4 degree offsets in robot coordinates, or an empty cloud with all bearings marked invalid.",
+  "reader": "rosbags 0.10.11",
+  "numpy": "2.5.5",
+  "replay_source_sha256": {
+    "scripts/m6/replay_forklift_replan.py": "dda7461d1742aa011fe8e8b0a8c2500416de2bce627b38e377ec24442aa42a78",
+    "scripts/m5/replay_localization.py": "3e638b52ed4795bc080688ac823c1fa42f77afe6300a352b61639fd1c8cfdb16",
+    "packages/amr_lite/amr_lite/planning/scan_shield.py": "3f06b94875177d79719b50f189328462cf81d5a76bad8f4229c36d0efdc4a2c5",
+    "packages/amr_lite/amr_lite/planning/path_utils.py": "73baf2142661fc0f02e71098ee10385235b0486e37a0192fa278fb4ba58bf0ac",
+    "packages/amr_lite/amr_lite/envs/dynamics.py": "e4fc2473f0af5c5cf178a27cb1941c626b36457bdd694b397dfae6e88831c390",
+    "packages/amr_lite/amr_lite/sensors/lidar.py": "1334215deb8d1d33e22847e5b360ccae4cc0f556321cdf4055398d774169b471"
+  },
+  "baseline": {
+    "revision": "93d2ef06576d4c595cc89f06741a4af44197b69c",
+    "source_sha256": {
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/aisle_rejoin.py": "4073865200ac018552c501126a3216e50040377ba931fa27fb5e7d0b97da4f23",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/scan_detour.py": "27ec175bae554c28cbee33c0f778d2286b2d7e1d88d0a55c354b3e4a9b506d8c"
+    }
+  },
+  "candidate": {
+    "revision": "6534a28b42b273015a8e7769e3c742aef6cf3edd",
+    "source_sha256": {
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/aisle_rejoin.py": "88642dda55b9a2ac3650b9a57daf2f02564eef1ec46b84f0e3cb2d6e1def7814",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/scan_detour.py": "03333e9b9d3cee4edf3df6ac225c11d497b8d4ddee63ac0ca6ce7fa7f355f628"
+    }
+  },
+  "trials": [
+    {
+      "directory": ".cowork/m5/live-EnMHU9lI/output/study/development/selection-static",
+      "run_id": "3562d4ae2aef44c9b1cd30f9897399bc",
+      "recorded_revision": "93d2ef06576d4c595cc89f06741a4af44197b69c",
+      "recorded_outcome": "timeout",
+      "recorded_physical_goal_error_m": 4.813535324163383,
+      "frames": 700,
+      "sha256": {
+        "bag": {
+          "metadata.yaml": "804552883024e29bcaf095bd987ae0f5b868f952cdbae5c5be5682b8ddf3f53b",
+          "bag_0.db3": "8f49b4137699e4396c3e9e3c76fa356335827a79335a556eca4e19499c358618"
+        },
+        "run.json": "b5f9cc6c1e90d2f28d6b644b4f166169f071bfa923aca81722edab55e1f19d54",
+        "replay.jsonl": "9063ffb4acb51bcdb2f7b0325dd3a318c824804be215d7e8a28637a9525b5453"
+      },
+      "baseline": [
+        {
+          "conditions": [
+            "measured",
+            "negative_calibration_offset",
+            "positive_calibration_offset"
+          ],
+          "elapsed_phase_revision": [
+            [
+              73.036,
+              "original",
+              15
+            ],
+            [
+              86.636,
+              "bypass",
+              15
+            ],
+            [
+              90.736,
+              "withdrawn",
+              16
+            ],
+            [
+              91.784,
+              "original",
+              17
+            ]
+          ]
+        },
+        {
+          "conditions": [
+            "blind"
+          ],
+          "elapsed_phase_revision": [
+            [
+              73.036,
+              "original",
+              15
+            ]
+          ]
+        }
+      ],
+      "candidate": [
+        {
+          "conditions": [
+            "measured",
+            "negative_calibration_offset",
+            "positive_calibration_offset"
+          ],
+          "elapsed_phase_revision": [
+            [
+              73.036,
+              "original",
+              15
+            ],
+            [
+              86.636,
+              "bypass",
+              15
+            ]
+          ]
+        },
+        {
+          "conditions": [
+            "blind"
+          ],
+          "elapsed_phase_revision": [
+            [
+              73.036,
+              "original",
+              15
+            ]
+          ]
+        }
+      ],
+      "candidate_rejection_checks": {
+        "elapsed_s": 90.736,
+        "revision": 16,
+        "unchanged_input": "bypass",
+        "variants": {
+          "blind": "withdrawn",
+          "no_obstruction": "withdrawn",
+          "stale_scan": "withdrawn",
+          "wrong_goal": "withdrawn",
+          "other_aisle": "withdrawn",
+          "older_revision": "withdrawn",
+          "blocked_immediate_flank": "blocked"
+        }
+      },
+      "recorded_health_at_baseline_transition": [
+        [
+          73.036,
+          "TRACK"
+        ],
+        [
+          86.636,
+          "DETOUR"
+        ],
+        [
+          90.736,
+          "DETOUR_BLOCKED"
+        ],
+        [
+          91.784,
+          "TRACK"
+        ]
+      ]
+    },
+    {
+      "directory": ".cowork/m5/live-QJ0vWdeP/output/study/development/selection-static",
+      "run_id": "14efece1ef744f79b746113fa0e5636d",
+      "recorded_revision": "93d2ef06576d4c595cc89f06741a4af44197b69c",
+      "recorded_outcome": "success",
+      "recorded_physical_goal_error_m": 0.07557414441344153,
+      "frames": 700,
+      "sha256": {
+        "bag": {
+          "metadata.yaml": "83e59cb337b07b7a7484007c655d92bd8f6302182ffb051e03d2aceea7e8ad52",
+          "bag_0.db3": "37f2898c8da81aeafd966b3aa4eb057a50974fc13a4278ca05ec1422ef5f8bc9"
+        },
+        "run.json": "2ee3e0b5a824af82ea313a40d18ef3c4ae247b9ba731f09d99e861f796bcd676",
+        "replay.jsonl": "c5b6ad7eda496e488bfd16a97b54401327481a977baed3932dfbbfb2aa71a8fc"
+      },
+      "baseline": [
+        {
+          "conditions": [
+            "measured",
+            "negative_calibration_offset",
+            "positive_calibration_offset"
+          ],
+          "elapsed_phase_revision": [
+            [
+              73.008,
+              "original",
+              21
+            ],
+            [
+              86.656,
+              "bypass",
+              21
+            ]
+          ]
+        },
+        {
+          "conditions": [
+            "blind"
+          ],
+          "elapsed_phase_revision": [
+            [
+              73.008,
+              "original",
+              21
+            ]
+          ]
+        }
+      ],
+      "candidate": [
+        {
+          "conditions": [
+            "measured",
+            "negative_calibration_offset",
+            "positive_calibration_offset"
+          ],
+          "elapsed_phase_revision": [
+            [
+              73.008,
+              "original",
+              21
+            ],
+            [
+              86.656,
+              "bypass",
+              21
+            ]
+          ]
+        },
+        {
+          "conditions": [
+            "blind"
+          ],
+          "elapsed_phase_revision": [
+            [
+              73.008,
+              "original",
+              21
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "directory": ".cowork/m5/live-OhnWnhvL/output/study/development/selection-static",
+      "run_id": "5ce2ce5c22534fcebeed65d036010fcf",
+      "recorded_revision": "8b6b3c7350fee507455ca49103186f0438fd87f8",
+      "recorded_outcome": "timeout",
+      "recorded_physical_goal_error_m": 4.794969023549517,
+      "frames": 700,
+      "sha256": {
+        "bag": {
+          "metadata.yaml": "6136f4d12b9e374c68db53f1028c1425d84b245bb8c9fa816a9e05482ad176f9",
+          "bag_0.db3": "a9ac2c16fc6b55c60782dadeac7344f85a30ac5bb9b97ca57c8dbe1ab5ff3e73"
+        },
+        "run.json": "719e16a06d8bf6c13faa22e45faed843500139e125d4e2246431dcbce349b1c5",
+        "replay.jsonl": "e099b2c9da55dadf82a406f2452fb5f52fedcb9a8b0e4d06a15bad2824924ffa"
+      },
+      "baseline": [
+        {
+          "conditions": [
+            "measured",
+            "negative_calibration_offset"
+          ],
+          "elapsed_phase_revision": [
+            [
+              73.028,
+              "original",
+              12
+            ],
+            [
+              85.58,
+              "bypass",
+              12
+            ]
+          ]
+        },
+        {
+          "conditions": [
+            "positive_calibration_offset"
+          ],
+          "elapsed_phase_revision": [
+            [
+              73.028,
+              "original",
+              12
+            ],
+            [
+              85.428,
+              "bypass",
+              12
+            ]
+          ]
+        },
+        {
+          "conditions": [
+            "blind"
+          ],
+          "elapsed_phase_revision": [
+            [
+              73.028,
+              "original",
+              12
+            ]
+          ]
+        }
+      ],
+      "candidate": [
+        {
+          "conditions": [
+            "measured",
+            "negative_calibration_offset"
+          ],
+          "elapsed_phase_revision": [
+            [
+              73.028,
+              "original",
+              12
+            ],
+            [
+              85.58,
+              "bypass",
+              12
+            ]
+          ]
+        },
+        {
+          "conditions": [
+            "positive_calibration_offset"
+          ],
+          "elapsed_phase_revision": [
+            [
+              73.028,
+              "original",
+              12
+            ],
+            [
+              85.428,
+              "bypass",
+              12
+            ]
+          ]
+        },
+        {
+          "conditions": [
+            "blind"
+          ],
+          "elapsed_phase_revision": [
+            [
+              73.028,
+              "original",
+              12
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "directory": ".cowork/m5/live-DcC4TKMb/output/study/development/selection-static",
+      "run_id": "25099ad1be474b79bcdafa53bd77a8ae",
+      "recorded_revision": "a7cacb383a9611bac4e80c8ea3fa59a050a177c6",
+      "recorded_outcome": "success",
+      "recorded_physical_goal_error_m": 0.0752975566673242,
+      "frames": 700,
+      "sha256": {
+        "bag": {
+          "metadata.yaml": "e0f9d84d813ad83dab39b53737d7b311392723b0576108056cf644a0c9d0e1ce",
+          "bag_0.db3": "78650bb1f7083b77acb672ba473437ff8016f8c7f3b2c9188f1fa7d68a72cb82"
+        },
+        "run.json": "d7003ce20cfac2c776a70f894796790f33b66352759276374930e419358aee63",
+        "replay.jsonl": "654a09e8921959942382250447dbd632186687fcd2e4740eb0c3fa863eb0bd70"
+      },
+      "baseline": [
+        {
+          "conditions": [
+            "measured"
+          ],
+          "elapsed_phase_revision": [
+            [
+              73.044,
+              "original",
+              12
+            ],
+            [
+              85.944,
+              "bypass",
+              12
+            ],
+            [
+              105.044,
+              "blocked",
+              21
+            ],
+            [
+              105.144,
+              "bypass",
+              21
+            ]
+          ]
+        },
+        {
+          "conditions": [
+            "negative_calibration_offset"
+          ],
+          "elapsed_phase_revision": [
+            [
+              73.044,
+              "original",
+              12
+            ],
+            [
+              85.944,
+              "bypass",
+              12
+            ],
+            [
+              103.444,
+              "blocked",
+              19
+            ],
+            [
+              103.544,
+              "bypass",
+              19
+            ],
+            [
+              104.444,
+              "blocked",
+              20
+            ],
+            [
+              104.544,
+              "bypass",
+              20
+            ],
+            [
+              104.944,
+              "blocked",
+              21
+            ],
+            [
+              105.144,
+              "bypass",
+              21
+            ],
+            [
+              106.344,
+              "blocked",
+              22
+            ],
+            [
+              106.444,
+              "bypass",
+              22
+            ],
+            [
+              106.592,
+              "blocked",
+              23
+            ],
+            [
+              106.644,
+              "bypass",
+              23
+            ],
+            [
+              107.044,
+              "blocked",
+              23
+            ],
+            [
+              107.144,
+              "bypass",
+              23
+            ],
+            [
+              107.244,
+              "blocked",
+              23
+            ],
+            [
+              107.344,
+              "bypass",
+              23
+            ]
+          ]
+        },
+        {
+          "conditions": [
+            "positive_calibration_offset"
+          ],
+          "elapsed_phase_revision": [
+            [
+              73.044,
+              "original",
+              12
+            ],
+            [
+              85.944,
+              "bypass",
+              12
+            ]
+          ]
+        },
+        {
+          "conditions": [
+            "blind"
+          ],
+          "elapsed_phase_revision": [
+            [
+              73.044,
+              "original",
+              12
+            ]
+          ]
+        }
+      ],
+      "candidate": [
+        {
+          "conditions": [
+            "measured"
+          ],
+          "elapsed_phase_revision": [
+            [
+              73.044,
+              "original",
+              12
+            ],
+            [
+              85.944,
+              "bypass",
+              12
+            ],
+            [
+              105.044,
+              "blocked",
+              21
+            ],
+            [
+              105.144,
+              "bypass",
+              21
+            ]
+          ]
+        },
+        {
+          "conditions": [
+            "negative_calibration_offset"
+          ],
+          "elapsed_phase_revision": [
+            [
+              73.044,
+              "original",
+              12
+            ],
+            [
+              85.944,
+              "bypass",
+              12
+            ],
+            [
+              103.444,
+              "blocked",
+              19
+            ],
+            [
+              103.544,
+              "bypass",
+              19
+            ],
+            [
+              104.444,
+              "blocked",
+              20
+            ],
+            [
+              104.544,
+              "bypass",
+              20
+            ],
+            [
+              104.944,
+              "blocked",
+              21
+            ],
+            [
+              105.144,
+              "bypass",
+              21
+            ],
+            [
+              106.344,
+              "blocked",
+              22
+            ],
+            [
+              106.444,
+              "bypass",
+              22
+            ],
+            [
+              106.592,
+              "blocked",
+              23
+            ],
+            [
+              106.644,
+              "bypass",
+              23
+            ],
+            [
+              107.044,
+              "blocked",
+              23
+            ],
+            [
+              107.144,
+              "bypass",
+              23
+            ],
+            [
+              107.244,
+              "blocked",
+              23
+            ],
+            [
+              107.344,
+              "bypass",
+              23
+            ]
+          ]
+        },
+        {
+          "conditions": [
+            "positive_calibration_offset"
+          ],
+          "elapsed_phase_revision": [
+            [
+              73.044,
+              "original",
+              12
+            ],
+            [
+              85.944,
+              "bypass",
+              12
+            ]
+          ]
+        },
+        {
+          "conditions": [
+            "blind"
+          ],
+          "elapsed_phase_revision": [
+            [
+              73.044,
+              "original",
+              12
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "directory": ".cowork/m5/live-RSU6ZMa5/output/study/development/selection-static",
+      "run_id": "558bb80927264e6cbab7263989397a3b",
+      "recorded_revision": "ac4bcc5198f2b37733c0574ae10a78b8d0f81c7e",
+      "recorded_outcome": "timeout",
+      "recorded_physical_goal_error_m": 0.30072012147825244,
+      "frames": 700,
+      "sha256": {
+        "bag": {
+          "metadata.yaml": "b7549b3411ac216c414f1294c9c6307f1c8e2f70113c9f58da0908e6d8449387",
+          "bag_0.db3": "244d786fdce2287bc9654764a0c9701a9359d703dbfa23260f8b42fb427ee693"
+        },
+        "run.json": "c901ddf396373d953deca3e33baea053a51185edb7632434e8d4a1d325c9341a",
+        "replay.jsonl": "57096cf7812bae92a362a42909afeed109354acaadec167aa0e2e20a94f4618b"
+      },
+      "baseline": [
+        {
+          "conditions": [
+            "measured",
+            "negative_calibration_offset"
+          ],
+          "elapsed_phase_revision": [
+            [
+              73.036,
+              "original",
+              15
+            ],
+            [
+              88.836,
+              "bypass",
+              15
+            ]
+          ]
+        },
+        {
+          "conditions": [
+            "positive_calibration_offset"
+          ],
+          "elapsed_phase_revision": [
+            [
+              73.036,
+              "original",
+              15
+            ],
+            [
+              88.784,
+              "bypass",
+              15
+            ]
+          ]
+        },
+        {
+          "conditions": [
+            "blind"
+          ],
+          "elapsed_phase_revision": [
+            [
+              73.036,
+              "original",
+              15
+            ]
+          ]
+        }
+      ],
+      "candidate": [
+        {
+          "conditions": [
+            "measured",
+            "negative_calibration_offset"
+          ],
+          "elapsed_phase_revision": [
+            [
+              73.036,
+              "original",
+              15
+            ],
+            [
+              88.836,
+              "bypass",
+              15
+            ]
+          ]
+        },
+        {
+          "conditions": [
+            "positive_calibration_offset"
+          ],
+          "elapsed_phase_revision": [
+            [
+              73.036,
+              "original",
+              15
+            ],
+            [
+              88.784,
+              "bypass",
+              15
+            ]
+          ]
+        },
+        {
+          "conditions": [
+            "blind"
+          ],
+          "elapsed_phase_revision": [
+            [
+              73.036,
+              "original",
+              15
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "directory": ".cowork/m5/live-X9rU09gi/output/study/development/selection-static",
+      "run_id": "4502148c69a044cdbe6a27973a3cca2c",
+      "recorded_revision": "3ef82fc8e415fed974198bbd81ee8a76e3f5bb11",
+      "recorded_outcome": "timeout",
+      "recorded_physical_goal_error_m": 4.723153665065005,
+      "frames": 700,
+      "sha256": {
+        "bag": {
+          "metadata.yaml": "297a8927b7c4f7c31770dbcf4d2ec11ee112bf17836cca42e9ba4e42ab0d02f2",
+          "bag_0.db3": "e96ca57b98477efd26920779c81071f5539707abb033aa6e8f30d41ef698be9a"
+        },
+        "run.json": "122c98f9226373c5173e2854ce9e11732a0874d2f0be30af59f04e4ce6b98591",
+        "replay.jsonl": "8817c9db31ab0632837a333ad5b65ea09dfc2433454ceb363b3cdf50a02e2e0b"
+      },
+      "baseline": [
+        {
+          "conditions": [
+            "measured",
+            "negative_calibration_offset",
+            "positive_calibration_offset"
+          ],
+          "elapsed_phase_revision": [
+            [
+              73.028,
+              "original",
+              13
+            ],
+            [
+              86.076,
+              "bypass",
+              13
+            ],
+            [
+              89.732,
+              "withdrawn",
+              14
+            ]
+          ]
+        },
+        {
+          "conditions": [
+            "blind"
+          ],
+          "elapsed_phase_revision": [
+            [
+              73.028,
+              "original",
+              13
+            ]
+          ]
+        }
+      ],
+      "candidate": [
+        {
+          "conditions": [
+            "measured",
+            "negative_calibration_offset",
+            "positive_calibration_offset"
+          ],
+          "elapsed_phase_revision": [
+            [
+              73.028,
+              "original",
+              13
+            ],
+            [
+              86.076,
+              "bypass",
+              13
+            ],
+            [
+              89.732,
+              "withdrawn",
+              14
+            ],
+            [
+              102.728,
+              "blocked",
+              19
+            ],
+            [
+              102.776,
+              "bypass",
+              20
+            ]
+          ]
+        },
+        {
+          "conditions": [
+            "blind"
+          ],
+          "elapsed_phase_revision": [
+            [
+              73.028,
+              "original",
+              13
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

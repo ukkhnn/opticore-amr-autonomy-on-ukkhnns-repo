@@ -234,11 +234,41 @@ def test_changed_astar_tail_is_revalidated_and_withdrawn_flank_requires_a_new_sa
         (1.3, 3, 1.3, clear, robot), (1.4, 4, 1., clear, robot),
         (1.5, 4, 1.5, clear, RobotState(0., 1., 0.)),
         (1.6, 4, 1.6, np.array([[.6, .2]]), robot),
+        (1.65, 4, 1.65, face, robot),
     ):
         select(t, disconnected, revision, stamp, hits, pose)
         assert detour.withdrawn and detour.blocked
     assert select(1.7, disconnected, 4, 1.7, clear) is disconnected
     assert detour.origin is None and not detour.blocked
+
+
+def test_measured_wall_still_crosses_same_aisle_replan_in_both_directions():
+    beams = np.linspace(-math.pi, math.pi, 720)
+    coverage = beams, np.ones_like(beams, dtype=bool)
+    face = np.column_stack((np.full(61, 5.), np.linspace(-1.55, 1.55, 61)))
+    for sign in (-1, 1):
+        robot = RobotState(0., 0., math.pi if sign < 0 else 0.)
+        def coordinates(vertices):
+            return [(sign * x, sign * y) for x, y in vertices]
+        origin = coordinates([(0., 0.), (10., 0.), (10., 3.), (14., 3.)])
+        update = coordinates([(0., 0.), (5., 0.), (7., .65), (11., .65), (11., 3.), (14., 3.)])
+        for cloud, accept in ((face, True), (np.empty((0, 2)), False)):
+            detour = RouteGuidance().detour
+            for t in (0., .7):
+                detour.select(t, robot, origin, origin[-1], face, coverage, True,
+                              path_revision=1, scan_stamp=t)
+            assert np.allclose(detour.fixed_anchor, [sign * 10., 0.])
+            route = detour.select(.9, robot, update, update[-1], cloud, coverage, True,
+                                  path_revision=2, scan_stamp=.9)
+            assert detour.blocked != accept
+            if accept:
+                assert np.allclose(detour.aisle_anchor, [sign * 10., sign * .65])
+                assert update[-2] in route and origin[-2] not in route
+                # A new obstacle across the retained local flank still stops it.
+                newly_closed = np.vstack((face, surface(.55, -.8, .8)))
+                detour.select(1., robot, update, update[-1], newly_closed, coverage, True,
+                              path_revision=2, scan_stamp=1.)
+                assert detour.blocked
 
 
 def test_only_a_distant_sparse_static_surface_defers_to_a_clear_astar_bend():
