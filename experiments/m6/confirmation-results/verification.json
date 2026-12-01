@@ -1,0 +1,5600 @@
+{
+  "scope": "M6 follow-up fresh Gazebo confirmation",
+  "evidence": {
+    "autonomy_revision": "9ac8e44c6858ea67bd1c5b8262394e7beb3247e4",
+    "preregistered_revision": "f24b8b4a439bfe27811f16b86d4755187c7a2072",
+    "docker_image_id": "sha256:80c1de731d0aa032aec28e2ab6d49a819326ae1a5aec6557f250c356f67f388b",
+    "upstream": "e8c9197ac2801c2770c83a7ee696b2b992d473b8",
+    "seed": 7,
+    "hashes": {
+      "bundle.json": "af9ff8dc913d7a8b3cece4e3dd07e7c2f517bc7f139d5bb5421100926c4fffb4",
+      "weights.npz": "f71c048c5c6b41214ff760e415225f9407727fb76f0071d3b89c01e1d0dbd7b3",
+      "golden.npz": "4352a86d76879d71eb752874d2afcc7f573dc2aed45f4325d424b51eb9034146"
+    },
+    "model_source": {
+      "path": "experiments/m6/return-selection.json",
+      "sha256": "1da30d938bcf1172f039f60efd93658f0cf9e50c7dcc772bb75e1f5912f0e256",
+      "pool_sha256": "98a45c2cd62d944ca69b6f3c29f5b445ce5382dfd8ceb4c03bc88ec181c9129a",
+      "selected_seed": 7,
+      "training_source": {
+        "path": "scripts/m5/train_passing_actor.py",
+        "sha256": "1215e478f47be254c66c0cb3598ff9f1910048eb10427679724e65c87c4a7095"
+      }
+    },
+    "protocol_sha256": "1af6c4774eb1e772e83ef720653953bea6cf6ae47194eded3009fffc37385abd",
+    "mission_manifest_sha256": "28589a4de2f150f37152e20655b54a6923266721588e0a9b11bd27e82130f5c5",
+    "candidate_launch": [
+      "command:=operational",
+      "followup_navigation:=true"
+    ],
+    "persistent_actor": true,
+    "development_gate": {
+      "path": "experiments/m6/confirmation-development.json",
+      "sha256": "40c56d5c371499ba1f4b42fa64742c2ce27a58e01c8ab4e6d6aa5551294cd90a",
+      "autonomy_revision": "126ac73ee78db905ce67c581c38ed357a8c76132"
+    }
+  },
+  "primary": {
+    "schedule_slots": 384,
+    "counts": {
+      "attempts": 386,
+      "goal_intents": 384,
+      "slots_both_goal_sources": 384,
+      "slots_with_goal": 384,
+      "measured_rows_rescored": 383,
+      "pre_dispatch_retries": 2
+    },
+    "native_assessment_reproduced": true,
+    "native_sha256": {
+      "plan.json": "4827fdd8aeb753900e3d2d0c1428659e1c42182f9a7a1df545936244890576c9",
+      "results.json": "16eb8439d8c4f26d967d7556a0100857920942b15ca3d564dcd85dfc163726ea",
+      "assessment.json": "77de793d5d270d2f1481e688e997cd83cc814c44a00a26e65cab8e611501f156"
+    },
+    "raw_counts_by_mission": {
+      "confirm-static": {
+        "b1": {
+          "timeout": 7,
+          "arrival_outside_radius": 41
+        },
+        "operational": {
+          "success": 48
+        }
+      },
+      "confirm-crossing": {
+        "b1": {
+          "timeout": 44,
+          "arrival_outside_radius": 4
+        },
+        "operational": {
+          "timeout": 45,
+          "success": 3
+        }
+      },
+      "confirm-head_on": {
+        "b1": {
+          "collision": 46,
+          "timeout": 1,
+          "unknown": 1
+        },
+        "operational": {
+          "timeout": 39,
+          "collision": 1,
+          "success": 8
+        }
+      },
+      "confirm-blockage": {
+        "b1": {
+          "timeout": 30,
+          "arrival_outside_radius": 18
+        },
+        "operational": {
+          "success": 48
+        }
+      }
+    },
+    "goal_receipts": [
+      {
+        "directory": "000-confirm-static-b1-00-attempt-0",
+        "run_id": "c4ce276850fa4cc5b20cb0d96c703fe5",
+        "bag_goal_ids": [
+          "map:0.376000000"
+        ],
+        "recorder_goal_ids": [
+          "map:0.376000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "001-confirm-static-operational-00-attempt-0",
+        "run_id": "ea57d01e46954dec8bc42cceff82309d",
+        "bag_goal_ids": [
+          "map:16.948000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.948000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "002-confirm-crossing-b1-00-attempt-0",
+        "run_id": "63c2ca69546a40c6acd17edb205d66d0",
+        "bag_goal_ids": [
+          "map:16.336000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.336000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "003-confirm-crossing-operational-00-attempt-0",
+        "run_id": "138d281496a84f8c83d6e5aa9736f91a",
+        "bag_goal_ids": [
+          "map:15.496000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.496000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "004-confirm-head_on-b1-00-attempt-0",
+        "run_id": "834ceac60ae64f3589e945d5d5e74a7a",
+        "bag_goal_ids": [
+          "map:17.948000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.948000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "005-confirm-head_on-operational-00-attempt-0",
+        "run_id": "4337b8728323433494053a1946a6b2ab",
+        "bag_goal_ids": [
+          "map:19.648000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.648000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "006-confirm-blockage-b1-00-attempt-0",
+        "run_id": "fceb362c0a824135ae026b9e8d94176f",
+        "bag_goal_ids": [
+          "map:16.052000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.052000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "007-confirm-blockage-operational-00-attempt-0",
+        "run_id": "77b91c55e6974cc7b2013dcb026458eb",
+        "bag_goal_ids": [
+          "map:16.112000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.112000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "008-confirm-static-operational-01-attempt-0",
+        "run_id": "fd7b34e4325b41ebb29123b85586e42d",
+        "bag_goal_ids": [
+          "map:15.132000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.132000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "009-confirm-static-b1-01-attempt-0",
+        "run_id": "d627326b4d5c4053813861f2f9284524",
+        "bag_goal_ids": [
+          "map:15.180000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.180000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "010-confirm-crossing-operational-01-attempt-0",
+        "run_id": "b16d3230b2554df1acde1f9931e521e1",
+        "bag_goal_ids": [
+          "map:14.964000000"
+        ],
+        "recorder_goal_ids": [
+          "map:14.964000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "011-confirm-crossing-b1-01-attempt-0",
+        "run_id": "5dc5c07d4d2c49c0bc9b13e5211c4a8c",
+        "bag_goal_ids": [
+          "map:17.336000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.336000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "012-confirm-head_on-operational-01-attempt-0",
+        "run_id": "caf08ff3925d4b3eafd3197efe65c111",
+        "bag_goal_ids": [
+          "map:17.884000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.884000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "013-confirm-head_on-b1-01-attempt-0",
+        "run_id": "ae0795ec36ce45d79933a4580968bbf7",
+        "bag_goal_ids": [
+          "map:19.620000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.620000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "014-confirm-blockage-operational-01-attempt-0",
+        "run_id": "499adacfa03f4504ab7ce0ca3d780f5f",
+        "bag_goal_ids": [
+          "map:16.136000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.136000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "015-confirm-blockage-b1-01-attempt-0",
+        "run_id": "af2ed7a6669d471f9c6cdced8e6db2dc",
+        "bag_goal_ids": [
+          "map:14.840000000"
+        ],
+        "recorder_goal_ids": [
+          "map:14.840000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "016-confirm-static-b1-02-attempt-0",
+        "run_id": "edf38af5f7764b649e1abec82efc64db",
+        "bag_goal_ids": [
+          "map:17.300000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.300000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "017-confirm-static-operational-02-attempt-0",
+        "run_id": "726c6651d0434ade822c0d7784a2e3c7",
+        "bag_goal_ids": [
+          "map:15.704000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.704000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "018-confirm-crossing-b1-02-attempt-0",
+        "run_id": "93d60d3e402342deacc7f0ab8b58af4e",
+        "bag_goal_ids": [
+          "map:16.228000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.228000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "019-confirm-crossing-operational-02-attempt-0",
+        "run_id": "1b031d76a1224def82161304e4d0a7a6",
+        "bag_goal_ids": [
+          "map:15.032000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.032000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "020-confirm-head_on-b1-02-attempt-0",
+        "run_id": "27624095447642a1b6883151ac0a70bb",
+        "bag_goal_ids": [
+          "map:19.576000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.576000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "021-confirm-head_on-operational-02-attempt-0",
+        "run_id": "79436e7b6601406b89ca9bb6c56b9c0a",
+        "bag_goal_ids": [
+          "map:18.328000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.328000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "022-confirm-blockage-b1-02-attempt-0",
+        "run_id": "613dc92b78454b3b88b1e38356b3fdc8",
+        "bag_goal_ids": [
+          "map:17.468000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.468000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "023-confirm-blockage-operational-02-attempt-0",
+        "run_id": "356acbbe41314d078ae130fd67c3ef0a",
+        "bag_goal_ids": [
+          "map:17.720000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.720000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "024-confirm-static-operational-03-attempt-0",
+        "run_id": "20644dd9e2494743ad1f0cadc8711888",
+        "bag_goal_ids": [
+          "map:16.000000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.000000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "025-confirm-static-b1-03-attempt-0",
+        "run_id": "0293f45a878b4734be4eccb828cd51da",
+        "bag_goal_ids": [
+          "map:16.084000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.084000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "026-confirm-crossing-operational-03-attempt-0",
+        "run_id": "866d90a27e8a4f38bbc84d241bee262a",
+        "bag_goal_ids": [
+          "map:15.016000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.016000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "027-confirm-crossing-b1-03-attempt-0",
+        "run_id": "9fd384f88c24496aa47bcf8bb34e4081",
+        "bag_goal_ids": [
+          "map:16.104000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.104000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "028-confirm-head_on-operational-03-attempt-0",
+        "run_id": "42fc3734febb49e5a0014a08edd62101",
+        "bag_goal_ids": [
+          "map:19.808000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.808000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "029-confirm-head_on-b1-03-attempt-0",
+        "run_id": "cdb3dea6fa0940f5a02bfb84499e7c01",
+        "bag_goal_ids": [
+          "map:17.792000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.792000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "030-confirm-blockage-operational-03-attempt-0",
+        "run_id": "06408b36789f4969a88023fc7061c670",
+        "bag_goal_ids": [
+          "map:17.704000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.704000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "031-confirm-blockage-b1-03-attempt-0",
+        "run_id": "f00825107e154945add72a137232adf3",
+        "bag_goal_ids": [
+          "map:16.188000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.188000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "032-confirm-static-b1-04-attempt-0",
+        "run_id": "5d91c838bdd749feab7205dbb4c7d173",
+        "bag_goal_ids": [
+          "map:14.916000000"
+        ],
+        "recorder_goal_ids": [
+          "map:14.916000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "033-confirm-static-operational-04-attempt-0",
+        "run_id": "8c5377ee5c7247bba740c5c9e4b2b799",
+        "bag_goal_ids": [
+          "map:16.008000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.008000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "034-confirm-crossing-b1-04-attempt-0",
+        "run_id": "059d104c204845d78ddf1ae9bf3456c5",
+        "bag_goal_ids": [
+          "map:15.148000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.148000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "035-confirm-crossing-operational-04-attempt-0",
+        "run_id": "8c5912bf18a349c3aba9c447a3b35942",
+        "bag_goal_ids": [
+          "map:17.464000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.464000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "036-confirm-head_on-b1-04-attempt-0",
+        "run_id": "bb26b119ecc1427d87a40614a42a69ed",
+        "bag_goal_ids": [
+          "map:19.608000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.608000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "037-confirm-head_on-operational-04-attempt-0",
+        "run_id": "9ff8da75ce954cc5a81716f06da3fd65",
+        "bag_goal_ids": [
+          "map:19.636000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.636000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "038-confirm-blockage-b1-04-attempt-0",
+        "run_id": "84f11abf13b7480f90be43b9257d1fdb",
+        "bag_goal_ids": [
+          "map:16.136000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.136000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "039-confirm-blockage-operational-04-attempt-0",
+        "run_id": "4716865553a24ee6bb383b8168a65a35",
+        "bag_goal_ids": [
+          "map:16.120000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.120000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "040-confirm-static-operational-05-attempt-0",
+        "run_id": "e189b9d19f2a4495b8fd717bed392a12",
+        "bag_goal_ids": [
+          "map:15.896000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.896000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "041-confirm-static-b1-05-attempt-0",
+        "run_id": "d527c285f9984975abc0a02c364f46bb",
+        "bag_goal_ids": [
+          "map:15.224000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.224000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "042-confirm-crossing-operational-05-attempt-0",
+        "run_id": "fcf2e4b167ce49dca7551b51838b87da",
+        "bag_goal_ids": [
+          "map:15.652000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.652000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "043-confirm-crossing-b1-05-attempt-0",
+        "run_id": "be35c5a699494f6682ce81aeb3155a2e",
+        "bag_goal_ids": [
+          "map:15.508000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.508000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "044-confirm-head_on-operational-05-attempt-0",
+        "run_id": "3ede30698cd6469e9603bd80f2e7bfdf",
+        "bag_goal_ids": [
+          "map:18.176000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.176000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "045-confirm-head_on-b1-05-attempt-0",
+        "run_id": "2551f2f3114142338ad3d179ad99b2b9",
+        "bag_goal_ids": [
+          "map:18.104000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.104000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "046-confirm-blockage-operational-05-attempt-0",
+        "run_id": "fc0652ea6c4845eab087093a15694e4e",
+        "bag_goal_ids": [
+          "map:17.568000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.568000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "047-confirm-blockage-b1-05-attempt-0",
+        "run_id": "efd96058bfeb43dd89849cc62b6020e8",
+        "bag_goal_ids": [
+          "map:15.928000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.928000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "048-confirm-static-b1-06-attempt-0",
+        "run_id": "bbef93d795904c7a91a643de1ee2569e",
+        "bag_goal_ids": [
+          "map:15.820000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.820000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "049-confirm-static-operational-06-attempt-0",
+        "run_id": "9b96b6bda1eb4916b49b06ef9524233e",
+        "bag_goal_ids": [
+          "map:15.832000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.832000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "050-confirm-crossing-b1-06-attempt-0",
+        "run_id": "273b44d5ce63463e94ac88c42f760ca9",
+        "bag_goal_ids": [
+          "map:17.324000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.324000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "051-confirm-crossing-operational-06-attempt-0",
+        "run_id": "7e7801b3ad9c4374b84c7d9f8025533b",
+        "bag_goal_ids": [
+          "map:15.580000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.580000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "052-confirm-head_on-b1-06-attempt-0",
+        "run_id": "0294c266d3d94dc48a007ced73430464",
+        "bag_goal_ids": [
+          "map:19.556000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.556000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "053-confirm-head_on-operational-06-attempt-0",
+        "run_id": "a5e91d8e01e341139459c920bde27161",
+        "bag_goal_ids": [
+          "map:18.040000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.040000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "054-confirm-blockage-b1-06-attempt-0",
+        "run_id": "464c7704f84d4e609a43282753d45141",
+        "bag_goal_ids": [
+          "map:17.528000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.528000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "055-confirm-blockage-operational-06-attempt-0",
+        "run_id": "8cad75b33fb34b8395b2d02264a7b52c",
+        "bag_goal_ids": [
+          "map:15.348000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.348000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "056-confirm-static-operational-07-attempt-0",
+        "run_id": "f4144379f400446a9d93381fe8fd3b68",
+        "bag_goal_ids": [
+          "map:15.980000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.980000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "057-confirm-static-b1-07-attempt-0",
+        "run_id": "1e7e6bfd9ca1448aa3ffe8bcffcdc556",
+        "bag_goal_ids": [
+          "map:17.156000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.156000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "058-confirm-crossing-operational-07-attempt-0",
+        "run_id": "2145e1795d5b4faeb4895b1bfe11a62e",
+        "bag_goal_ids": [
+          "map:16.172000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.172000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "059-confirm-crossing-b1-07-attempt-0",
+        "run_id": "be8b427bda114001830be926f7114e23",
+        "bag_goal_ids": [
+          "map:15.784000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.784000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "060-confirm-head_on-operational-07-attempt-0",
+        "run_id": "c0a27620f39e4846aa0e883b9a29e38f",
+        "bag_goal_ids": [
+          "map:17.288000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.288000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "061-confirm-head_on-b1-07-attempt-0",
+        "run_id": "af4a914f2a454470aee4cba1a01f9f2d",
+        "bag_goal_ids": [
+          "map:19.648000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.648000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "062-confirm-blockage-operational-07-attempt-0",
+        "run_id": "0715e6c8298741cd8bff56e2ffc98c74",
+        "bag_goal_ids": [
+          "map:16.136000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.136000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "063-confirm-blockage-b1-07-attempt-0",
+        "run_id": "66ef7131f8cf4b659ce08d1d167e9e85",
+        "bag_goal_ids": [
+          "map:17.320000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.320000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "064-confirm-static-b1-08-attempt-0",
+        "run_id": "940902f2b3fe4921ab653830b0bbc525",
+        "bag_goal_ids": [
+          "map:16.040000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.040000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "065-confirm-static-operational-08-attempt-0",
+        "run_id": "c10b8e858d47416e8cd551c7f6fadad9",
+        "bag_goal_ids": [
+          "map:15.628000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.628000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "066-confirm-crossing-b1-08-attempt-0",
+        "run_id": "b9d6aca1b7e5492dad70c7029d4dcde0",
+        "bag_goal_ids": [
+          "map:15.824000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.824000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "067-confirm-crossing-operational-08-attempt-0",
+        "run_id": "f3fd2a8a4e164cdcaccaf533fee1abc5",
+        "bag_goal_ids": [
+          "map:16.256000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.256000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "068-confirm-head_on-b1-08-attempt-0",
+        "run_id": "99d18d88017345548cf1c925b4e13adb",
+        "bag_goal_ids": [
+          "map:19.620000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.620000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "069-confirm-head_on-operational-08-attempt-0",
+        "run_id": "e0c5cdda1b5a4a429778931773998ce2",
+        "bag_goal_ids": [
+          "map:19.636000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.636000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "070-confirm-blockage-b1-08-attempt-0",
+        "run_id": "d9e313e9bbce45989e7ce1ab3326c651",
+        "bag_goal_ids": [
+          "map:16.016000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.016000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "071-confirm-blockage-operational-08-attempt-0",
+        "run_id": "58cfe2a3b6264de090f61c37f70eb306",
+        "bag_goal_ids": [
+          "map:15.944000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.944000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "072-confirm-static-operational-09-attempt-0",
+        "run_id": "629a6dbbf13b4e22af59f181cca0d867",
+        "bag_goal_ids": [
+          "map:15.688000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.688000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "073-confirm-static-b1-09-attempt-0",
+        "run_id": "a11878bb41ac45659fba62a9bd69aaf5",
+        "bag_goal_ids": [
+          "map:15.496000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.496000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "074-confirm-crossing-operational-09-attempt-0",
+        "run_id": "d7f117bdaff04371b0439a1a9baa98d7",
+        "bag_goal_ids": [
+          "map:15.984000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.984000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "075-confirm-crossing-b1-09-attempt-0",
+        "run_id": "c348c76a8e494519a5ad4ebcaf6a0c08",
+        "bag_goal_ids": [
+          "map:15.236000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.236000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "076-confirm-head_on-operational-09-attempt-0",
+        "run_id": "ec16290fee954265a569445befc3fdeb",
+        "bag_goal_ids": [
+          "map:17.452000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.452000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "077-confirm-head_on-b1-09-attempt-0",
+        "run_id": "7bb62f5155754adb88fcbfd7ea918f2b",
+        "bag_goal_ids": [
+          "map:18.312000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.312000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "078-confirm-blockage-operational-09-attempt-0",
+        "run_id": "4956be26ca534aa691a32ca37af81e52",
+        "bag_goal_ids": [
+          "map:16.128000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.128000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "079-confirm-blockage-b1-09-attempt-0",
+        "run_id": "dc618d50de3d4a868ab409717b2e0fd3",
+        "bag_goal_ids": [
+          "map:16.332000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.332000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "080-confirm-static-b1-10-attempt-0",
+        "run_id": "f16cb723c7384ef182894cebcbc9b2bc",
+        "bag_goal_ids": [
+          "map:15.892000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.892000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "081-confirm-static-operational-10-attempt-0",
+        "run_id": "31cb4b1927b44cd7be540ab0b1494733",
+        "bag_goal_ids": [
+          "map:15.876000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.876000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "082-confirm-crossing-b1-10-attempt-0",
+        "run_id": "0bcc66d9a0c9426c9a33c4c0f45b259d",
+        "bag_goal_ids": [
+          "map:15.980000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.980000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "083-confirm-crossing-operational-10-attempt-0",
+        "run_id": "16dd192c02db4dcebe7a77ccf9d49a22",
+        "bag_goal_ids": [
+          "map:16.028000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.028000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "084-confirm-head_on-b1-10-attempt-0",
+        "run_id": "3022318f803f4ce9b761e05e38b485eb",
+        "bag_goal_ids": [
+          "map:19.576000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.576000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "085-confirm-head_on-operational-10-attempt-0",
+        "run_id": "9509f50cac3443e2a14bfef515f56a33",
+        "bag_goal_ids": [
+          "map:17.280000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.280000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "086-confirm-blockage-b1-10-attempt-0",
+        "run_id": "1276ca42958544ccb30fa41f7df05cdb",
+        "bag_goal_ids": [
+          "map:16.452000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.452000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "087-confirm-blockage-operational-10-attempt-0",
+        "run_id": "0ae079f216754831b7cb584b3084e772",
+        "bag_goal_ids": [
+          "map:16.444000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.444000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "088-confirm-static-operational-11-attempt-0",
+        "run_id": "4166209eb7304125bb920973b7952d84",
+        "bag_goal_ids": [
+          "map:14.864000000"
+        ],
+        "recorder_goal_ids": [
+          "map:14.864000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "089-confirm-static-b1-11-attempt-0",
+        "run_id": "ea3c92c671a64127a8b3f83de307716d",
+        "bag_goal_ids": [
+          "map:15.800000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.800000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "090-confirm-crossing-operational-11-attempt-0",
+        "run_id": "4fa9e2ca6f0e4f88a56b39bc263e03e6",
+        "bag_goal_ids": [
+          "map:15.504000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.504000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "091-confirm-crossing-b1-11-attempt-0",
+        "run_id": "dba2b081464d4399861c0360f621c11a",
+        "bag_goal_ids": [
+          "map:17.152000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.152000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "092-confirm-head_on-operational-11-attempt-0",
+        "run_id": "2ca07fe3b1b3475f8d2834cb0e912378",
+        "bag_goal_ids": [
+          "map:17.136000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.136000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "093-confirm-head_on-b1-11-attempt-0",
+        "run_id": "7971ad9824b74285a4789a52156a47fc",
+        "bag_goal_ids": [
+          "map:19.716000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.716000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "094-confirm-blockage-operational-11-attempt-0",
+        "run_id": "097ca3d4bf9848d9bf732c4ec8d65b06",
+        "bag_goal_ids": [
+          "map:17.352000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.352000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "095-confirm-blockage-b1-11-attempt-0",
+        "run_id": "f8b22decbd4e4d1e921d08d7cb5681d9",
+        "bag_goal_ids": [
+          "map:15.208000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.208000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "096-confirm-static-b1-12-attempt-0",
+        "run_id": "43e0063558914c0a83eed04dbe314068",
+        "bag_goal_ids": [
+          "map:17.300000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.300000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "097-confirm-static-operational-12-attempt-0",
+        "run_id": "67d3c56abfb445ae9f47b94b64810277",
+        "bag_goal_ids": [
+          "map:15.480000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.480000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "098-confirm-crossing-b1-12-attempt-0",
+        "run_id": "671e0342a84248c9b37064b957c45daf",
+        "bag_goal_ids": [
+          "map:15.644000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.644000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "099-confirm-crossing-operational-12-attempt-0",
+        "run_id": "2a89246297864a3eb82cfeb10580c17e",
+        "bag_goal_ids": [
+          "map:15.020000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.020000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "100-confirm-head_on-b1-12-attempt-0",
+        "run_id": "9afc73ff913c45859c0cb7543cf82d63",
+        "bag_goal_ids": [
+          "map:18.196000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.196000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "101-confirm-head_on-operational-12-attempt-0",
+        "run_id": "26f97db3666942d797299f6694464df1",
+        "bag_goal_ids": [
+          "map:17.324000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.324000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "102-confirm-blockage-b1-12-attempt-0",
+        "run_id": "08d00b5e70f645baa538647626cb68ff",
+        "bag_goal_ids": [
+          "map:16.480000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.480000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "103-confirm-blockage-operational-12-attempt-0",
+        "run_id": "22862b48210c4c919bb79ded69793494",
+        "bag_goal_ids": [
+          "map:16.284000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.284000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "104-confirm-static-operational-13-attempt-0",
+        "run_id": "f19743cc628f4b6794222e0ba89ac308",
+        "bag_goal_ids": [
+          "map:15.888000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.888000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "105-confirm-static-b1-13-attempt-0",
+        "run_id": "731788b3249e41898ebccb55e3499eac",
+        "bag_goal_ids": [
+          "map:16.112000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.112000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "106-confirm-crossing-operational-13-attempt-0",
+        "run_id": "3b02290d6c994ca5b63e4960a5d141bb",
+        "bag_goal_ids": [
+          "map:17.436000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.436000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "107-confirm-crossing-b1-13-attempt-0",
+        "run_id": "52f952a4eba74d7aa683ee677ffd85a1",
+        "bag_goal_ids": [
+          "map:16.192000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.192000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "108-confirm-head_on-operational-13-attempt-0",
+        "run_id": "ff36b53b06024f2ca91c35154c3e84a0",
+        "bag_goal_ids": [
+          "map:18.412000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.412000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "109-confirm-head_on-b1-13-attempt-0",
+        "run_id": "14d0310350254d42866545ab8b2786b8",
+        "bag_goal_ids": [
+          "map:19.556000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.556000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "110-confirm-blockage-operational-13-attempt-0",
+        "run_id": "6ccdfe1e486243678fb560c75dc78f37",
+        "bag_goal_ids": [
+          "map:17.664000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.664000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "111-confirm-blockage-b1-13-attempt-0",
+        "run_id": "0b7e757bcd7541b48f3ebc848472692d",
+        "bag_goal_ids": [
+          "map:17.476000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.476000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "112-confirm-static-b1-14-attempt-0",
+        "run_id": "a23065508d6a4723b1b615eb01659f1a",
+        "bag_goal_ids": [
+          "map:16.924000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.924000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "113-confirm-static-operational-14-attempt-0",
+        "run_id": "d5ce0a10c82d4f369d6a693087588c96",
+        "bag_goal_ids": [
+          "map:17.316000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.316000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "114-confirm-crossing-b1-14-attempt-0",
+        "run_id": "fb54b219ff984749acc3b7a36d2f537c",
+        "bag_goal_ids": [
+          "map:15.812000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.812000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "115-confirm-crossing-operational-14-attempt-0",
+        "run_id": "a2660b0660234225827b7e789f61b464",
+        "bag_goal_ids": [
+          "map:15.824000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.824000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "116-confirm-head_on-b1-14-attempt-0",
+        "run_id": "cbcf84e4d735405296817e53e21b2906",
+        "bag_goal_ids": [
+          "map:18.160000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.160000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "117-confirm-head_on-operational-14-attempt-0",
+        "run_id": "be84424720ef4db7a566b7baeeed10ec",
+        "bag_goal_ids": [
+          "map:18.104000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.104000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "118-confirm-blockage-b1-14-attempt-0",
+        "run_id": "36bd66c85f1e4c1db51a9763a5208da0",
+        "bag_goal_ids": [
+          "map:16.032000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.032000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "119-confirm-blockage-operational-14-attempt-0",
+        "run_id": "4df2e758d8194393b91684902352b6e2",
+        "bag_goal_ids": [
+          "map:15.488000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.488000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "120-confirm-static-operational-15-attempt-0",
+        "run_id": "7ab88f1de7fe4574a1bee1003cf7ee4d",
+        "bag_goal_ids": [
+          "map:16.928000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.928000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "121-confirm-static-b1-15-attempt-0",
+        "run_id": "f94ad19d9eca43f2a311972762c2fc48",
+        "bag_goal_ids": [
+          "map:15.808000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.808000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "122-confirm-crossing-operational-15-attempt-0",
+        "run_id": "c14fdf0a9dca458d8cb64d30f3273a83",
+        "bag_goal_ids": [
+          "map:15.400000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.400000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "123-confirm-crossing-b1-15-attempt-0",
+        "run_id": "50a74d49d97e470c9858de3ccdff0e75",
+        "bag_goal_ids": [
+          "map:14.944000000"
+        ],
+        "recorder_goal_ids": [
+          "map:14.944000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "124-confirm-head_on-operational-15-attempt-0",
+        "run_id": "5c7f333b2ec445eaba076472ada849f9",
+        "bag_goal_ids": [
+          "map:19.684000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.684000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "125-confirm-head_on-b1-15-attempt-0",
+        "run_id": "ccdce31a38f641129a9803049dec33d5",
+        "bag_goal_ids": [
+          "map:16.668000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.668000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "126-confirm-blockage-operational-15-attempt-0",
+        "run_id": "095f25f76f3a4ec299da268b73511df9",
+        "bag_goal_ids": [
+          "map:17.688000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.688000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "127-confirm-blockage-b1-15-attempt-0",
+        "run_id": "4a5b46b91ef441f0bacada93c28670a6",
+        "bag_goal_ids": [
+          "map:16.076000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.076000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "128-confirm-static-b1-16-attempt-0",
+        "run_id": "535ef67c03bd451b8d8363d152bf7974",
+        "bag_goal_ids": [
+          "map:17.168000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.168000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "129-confirm-static-operational-16-attempt-0",
+        "run_id": "e3ae61ffce184029979318cfc87ccc9d",
+        "bag_goal_ids": [
+          "map:16.000000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.000000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "130-confirm-crossing-b1-16-attempt-0",
+        "run_id": "3db8e27faf234ab9805483c99293c0dd",
+        "bag_goal_ids": [
+          "map:15.092000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.092000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "131-confirm-crossing-operational-16-attempt-0",
+        "run_id": "65089be9939244c98adb05a033dce6a5",
+        "bag_goal_ids": [
+          "map:15.652000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.652000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "132-confirm-head_on-b1-16-attempt-0",
+        "run_id": "cdb680c8725b4d6c9c67d46128bb091b",
+        "bag_goal_ids": [
+          "map:19.664000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.664000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "133-confirm-head_on-operational-16-attempt-0",
+        "run_id": "20afb42f5e074051807a941c36625cfc",
+        "bag_goal_ids": [
+          "map:17.280000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.280000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "134-confirm-blockage-b1-16-attempt-0",
+        "run_id": "74c87da3a8934e91b8e0f19f5e700183",
+        "bag_goal_ids": [
+          "map:15.900000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.900000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "135-confirm-blockage-operational-16-attempt-0",
+        "run_id": "cdb0ffbe18734131a4e1a5491612b71f",
+        "bag_goal_ids": [
+          "map:16.128000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.128000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "136-confirm-static-operational-17-attempt-0",
+        "run_id": "15adfaebb10f4d3a9bf1f80a78f5acb7",
+        "bag_goal_ids": [
+          "map:15.192000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.192000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "137-confirm-static-b1-17-attempt-0",
+        "run_id": "5f78da02b9744b7995a39b7f7768b224",
+        "bag_goal_ids": [
+          "map:15.652000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.652000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "138-confirm-crossing-operational-17-attempt-0",
+        "run_id": "b3373b7ae8cb45f091aaf348e3a25290",
+        "bag_goal_ids": [
+          "map:15.936000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.936000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "139-confirm-crossing-b1-17-attempt-0",
+        "run_id": "5ce3ba9b481949529c35cff33930919e",
+        "bag_goal_ids": [
+          "map:17.156000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.156000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "140-confirm-head_on-operational-17-attempt-0",
+        "run_id": "5b6c590c9faf44e1b140c04ce23878b1",
+        "bag_goal_ids": [
+          "map:17.680000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.680000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "141-confirm-head_on-b1-17-attempt-0",
+        "run_id": "6537620c742f45999eb5260b41c8dd52",
+        "bag_goal_ids": [
+          "map:17.716000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.716000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "142-confirm-blockage-operational-17-attempt-0",
+        "run_id": "d15ba235d5dc42159a94817b8dde83a1",
+        "bag_goal_ids": [
+          "map:17.088000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.088000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "143-confirm-blockage-b1-17-attempt-0",
+        "run_id": "7b6cd388df1a495d8215ca7d2762f9af",
+        "bag_goal_ids": [
+          "map:16.204000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.204000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "144-confirm-static-b1-18-attempt-0",
+        "run_id": "540502b0ca764201948e429c52f6b7c2",
+        "bag_goal_ids": [
+          "map:15.040000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.040000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "145-confirm-static-operational-18-attempt-0",
+        "run_id": "dd6716b06bb14ed986ed900af0665bfb",
+        "bag_goal_ids": [
+          "map:15.748000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.748000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "146-confirm-crossing-b1-18-attempt-0",
+        "run_id": "4b76511262084758ba6df5c130ac9eec",
+        "bag_goal_ids": [
+          "map:17.196000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.196000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "147-confirm-crossing-operational-18-attempt-0",
+        "run_id": "0ef80426e65d43aab0ec02625eb82aa2",
+        "bag_goal_ids": [
+          "map:15.664000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.664000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "148-confirm-head_on-b1-18-attempt-0",
+        "run_id": "e88451c67d9e45bbade8583e411f0238",
+        "bag_goal_ids": [
+          "map:19.504000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.504000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "149-confirm-head_on-operational-18-attempt-0",
+        "run_id": "9fa2ca3a30194c3fad256eb25f809b81",
+        "bag_goal_ids": [
+          "map:18.068000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.068000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "150-confirm-blockage-b1-18-attempt-0",
+        "run_id": "5700a40448a341bfbcb51bb5d9cb3610",
+        "bag_goal_ids": [
+          "map:16.016000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.016000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "151-confirm-blockage-operational-18-attempt-0",
+        "run_id": "20ed8134d374419493be452f2120f8c8",
+        "bag_goal_ids": [
+          "map:17.564000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.564000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "152-confirm-static-operational-19-attempt-0",
+        "run_id": "0a259ada453f484b9a25ecdb674b260d",
+        "bag_goal_ids": [
+          "map:16.488000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.488000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "153-confirm-static-b1-19-attempt-0",
+        "run_id": "106bd66dad9e44ec8b41598112400212",
+        "bag_goal_ids": [
+          "map:14.912000000"
+        ],
+        "recorder_goal_ids": [
+          "map:14.912000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "154-confirm-crossing-operational-19-attempt-0",
+        "run_id": "c12842424d034aa19f03f1ec8c3550f7",
+        "bag_goal_ids": [
+          "map:17.144000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.144000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "155-confirm-crossing-b1-19-attempt-0",
+        "run_id": "0b7913ce3845410499e316e58a972a00",
+        "bag_goal_ids": [
+          "map:17.348000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.348000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "156-confirm-head_on-operational-19-attempt-0",
+        "run_id": "2de80ac46c1a4890a08289a9d4f8a6cf",
+        "bag_goal_ids": [
+          "map:18.216000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.216000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "157-confirm-head_on-b1-19-attempt-0",
+        "run_id": "65b3900e948f4845a011fd028db715c8",
+        "bag_goal_ids": [
+          "map:16.976000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.976000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "158-confirm-blockage-operational-19-attempt-0",
+        "run_id": "d6ba5edf05684dfc9da93b3fa740aa6f",
+        "bag_goal_ids": [
+          "map:17.204000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.204000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "159-confirm-blockage-b1-19-attempt-0",
+        "run_id": "cec948c61d514df1a859a3c3ad1a004c",
+        "bag_goal_ids": [
+          "map:15.976000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.976000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "160-confirm-static-b1-20-attempt-0",
+        "run_id": "1b8bea02125f4bc9bd3397b8c414e72f",
+        "bag_goal_ids": [
+          "map:15.820000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.820000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "161-confirm-static-operational-20-attempt-0",
+        "run_id": "d0c6cd93cd554a3eb2c78181bdc39cfa",
+        "bag_goal_ids": [
+          "map:15.756000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.756000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "162-confirm-crossing-b1-20-attempt-0",
+        "run_id": "2c736ad229c34e0b9615c3bb643133cf",
+        "bag_goal_ids": [
+          "map:15.808000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.808000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "163-confirm-crossing-operational-20-attempt-0",
+        "run_id": "8b1dac1dcda84498ad3cddaa91cb6ecf",
+        "bag_goal_ids": [
+          "map:15.828000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.828000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "164-confirm-head_on-b1-20-attempt-0",
+        "run_id": "a0416415e740465c9c0a779f0fba2a68",
+        "bag_goal_ids": [
+          "map:17.336000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.336000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "165-confirm-head_on-operational-20-attempt-0",
+        "run_id": "6e8085b03a504e088132b10125ae2192",
+        "bag_goal_ids": [
+          "map:18.328000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.328000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "166-confirm-blockage-b1-20-attempt-0",
+        "run_id": "acd2235a61c842719912319a992500ca",
+        "bag_goal_ids": [
+          "map:15.420000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.420000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "167-confirm-blockage-operational-20-attempt-0",
+        "run_id": "7d5568054ad74972989cc1a1df1d2cda",
+        "bag_goal_ids": [
+          "map:17.556000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.556000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "168-confirm-static-operational-21-attempt-0",
+        "run_id": "811bc50f15974632919d2f7a548f77f4",
+        "bag_goal_ids": [
+          "map:15.708000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.708000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "169-confirm-static-b1-21-attempt-0",
+        "run_id": "83244d3cadc64077af54080132842024",
+        "bag_goal_ids": [
+          "map:15.652000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.652000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "170-confirm-crossing-operational-21-attempt-0",
+        "run_id": "cb611364e8ec4b248aa381d8f81191f0",
+        "bag_goal_ids": [
+          "map:17.040000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.040000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "171-confirm-crossing-b1-21-attempt-0",
+        "run_id": "fccb3dfbad5e438989c7ebc344a0c75c",
+        "bag_goal_ids": [
+          "map:15.080000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.080000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "172-confirm-head_on-operational-21-attempt-0",
+        "run_id": "e33093ce95ea4bc3b42d046475da6c46",
+        "bag_goal_ids": [
+          "map:17.928000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.928000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "173-confirm-head_on-b1-21-attempt-0",
+        "run_id": "f3e412ca116346ce99369f90aba543e8",
+        "bag_goal_ids": [
+          "map:19.592000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.592000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "174-confirm-blockage-operational-21-attempt-0",
+        "run_id": "2ab16f4ea94245888628e415e08ef60f",
+        "bag_goal_ids": [
+          "map:17.316000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.316000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "175-confirm-blockage-b1-21-attempt-0",
+        "run_id": "fb6e673c2bb0488aa28ad9598b28220a",
+        "bag_goal_ids": [
+          "map:15.200000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.200000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "176-confirm-static-b1-22-attempt-0",
+        "run_id": "06186668c646487398ac940a91f809fb",
+        "bag_goal_ids": [
+          "map:15.496000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.496000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "177-confirm-static-operational-22-attempt-0",
+        "run_id": "5e091f2646c147a0bfc1205d8293835e",
+        "bag_goal_ids": [
+          "map:14.212000000"
+        ],
+        "recorder_goal_ids": [
+          "map:14.212000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "178-confirm-crossing-b1-22-attempt-0",
+        "run_id": "b3845afef73d4d9ca05ca43b9a0c85ec",
+        "bag_goal_ids": [
+          "map:14.388000000"
+        ],
+        "recorder_goal_ids": [
+          "map:14.388000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "179-confirm-crossing-operational-22-attempt-0",
+        "run_id": "4b449fbfa6934657882d06dea8dbd8f0",
+        "bag_goal_ids": [
+          "map:14.440000000"
+        ],
+        "recorder_goal_ids": [
+          "map:14.440000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "180-confirm-head_on-b1-22-attempt-0",
+        "run_id": "686c5d54ea81411d88230611d744506a",
+        "bag_goal_ids": [
+          "map:17.764000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.764000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "181-confirm-head_on-operational-22-attempt-0",
+        "run_id": "4c8a0012f50d4ed1b311b7d97a793224",
+        "bag_goal_ids": [
+          "map:17.908000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.908000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "182-confirm-blockage-b1-22-attempt-0",
+        "run_id": "974cc9695c9843a9a6de013bf24d6321",
+        "bag_goal_ids": [
+          "map:14.920000000"
+        ],
+        "recorder_goal_ids": [
+          "map:14.920000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "183-confirm-blockage-operational-22-attempt-0",
+        "run_id": "375d1a646bc84bfb956b959dec28a047",
+        "bag_goal_ids": [
+          "map:16.592000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.592000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "184-confirm-static-operational-23-attempt-0",
+        "run_id": "1c25f2d8eb054c5487eb25ae803e8071",
+        "bag_goal_ids": [
+          "map:14.120000000"
+        ],
+        "recorder_goal_ids": [
+          "map:14.120000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "185-confirm-static-b1-23-attempt-0",
+        "run_id": "d128adfb7e2c41fda2176e79867f136d",
+        "bag_goal_ids": [
+          "map:15.980000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.980000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "186-confirm-crossing-operational-23-attempt-0",
+        "run_id": "acf8cd0c73984abbb8a90c671266f8c5",
+        "bag_goal_ids": [
+          "map:16.032000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.032000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "187-confirm-crossing-b1-23-attempt-0",
+        "run_id": "6ea15c9680cb405db8caca2d78814ab5",
+        "bag_goal_ids": [
+          "map:13.464000000"
+        ],
+        "recorder_goal_ids": [
+          "map:13.464000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "188-confirm-head_on-operational-23-attempt-0",
+        "run_id": "1617ce96b1ce431a9c32ba6386d697cc",
+        "bag_goal_ids": [
+          "map:17.316000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.316000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "189-confirm-head_on-b1-23-attempt-0",
+        "run_id": "c8bf7b6a1b494ac59e03ea6fdddf08b2",
+        "bag_goal_ids": [
+          "map:17.724000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.724000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "190-confirm-blockage-operational-23-attempt-0",
+        "run_id": "09bf6e8d4d1e4cc18314485d10c09083",
+        "bag_goal_ids": [
+          "map:16.368000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.368000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "191-confirm-blockage-b1-23-attempt-0",
+        "run_id": "bedfea615f874a7ba009e49a3e673cfd",
+        "bag_goal_ids": [
+          "map:17.692000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.692000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "192-confirm-static-b1-24-attempt-0",
+        "run_id": "94635e3e32944ceca93c21fe642b5b27",
+        "bag_goal_ids": [
+          "map:15.504000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.504000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "193-confirm-static-operational-24-attempt-0",
+        "run_id": "7bd2552ece7644a7a684ec83f5df5466",
+        "bag_goal_ids": [
+          "map:17.344000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.344000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "194-confirm-crossing-b1-24-attempt-0",
+        "run_id": "fc2cefdc676e4a86806e628bc2b48a71",
+        "bag_goal_ids": [
+          "map:15.868000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.868000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "195-confirm-crossing-operational-24-attempt-0",
+        "run_id": "9d5b41b3d96849358d5e83968a979d5a",
+        "bag_goal_ids": [
+          "map:15.432000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.432000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "196-confirm-head_on-b1-24-attempt-0",
+        "run_id": "80d467899cfd44fe8476d52bd67538dc",
+        "bag_goal_ids": [
+          "map:17.144000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.144000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "197-confirm-head_on-operational-24-attempt-0",
+        "run_id": "31690a21197641149575520e21ddbd53",
+        "bag_goal_ids": [
+          "map:19.712000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.712000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "198-confirm-blockage-b1-24-attempt-0",
+        "run_id": "d03ff7e81b534852acc95e8d07c65a28",
+        "bag_goal_ids": [
+          "map:17.648000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.648000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "199-confirm-blockage-operational-24-attempt-0",
+        "run_id": "613d6444462943019e8d53d0a94351c3",
+        "bag_goal_ids": [
+          "map:17.532000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.532000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "200-confirm-static-operational-25-attempt-0",
+        "run_id": "993b9e294f0e4608b8ade32a76dff730",
+        "bag_goal_ids": [
+          "map:17.320000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.320000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "201-confirm-static-b1-25-attempt-0",
+        "run_id": "cd31f38ba1244a49b0a302330384c5f7",
+        "bag_goal_ids": [
+          "map:17.084000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.084000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "202-confirm-crossing-operational-25-attempt-0",
+        "run_id": "3df60bfeba7548fe9ac4e443903eecef",
+        "bag_goal_ids": [
+          "map:17.536000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.536000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "203-confirm-crossing-b1-25-attempt-0",
+        "run_id": "afd430bb83e34fa0ac66677edeafc989",
+        "bag_goal_ids": [
+          "map:15.808000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.808000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "204-confirm-head_on-operational-25-attempt-0",
+        "run_id": "a162458386c845db8d06cecd3271eefe",
+        "bag_goal_ids": [
+          "map:17.272000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.272000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "205-confirm-head_on-b1-25-attempt-0",
+        "run_id": "d7df5a25cb6a4f82a741f01e6cf82b69",
+        "bag_goal_ids": [
+          "map:17.268000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.268000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "206-confirm-blockage-operational-25-attempt-0",
+        "run_id": "c735e4d3c6aa49bf9d72ae58867a09eb",
+        "bag_goal_ids": [
+          "map:17.724000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.724000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "207-confirm-blockage-b1-25-attempt-0",
+        "run_id": "2d4dcb634cef4cb6a340932e8e3dd09e",
+        "bag_goal_ids": [
+          "map:16.144000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.144000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "208-confirm-static-b1-26-attempt-0",
+        "run_id": "112eb742acad4c209c973cdae94335fa",
+        "bag_goal_ids": [
+          "map:15.292000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.292000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "209-confirm-static-operational-26-attempt-0",
+        "run_id": "c7b2ed86ae58415b8ce4c02acad21290",
+        "bag_goal_ids": [
+          "map:15.912000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.912000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "210-confirm-crossing-b1-26-attempt-0",
+        "run_id": "02558a7f0305468aa29380a3bac741db",
+        "bag_goal_ids": [
+          "map:17.024000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.024000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "211-confirm-crossing-operational-26-attempt-0",
+        "run_id": "01b978a93ab94d8894028a0177fa7c71",
+        "bag_goal_ids": [
+          "map:17.460000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.460000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "212-confirm-head_on-b1-26-attempt-0",
+        "run_id": "885710ed3f9a47e1acee8383fcc88ac3",
+        "bag_goal_ids": [
+          "map:19.596000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.596000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "213-confirm-head_on-operational-26-attempt-0",
+        "run_id": "32cd299aea2644599e286d366aacb6ee",
+        "bag_goal_ids": [
+          "map:19.712000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.712000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "214-confirm-blockage-b1-26-attempt-0",
+        "run_id": "4dd7ecebc69c4ca5800ff8930f9bad95",
+        "bag_goal_ids": [
+          "map:15.336000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.336000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "215-confirm-blockage-operational-26-attempt-0",
+        "run_id": "328905054ace4da4a5965ea3406b7e8b",
+        "bag_goal_ids": [
+          "map:16.208000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.208000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "216-confirm-static-operational-27-attempt-0",
+        "run_id": "c034e6cd268d43eaa9e2f7b63d5b69f9",
+        "bag_goal_ids": [
+          "map:14.860000000"
+        ],
+        "recorder_goal_ids": [
+          "map:14.860000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "217-confirm-static-b1-27-attempt-0",
+        "run_id": "4837318883b9474faa57051709449599",
+        "bag_goal_ids": [
+          "map:15.620000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.620000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "218-confirm-crossing-operational-27-attempt-0",
+        "run_id": "70d4729a0e2e4f82a54f5a2c7f39dd4a",
+        "bag_goal_ids": [
+          "map:15.724000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.724000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "219-confirm-crossing-b1-27-attempt-0",
+        "run_id": "ca2592e8eaa84a7d8885830e99872c0d",
+        "bag_goal_ids": [
+          "map:15.584000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.584000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "220-confirm-head_on-operational-27-attempt-0",
+        "run_id": "c0876de7a8584b258ee7eb1e0834c81b",
+        "bag_goal_ids": [
+          "map:17.200000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.200000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "221-confirm-head_on-b1-27-attempt-0",
+        "run_id": "eded98ecbbc740daaf1645af6a708ce0",
+        "bag_goal_ids": [
+          "map:18.188000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.188000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "222-confirm-blockage-operational-27-attempt-0",
+        "run_id": "597716bdc8584ca0b748cfabce5f5297",
+        "bag_goal_ids": [
+          "map:16.196000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.196000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "223-confirm-blockage-b1-27-attempt-0",
+        "run_id": "cdd694e97c8d4b75bbefb6510c710c00",
+        "bag_goal_ids": [
+          "map:16.032000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.032000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "224-confirm-static-b1-28-attempt-0",
+        "run_id": "adb4c6b6dfd1475e8254855d8d6a7152",
+        "bag_goal_ids": [
+          "map:15.856000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.856000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "225-confirm-static-operational-28-attempt-0",
+        "run_id": "a814fedb5cf0435997420283dc88f5f5",
+        "bag_goal_ids": [
+          "map:15.400000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.400000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "226-confirm-crossing-b1-28-attempt-0",
+        "run_id": "ab52c97c329249198a32eacacc41c53b",
+        "bag_goal_ids": [
+          "map:16.804000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.804000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "227-confirm-crossing-operational-28-attempt-0",
+        "run_id": "9e6670cf804a4b9fbe452117c20fe9f2",
+        "bag_goal_ids": [
+          "map:15.216000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.216000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "228-confirm-head_on-b1-28-attempt-0",
+        "run_id": "ee5a25f167b548b8ba53e16993907f5e",
+        "bag_goal_ids": [
+          "map:17.892000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.892000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "229-confirm-head_on-operational-28-attempt-0",
+        "run_id": "bd3d83011aaf428583514102607f3cf0",
+        "bag_goal_ids": [
+          "map:19.700000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.700000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "230-confirm-blockage-b1-28-attempt-0",
+        "run_id": "522feac2826f4a0f8be273c1b1e9dcc3",
+        "bag_goal_ids": [
+          "map:15.972000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.972000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "231-confirm-blockage-operational-28-attempt-0",
+        "run_id": "66226f02a6d1430e9fb7cd6a760543a5",
+        "bag_goal_ids": [
+          "map:15.940000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.940000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "232-confirm-static-operational-29-attempt-0",
+        "run_id": "1aa982764baf4f11a0cc18e3ffc8caa5",
+        "bag_goal_ids": [
+          "map:17.332000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.332000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "233-confirm-static-b1-29-attempt-0",
+        "run_id": "6eeb3e5cb5344c0ab237bd14f0a1caa0",
+        "bag_goal_ids": [
+          "map:15.800000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.800000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "234-confirm-crossing-operational-29-attempt-0",
+        "run_id": "a8e77d5578ed449ebbe56fb80020ce5c",
+        "bag_goal_ids": [
+          "map:17.420000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.420000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "235-confirm-crossing-b1-29-attempt-0",
+        "run_id": "97ba864984d8408cb0fa43674ecefc6f",
+        "bag_goal_ids": [
+          "map:17.444000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.444000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "236-confirm-head_on-operational-29-attempt-0",
+        "run_id": "7daf31b4ba184c03bc4b123c71df1b37",
+        "bag_goal_ids": [
+          "map:18.008000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.008000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "237-confirm-head_on-b1-29-attempt-0",
+        "run_id": "b6891634ea95448e86883f36d6696156",
+        "bag_goal_ids": [
+          "map:18.140000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.140000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "238-confirm-blockage-operational-29-attempt-0",
+        "run_id": "9e2e4b4d458f42b595dd50e308ec5462",
+        "bag_goal_ids": [
+          "map:17.656000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.656000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "239-confirm-blockage-b1-29-attempt-0",
+        "run_id": "74d89a9d89f640b3a0b07f70ff0ed8f2",
+        "bag_goal_ids": [
+          "map:17.648000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.648000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "240-confirm-static-b1-30-attempt-0",
+        "run_id": "33730b39d5a4484eb4b5073800b264ec",
+        "bag_goal_ids": [
+          "map:15.488000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.488000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "241-confirm-static-operational-30-attempt-0",
+        "run_id": "a34dbd129cc343068cc07b98102d944e",
+        "bag_goal_ids": [
+          "map:17.100000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.100000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "242-confirm-crossing-b1-30-attempt-0",
+        "run_id": "880d40f0ca9749d1bcfc14b43f217246",
+        "bag_goal_ids": [
+          "map:17.272000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.272000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "243-confirm-crossing-operational-30-attempt-0",
+        "run_id": "44b03bc64154487891a4ee0e02e24e67",
+        "bag_goal_ids": [
+          "map:15.108000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.108000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "244-confirm-head_on-b1-30-attempt-0",
+        "run_id": "9729c79535b8480490098fd975744eed",
+        "bag_goal_ids": [
+          "map:18.392000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.392000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "245-confirm-head_on-operational-30-attempt-0",
+        "run_id": "7cf5190d5f934797bdd0363dd2840aca",
+        "bag_goal_ids": [
+          "map:17.776000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.776000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "246-confirm-blockage-b1-30-attempt-0",
+        "run_id": "3c1c321460244b02a9d79fac9e81a3cc",
+        "bag_goal_ids": [
+          "map:16.360000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.360000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "247-confirm-blockage-operational-30-attempt-0",
+        "run_id": "4c39b95247d14f1eb1bc7781db8f8b76",
+        "bag_goal_ids": [
+          "map:16.120000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.120000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "248-confirm-static-operational-31-attempt-0",
+        "run_id": "9e6a007301e24c3f9fa1998f0ba60583",
+        "bag_goal_ids": [
+          "map:17.320000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.320000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "249-confirm-static-b1-31-attempt-0",
+        "run_id": "a27e8e532e7d4cfeb0006be6447cc488",
+        "bag_goal_ids": [
+          "map:17.332000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.332000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "250-confirm-crossing-operational-31-attempt-0",
+        "run_id": "47901f759d9c4b7993291d152f287bfb",
+        "bag_goal_ids": [
+          "map:15.336000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.336000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "251-confirm-crossing-b1-31-attempt-0",
+        "run_id": "234ba8d8dc94466ba75f75eef94cea49",
+        "bag_goal_ids": [
+          "map:15.948000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.948000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "252-confirm-head_on-operational-31-attempt-0",
+        "run_id": "205438809ac945aeb14a4f418e3db3cf",
+        "bag_goal_ids": [
+          "map:18.252000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.252000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "253-confirm-head_on-b1-31-attempt-0",
+        "run_id": "556ebdb8ebfd4ce7ae503eb590f59bfb",
+        "bag_goal_ids": [
+          "map:19.580000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.580000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "254-confirm-blockage-operational-31-attempt-0",
+        "run_id": "5fc3b1e328fd4a5b8ea6e2a277f3bbd8",
+        "bag_goal_ids": [
+          "map:17.632000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.632000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "255-confirm-blockage-b1-31-attempt-0",
+        "run_id": "5d0d32c61b99406cb70aef54bf2609fa",
+        "bag_goal_ids": [
+          "map:17.652000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.652000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "256-confirm-static-b1-32-attempt-0",
+        "run_id": "a58f6bd6c6c546f8aba7c583d99c88ba",
+        "bag_goal_ids": [
+          "map:15.772000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.772000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "257-confirm-static-operational-32-attempt-0",
+        "run_id": "a971485449df4cc1a6ddc2282ee76c91",
+        "bag_goal_ids": [
+          "map:15.556000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.556000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "258-confirm-crossing-b1-32-attempt-0",
+        "run_id": "d368071653f64b55a7b99c17ed072f81",
+        "bag_goal_ids": [
+          "map:15.080000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.080000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "259-confirm-crossing-operational-32-attempt-0",
+        "run_id": "0839724f7bd34fc289f567824007e890",
+        "bag_goal_ids": [
+          "map:15.308000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.308000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "260-confirm-head_on-b1-32-attempt-0",
+        "run_id": "a96af0438dcf4e1aa0e85e8d5622c232",
+        "bag_goal_ids": [
+          "map:19.608000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.608000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "261-confirm-head_on-operational-32-attempt-0",
+        "run_id": "d29d6efc8e724430a1dc06b05d8bd8e3",
+        "bag_goal_ids": [
+          "map:17.816000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.816000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "262-confirm-blockage-b1-32-attempt-0",
+        "run_id": "f149519d11274dcc85aa9803d7b109b9",
+        "bag_goal_ids": [
+          "map:16.052000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.052000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "263-confirm-blockage-operational-32-attempt-0",
+        "run_id": "39cc0e65328d429fb55c663a246a0c8a",
+        "bag_goal_ids": [
+          "map:16.476000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.476000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "264-confirm-static-operational-33-attempt-0",
+        "run_id": "160132318f474c52a4d60beaf6c9d873",
+        "bag_goal_ids": [
+          "map:14.900000000"
+        ],
+        "recorder_goal_ids": [
+          "map:14.900000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "265-confirm-static-b1-33-attempt-0",
+        "run_id": "ca0fbc25379443eea58cb017c4eec87f",
+        "bag_goal_ids": [
+          "map:15.512000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.512000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "266-confirm-crossing-operational-33-attempt-0",
+        "run_id": "619928fa4fc64e43ad4d6c644afb74bf",
+        "bag_goal_ids": [
+          "map:17.408000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.408000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "267-confirm-crossing-b1-33-attempt-0",
+        "run_id": "6904ef5abbd64057bd5f43ed07ec331e",
+        "bag_goal_ids": [
+          "map:17.392000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.392000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "268-confirm-head_on-operational-33-attempt-0",
+        "run_id": "fc956fa301b64e2d8116e1284ec38f53",
+        "bag_goal_ids": [
+          "map:17.892000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.892000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "269-confirm-head_on-b1-33-attempt-0",
+        "run_id": "f65518b82a0f486f925fd6db0cc5d7cb",
+        "bag_goal_ids": [
+          "map:18.316000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.316000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "270-confirm-blockage-operational-33-attempt-0",
+        "run_id": "57e81f1c644a4516a5354b4a873d8267",
+        "bag_goal_ids": [
+          "map:16.212000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.212000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "271-confirm-blockage-b1-33-attempt-0",
+        "run_id": "146368b5f07d4b0193c23512d2e7c465",
+        "bag_goal_ids": [
+          "map:15.920000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.920000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "272-confirm-static-b1-34-attempt-0",
+        "run_id": "cbb98bb5237a4b8ea5586c2a05a985c3",
+        "bag_goal_ids": [
+          "map:15.876000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.876000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "273-confirm-static-operational-34-attempt-0",
+        "run_id": "f5372c9650704b428e64a381172b2c06",
+        "bag_goal_ids": [
+          "map:17.288000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.288000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "274-confirm-crossing-b1-34-attempt-0",
+        "run_id": "6195d1a0e0af456a910ab2620a978269",
+        "bag_goal_ids": [
+          "map:15.844000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.844000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "275-confirm-crossing-operational-34-attempt-0",
+        "run_id": "81bef00a6d7b41b3bc49ebde43b43925",
+        "bag_goal_ids": [
+          "map:17.464000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.464000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "276-confirm-head_on-b1-34-attempt-0",
+        "run_id": "f4336b720d2f4c09a1b3978494ab4df6",
+        "bag_goal_ids": [
+          "map:17.868000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.868000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "277-confirm-head_on-operational-34-attempt-0",
+        "run_id": "354e122f06834b528fddd85eed13cff9",
+        "bag_goal_ids": [
+          "map:17.808000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.808000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "278-confirm-blockage-b1-34-attempt-0",
+        "run_id": "668c66c85ec146b5ae3c540aed5b5dad",
+        "bag_goal_ids": [
+          "map:15.384000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.384000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "279-confirm-blockage-operational-34-attempt-0",
+        "run_id": "cb25462c2b9a4b929095d42a9e371849",
+        "bag_goal_ids": [
+          "map:15.236000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.236000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "280-confirm-static-operational-35-attempt-0",
+        "run_id": "38b08fc4c104405b8c6490bbb1f8539a",
+        "bag_goal_ids": [
+          "map:15.784000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.784000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "281-confirm-static-b1-35-attempt-0",
+        "run_id": "ec10d593161a4fcb8201b9aa5bd62b67",
+        "bag_goal_ids": [
+          "map:15.764000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.764000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "282-confirm-crossing-operational-35-attempt-0",
+        "run_id": "344b8a4c5df847ada4935002a03365e1",
+        "bag_goal_ids": [
+          "map:17.264000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.264000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "283-confirm-crossing-b1-35-attempt-0",
+        "run_id": "7c41f76dd23c474e87107e0db752ff42",
+        "bag_goal_ids": [
+          "map:17.496000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.496000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "284-confirm-head_on-operational-35-attempt-0",
+        "run_id": "9c5350f12374452e9590133edac41507",
+        "bag_goal_ids": [
+          "map:19.692000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.692000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "285-confirm-head_on-b1-35-attempt-0",
+        "run_id": "dc6e50ec491648f29e1d52ed2f0c07d4",
+        "bag_goal_ids": [
+          "map:17.876000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.876000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "286-confirm-blockage-operational-35-attempt-0",
+        "run_id": "7c5477d9f2904ca2861bf5e8f2847ce0",
+        "bag_goal_ids": [
+          "map:16.104000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.104000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "287-confirm-blockage-b1-35-attempt-0",
+        "run_id": "70e7dfe8ee7247468519e6e39204f516",
+        "bag_goal_ids": [
+          "map:16.328000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.328000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "288-confirm-static-b1-36-attempt-0",
+        "run_id": "c8828c633e024804b4607d4ba3860d49",
+        "bag_goal_ids": [
+          "map:17.424000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.424000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "289-confirm-static-operational-36-attempt-0",
+        "run_id": "d4bf42f3a5a2450bbe796e991e106dc7",
+        "bag_goal_ids": [
+          "map:15.972000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.972000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "290-confirm-crossing-b1-36-attempt-0",
+        "run_id": "db9c8045f1ad4ce58fde2b8a9abcb495",
+        "bag_goal_ids": [
+          "map:15.016000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.016000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "291-confirm-crossing-operational-36-attempt-0",
+        "run_id": "6dfe314f97b245f3a8239725ecb31029",
+        "bag_goal_ids": [
+          "map:15.184000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.184000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "292-confirm-head_on-b1-36-attempt-0",
+        "run_id": "b72923a5839e45d0938a2e909b246f5a",
+        "bag_goal_ids": [
+          "map:18.012000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.012000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "293-confirm-head_on-operational-36-attempt-0",
+        "run_id": "caa700280cac443382135e6c6a42712b",
+        "bag_goal_ids": [
+          "map:19.524000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.524000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "294-confirm-blockage-b1-36-attempt-0",
+        "run_id": "34a5634f75614f878f860a6ea0ccffa7",
+        "bag_goal_ids": [
+          "map:17.380000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.380000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "295-confirm-blockage-operational-36-attempt-0",
+        "run_id": "ea2217cb34b24b0e82908c56dd6118d3",
+        "bag_goal_ids": [
+          "map:15.344000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.344000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "296-confirm-static-operational-37-attempt-1",
+        "run_id": "d1a6ab5d65454279b4c01b9ab8b960ef",
+        "bag_goal_ids": [
+          "map:15.600000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.600000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "297-confirm-static-b1-37-attempt-0",
+        "run_id": "ecae3a55b2dd4dd597f84af180f3fe9d",
+        "bag_goal_ids": [
+          "map:17.100000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.100000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "298-confirm-crossing-operational-37-attempt-0",
+        "run_id": "89a386b099a143a5a105112022056fe1",
+        "bag_goal_ids": [
+          "map:17.456000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.456000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "299-confirm-crossing-b1-37-attempt-0",
+        "run_id": "47f5afa2110647418ce933d2767aba34",
+        "bag_goal_ids": [
+          "map:16.008000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.008000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "300-confirm-head_on-operational-37-attempt-0",
+        "run_id": "cd17339d58b1457a9531f687bf05898a",
+        "bag_goal_ids": [
+          "map:17.768000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.768000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "301-confirm-head_on-b1-37-attempt-0",
+        "run_id": "3adf59423f1f425e81db466af222f74f",
+        "bag_goal_ids": [
+          "map:17.888000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.888000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "302-confirm-blockage-operational-37-attempt-0",
+        "run_id": "4949650191fc4627821074bfd5ae11ed",
+        "bag_goal_ids": [
+          "map:16.380000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.380000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "303-confirm-blockage-b1-37-attempt-0",
+        "run_id": "c84e4af01c2e4f3ca7a3066a56645667",
+        "bag_goal_ids": [
+          "map:15.380000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.380000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "304-confirm-static-b1-38-attempt-0",
+        "run_id": "b737e83be85842389c7c68c484d39380",
+        "bag_goal_ids": [
+          "map:17.144000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.144000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "305-confirm-static-operational-38-attempt-0",
+        "run_id": "061f7715983d4d1c9e035e53bf231858",
+        "bag_goal_ids": [
+          "map:15.756000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.756000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "306-confirm-crossing-b1-38-attempt-0",
+        "run_id": "4130e56584964d829199b0b06ee392ac",
+        "bag_goal_ids": [
+          "map:15.444000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.444000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "307-confirm-crossing-operational-38-attempt-0",
+        "run_id": "fe053f62f2e74543997824351c793c15",
+        "bag_goal_ids": [
+          "map:15.188000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.188000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "308-confirm-head_on-b1-38-attempt-0",
+        "run_id": "46baa174a2a94405a28c57e36af10b9d",
+        "bag_goal_ids": [
+          "map:19.676000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.676000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "309-confirm-head_on-operational-38-attempt-0",
+        "run_id": "64c459b54b9c47f6acd4a4b3b841b712",
+        "bag_goal_ids": [
+          "map:17.888000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.888000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "310-confirm-blockage-b1-38-attempt-0",
+        "run_id": "5e8cec6652d941a5bb2bc6731bee45ad",
+        "bag_goal_ids": [
+          "map:16.360000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.360000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "311-confirm-blockage-operational-38-attempt-0",
+        "run_id": "fc29e9988f9941b7b12ec4420cbe2ea2",
+        "bag_goal_ids": [
+          "map:15.908000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.908000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "312-confirm-static-operational-39-attempt-0",
+        "run_id": "d78ec88f2afa4f03ace0ffc0bcdcd60b",
+        "bag_goal_ids": [
+          "map:15.660000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.660000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "313-confirm-static-b1-39-attempt-0",
+        "run_id": "04ccd039c67a4dccae18b7e681807ff5",
+        "bag_goal_ids": [
+          "map:14.424000000"
+        ],
+        "recorder_goal_ids": [
+          "map:14.424000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "314-confirm-crossing-operational-39-attempt-0",
+        "run_id": "2a4ade9fae924a5ca3b5447428551f60",
+        "bag_goal_ids": [
+          "map:17.256000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.256000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "315-confirm-crossing-b1-39-attempt-0",
+        "run_id": "27bccff8509b4fba837630281c8fa7ad",
+        "bag_goal_ids": [
+          "map:17.460000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.460000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "316-confirm-head_on-operational-39-attempt-0",
+        "run_id": "f028510058d5431eb614e8a00f464024",
+        "bag_goal_ids": [
+          "map:18.372000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.372000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "317-confirm-head_on-b1-39-attempt-0",
+        "run_id": "dd138e9fd13a42faba0ad0d713f36d75",
+        "bag_goal_ids": [
+          "map:18.904000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.904000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "318-confirm-blockage-operational-39-attempt-0",
+        "run_id": "f653201789844c26a1ca19eb2904aea9",
+        "bag_goal_ids": [
+          "map:15.884000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.884000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "319-confirm-blockage-b1-39-attempt-0",
+        "run_id": "796cd1d3c5dc437fadf417c72b269de8",
+        "bag_goal_ids": [
+          "map:16.020000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.020000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "320-confirm-static-b1-40-attempt-0",
+        "run_id": "0398e427d8354d9fa2e4015fef65a30b",
+        "bag_goal_ids": [
+          "map:14.980000000"
+        ],
+        "recorder_goal_ids": [
+          "map:14.980000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "321-confirm-static-operational-40-attempt-0",
+        "run_id": "190f2bf694a145b4bf962dce2018904b",
+        "bag_goal_ids": [
+          "map:15.108000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.108000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "322-confirm-crossing-b1-40-attempt-0",
+        "run_id": "00640e57b46b4784908b9210d17fbfcf",
+        "bag_goal_ids": [
+          "map:17.320000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.320000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "323-confirm-crossing-operational-40-attempt-0",
+        "run_id": "ddf775eddc3642b39c4e4544a94e1636",
+        "bag_goal_ids": [
+          "map:17.324000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.324000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "324-confirm-head_on-b1-40-attempt-0",
+        "run_id": "55142fe2365342ba9f79325733f94599",
+        "bag_goal_ids": [
+          "map:17.136000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.136000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "325-confirm-head_on-operational-40-attempt-0",
+        "run_id": "838432ab2d7f42a7b0383e44cdaed993",
+        "bag_goal_ids": [
+          "map:18.320000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.320000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "326-confirm-blockage-b1-40-attempt-0",
+        "run_id": "e6fa9e8dc1a84fb6b52becb68944e742",
+        "bag_goal_ids": [
+          "map:15.868000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.868000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "327-confirm-blockage-operational-40-attempt-0",
+        "run_id": "3e970a0c232b462489e01423eeeaef16",
+        "bag_goal_ids": [
+          "map:17.836000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.836000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "328-confirm-static-operational-41-attempt-0",
+        "run_id": "3f39c6088db247cd87b38ddb69ba363b",
+        "bag_goal_ids": [
+          "map:17.268000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.268000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "329-confirm-static-b1-41-attempt-0",
+        "run_id": "2195ce79d6d0472a978736c2afa920a8",
+        "bag_goal_ids": [
+          "map:15.668000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.668000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "330-confirm-crossing-operational-41-attempt-0",
+        "run_id": "c1b2602319e642b1966bea192fb2e8e4",
+        "bag_goal_ids": [
+          "map:15.756000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.756000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "331-confirm-crossing-b1-41-attempt-0",
+        "run_id": "4bc0f1d6e4b4409a97838eb0c39d5a67",
+        "bag_goal_ids": [
+          "map:15.032000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.032000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "332-confirm-head_on-operational-41-attempt-0",
+        "run_id": "9f5dbd7a269d445f988605fd84491884",
+        "bag_goal_ids": [
+          "map:17.320000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.320000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "333-confirm-head_on-b1-41-attempt-0",
+        "run_id": "ab8b000fae964ffe9f8f0c31214aa601",
+        "bag_goal_ids": [
+          "map:17.884000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.884000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "334-confirm-blockage-operational-41-attempt-0",
+        "run_id": "1a705840c38c470ba9932f7ee186438e",
+        "bag_goal_ids": [
+          "map:16.184000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.184000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "335-confirm-blockage-b1-41-attempt-0",
+        "run_id": "dc4154196c1944c8a6402c93fa5c88a8",
+        "bag_goal_ids": [
+          "map:17.464000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.464000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "336-confirm-static-b1-42-attempt-0",
+        "run_id": "20d09cde65274aab878e933b37f401d0",
+        "bag_goal_ids": [
+          "map:17.160000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.160000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "337-confirm-static-operational-42-attempt-0",
+        "run_id": "c8055cae613b43d08f801aea6617c7e3",
+        "bag_goal_ids": [
+          "map:15.644000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.644000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "338-confirm-crossing-b1-42-attempt-0",
+        "run_id": "870f3ee3b8a4442a9a8eaa2132729397",
+        "bag_goal_ids": [
+          "map:17.108000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.108000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "339-confirm-crossing-operational-42-attempt-0",
+        "run_id": "2e76c842d8e444579f2c59aec0f3c4c0",
+        "bag_goal_ids": [
+          "map:15.756000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.756000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "340-confirm-head_on-b1-42-attempt-0",
+        "run_id": "87b577180d774ca5b1307286a55e49ca",
+        "bag_goal_ids": [
+          "map:18.284000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.284000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "341-confirm-head_on-operational-42-attempt-1",
+        "run_id": "31dadeacf48e4c819b829e4599bab120",
+        "bag_goal_ids": [
+          "map:17.804000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.804000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "342-confirm-blockage-b1-42-attempt-0",
+        "run_id": "5cf1d088b9434d9f8274b7bdcb467f06",
+        "bag_goal_ids": [
+          "map:17.660000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.660000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "343-confirm-blockage-operational-42-attempt-0",
+        "run_id": "59d88937a94243aab1f9131c6da9d404",
+        "bag_goal_ids": [
+          "map:16.460000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.460000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "344-confirm-static-operational-43-attempt-0",
+        "run_id": "f1284577594f4bcb9fbe95912446da45",
+        "bag_goal_ids": [
+          "map:17.272000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.272000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "345-confirm-static-b1-43-attempt-0",
+        "run_id": "370b0c9698a449b59696d8f96c78bee7",
+        "bag_goal_ids": [
+          "map:15.828000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.828000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "346-confirm-crossing-operational-43-attempt-0",
+        "run_id": "cf85629aeb4b4c7197e799c0c0d2952a",
+        "bag_goal_ids": [
+          "map:17.360000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.360000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "347-confirm-crossing-b1-43-attempt-0",
+        "run_id": "5af13e5270f741209b0fa17e1983f5c0",
+        "bag_goal_ids": [
+          "map:15.740000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.740000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "348-confirm-head_on-operational-43-attempt-0",
+        "run_id": "c9e26dcbb21e4fa0835081f30822d3c8",
+        "bag_goal_ids": [
+          "map:18.248000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.248000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "349-confirm-head_on-b1-43-attempt-0",
+        "run_id": "6e2cf5ecad8846c08286cf022fad181f",
+        "bag_goal_ids": [
+          "map:17.160000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.160000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "350-confirm-blockage-operational-43-attempt-0",
+        "run_id": "15926eda843a496e96c544b6ec65ec61",
+        "bag_goal_ids": [
+          "map:15.792000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.792000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "351-confirm-blockage-b1-43-attempt-0",
+        "run_id": "f2f07d876d14479fb42a19686548bb63",
+        "bag_goal_ids": [
+          "map:15.172000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.172000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "352-confirm-static-b1-44-attempt-0",
+        "run_id": "32a88e8ded3341689210fc5c1ae8f752",
+        "bag_goal_ids": [
+          "map:16.016000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.016000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "353-confirm-static-operational-44-attempt-0",
+        "run_id": "0c17e9bc26564f1d9003a6f5d96ea34b",
+        "bag_goal_ids": [
+          "map:15.884000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.884000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "354-confirm-crossing-b1-44-attempt-0",
+        "run_id": "d79c1a1865904ff3b1d3100b6f38b378",
+        "bag_goal_ids": [
+          "map:17.108000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.108000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "355-confirm-crossing-operational-44-attempt-0",
+        "run_id": "e7aa903933db45858fd5a09687ec944f",
+        "bag_goal_ids": [
+          "map:15.912000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.912000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "356-confirm-head_on-b1-44-attempt-0",
+        "run_id": "718b97c391ee44fc8f444928918e1e1e",
+        "bag_goal_ids": [
+          "map:17.988000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.988000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "357-confirm-head_on-operational-44-attempt-0",
+        "run_id": "7b1d2edaed474331ad51e2cfd0114fda",
+        "bag_goal_ids": [
+          "map:17.940000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.940000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "358-confirm-blockage-b1-44-attempt-0",
+        "run_id": "95bbaf38fe2147de9b56647c378b8ddf",
+        "bag_goal_ids": [
+          "map:15.884000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.884000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "359-confirm-blockage-operational-44-attempt-0",
+        "run_id": "67658f820bd34260a459ce0e591e66a7",
+        "bag_goal_ids": [
+          "map:16.212000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.212000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "360-confirm-static-operational-45-attempt-0",
+        "run_id": "92e6d4f78a884fe3aa32f1eb8f8899b7",
+        "bag_goal_ids": [
+          "map:15.616000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.616000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "361-confirm-static-b1-45-attempt-0",
+        "run_id": "0106c27ffeae4ccaae40e3e34d509e7c",
+        "bag_goal_ids": [
+          "map:15.716000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.716000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "362-confirm-crossing-operational-45-attempt-0",
+        "run_id": "0b984582a7ef407f9058ff2469ff0906",
+        "bag_goal_ids": [
+          "map:15.484000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.484000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "363-confirm-crossing-b1-45-attempt-0",
+        "run_id": "ec5b449f1d2b4bef9ccce548b7dd2465",
+        "bag_goal_ids": [
+          "map:15.776000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.776000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "364-confirm-head_on-operational-45-attempt-0",
+        "run_id": "cf09082d3cc643d9bb69b0060bd75d30",
+        "bag_goal_ids": [
+          "map:19.652000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.652000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "365-confirm-head_on-b1-45-attempt-0",
+        "run_id": "841014ca7bf74db2978be70d85a5296c",
+        "bag_goal_ids": [
+          "map:17.928000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.928000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "366-confirm-blockage-operational-45-attempt-0",
+        "run_id": "61d33a749bb74bacaabf820becbd39fb",
+        "bag_goal_ids": [
+          "map:17.732000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.732000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "367-confirm-blockage-b1-45-attempt-0",
+        "run_id": "a3df6f42e6fc4e9988257f132a59da6e",
+        "bag_goal_ids": [
+          "map:17.300000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.300000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "368-confirm-static-b1-46-attempt-0",
+        "run_id": "559e8f4a256042fc9da3f716a9939df4",
+        "bag_goal_ids": [
+          "map:17.220000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.220000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "369-confirm-static-operational-46-attempt-0",
+        "run_id": "d27a5857dceb4b2a8cc22cdd7b4c425f",
+        "bag_goal_ids": [
+          "map:17.100000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.100000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "370-confirm-crossing-b1-46-attempt-0",
+        "run_id": "180cac6e76424789a5f1df7d55664750",
+        "bag_goal_ids": [
+          "map:16.044000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.044000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "371-confirm-crossing-operational-46-attempt-0",
+        "run_id": "96cad59e13fa49a89c405aa6d4acb614",
+        "bag_goal_ids": [
+          "map:14.828000000"
+        ],
+        "recorder_goal_ids": [
+          "map:14.828000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "372-confirm-head_on-b1-46-attempt-0",
+        "run_id": "3bda48d9987e41f38398ab7bd2242857",
+        "bag_goal_ids": [
+          "map:19.548000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.548000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "373-confirm-head_on-operational-46-attempt-0",
+        "run_id": "be73b3cb106747398f6e6f187a6b04f8",
+        "bag_goal_ids": [
+          "map:17.000000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.000000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "374-confirm-blockage-b1-46-attempt-0",
+        "run_id": "7272d62c53ae48f188d27fd0476d9c93",
+        "bag_goal_ids": [
+          "map:15.868000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.868000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "375-confirm-blockage-operational-46-attempt-0",
+        "run_id": "4487ebce9bac48c68a62e7e8f6a12245",
+        "bag_goal_ids": [
+          "map:15.680000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.680000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "376-confirm-static-operational-47-attempt-0",
+        "run_id": "1be48064487f4dcdaed8500dbf0893f2",
+        "bag_goal_ids": [
+          "map:15.800000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.800000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "377-confirm-static-b1-47-attempt-0",
+        "run_id": "93701c4c0bab4ef59b60a51e29c028c8",
+        "bag_goal_ids": [
+          "map:14.980000000"
+        ],
+        "recorder_goal_ids": [
+          "map:14.980000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "378-confirm-crossing-operational-47-attempt-0",
+        "run_id": "3431ad9a390e4b2a8db2590c20c75492",
+        "bag_goal_ids": [
+          "map:15.580000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.580000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "379-confirm-crossing-b1-47-attempt-0",
+        "run_id": "7a4364c0398d47f4878ac1e013d7fb64",
+        "bag_goal_ids": [
+          "map:15.596000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.596000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "380-confirm-head_on-operational-47-attempt-0",
+        "run_id": "5da5beda74844630b4ee68689a07ac44",
+        "bag_goal_ids": [
+          "map:18.216000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.216000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "381-confirm-head_on-b1-47-attempt-0",
+        "run_id": "ecfed730c829402db0f0025c466cfdae",
+        "bag_goal_ids": [
+          "map:19.612000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.612000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "382-confirm-blockage-operational-47-attempt-0",
+        "run_id": "455a9a4f3698476eaea805f1ba79931f",
+        "bag_goal_ids": [
+          "map:17.676000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.676000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "383-confirm-blockage-b1-47-attempt-0",
+        "run_id": "a58228ff1190437da4898f06749abe36",
+        "bag_goal_ids": [
+          "map:17.432000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.432000000"
+        ],
+        "warnings": []
+      }
+    ],
+    "exceptions": [
+      {
+        "directory": "296-confirm-static-operational-37-attempt-0",
+        "run_id": "8ca2a49cb685447c9ac97227954cc513",
+        "error": "RuntimeError: parameter service response timeout: /amr1/dwa_planner/list_parameters",
+        "status": "invalid",
+        "goal_stamp": null,
+        "goal": {
+          "bag_goal_ids": [],
+          "recorder_goal_ids": [],
+          "warnings": []
+        },
+        "native_outcome": "pre_dispatch_failure",
+        "native_detail": null,
+        "raw_sha256": {
+          "run.json": "b44b83e333375f575073c7c60a2c8f2ec107838962ca14fe4a383002a1e6c3fc",
+          "episodes.events.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "launch.log": "aaa73193324841ac49e8660fdf28822b98d5cb66bb3a46875c9262959f315872",
+          "bag/bag_0.db3": "d801ccce01f5359fd59f089ff7a432c648e701a74cfea6417bcf1dfbce07e7a2",
+          "bag/metadata.yaml": "882ccf1b38a6d96ed4af8746fe775953cf2e2f1b6e2a4abec89309da1bd4ec39",
+          "296-confirm-static-operational-37-attempt-0.started": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "296-confirm-static-operational-37-attempt-0.log": "307dccf98f34dbc69ecaa1c49d9047da4d85f341cac48b21996b62043027a42d"
+        }
+      },
+      {
+        "directory": "324-confirm-head_on-b1-40-attempt-0",
+        "run_id": "55142fe2365342ba9f79325733f94599",
+        "error": null,
+        "status": "recorded",
+        "goal_stamp": 17.136,
+        "goal": {
+          "bag_goal_ids": [
+            "map:17.136000000"
+          ],
+          "recorder_goal_ids": [
+            "map:17.136000000"
+          ],
+          "warnings": []
+        },
+        "native_outcome": "unknown",
+        "native_detail": "physical pose does not bracket the terminal stamp",
+        "raw_sha256": {
+          "run.json": "25d3dc03af1dc8faf46d64d57159ecf7393aa194b9d92854f89345c7658522f4",
+          "episodes.csv": "d4773711ba39e0a84a91862e6e17712d859571a9b5e3a14ddbe0a0ab950af6d2",
+          "episodes.events.jsonl": "d6c26280f999b353e96cc95734cfc4b25cd422efa10a08fb8d266674c2c7e10b",
+          "actor.jsonl": "c16bfedb05f57b4fdbe4495bfcb7323deb82aa031e68b79b1550ddcdffc9c564",
+          "launch.log": "e57ef4ccb5bab33dbcb8d16b17d578522943707f2d8623c9830d201e94fba512",
+          "bag/bag_0.db3": "5fa561bae796cfec72675b8e4e34e80420c955e60e408300817b4920039a29ae",
+          "bag/metadata.yaml": "93b37bd270087235a9b9bba08b2a6b0330341dbc18746640efa973cdd00d7c09",
+          "324-confirm-head_on-b1-40-attempt-0.started": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "324-confirm-head_on-b1-40-attempt-0.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "directory": "341-confirm-head_on-operational-42-attempt-0",
+        "run_id": "bb25e595da8942b9a8ddd2a3b0eade4c",
+        "error": "RuntimeError: parameter service response timeout: /amr1/astar_planner/list_parameters",
+        "status": "invalid",
+        "goal_stamp": null,
+        "goal": {
+          "bag_goal_ids": [],
+          "recorder_goal_ids": [],
+          "warnings": []
+        },
+        "native_outcome": "pre_dispatch_failure",
+        "native_detail": null,
+        "raw_sha256": {
+          "run.json": "2589abba209f824a5b3a200cd2c0dd52681e3a105c95ea7bb2fc56495481a1b7",
+          "episodes.events.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "launch.log": "4a961a9b796e9a613e231b62889558109b60c74292ec9e3f4beb8188b7e35705",
+          "bag/bag_0.db3": "1cfa18653874d55782f9d718f35e7fb4ddb2f0593882d1a7ce554921a3b3082f",
+          "bag/metadata.yaml": "da6820626f3056ef3cef9566a897f4ee7879078ff776a3f1e4ad3275afc13909",
+          "341-confirm-head_on-operational-42-attempt-0.started": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "341-confirm-head_on-operational-42-attempt-0.log": "15e436a624aec35f6b0ee5acec74a6c24ef3663f6915fdac57af956f6b331d45"
+        }
+      }
+    ],
+    "additional_integrity_findings": [],
+    "pairs_with_both_goals_confirmed": 192,
+    "pairs_both_measured": 191,
+    "operational": {
+      "measured": 192,
+      "fallback_count": 0,
+      "fallback_time_s": 0.0,
+      "trials_with_fallback": 0,
+      "max_inference_ms": 16.808417003630893,
+      "deadline_misses": 0
+    },
+    "metrics": {
+      "dynamic_completion": {
+        "worst_best": [
+          0.40277777777777773,
+          0.40972222222222227
+        ],
+        "discordant_by_mission": [
+          {
+            "candidate_only": 3,
+            "b1_only": 0,
+            "known_pairs": 48
+          },
+          {
+            "candidate_only": 7,
+            "b1_only": 0,
+            "known_pairs": 47
+          },
+          {
+            "candidate_only": 48,
+            "b1_only": 0,
+            "known_pairs": 48
+          }
+        ],
+        "paired_estimate": 0.4038120567375887,
+        "interval_95": [
+          0.2055800660975585,
+          0.5152353419504657
+        ],
+        "bootstrap_95": [
+          0.36834736997635936,
+          0.4460697399527187
+        ],
+        "finite_sample_95": [
+          0.2055800660975585,
+          0.5152353419504657
+        ]
+      },
+      "all_contacts": {
+        "worst_best": [
+          -0.23958333333333334,
+          -0.234375
+        ],
+        "discordant_by_mission": [
+          {
+            "candidate_only": 0,
+            "b1_only": 0,
+            "known_pairs": 48
+          },
+          {
+            "candidate_only": 0,
+            "b1_only": 0,
+            "known_pairs": 48
+          },
+          {
+            "candidate_only": 0,
+            "b1_only": 45,
+            "known_pairs": 47
+          },
+          {
+            "candidate_only": 0,
+            "b1_only": 0,
+            "known_pairs": 48
+          }
+        ],
+        "paired_estimate": -0.2393617021276596,
+        "interval_95": [
+          -0.3344886697784368,
+          -0.08797722853876601
+        ],
+        "bootstrap_95": [
+          -0.25,
+          -0.22340425531914893
+        ],
+        "finite_sample_95": [
+          -0.3344886697784368,
+          -0.08797722853876601
+        ]
+      },
+      "static_completion": {
+        "worst_best": [
+          1.0,
+          1.0
+        ],
+        "discordant_by_mission": [
+          {
+            "candidate_only": 48,
+            "b1_only": 0,
+            "known_pairs": 48
+          }
+        ],
+        "paired_estimate": 1.0,
+        "interval_95": [
+          0.8255018928449267,
+          1.0
+        ],
+        "bootstrap_95": [
+          1.0,
+          1.0
+        ],
+        "finite_sample_95": [
+          0.8255018928449267,
+          1.0
+        ]
+      },
+      "static_timeout": {
+        "worst_best": [
+          -0.14583333333333334,
+          -0.14583333333333334
+        ],
+        "discordant_by_mission": [
+          {
+            "candidate_only": 0,
+            "b1_only": 7,
+            "known_pairs": 48
+          }
+        ],
+        "paired_estimate": -0.14583333333333334,
+        "interval_95": [
+          -0.297004977848241,
+          0.034475772318354594
+        ],
+        "bootstrap_95": [
+          -0.25,
+          -0.0625
+        ],
+        "finite_sample_95": [
+          -0.297004977848241,
+          0.034475772318354594
+        ]
+      }
+    },
+    "arrival_radius_sensitivity": {
+      "physical_radius_m": 0.4,
+      "dynamic_completion": {
+        "worst_best": [
+          0.34027777777777785,
+          0.34722222222222227
+        ],
+        "discordant_by_mission": [
+          {
+            "candidate_only": 3,
+            "b1_only": 4,
+            "known_pairs": 48
+          },
+          {
+            "candidate_only": 7,
+            "b1_only": 0,
+            "known_pairs": 47
+          },
+          {
+            "candidate_only": 43,
+            "b1_only": 0,
+            "known_pairs": 48
+          }
+        ],
+        "paired_estimate": 0.3413120567375887,
+        "interval_95": [
+          0.1054779537291266,
+          0.503295983058247
+        ],
+        "bootstrap_95": [
+          0.2851654846335698,
+          0.39745862884160754
+        ],
+        "finite_sample_95": [
+          0.1054779537291266,
+          0.503295983058247
+        ]
+      },
+      "static_completion": {
+        "worst_best": [
+          0.1875,
+          0.1875
+        ],
+        "discordant_by_mission": [
+          {
+            "candidate_only": 9,
+            "b1_only": 0,
+            "known_pairs": 48
+          }
+        ],
+        "paired_estimate": 0.1875,
+        "interval_95": [
+          -0.007624574908953033,
+          0.34624191700523005
+        ],
+        "bootstrap_95": [
+          0.08333333333333333,
+          0.3125
+        ],
+        "finite_sample_95": [
+          -0.007624574908953033,
+          0.34624191700523005
+        ]
+      }
+    },
+    "paired_success_times": [],
+    "native_decision": "insufficient",
+    "session": {
+      "session": "live-1Csh8rVC",
+      "started_unix": 1796105605.0,
+      "session_started_unix": 1796105605.0,
+      "budget_hours": 14.4,
+      "exit_status": "trials 1",
+      "calibration_sha256": "3b4de39d13c06198bcbcca0855f018c9a18d8be98dbc628368ec3dc823206061",
+      "session_log_sha256": "e41b2ae69f5b429fe1814cf8677759be900419b3103424547c5e4ca14e9457b2"
+    }
+  },
+  "reference": {
+    "schedule_slots": 80,
+    "counts": {
+      "attempts": 82,
+      "goal_intents": 80,
+      "slots_both_goal_sources": 80,
+      "slots_with_goal": 80,
+      "measured_rows_rescored": 80,
+      "pre_dispatch_retries": 2
+    },
+    "native_assessment_reproduced": true,
+    "native_sha256": {
+      "plan.json": "d3c3b97638c43ae1a66bf0646a9fc1437e40c7d5a796e760299dccbedd166df1",
+      "results.json": "e150ce5934e7b1185deba9e255d7c079f45cfa5018b9bd25af22297631a8aeb5",
+      "assessment.json": "25d830412bd33aa0c2e0710a21024ed04fd9c659959eac265567754d3134e3d1"
+    },
+    "raw_counts_by_mission": {
+      "confirm-static": {
+        "b0": {
+          "arrival_outside_radius": 16,
+          "timeout": 4
+        }
+      },
+      "confirm-crossing": {
+        "b0": {
+          "timeout": 16,
+          "arrival_outside_radius": 4
+        }
+      },
+      "confirm-head_on": {
+        "b0": {
+          "collision": 19,
+          "arrival_outside_radius": 1
+        }
+      },
+      "confirm-blockage": {
+        "b0": {
+          "timeout": 14,
+          "arrival_outside_radius": 6
+        }
+      }
+    },
+    "goal_receipts": [
+      {
+        "directory": "000-confirm-static-b0-00-attempt-0",
+        "run_id": "e080ffe4c91445c2aa0cae47a979a024",
+        "bag_goal_ids": [
+          "map:0.456000000"
+        ],
+        "recorder_goal_ids": [
+          "map:0.456000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "001-confirm-crossing-b0-00-attempt-0",
+        "run_id": "b0195cef06ee466c8df1d24bc7fdf22c",
+        "bag_goal_ids": [
+          "map:15.208000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.208000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "002-confirm-head_on-b0-00-attempt-0",
+        "run_id": "d6f5076923184b518fb393467e842fbc",
+        "bag_goal_ids": [
+          "map:17.028000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.028000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "003-confirm-blockage-b0-00-attempt-0",
+        "run_id": "519c55bc032f4c849843a038760985ea",
+        "bag_goal_ids": [
+          "map:15.320000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.320000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "004-confirm-static-b0-01-attempt-0",
+        "run_id": "61b0418c0af440ab98e821a587347c5e",
+        "bag_goal_ids": [
+          "map:17.312000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.312000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "005-confirm-crossing-b0-01-attempt-0",
+        "run_id": "eb2ee40453d44a7aa80050da7de338a8",
+        "bag_goal_ids": [
+          "map:17.376000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.376000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "006-confirm-head_on-b0-01-attempt-0",
+        "run_id": "62cb7df5d08c4beea34f3ff197cea20b",
+        "bag_goal_ids": [
+          "map:18.200000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.200000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "007-confirm-blockage-b0-01-attempt-0",
+        "run_id": "28309a5ec0824c60bb61111eb9c2084a",
+        "bag_goal_ids": [
+          "map:15.464000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.464000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "008-confirm-static-b0-02-attempt-0",
+        "run_id": "866ec323c02c4160bd05bdb15098e7eb",
+        "bag_goal_ids": [
+          "map:15.820000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.820000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "009-confirm-crossing-b0-02-attempt-0",
+        "run_id": "8569c3c5db274640b62725964dc06cc9",
+        "bag_goal_ids": [
+          "map:15.972000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.972000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "010-confirm-head_on-b0-02-attempt-0",
+        "run_id": "7aedfa11ff6f46c6b15c23e9276d0443",
+        "bag_goal_ids": [
+          "map:19.536000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.536000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "011-confirm-blockage-b0-02-attempt-0",
+        "run_id": "3abc84397fd54a0e81528eca7a746d69",
+        "bag_goal_ids": [
+          "map:15.288000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.288000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "012-confirm-static-b0-03-attempt-0",
+        "run_id": "f324ab0a51a84754988b96c60454f6c1",
+        "bag_goal_ids": [
+          "map:15.028000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.028000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "013-confirm-crossing-b0-03-attempt-0",
+        "run_id": "018fbd4b4453499a87d798fff36d7bcc",
+        "bag_goal_ids": [
+          "map:14.844000000"
+        ],
+        "recorder_goal_ids": [
+          "map:14.844000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "014-confirm-head_on-b0-03-attempt-0",
+        "run_id": "a1d7a686a2794b03b9bc80295cdc8403",
+        "bag_goal_ids": [
+          "map:17.004000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.004000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "015-confirm-blockage-b0-03-attempt-0",
+        "run_id": "495bda7afe23498c9e23b09c82a4e2bd",
+        "bag_goal_ids": [
+          "map:16.180000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.180000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "016-confirm-static-b0-04-attempt-0",
+        "run_id": "709f27db0c354a008043304acf7c114b",
+        "bag_goal_ids": [
+          "map:17.148000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.148000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "017-confirm-crossing-b0-04-attempt-0",
+        "run_id": "5b6ba957c56a4f179b96429ae274527c",
+        "bag_goal_ids": [
+          "map:17.596000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.596000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "018-confirm-head_on-b0-04-attempt-0",
+        "run_id": "170e0450dfd247469d5385257815ac7e",
+        "bag_goal_ids": [
+          "map:18.080000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.080000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "019-confirm-blockage-b0-04-attempt-0",
+        "run_id": "a9815d802520485fa75a8fb2991ef9b7",
+        "bag_goal_ids": [
+          "map:16.176000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.176000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "020-confirm-static-b0-05-attempt-0",
+        "run_id": "60c0873b82154b6aa11be550660488a4",
+        "bag_goal_ids": [
+          "map:15.084000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.084000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "021-confirm-crossing-b0-05-attempt-0",
+        "run_id": "c50fce75a32149c6969b1f4484e97f9a",
+        "bag_goal_ids": [
+          "map:17.120000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.120000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "022-confirm-head_on-b0-05-attempt-0",
+        "run_id": "b1df774170e44cd29afea27958c034da",
+        "bag_goal_ids": [
+          "map:18.360000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.360000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "023-confirm-blockage-b0-05-attempt-0",
+        "run_id": "402ca783bdc643748ab3d58a3abcaec1",
+        "bag_goal_ids": [
+          "map:17.508000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.508000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "024-confirm-static-b0-06-attempt-0",
+        "run_id": "1532e6ee7bb6443bb6324a8aed09191f",
+        "bag_goal_ids": [
+          "map:15.448000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.448000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "025-confirm-crossing-b0-06-attempt-1",
+        "run_id": "e57c976ac25f4bdd9e898bea34facd2f",
+        "bag_goal_ids": [
+          "map:17.316000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.316000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "026-confirm-head_on-b0-06-attempt-0",
+        "run_id": "77a372e439544bba8cfec172b91ba4b8",
+        "bag_goal_ids": [
+          "map:18.204000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.204000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "027-confirm-blockage-b0-06-attempt-0",
+        "run_id": "e0fbeb5bb8674c3993df17cc45c837f8",
+        "bag_goal_ids": [
+          "map:15.992000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.992000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "028-confirm-static-b0-07-attempt-0",
+        "run_id": "80474d6cbe1048109f75679e9c2d5fb3",
+        "bag_goal_ids": [
+          "map:15.012000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.012000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "029-confirm-crossing-b0-07-attempt-0",
+        "run_id": "a1d4661a91db4e84ac5216249f626132",
+        "bag_goal_ids": [
+          "map:15.048000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.048000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "030-confirm-head_on-b0-07-attempt-0",
+        "run_id": "5fa744777a464d2984cd5497b518fa92",
+        "bag_goal_ids": [
+          "map:17.268000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.268000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "031-confirm-blockage-b0-07-attempt-0",
+        "run_id": "01a0b80a7736434e9542da9b583fe9ab",
+        "bag_goal_ids": [
+          "map:16.076000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.076000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "032-confirm-static-b0-08-attempt-0",
+        "run_id": "cb25d6803027450d8e9feb94386b61e8",
+        "bag_goal_ids": [
+          "map:15.300000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.300000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "033-confirm-crossing-b0-08-attempt-0",
+        "run_id": "9afb213b1c8e446793c99018248a42dd",
+        "bag_goal_ids": [
+          "map:15.224000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.224000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "034-confirm-head_on-b0-08-attempt-0",
+        "run_id": "1949b17b60734fad850b68b043b5cbb6",
+        "bag_goal_ids": [
+          "map:19.572000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.572000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "035-confirm-blockage-b0-08-attempt-0",
+        "run_id": "49c57add110146cc951a2a0db4812321",
+        "bag_goal_ids": [
+          "map:15.548000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.548000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "036-confirm-static-b0-09-attempt-0",
+        "run_id": "09c0c90c69f044448f5613a8adb9e7fc",
+        "bag_goal_ids": [
+          "map:15.076000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.076000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "037-confirm-crossing-b0-09-attempt-0",
+        "run_id": "f717028b4f7c415ca9048a8856cb45d9",
+        "bag_goal_ids": [
+          "map:17.328000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.328000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "038-confirm-head_on-b0-09-attempt-0",
+        "run_id": "f17ac79c10234f07a27d09a51f749c73",
+        "bag_goal_ids": [
+          "map:17.224000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.224000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "039-confirm-blockage-b0-09-attempt-0",
+        "run_id": "53c6ca870e794db3a85edf039b060fcf",
+        "bag_goal_ids": [
+          "map:16.080000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.080000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "040-confirm-static-b0-10-attempt-0",
+        "run_id": "714325dff84740bcbe1f03536f020983",
+        "bag_goal_ids": [
+          "map:17.284000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.284000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "041-confirm-crossing-b0-10-attempt-0",
+        "run_id": "3a67107df87a4b3a94b1fc2467a47344",
+        "bag_goal_ids": [
+          "map:15.928000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.928000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "042-confirm-head_on-b0-10-attempt-0",
+        "run_id": "2f7064c8db304f4fb67b7b8342508fc2",
+        "bag_goal_ids": [
+          "map:17.812000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.812000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "043-confirm-blockage-b0-10-attempt-0",
+        "run_id": "dd4e45e774e7411abb964050a817c74c",
+        "bag_goal_ids": [
+          "map:17.740000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.740000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "044-confirm-static-b0-11-attempt-0",
+        "run_id": "545f5ec996734c10a3fdd13411ff4a3a",
+        "bag_goal_ids": [
+          "map:15.468000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.468000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "045-confirm-crossing-b0-11-attempt-0",
+        "run_id": "5d9c79c7af8d4c42a5eecc702632cbc2",
+        "bag_goal_ids": [
+          "map:17.404000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.404000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "046-confirm-head_on-b0-11-attempt-0",
+        "run_id": "9f150cf0ba544e98826efd6009fd632b",
+        "bag_goal_ids": [
+          "map:17.740000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.740000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "047-confirm-blockage-b0-11-attempt-0",
+        "run_id": "cbfeb733274c43c983b6391bc47ac21e",
+        "bag_goal_ids": [
+          "map:17.680000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.680000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "048-confirm-static-b0-12-attempt-1",
+        "run_id": "95d4c7ca218e492ba88560267599eaf0",
+        "bag_goal_ids": [
+          "map:17.340000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.340000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "049-confirm-crossing-b0-12-attempt-0",
+        "run_id": "7004e71467aa4f10a6011ec6e206d9a9",
+        "bag_goal_ids": [
+          "map:15.952000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.952000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "050-confirm-head_on-b0-12-attempt-0",
+        "run_id": "65faf78c53494ca580c6ed2743b460a4",
+        "bag_goal_ids": [
+          "map:17.164000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.164000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "051-confirm-blockage-b0-12-attempt-0",
+        "run_id": "335b10df2dd64109a18abb9041e5a681",
+        "bag_goal_ids": [
+          "map:17.492000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.492000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "052-confirm-static-b0-13-attempt-0",
+        "run_id": "f4a8c6b8ca164fce960ee53fb9148718",
+        "bag_goal_ids": [
+          "map:15.816000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.816000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "053-confirm-crossing-b0-13-attempt-0",
+        "run_id": "9ff051afbfb7467fbaf03ec7a73b0867",
+        "bag_goal_ids": [
+          "map:15.924000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.924000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "054-confirm-head_on-b0-13-attempt-0",
+        "run_id": "f8f49e348a9c4cb5b3e5ffab6e5c3dba",
+        "bag_goal_ids": [
+          "map:18.256000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.256000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "055-confirm-blockage-b0-13-attempt-0",
+        "run_id": "fc02b57939f2461690624e9b3630fc94",
+        "bag_goal_ids": [
+          "map:16.408000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.408000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "056-confirm-static-b0-14-attempt-0",
+        "run_id": "c7b763c2e3a54186ae02429725c9b069",
+        "bag_goal_ids": [
+          "map:14.916000000"
+        ],
+        "recorder_goal_ids": [
+          "map:14.916000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "057-confirm-crossing-b0-14-attempt-0",
+        "run_id": "b8df05978a6144e280f8e2484f95ee0f",
+        "bag_goal_ids": [
+          "map:17.208000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.208000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "058-confirm-head_on-b0-14-attempt-0",
+        "run_id": "7de63e313c784eaa92b84ddd38076f9f",
+        "bag_goal_ids": [
+          "map:18.256000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.256000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "059-confirm-blockage-b0-14-attempt-0",
+        "run_id": "b2227a0f113749fc8e04ea3639c0cc18",
+        "bag_goal_ids": [
+          "map:15.364000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.364000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "060-confirm-static-b0-15-attempt-0",
+        "run_id": "7a606ff9a4b843a28173b34f6b31997e",
+        "bag_goal_ids": [
+          "map:15.808000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.808000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "061-confirm-crossing-b0-15-attempt-0",
+        "run_id": "be9f5a4b00fb47ac97fa353e823fd962",
+        "bag_goal_ids": [
+          "map:16.028000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.028000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "062-confirm-head_on-b0-15-attempt-0",
+        "run_id": "6ed60ac4b13446ac96109b57ab095cdb",
+        "bag_goal_ids": [
+          "map:19.436000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.436000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "063-confirm-blockage-b0-15-attempt-0",
+        "run_id": "853c27094cc64dba92bc5af2a831d8c2",
+        "bag_goal_ids": [
+          "map:16.436000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.436000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "064-confirm-static-b0-16-attempt-0",
+        "run_id": "32085e8854f94880993389ecb2043ed9",
+        "bag_goal_ids": [
+          "map:15.804000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.804000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "065-confirm-crossing-b0-16-attempt-0",
+        "run_id": "1f1af9efb258463d962c0d7eddbb193f",
+        "bag_goal_ids": [
+          "map:17.228000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.228000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "066-confirm-head_on-b0-16-attempt-0",
+        "run_id": "40fd999acc7c472fa70417925e438e9a",
+        "bag_goal_ids": [
+          "map:17.892000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.892000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "067-confirm-blockage-b0-16-attempt-0",
+        "run_id": "b0a849e4e15749ad90f3c85ed2ff9ba3",
+        "bag_goal_ids": [
+          "map:16.040000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.040000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "068-confirm-static-b0-17-attempt-0",
+        "run_id": "f5f26886817c4f468472a75c7767fe9b",
+        "bag_goal_ids": [
+          "map:17.300000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.300000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "069-confirm-crossing-b0-17-attempt-0",
+        "run_id": "feafea1b9c264dc480231f907202d320",
+        "bag_goal_ids": [
+          "map:15.924000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.924000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "070-confirm-head_on-b0-17-attempt-0",
+        "run_id": "4e09637899384564b8684f0bc0855b7b",
+        "bag_goal_ids": [
+          "map:17.480000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.480000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "071-confirm-blockage-b0-17-attempt-0",
+        "run_id": "ccfee680238e432484a7edf67ae4a74f",
+        "bag_goal_ids": [
+          "map:17.364000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.364000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "072-confirm-static-b0-18-attempt-0",
+        "run_id": "be2e327e9f014dc6b4d49a5155fa49f4",
+        "bag_goal_ids": [
+          "map:15.708000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.708000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "073-confirm-crossing-b0-18-attempt-0",
+        "run_id": "acf4db3c99d14367bfad8e6d43e50c5f",
+        "bag_goal_ids": [
+          "map:17.244000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.244000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "074-confirm-head_on-b0-18-attempt-0",
+        "run_id": "05bb7de498714e71be56726e469ced5b",
+        "bag_goal_ids": [
+          "map:17.932000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.932000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "075-confirm-blockage-b0-18-attempt-0",
+        "run_id": "a2d47306a505477dac95854b2ac583fd",
+        "bag_goal_ids": [
+          "map:16.072000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.072000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "076-confirm-static-b0-19-attempt-0",
+        "run_id": "3a9321406ca24d739a07ce49364b4a48",
+        "bag_goal_ids": [
+          "map:15.600000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.600000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "077-confirm-crossing-b0-19-attempt-0",
+        "run_id": "8f0adda95c2f4cc786cd49511081386a",
+        "bag_goal_ids": [
+          "map:17.248000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.248000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "078-confirm-head_on-b0-19-attempt-0",
+        "run_id": "aeb6c6a7e22e48488169afe1ef1daee8",
+        "bag_goal_ids": [
+          "map:17.044000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.044000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "079-confirm-blockage-b0-19-attempt-0",
+        "run_id": "77011103c0604d2a872824107cb9a323",
+        "bag_goal_ids": [
+          "map:17.536000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.536000000"
+        ],
+        "warnings": []
+      }
+    ],
+    "exceptions": [
+      {
+        "directory": "025-confirm-crossing-b0-06-attempt-0",
+        "run_id": "4a0da52d0e06427ab3fe7bce5a3387ed",
+        "error": "RuntimeError: parameter service response timeout: /amr1/astar_planner/list_parameters",
+        "status": "invalid",
+        "goal_stamp": null,
+        "goal": {
+          "bag_goal_ids": [],
+          "recorder_goal_ids": [],
+          "warnings": []
+        },
+        "native_outcome": "pre_dispatch_failure",
+        "native_detail": null,
+        "raw_sha256": {
+          "run.json": "09f36a92a3225f3fe6bdf9ca417ba9b5920e5aa8ab973a64919a0d01b4b1322c",
+          "episodes.events.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "launch.log": "7956d0e85e81d0e6377958a4e0e56811d0744c8615fbe381b3eaa692c2666205",
+          "bag/bag_0.db3": "28d909b8e3de1ee36086a93c43e103f386ece005fab6a8c6fb02e2c35bcd75f5",
+          "bag/metadata.yaml": "4a1986cb38d167c68176a73bf366e2c940712453930addeb0725850dc17f83c3",
+          "025-confirm-crossing-b0-06-attempt-0.started": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "025-confirm-crossing-b0-06-attempt-0.log": "15e436a624aec35f6b0ee5acec74a6c24ef3663f6915fdac57af956f6b331d45"
+        }
+      },
+      {
+        "directory": "048-confirm-static-b0-12-attempt-0",
+        "run_id": "fee976988f154a2ebfaab739df3b75c6",
+        "error": "RuntimeError: parameter service response timeout: /amr1/dwa_planner/list_parameters",
+        "status": "invalid",
+        "goal_stamp": null,
+        "goal": {
+          "bag_goal_ids": [],
+          "recorder_goal_ids": [],
+          "warnings": []
+        },
+        "native_outcome": "pre_dispatch_failure",
+        "native_detail": null,
+        "raw_sha256": {
+          "run.json": "69e759a5d56d0470a0cde14fcaea5c41ce2e834ab499143e305ef23dc59a8e50",
+          "episodes.events.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "launch.log": "3ecf36aec6c18a8f7689d73aac55287530677f1dd1e19d51c47200aa46e8e323",
+          "bag/bag_0.db3": "16b45ee0f7216d6502d75b5319524a52a636ba25af38048139aebc5e3cca7b92",
+          "bag/metadata.yaml": "52ff6a096962da07195c697d0e3e457dcba775037104ce30fa778192b1d18908",
+          "048-confirm-static-b0-12-attempt-0.started": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "048-confirm-static-b0-12-attempt-0.log": "307dccf98f34dbc69ecaa1c49d9047da4d85f341cac48b21996b62043027a42d"
+        }
+      }
+    ],
+    "additional_integrity_findings": [],
+    "session": {
+      "session": "live-N10p3a4f",
+      "started_unix": 1796147674.0,
+      "session_started_unix": 1796147674.0,
+      "budget_hours": 3,
+      "exit_status": "complete 0",
+      "calibration_sha256": "2accb0c2b14c11289f6d90c8a8abbe2224b3cceb0e3c56d067451d588c0e2dfc",
+      "session_log_sha256": "95dc158f5629c1789a9afd0b3cea1b62f011ff1bbab77482a3cb832b37cf6f5c"
+    }
+  }
+}

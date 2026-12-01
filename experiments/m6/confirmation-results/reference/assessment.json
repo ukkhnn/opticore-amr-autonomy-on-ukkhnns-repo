@@ -1,0 +1,11 @@
+{
+  "mode": "reference",
+  "counts": {
+    "b0": {
+      "arrival_outside_radius": 27,
+      "timeout": 34,
+      "collision": 19
+    }
+  },
+  "integrity_errors": []
+}
