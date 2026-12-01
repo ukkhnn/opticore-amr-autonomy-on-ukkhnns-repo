@@ -341,7 +341,7 @@ class M3PolicyNode(Node):
                     previous = [to_local(p) for p in self.previous_corridor] if self.previous_corridor else None
                     current = self.guidance.select_corridor(now, robot, current, previous, points, coverage)
                     current = self.guidance.detour.select(now, robot, current, goal, points, coverage,
-                        allow_entry=not self.guidance.retained)
+                        allow_entry=not self.guidance.retained, path_revision=self.path_revision, scan_stamp=stamp)
             self.route_compute_ms = 1000.0 * (time.perf_counter() - selection_started)
         return current, goal
 

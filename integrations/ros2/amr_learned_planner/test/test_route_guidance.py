@@ -183,9 +183,85 @@ def test_dock_diagonal_allows_a_measured_flank_but_aisle_bends_still_use_astar()
     assert np.allclose(detour.axis, [1., 0.]) and detour.dock_offset == .26
     around_shelf = [(0., 0.), (3., 0.), (4., .36), (6., .36), *route[1:]]
     assert acquire(around_shelf, face, coverage).origin is None
-    # A long diagonal cannot claim the docking exception just because its
-    # last vertex happens to be within the terminal disk.
-    assert acquire([(0., 0.), (9., 0.), route[-1]], face, coverage).origin is None
+    # A long diagonal is preserved beyond a local rejoin; it cannot claim
+    # the docking exception just because it ends in the terminal disk.
+    prefix = acquire([(0., 0.), (9., 0.), route[-1]], face, coverage)
+    assert np.allclose(prefix.aisle_anchor, (9., 0.)) and prefix.dock_offset == 0.
     both_blocked = np.vstack((face, surface(4., -2.5, -1.1)))
     assert acquire(route, both_blocked, coverage).origin is None
     assert acquire(route, face, (beams, np.zeros_like(beams, dtype=bool))).origin is None
+
+
+def test_far_flank_corner_uses_remaining_measured_room_before_reaching_it():
+    detour = RouteGuidance().detour
+    detour.origin = np.array([0., 0.])
+    detour.axis, detour.normal = np.array([1., 0.]), np.array([0., 1.])
+    detour.front, detour.offset, detour.start_cross = 6., -2.9, 0.
+    robot = RobotState(5., -2.9, 0.)
+    path = [(0., 0.), (12., 0.)]
+    beams = np.linspace(-math.pi, math.pi, 720)
+    coverage = beams, np.ones_like(beams, dtype=bool)
+    # The lip clears the immediate 1.1 m segment but narrows the next metre.
+    lip = np.column_stack((np.linspace(1.55, 1.9, 20), np.full(20, .54)))
+    detour.select(1., robot, path, path[-1], lip, coverage, True)
+    assert detour.offset == -3. and detour.flank_from == (robot.x, robot.y)
+    assert not detour.blocked
+
+
+def test_changed_astar_tail_is_revalidated_and_withdrawn_flank_requires_a_new_safe_route():
+    robot = RobotState(0., 0., 0.)
+    goal = (14., 3.)
+    route = [(0., 0.), (10., 0.), (10., 3.), goal]
+    replacement = [(0., 0.), (10., 0.), (10., -2.), goal]
+    disconnected = [(0., 0.), (7., 0.), (7., -2.), goal]
+    face = surface(5., -1.55, 1.55)
+    clear = np.empty((0, 2))
+    beams = np.linspace(-math.pi, math.pi, 720)
+    coverage = beams, np.ones_like(beams, dtype=bool)
+    detour = RouteGuidance().detour
+
+    def select(t, path, revision, stamp, hits=face, pose=robot):
+        return detour.select(t, pose, path, goal, hits, coverage, True,
+                             path_revision=revision, scan_stamp=stamp)
+
+    select(0., route, 1, 0.)
+    original = select(.7, route, 1, .7)
+    assert route[-2] in original and detour.aisle_anchor is not None
+    updated = select(.8, replacement, 2, .8)
+    assert replacement[-2] in updated and route[-2] not in updated and not detour.blocked
+    assert select(1., disconnected, 3, 1.) is disconnected and detour.blocked
+    for t, revision, stamp, hits, pose in (
+        (1.3, 3, 1.3, clear, robot), (1.4, 4, 1., clear, robot),
+        (1.5, 4, 1.5, clear, RobotState(0., 1., 0.)),
+        (1.6, 4, 1.6, np.array([[.6, .2]]), robot),
+    ):
+        select(t, disconnected, revision, stamp, hits, pose)
+        assert detour.withdrawn and detour.blocked
+    assert select(1.7, disconnected, 4, 1.7, clear) is disconnected
+    assert detour.origin is None and not detour.blocked
+
+
+def test_only_a_distant_sparse_static_surface_defers_to_a_clear_astar_bend():
+    robot = RobotState(0., 0., 0.)
+    straight = [(0., 0.), (12., 0.)]
+    bend = [(0., 0.), (2., 0.), (3., 1.), (5., 1.), (6., 0.), (12., 0.)]
+
+    def hits(x):
+        return np.column_stack((np.full(4, x), np.linspace(-.06, .06, 4)))
+
+    def observe(guide, t, route, cloud):
+        guide.target(t, robot, route, path_state(route, robot, .65), route[-1], cloud, (.42, 0.))
+        return guide.mode
+
+    guide = RouteGuidance()
+    assert observe(guide, 0., straight, hits(4.2)) == "TRACK"
+    for t in np.arange(.2, 2., .2):
+        assert observe(guide, t, bend, hits(4.2)) == "TRACK"
+    guide.reset()
+    modes = [observe(guide, t, straight, hits(4.2)) for t in np.arange(0., 1.5, .2)]
+    assert modes[0] == "TRACK" and modes[-1] == "PASS"
+    guide.reset()
+    assert observe(guide, 0., straight, hits(3.2)) == "PASS"
+    guide.reset()
+    observe(guide, 0., straight, hits(4.2))
+    assert observe(guide, .2, straight, hits(3.9)) == "PASS"

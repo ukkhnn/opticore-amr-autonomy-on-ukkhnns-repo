@@ -19,6 +19,7 @@ class RouteGuidance:
         self.detour = ScanDetour()
         self.offset = 0.0
         self.last_obstacle = -math.inf
+        self.sparse_surface = None
         self.turn_sign = 0
         self.wait_until = -math.inf
         self.retained = False
@@ -96,7 +97,34 @@ class RouteGuidance:
         self.retained = True
         return previous
 
-    def passing_offset(self, now, along, cross, distance):
+    def sparse_surface_on_route(self, now, robot, path, state, points, front):
+        """Check a poorly resolved distant surface against the actual remaining A* legs."""
+        c, s = math.cos(robot.theta), math.sin(robot.theta)
+        world = points @ np.array([[c, s], [-s, c]]) + [robot.x, robot.y]
+        center = world.mean(axis=0)
+        previous = self.sparse_surface
+        if previous is None or now - previous[1] > .5 or np.linalg.norm(center - previous[2]) > .5:
+            first, initial = now, center
+        else:
+            first, _, _, initial = previous
+        self.sparse_surface = first, now, center, initial
+        # Moving returns still get the original early passing response.
+        if np.linalg.norm(center - initial) > .24:
+            return True
+        vertices = np.asarray([state.projection, *path[state.segment_index + 1:]])
+        legs = np.diff(vertices, axis=0)
+        relative = world[:, None, :] - vertices[:-1]
+        fraction = np.clip(np.sum(relative * legs, axis=2) / np.maximum(np.sum(legs**2, axis=1), 1e-12), 0., 1.)
+        gap = np.min(np.linalg.norm(relative - fraction[:, :, None] * legs, axis=2))
+        if gap > .52:
+            self.sparse_surface = now, now, center, initial
+            return False
+        # At the operational cap this observation window covers at most
+        # 0.56 m. A nearer obstruction on the actual route gets an immediate
+        # response, and all original raw returns still reach the safety shield.
+        return front <= 3.4 or now - first >= 1.25
+
+    def passing_offset(self, now, along, cross, distance, robot, path, state, points):
         # A retained lane is invalid as soon as new returns occupy it. Late
         # reversals across the original obstacle are unsafe. Brake first, then
         # let a later scan establish a new feasible side.
@@ -113,6 +141,7 @@ class RouteGuidance:
         # discontinuities before checking their width in route coordinates.
         gaps = np.flatnonzero(np.hypot(np.diff(along), np.diff(cross)) > .28) + 1
         nearest = None
+        sparse = None
         for group in np.split(np.arange(len(along)), gaps):
             if len(group) < 3:
                 continue
@@ -123,7 +152,15 @@ class RouteGuidance:
                     or x.max() - front > 1.0 or high - low > .9
                     or low > .52 or high < -.52):
                 continue
-            if nearest is None or front < nearest[0]:
+            if len(group) <= 5 and high - low <= .18 and front > 2.5:
+                if sparse is None or front < sparse[0]:
+                    sparse = front, low, high, group
+            elif nearest is None or front < nearest[0]:
+                nearest = front, low, high
+
+        if sparse is not None and (nearest is None or sparse[0] < nearest[0]):
+            front, low, high, group = sparse
+            if self.sparse_surface_on_route(now, robot, path, state, points[group], front):
                 nearest = front, low, high
 
         if nearest is not None:
@@ -181,7 +218,7 @@ class RouteGuidance:
         if wide and self.detour.blocked:
             self.mode = "DETOUR_BLOCKED"
             return 0.0, 0.0
-        offset = 0.0 if wide else self.passing_offset(now, along, cross, destination)
+        offset = 0.0 if wide else self.passing_offset(now, along, cross, destination, robot, path, state, points)
         passing = bool(offset)
         if not wide and not passing and now >= self.wait_until and self.spanning_distance is None:
             offset = self.center_in_lane(along, cross)

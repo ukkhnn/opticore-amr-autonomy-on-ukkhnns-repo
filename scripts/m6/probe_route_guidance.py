@@ -95,6 +95,7 @@ def main():
               "sensor_seed": args.sensor_seed, "goal_tolerance_m": .10, "linear_cap_m_s": .45,
               "angular_cap_rad_s": .60, "source_sha256": hashlib.sha256(GUIDANCE.read_bytes()).hexdigest(),
               "detour_sha256": hashlib.sha256(GUIDANCE.with_name("scan_detour.py").read_bytes()).hexdigest(),
+              "aisle_rejoin_sha256": hashlib.sha256(GUIDANCE.with_name("aisle_rejoin.py").read_bytes()).hexdigest(),
               "weights_sha256": hashlib.sha256((BUNDLE / "weights.npz").read_bytes()).hexdigest(),
               "trials": rows}
     encoded = json.dumps(report, indent=2, allow_nan=False) + "\n"
