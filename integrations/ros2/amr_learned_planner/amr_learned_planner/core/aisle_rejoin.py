@@ -55,7 +55,7 @@ def matching_suffix(path, anchor, approach):
     return suffix[1:] if len(suffix) > 1 and math.dist(suffix[0], suffix[1]) < .01 else suffix
 
 
-def same_aisle_replacement(path, origin, axis, normal, face_station, fixed_anchor):
+def same_aisle_replacement(path, origin, axis, normal, face_station, fixed_anchor, *, measured_band=None):
     """Find the latest forward return at the original station without changing aisles."""
     route = np.asarray(path)
     stations = (route - origin) @ axis
@@ -75,7 +75,15 @@ def same_aisle_replacement(path, origin, axis, normal, face_station, fixed_ancho
         return None
     legs = np.vstack((face, route[first + 1:last + 1], anchor))
     advance = np.diff(legs, axis=0)
-    if (np.any(np.abs((legs - fixed_anchor) @ normal) > 1.)
+    within_aisle = np.all(np.abs((legs - fixed_anchor) @ normal) <= 1.)
+    if not within_aisle and measured_band is not None:
+        # The same surface can span more than the nominal aisle band. Both
+        # centreline crossings and the new downstream leg must remain inside
+        # the currently measured, continuous face, away from its edges.
+        cross = (legs - origin) @ normal
+        low, high = measured_band
+        within_aisle = np.all((cross >= low + .38) & (cross <= high - .38))
+    if (not within_aisle
             or np.any(advance @ axis < -.02)
             or np.linalg.norm(advance, axis=1).sum() > 1.35 * (anchor_station - face_station)):
         return None

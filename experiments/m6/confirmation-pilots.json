@@ -3066,6 +3066,682 @@
           "faults": "SCAN_WARMUP"
         }
       ]
+    },
+    {
+      "session": ".cowork/m5/live-sYo8sEw4",
+      "mode": "candidate",
+      "disposition": "completed all eight original development missions; the candidate failed qualification because the selection forklift approach blocked before the far side",
+      "original_schedule_size": 8,
+      "planned_missions_in_order": [
+        "selection-static",
+        "train-static",
+        "selection-headon",
+        "train-headon",
+        "selection-blockage",
+        "train-blockage",
+        "selection-crossing",
+        "train-crossing"
+      ],
+      "scored": 8,
+      "verdict": "failed",
+      "started_at_utc": "2026-12-01T04:28:41Z",
+      "exit_status": "complete 0",
+      "session_log_sha256": "6930f9ec98a370bd06b6896d5f9d9c4149a2f30471506141fe8b87d5854971f5",
+      "native_development_report_sha256": "adc64c045cd2094e4aab68f316a13a095e9d37cadbbed63a550bdd88cdca71fb",
+      "autonomy_revision": "db44cc6342cc84d5d49c76a0260185b7e36e45f2",
+      "upstream": "e8c9197ac2801c2770c83a7ee696b2b992d473b8",
+      "docker_image_id": "sha256:80c1de731d0aa032aec28e2ab6d49a819326ae1a5aec6557f250c356f67f388b",
+      "candidate_launch": [
+        "command:=operational",
+        "followup_navigation:=true"
+      ],
+      "protocol_sha256": "f08c835ea2352892eb96f82205fa2d6290bed73ca7898f24d96c7a10abd07cea",
+      "seed": 7,
+      "bundle_hashes": {
+        "bundle.json": "af9ff8dc913d7a8b3cece4e3dd07e7c2f517bc7f139d5bb5421100926c4fffb4",
+        "weights.npz": "f71c048c5c6b41214ff760e415225f9407727fb76f0071d3b89c01e1d0dbd7b3",
+        "golden.npz": "4352a86d76879d71eb752874d2afcc7f573dc2aed45f4325d424b51eb9034146"
+      },
+      "source_overrides": {},
+      "contact_calibration_sha256": "ebd217cd1bc98343f267cd23c5116f66676f0108b5f1a1225b91b1427c104f7f",
+      "trials": [
+        {
+          "mission": "selection-static",
+          "charged_to_independent_study": false,
+          "repeat": 0,
+          "arm": "operational",
+          "run_id": "5d88f449f2c84a8080720c4545eb5ccc",
+          "native_status": "recorded",
+          "goal_intent_stamp": 0.376,
+          "raw_files_sha256": {
+            "run.json": "965af1bfb0cc7305c856ab6fb14f42d99db1f09b6d6ec5ae6ad303d90ac5dd50",
+            "episodes.csv": "ad2270fdad3bab30b2ead76e916e202c124fbd1e499068af98be4d92bc980398",
+            "episodes.events.jsonl": "95df610d9f9308eec8661606d2f7ad7f1797f5251f38cb854f17ea2bb138616a",
+            "replay.jsonl": "d0258370a9fd703904458191dea4305f92276e4c5f17f2f3246945af20e1911c",
+            "actor.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "launch.log": "8054870948feacf8cd495ce95d1f13f52d545ac650f5dfae93ff0e2d28e2a0dd",
+            "bag/bag_0.db3": "4604c72d6f8603ee1ea6a0c5d311b74e55ff773c9ae78382e0df6e1b7b4197c4",
+            "bag/metadata.yaml": "a894b39c687dbde4750171543d3a667bf3f22716e92f0bf0817be43a30a321e2"
+          },
+          "recorded_episode": {
+            "goal_id": "map:0.376000000",
+            "termination_reason": "BLOCKED_TIMEOUT",
+            "elapsed_sim_s": 115.776,
+            "estimated_terminal_goal_error_m": 5.172112470492624,
+            "collision_known": true,
+            "contact_source": "gazebo_contacts"
+          },
+          "outcome": "timeout",
+          "detail": "BLOCKED_TIMEOUT",
+          "physical_goal_error_m": 5.173115946219902,
+          "elapsed_s": 115.776,
+          "fallback_count": 0,
+          "fallback_time_s": 0.0,
+          "max_inference_ms": 4.4266250006330665,
+          "deadline_misses": 0,
+          "faults": "SCAN_WARMUP"
+        },
+        {
+          "mission": "train-static",
+          "charged_to_independent_study": false,
+          "repeat": 0,
+          "arm": "operational",
+          "run_id": "8928254df75e4227a9ead37af0b712ef",
+          "native_status": "recorded",
+          "goal_intent_stamp": 17.352,
+          "raw_files_sha256": {
+            "run.json": "c8cf30455b951c1ec6649dfb269ed15909320e977300c1a73bef832c21cadc7d",
+            "episodes.csv": "7adf611e10bbdc560e67f9d4382ac274fc28acd5e1ab2606c69fdc84f90c9843",
+            "episodes.events.jsonl": "ff5bbdab0d369c36a047ccb00bc3d63b52cd9436420630fd4795bbcf1aef86c3",
+            "replay.jsonl": "998b3d572958c883d752584b34fc8656fc9f099bfc40002c8e82cfd738d198ce",
+            "actor.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "launch.log": "3bf29ba02a622796d56fa8b79e8c73a60342ed33ac1b752ed3656b85456ad750",
+            "bag/bag_0.db3": "0d1ffa2770ece50780e9e8fb3b15970ba6d9004882bdcccba95cc6307660930f",
+            "bag/metadata.yaml": "c90c2a40695e059bc8f235e924d304453373d37a72b717a136c5c6d752ef8a3a"
+          },
+          "recorded_episode": {
+            "goal_id": "map:17.352000000",
+            "termination_reason": "ARRIVED",
+            "elapsed_sim_s": 112.048,
+            "estimated_terminal_goal_error_m": 0.0716653368074377,
+            "collision_known": true,
+            "contact_source": "gazebo_contacts"
+          },
+          "outcome": "success",
+          "detail": "ARRIVED",
+          "physical_goal_error_m": 0.07404207012219129,
+          "elapsed_s": 112.048,
+          "fallback_count": 0,
+          "fallback_time_s": 0.0,
+          "max_inference_ms": 8.663874999911059,
+          "deadline_misses": 0,
+          "faults": "SCAN_WARMUP"
+        },
+        {
+          "mission": "selection-headon",
+          "charged_to_independent_study": false,
+          "repeat": 0,
+          "arm": "operational",
+          "run_id": "ced6ddc212ef44659491c7eee351ebcc",
+          "native_status": "recorded",
+          "goal_intent_stamp": 16.812,
+          "raw_files_sha256": {
+            "run.json": "76bd1bb6943bc24ed13a40009bf5ac8fdef7ce37284c8e0b69bb89adc6eb2cde",
+            "episodes.csv": "d12892025488e235e1d08768ec4787a56540c4c13e3f92e789de558b4bdcf307",
+            "episodes.events.jsonl": "590b93a21641d64cb1cf2a3dcd9657b11184db8cf701458f0f872bae3f5d78f1",
+            "replay.jsonl": "7ff6b5dcee8a9be05ebf1af99440e532af5c348659c5c65428b6f81f6f22ed35",
+            "actor.jsonl": "838c7a69dd4e9215a598ede95c1bf133f18ad2dfaa18acf3d5088b3b7bd27fd1",
+            "launch.log": "292bc0a3fd360d3750e24ca2762158d98a3d95d4016d90148fa378426972ec56",
+            "bag/bag_0.db3": "7277c0c4483f6e24f379e021b1e60dcef6ba330674e3d6c624089b5584b7cc60",
+            "bag/metadata.yaml": "e541bd24f80bb2a42bd11a0e5c5a885b8d6a039d22c839e6283495757add397a"
+          },
+          "recorded_episode": {
+            "goal_id": "map:16.812000000",
+            "termination_reason": "ARRIVED",
+            "elapsed_sim_s": 111.94000000000001,
+            "estimated_terminal_goal_error_m": 0.07560766603491706,
+            "collision_known": true,
+            "contact_source": "gazebo_contacts"
+          },
+          "outcome": "success",
+          "detail": "ARRIVED",
+          "physical_goal_error_m": 0.07952049832283194,
+          "elapsed_s": 111.94000000000001,
+          "fallback_count": 0,
+          "fallback_time_s": 0.0,
+          "max_inference_ms": 3.479874001641292,
+          "deadline_misses": 0,
+          "faults": "PATH_UNAVAILABLE;SCAN_WARMUP"
+        },
+        {
+          "mission": "train-headon",
+          "charged_to_independent_study": false,
+          "repeat": 0,
+          "arm": "operational",
+          "run_id": "f840f643842145559075614cadae2f0c",
+          "native_status": "recorded",
+          "goal_intent_stamp": 16.428,
+          "raw_files_sha256": {
+            "run.json": "4892c018ea5fd2ddeeb9b58717bfb9a17937e0144c9c372257e026f4031bf950",
+            "episodes.csv": "9affbb165b16a8318d235d018431202dda72e370e6ea9062abbac053e2425ccc",
+            "episodes.events.jsonl": "ca89a0eb97f31cb4ff40a7284343401452861f8712b8bbd6b952cde56767d1e5",
+            "replay.jsonl": "f435e1747fd3d7d1cb8c7115deea35bfd3c0f61328bf26fff801cf4d05f80840",
+            "actor.jsonl": "5c6f92521fe021e48a49287e307f4d32ebcaa2ca93784dc7c2879c288080f178",
+            "launch.log": "98951168b4b492b98064417f9e8b143b547e634621409c21beedd5a95d566c88",
+            "bag/bag_0.db3": "b78be1100c2542a7a23fdfdf7ba5c645d1722c98d1ad560b5a189e67c1af93a1",
+            "bag/metadata.yaml": "176ae299d26645dcedd19ee812b19fb71cce5e55d8ea050125ae0e8f5c89e362"
+          },
+          "recorded_episode": {
+            "goal_id": "map:16.428000000",
+            "termination_reason": "ARRIVED",
+            "elapsed_sim_s": 116.32400000000001,
+            "estimated_terminal_goal_error_m": 0.07081324194468863,
+            "collision_known": true,
+            "contact_source": "gazebo_contacts"
+          },
+          "outcome": "success",
+          "detail": "ARRIVED",
+          "physical_goal_error_m": 0.07439202789351974,
+          "elapsed_s": 116.32400000000001,
+          "fallback_count": 0,
+          "fallback_time_s": 0.0,
+          "max_inference_ms": 3.6813740007346496,
+          "deadline_misses": 0,
+          "faults": "SCAN_WARMUP"
+        },
+        {
+          "mission": "selection-blockage",
+          "charged_to_independent_study": false,
+          "repeat": 0,
+          "arm": "operational",
+          "run_id": "a0b433d6663f40d9ad4b781c27d79b48",
+          "native_status": "recorded",
+          "goal_intent_stamp": 16.8,
+          "raw_files_sha256": {
+            "run.json": "8437acf212cadc21f11e44500e74ba21a3e3000bc63bdb969444ce806f5537e7",
+            "episodes.csv": "1961976808066b72063e8c6b4a0ff4dacb6c069b8bd1d05b0f4dcaf526926d1f",
+            "episodes.events.jsonl": "2575458a8ed5f6acdd8f6b7311133a10996f5ec6e40f69fe3870365ae3a55087",
+            "replay.jsonl": "e8bcc5eeca809bf16c6ecb2e525924a50cd37983026bf7d37588d62e8a3e3f8f",
+            "actor.jsonl": "0bcb7b661cf2870c88db92755c50ace260575885d2cc510fcefec395499e7bbf",
+            "launch.log": "7f7484b5aa43ab8c1e4f3728c5b7fc2d1ef5af18b2d6b1b1d9bd21c556fd221c",
+            "bag/bag_0.db3": "53dd69ed2a2f6187428f21a098ef15f1b7954dcb72404fd75a53892e955caf79",
+            "bag/metadata.yaml": "c458101373fc89c023b3dce20d617ab1abdcf16dfe1456eb79c58d55f639178c"
+          },
+          "recorded_episode": {
+            "goal_id": "map:16.800000000",
+            "termination_reason": "ARRIVED",
+            "elapsed_sim_s": 44.05200000000001,
+            "estimated_terminal_goal_error_m": 0.07591728523872981,
+            "collision_known": true,
+            "contact_source": "gazebo_contacts"
+          },
+          "outcome": "success",
+          "detail": "ARRIVED",
+          "physical_goal_error_m": 0.08035287121190464,
+          "elapsed_s": 44.05200000000001,
+          "fallback_count": 0,
+          "fallback_time_s": 0.0,
+          "max_inference_ms": 5.712166999728652,
+          "deadline_misses": 0,
+          "faults": "SCAN_WARMUP"
+        },
+        {
+          "mission": "train-blockage",
+          "charged_to_independent_study": false,
+          "repeat": 0,
+          "arm": "operational",
+          "run_id": "612e1f39aac24f57a2f1d42cf3d80dd5",
+          "native_status": "recorded",
+          "goal_intent_stamp": 17.74,
+          "raw_files_sha256": {
+            "run.json": "29395a9f20752990bba64a4e567ca53415df46cf31eb3c1f1ff18bd863fe7766",
+            "episodes.csv": "b93967618b5b47cd4284acdf5e7cbbc5ec8af8e589cff466180aa3b0ba74b06c",
+            "episodes.events.jsonl": "fc8e8a9ef2d076be397b175b92b5ffea6c436ef675919dc96df7aabf178ec42a",
+            "replay.jsonl": "a539230efbdd1ad0cd6484159c4be6132f584074246fa8df16d6271316b032f3",
+            "actor.jsonl": "94b82b180b31cf9a95786738bae9f5d9dce7c82cfd576533538acabd3397cb42",
+            "launch.log": "c8f8797501860ad8b009fe1e44fff775f03bcd443f1d4c1f00391813e40c17bd",
+            "bag/bag_0.db3": "f263c35e74d96c6d40478b44d05919be2901d18531371af3f1add57bb849ccb6",
+            "bag/metadata.yaml": "2e417e0f0b067d74afb39110e0793296be7987e5f09f213f8b748420f5286d00"
+          },
+          "recorded_episode": {
+            "goal_id": "map:17.740000000",
+            "termination_reason": "ARRIVED",
+            "elapsed_sim_s": 42.66000000000001,
+            "estimated_terminal_goal_error_m": 0.07146928299535825,
+            "collision_known": true,
+            "contact_source": "gazebo_contacts"
+          },
+          "outcome": "success",
+          "detail": "ARRIVED",
+          "physical_goal_error_m": 0.07229065243523665,
+          "elapsed_s": 42.66000000000001,
+          "fallback_count": 0,
+          "fallback_time_s": 0.0,
+          "max_inference_ms": 2.735457999733626,
+          "deadline_misses": 0,
+          "faults": "SCAN_WARMUP"
+        },
+        {
+          "mission": "selection-crossing",
+          "charged_to_independent_study": false,
+          "repeat": 0,
+          "arm": "operational",
+          "run_id": "ef7e4cbefc2743deb0f6be6dd8560865",
+          "native_status": "recorded",
+          "goal_intent_stamp": 18.0,
+          "raw_files_sha256": {
+            "run.json": "65bb96f872c5325545fb1d0ec795ae7e29357a4de228cea1c12aaea36b42130f",
+            "episodes.csv": "c21e7d2e9c906cfe5c2778dcbfc9a3857f8c557b10b9271a6fc5efad801be7c0",
+            "episodes.events.jsonl": "77648263bdd728b35d5b8df5d13580cf7bb0d21b483395684fdd71fc83722f9e",
+            "replay.jsonl": "0bda88ebe1a0f07b389546b7b3977ba435d7588cc8cc3c15f2144af8cefc8afa",
+            "actor.jsonl": "8c3ad734fb32b86cc332d19019234145b61652e6f401d6f10d9da3d06c7364ec",
+            "launch.log": "13eac5526b93c6eacc4e87055497b53c51fd7f7b3cc0faebf6ccf48432ddb68d",
+            "bag/bag_0.db3": "a7ae5c1bbb8d19b351f5a3e36760bd11b68de2396e9e03cfccf6f5d6d870eb17",
+            "bag/metadata.yaml": "c2dd3abcb637c40d5070cc9c5e6a9219793f4844c7bbd54d00a550c757efb132"
+          },
+          "recorded_episode": {
+            "goal_id": "map:18.000000000",
+            "termination_reason": "ARRIVED",
+            "elapsed_sim_s": 106.552,
+            "estimated_terminal_goal_error_m": 0.07145365491243383,
+            "collision_known": true,
+            "contact_source": "gazebo_contacts"
+          },
+          "outcome": "success",
+          "detail": "ARRIVED",
+          "physical_goal_error_m": 0.07622426237711795,
+          "elapsed_s": 106.552,
+          "fallback_count": 0,
+          "fallback_time_s": 0.0,
+          "max_inference_ms": 5.8207080019201385,
+          "deadline_misses": 0,
+          "faults": "SCAN_WARMUP"
+        },
+        {
+          "mission": "train-crossing",
+          "charged_to_independent_study": false,
+          "repeat": 0,
+          "arm": "operational",
+          "run_id": "e84923c958104bf59376ea67f4645e0d",
+          "native_status": "recorded",
+          "goal_intent_stamp": 16.152,
+          "raw_files_sha256": {
+            "run.json": "cf904ef45c4d0e14176aba84d72d3c508873e0b313f34d404656af52988d289f",
+            "episodes.csv": "1044587c8da3561f26d81a4fd6180bf11123aaec2e87d9a1fbe7d613fb8ab38c",
+            "episodes.events.jsonl": "60b06707f352a3bc059a199781cb4868c397c9f3ec59147bff205dccff2b5303",
+            "replay.jsonl": "e6fc76965d398a4decdb446e0bbe39008067f8277e11a7b6849d2b007b9a2ffe",
+            "actor.jsonl": "2c6a24f478d6071776063d94f3a30f15f147040ff5139d1d7bbd0af72e83b3b6",
+            "launch.log": "bc3d2d53a2dd398efc9436723378fc3407b439c178e4edc489f4de0b25b7ff72",
+            "bag/bag_0.db3": "be8819d1706a4a798f41d00619822f74d1a52dbff0ca9def529cf52401abc2cd",
+            "bag/metadata.yaml": "1347f8024fa34b8166576ab78a74feb393dec795ad155a9434192491c971561e"
+          },
+          "recorded_episode": {
+            "goal_id": "map:16.152000000",
+            "termination_reason": "ARRIVED",
+            "elapsed_sim_s": 112.10000000000001,
+            "estimated_terminal_goal_error_m": 0.07334475135752863,
+            "collision_known": true,
+            "contact_source": "gazebo_contacts"
+          },
+          "outcome": "success",
+          "detail": "ARRIVED",
+          "physical_goal_error_m": 0.07524768578584747,
+          "elapsed_s": 112.10000000000001,
+          "fallback_count": 0,
+          "fallback_time_s": 0.0,
+          "max_inference_ms": 5.402875000072527,
+          "deadline_misses": 0,
+          "faults": "SCAN_WARMUP"
+        }
+      ]
+    },
+    {
+      "session": ".cowork/m5/live-u7iOUNtD",
+      "mode": "candidate",
+      "disposition": "completed prequalification selection-static observation 1 of two on the same frozen candidate; both measured flanks traversed and both missed the 120-second deadline",
+      "original_schedule_size": 1,
+      "planned_missions_in_order": [
+        "selection-static"
+      ],
+      "scored": 1,
+      "verdict": "development_only",
+      "started_at_utc": "2026-12-01T04:45:47Z",
+      "exit_status": "complete 0",
+      "session_log_sha256": "7f3032590022a7b75bc2bf3329ad6285195e6fa84d71feb7e0bc8960695c4fed",
+      "native_development_report_sha256": "b961777438720fe231e4143a3394d7ce045a0a95cd4fe8c2fcee20ec3e4b3960",
+      "autonomy_revision": "b123bd14e512ef2f7229f0f7f90ca77adf494970",
+      "upstream": "e8c9197ac2801c2770c83a7ee696b2b992d473b8",
+      "docker_image_id": "sha256:80c1de731d0aa032aec28e2ab6d49a819326ae1a5aec6557f250c356f67f388b",
+      "candidate_launch": [
+        "command:=operational",
+        "followup_navigation:=true"
+      ],
+      "protocol_sha256": "f08c835ea2352892eb96f82205fa2d6290bed73ca7898f24d96c7a10abd07cea",
+      "seed": 7,
+      "bundle_hashes": {
+        "bundle.json": "af9ff8dc913d7a8b3cece4e3dd07e7c2f517bc7f139d5bb5421100926c4fffb4",
+        "weights.npz": "f71c048c5c6b41214ff760e415225f9407727fb76f0071d3b89c01e1d0dbd7b3",
+        "golden.npz": "4352a86d76879d71eb752874d2afcc7f573dc2aed45f4325d424b51eb9034146"
+      },
+      "source_overrides": {},
+      "contact_calibration_sha256": "414c9a772dac7f23818f89d7bd633d82daac2b1d0f8f20a2046db491949b1a18",
+      "physical_forklift_cross_sections": {
+        "source": "/amr1/ground_truth",
+        "frame": "warehouse map",
+        "time_reference": "elapsed simulation seconds since goal",
+        "mission": "selection-static",
+        "at_x10_m": {
+          "t_s": 102.826,
+          "map_y_m": 13.1071
+        },
+        "at_x7_m": {
+          "t_s": 112.361,
+          "map_y_m": 11.432
+        },
+        "map_y_range_m_at_4_75_to_15m_x": [
+          11.2015,
+          14.4112
+        ]
+      },
+      "trials": [
+        {
+          "mission": "selection-static",
+          "charged_to_independent_study": false,
+          "repeat": 0,
+          "arm": "operational",
+          "run_id": "696c9f5470f144578c3aa0f01f0349a1",
+          "native_status": "recorded",
+          "goal_intent_stamp": 1.7120000000000002,
+          "raw_files_sha256": {
+            "run.json": "fe4752c55dd063b081a47b4ea481eb297eb5d3cbed9b217bbb2aaec512153062",
+            "episodes.csv": "e2d666e24baef9fadcd0ce064b1902268535e2bf1d64ff1847c249e1ebe48f0c",
+            "episodes.events.jsonl": "0f09285c7b61769e256425ff83f836cde8f8141c7976e389eb3e0ab62ac02be3",
+            "replay.jsonl": "5fbaca95342d3d2508b03976ccdb3cf2bee33655c5ff2de808ace35eaa2a5bf3",
+            "actor.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "launch.log": "53a7078ccfc042b28b7c4df839a2c3c2bdf8cdf7f50fa1317abe071e8ca6c396",
+            "bag/bag_0.db3": "51a9c8a7532c540817423c5fd11931ba55a7f8c2cdb4352cd0800e3ed7827a27",
+            "bag/metadata.yaml": "00c0e178e290bf447168e993aaa4625d729a5b344115b26441c2617aa6339c4b"
+          },
+          "recorded_episode": {
+            "goal_id": "map:1.712000000",
+            "termination_reason": "TIMEOUT",
+            "elapsed_sim_s": 120.0,
+            "estimated_terminal_goal_error_m": 1.7038983403984789,
+            "collision_known": true,
+            "contact_source": "gazebo_contacts"
+          },
+          "outcome": "timeout",
+          "detail": "TIMEOUT",
+          "physical_goal_error_m": 1.8208508060457094,
+          "elapsed_s": 120.0,
+          "fallback_count": 0,
+          "fallback_time_s": 0.0,
+          "max_inference_ms": 4.213499998513726,
+          "deadline_misses": 0,
+          "faults": "SCAN_WARMUP"
+        }
+      ]
+    },
+    {
+      "session": ".cowork/m5/live-Y9hW04nr",
+      "mode": "candidate",
+      "disposition": "completed prequalification selection-static observation 2 of two on the same frozen candidate; both measured flanks traversed and both missed the 120-second deadline",
+      "original_schedule_size": 1,
+      "planned_missions_in_order": [
+        "selection-static"
+      ],
+      "scored": 1,
+      "verdict": "development_only",
+      "started_at_utc": "2026-12-01T04:48:32Z",
+      "exit_status": "complete 0",
+      "session_log_sha256": "3c9d88890341ab1c87312d90e64441377bee24b6e58d548d10dcd41800ee4dfa",
+      "native_development_report_sha256": "858631f669b72517a1e10a7f78558827c9c5d680c183de7d6b414f31d587403e",
+      "autonomy_revision": "b123bd14e512ef2f7229f0f7f90ca77adf494970",
+      "upstream": "e8c9197ac2801c2770c83a7ee696b2b992d473b8",
+      "docker_image_id": "sha256:80c1de731d0aa032aec28e2ab6d49a819326ae1a5aec6557f250c356f67f388b",
+      "candidate_launch": [
+        "command:=operational",
+        "followup_navigation:=true"
+      ],
+      "protocol_sha256": "f08c835ea2352892eb96f82205fa2d6290bed73ca7898f24d96c7a10abd07cea",
+      "seed": 7,
+      "bundle_hashes": {
+        "bundle.json": "af9ff8dc913d7a8b3cece4e3dd07e7c2f517bc7f139d5bb5421100926c4fffb4",
+        "weights.npz": "f71c048c5c6b41214ff760e415225f9407727fb76f0071d3b89c01e1d0dbd7b3",
+        "golden.npz": "4352a86d76879d71eb752874d2afcc7f573dc2aed45f4325d424b51eb9034146"
+      },
+      "source_overrides": {},
+      "contact_calibration_sha256": "b6f6898c547171981ee0e0978a39c2a54e69db2d875c8b8f872aaa0517f3995e",
+      "physical_forklift_cross_sections": {
+        "source": "/amr1/ground_truth",
+        "frame": "warehouse map",
+        "time_reference": "elapsed simulation seconds since goal",
+        "mission": "selection-static",
+        "at_x10_m": {
+          "t_s": 98.494,
+          "map_y_m": 17.04
+        },
+        "at_x7_m": {
+          "t_s": 112.149,
+          "map_y_m": 17.8773
+        },
+        "map_y_range_m_at_4_75_to_15m_x": [
+          14.4102,
+          18.2023
+        ]
+      },
+      "trials": [
+        {
+          "mission": "selection-static",
+          "charged_to_independent_study": false,
+          "repeat": 0,
+          "arm": "operational",
+          "run_id": "0727ea1e6ede4e5490e5097fdc8db455",
+          "native_status": "recorded",
+          "goal_intent_stamp": 0.376,
+          "raw_files_sha256": {
+            "run.json": "da824a490e2cb131c5a5a5863a2d1c66a0d1fd6f25af12266e80920c9ba95934",
+            "episodes.csv": "75038ec47c0579e92be0598e22993b944783b04bd82af8664c24878fe9b9316e",
+            "episodes.events.jsonl": "4e7dccf7bf842b8ad01ef04cb5439d99f7879b93462481b9792c8bab2a5a0693",
+            "replay.jsonl": "d5e97b69dc3ff6fe82e0c82afb0d43d65b7153eab5329a0497091c5c0c58d208",
+            "actor.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "launch.log": "769299aeeaaa63b646607cb9d878212c299e09dd75ae7bed97d875e562561588",
+            "bag/bag_0.db3": "725d97b29009f1313aa7365901403fb0399c0f664102c1588b568f3b6a56819c",
+            "bag/metadata.yaml": "a987829f998de6fc2880daaa04183c1b9f748b13065cb7c85a5871b7487517b8"
+          },
+          "recorded_episode": {
+            "goal_id": "map:0.376000000",
+            "termination_reason": "TIMEOUT",
+            "elapsed_sim_s": 120.0,
+            "estimated_terminal_goal_error_m": 1.614514820937004,
+            "collision_known": true,
+            "contact_source": "gazebo_contacts"
+          },
+          "outcome": "timeout",
+          "detail": "TIMEOUT",
+          "physical_goal_error_m": 1.650565214390245,
+          "elapsed_s": 120.0,
+          "fallback_count": 0,
+          "fallback_time_s": 0.0,
+          "max_inference_ms": 4.064458002176252,
+          "deadline_misses": 0,
+          "faults": "SCAN_WARMUP"
+        }
+      ]
+    },
+    {
+      "session": ".cowork/m5/live-bhqqGlv7",
+      "mode": "candidate",
+      "disposition": "completed prequalification selection-static observation 1 of two on the same frozen candidate; both took the south flank, the first missed the deadline and the second arrived",
+      "original_schedule_size": 1,
+      "planned_missions_in_order": [
+        "selection-static"
+      ],
+      "scored": 1,
+      "verdict": "development_only",
+      "started_at_utc": "2026-12-01T04:56:54Z",
+      "exit_status": "complete 0",
+      "session_log_sha256": "7128cc8d4f7f7cfd0079817f20fc310f2dbdd8432d0aff8863974e7f41e776d3",
+      "native_development_report_sha256": "2f8fd2276eef62749762a152e628c6e79b0a178fe76f73df0e012665b7759114",
+      "autonomy_revision": "ca22394eab0ef765fd6ef7757efdae2e71d9d090",
+      "upstream": "e8c9197ac2801c2770c83a7ee696b2b992d473b8",
+      "docker_image_id": "sha256:80c1de731d0aa032aec28e2ab6d49a819326ae1a5aec6557f250c356f67f388b",
+      "candidate_launch": [
+        "command:=operational",
+        "followup_navigation:=true"
+      ],
+      "protocol_sha256": "f08c835ea2352892eb96f82205fa2d6290bed73ca7898f24d96c7a10abd07cea",
+      "seed": 7,
+      "bundle_hashes": {
+        "bundle.json": "af9ff8dc913d7a8b3cece4e3dd07e7c2f517bc7f139d5bb5421100926c4fffb4",
+        "weights.npz": "f71c048c5c6b41214ff760e415225f9407727fb76f0071d3b89c01e1d0dbd7b3",
+        "golden.npz": "4352a86d76879d71eb752874d2afcc7f573dc2aed45f4325d424b51eb9034146"
+      },
+      "source_overrides": {},
+      "contact_calibration_sha256": "ab2b2de8d376d2eb79db6a62611c4fb3b89db0b47cb7569d5c26f60aee21e18f",
+      "physical_forklift_cross_sections": {
+        "source": "/amr1/ground_truth",
+        "frame": "warehouse map",
+        "time_reference": "elapsed simulation seconds since goal",
+        "mission": "selection-static",
+        "at_x10_m": {
+          "t_s": 102.1,
+          "map_y_m": 11.9772
+        },
+        "at_x7_m": {
+          "t_s": 108.917,
+          "map_y_m": 11.7792
+        },
+        "map_y_range_m_at_4_75_to_15m_x": [
+          11.6497,
+          13.7313
+        ]
+      },
+      "trials": [
+        {
+          "mission": "selection-static",
+          "charged_to_independent_study": false,
+          "repeat": 0,
+          "arm": "operational",
+          "run_id": "201a727a35c2462cb3ec796f5ceb6ad7",
+          "native_status": "recorded",
+          "goal_intent_stamp": 0.376,
+          "raw_files_sha256": {
+            "run.json": "2d101b6613284d0291b627bfee8883a36aabae1f139db2b8ae6b131c5ebc186a",
+            "episodes.csv": "07a4d433d944ec9faea781c0d779b79b0119b93e2e4b2e5b92d3504cc11a1df5",
+            "episodes.events.jsonl": "f5eba8d3c92f055730ca4e9c5e538362d084e7475875be1444b0f7f4285d9b41",
+            "replay.jsonl": "26ad2747b1a4824c82d4d0a73f0ccef0948a36eb9265fe0f8968b9cbccdcdac2",
+            "actor.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "launch.log": "00a8497daf1e35f48e39533640e57fec6b3f71fd34fb24c1ff0416a4f77c5ed1",
+            "bag/bag_0.db3": "9ff13616fd78750dea6134d8b39e330689a351292f6721fc7769aa4327d0d8af",
+            "bag/metadata.yaml": "f7261b76fa010a4fbf9e88e09698b3605608409ff5626d556ff1ee92da7708d0"
+          },
+          "recorded_episode": {
+            "goal_id": "map:0.376000000",
+            "termination_reason": "TIMEOUT",
+            "elapsed_sim_s": 120.0,
+            "estimated_terminal_goal_error_m": 0.3498747500059652,
+            "collision_known": true,
+            "contact_source": "gazebo_contacts"
+          },
+          "outcome": "timeout",
+          "detail": "TIMEOUT",
+          "physical_goal_error_m": 0.3882192444749463,
+          "elapsed_s": 120.0,
+          "fallback_count": 0,
+          "fallback_time_s": 0.0,
+          "max_inference_ms": 3.3803329999955167,
+          "deadline_misses": 0,
+          "faults": "SCAN_WARMUP"
+        }
+      ]
+    },
+    {
+      "session": ".cowork/m5/live-L7TmjJfT",
+      "mode": "candidate",
+      "disposition": "completed prequalification selection-static observation 2 of two on the same frozen candidate; both took the south flank, the first missed the deadline and the second arrived",
+      "original_schedule_size": 1,
+      "planned_missions_in_order": [
+        "selection-static"
+      ],
+      "scored": 1,
+      "verdict": "development_only",
+      "started_at_utc": "2026-12-01T04:59:41Z",
+      "exit_status": "complete 0",
+      "session_log_sha256": "9c525f3cbc13982d65907efd7533d53b86859afd648df4f008c53c60bbfd5dca",
+      "native_development_report_sha256": "cc1a1ad6ff86860d02d292b71629d4bf5a4cd5229b94993a18e96cfac6dd4cc4",
+      "autonomy_revision": "ca22394eab0ef765fd6ef7757efdae2e71d9d090",
+      "upstream": "e8c9197ac2801c2770c83a7ee696b2b992d473b8",
+      "docker_image_id": "sha256:80c1de731d0aa032aec28e2ab6d49a819326ae1a5aec6557f250c356f67f388b",
+      "candidate_launch": [
+        "command:=operational",
+        "followup_navigation:=true"
+      ],
+      "protocol_sha256": "f08c835ea2352892eb96f82205fa2d6290bed73ca7898f24d96c7a10abd07cea",
+      "seed": 7,
+      "bundle_hashes": {
+        "bundle.json": "af9ff8dc913d7a8b3cece4e3dd07e7c2f517bc7f139d5bb5421100926c4fffb4",
+        "weights.npz": "f71c048c5c6b41214ff760e415225f9407727fb76f0071d3b89c01e1d0dbd7b3",
+        "golden.npz": "4352a86d76879d71eb752874d2afcc7f573dc2aed45f4325d424b51eb9034146"
+      },
+      "source_overrides": {},
+      "contact_calibration_sha256": "aaa77537dc7c28919c6f35d944271eddf20b4af016e1a0928651f16be3c99a01",
+      "physical_forklift_cross_sections": {
+        "source": "/amr1/ground_truth",
+        "frame": "warehouse map",
+        "time_reference": "elapsed simulation seconds since goal",
+        "mission": "selection-static",
+        "at_x10_m": {
+          "t_s": 97.587,
+          "map_y_m": 12.3323
+        },
+        "at_x7_m": {
+          "t_s": 106.976,
+          "map_y_m": 11.6158
+        },
+        "map_y_range_m_at_4_75_to_15m_x": [
+          11.5586,
+          13.9729
+        ]
+      },
+      "trials": [
+        {
+          "mission": "selection-static",
+          "charged_to_independent_study": false,
+          "repeat": 0,
+          "arm": "operational",
+          "run_id": "18169d8777c84a0db3d0ce3f6c46580b",
+          "native_status": "recorded",
+          "goal_intent_stamp": 1.024,
+          "raw_files_sha256": {
+            "run.json": "3f6cc40b06e4aa65169675a65db3a040ccf96457c563682092e014f21b99bec2",
+            "episodes.csv": "bd1659db4c4359779a53c3cc54283813bbeea1af3fe651305b1096563f85a708",
+            "episodes.events.jsonl": "286c13bbd66929d875916136f4959d2a34f7e806f279a4625e5b554e6a1b50b8",
+            "replay.jsonl": "9c1f3f2f3d5fb00b2771e9c9be3a59e4eb4cf9c42306b73a91f7896165fe47d7",
+            "actor.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "launch.log": "acb6d85dba8b2be81fbbd4239111977f60654fad58f2e92806a49ea585ded65c",
+            "bag/bag_0.db3": "957a4b2d0384d5cbbac6a88b39dd57c02202c5b9fad42fb7535b771d1848f8a5",
+            "bag/metadata.yaml": "4e0edec5324a71832e4e0b6d9cabc3840013f199db032281d0e7344276abfed1"
+          },
+          "recorded_episode": {
+            "goal_id": "map:1.024000000",
+            "termination_reason": "ARRIVED",
+            "elapsed_sim_s": 117.828,
+            "estimated_terminal_goal_error_m": 0.07422708336307249,
+            "collision_known": true,
+            "contact_source": "gazebo_contacts"
+          },
+          "outcome": "success",
+          "detail": "ARRIVED",
+          "physical_goal_error_m": 0.07917793695675972,
+          "elapsed_s": 117.828,
+          "fallback_count": 0,
+          "fallback_time_s": 0.0,
+          "max_inference_ms": 3.748833000031482,
+          "deadline_misses": 0,
+          "faults": "SCAN_WARMUP"
+        }
+      ]
     }
   ]
 }

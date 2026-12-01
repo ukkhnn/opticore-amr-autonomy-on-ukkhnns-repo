@@ -3,7 +3,7 @@ import math
 import numpy as np
 
 from amr_learned_planner.core.route_guidance import RouteGuidance
-from amr_learned_planner.core.scan_detour import measured_return_target
+from amr_learned_planner.core.scan_detour import measured_lane, measured_return_target, observed_passage
 from amr_lite.envs.dynamics import RobotState
 from amr_lite.planning.path_utils import path_state
 
@@ -325,3 +325,153 @@ def test_only_a_distant_sparse_static_surface_defers_to_a_clear_astar_bend():
     guide.reset()
     observe(guide, 0., straight, hits(4.2))
     assert observe(guide, .2, straight, hits(3.9)) == "PASS"
+
+
+def test_measured_passage_tracks_the_same_physical_opening_from_shifted_astar_axes():
+    robot = RobotState(1., 0., 0.)
+    angles = np.linspace(-math.pi, math.pi, 720)
+    valid = np.ones(len(angles), dtype=bool)
+    depths = np.full(len(angles), 8.)
+    coverage = angles, valid, np.array([.25, 0.]), depths
+    for sign in (-1, 1):
+        # Face and outer rack enclose a 2 m-wide passage at the robot's side.
+        face = np.column_stack((np.full(65, 4.), sign * np.linspace(.1, 2.4, 65)))
+        rack = np.column_stack((np.linspace(3.2, 5.1, 50), np.full(50, sign * 4.4)))
+        cloud = np.vstack((face, rack))
+        for axis_y in (0., sign * .6):
+            detour = RouteGuidance().detour
+            detour.origin = np.array([0., axis_y])
+            detour.front, detour.start_cross = 5., 0.
+            detour.axis, detour.normal = np.array([1., 0.]), np.array([0., 1.])
+            detour.offset = sign * 2.9 - axis_y
+            path = [(0., axis_y), (12., axis_y)]
+            updated = detour.select(1., robot, path, path[-1], cloud, coverage, True)
+            assert math.isclose(updated[1][1], sign * 3.4) and not detour.blocked
+            assert updated[-1] == path[-1]
+            # Invalidating a beam on the next drive chord must stop the
+            # previously accepted lane even when all endpoint returns look clear.
+            aim = np.asarray(path_state(updated, robot, 1.35).local_goal) - [robot.x, robot.y]
+            bearing = math.atan2(aim[1], aim[0] - .25)
+            missing = valid.copy()
+            missing[np.argmin(np.abs(angles - bearing))] = False
+            detour.select(1.1, robot, path, path[-1], cloud, (angles, missing, coverage[2], depths), True)
+            assert detour.blocked
+        assert measured_lane(face, np.array([1., 0.]), np.array([0., sign]), 4., 2.9) is None
+
+    # A side surface can hide an otherwise clear outgoing leg. Only the raw
+    # rays intersecting the swept footprint can establish visibility.
+    cloud = np.empty((0, 2))
+    near, far = np.array([1.4, .3]), np.array([2.4, .7])
+    assert observed_passage(cloud, coverage, near, far)
+    obscured = depths.copy()
+    obscured[np.argmin(np.abs(angles - .29))] = 1.45
+    assert not observed_passage(cloud, (angles, valid, coverage[2], obscured), near, far)
+    assert not observed_passage(cloud, coverage[:2], near, far)
+    assert not observed_passage(np.array([[.45, .38]]), coverage, near, far)
+    partial = np.abs(angles) < .15
+    assert not observed_passage(cloud, (angles[partial], valid[partial], coverage[2], depths[partial]), near, far)
+
+
+def test_a_same_side_replanned_astar_can_connect_inside_the_observed_passage():
+    angles = np.linspace(-math.pi, math.pi, 720)
+    valid = np.ones(len(angles), dtype=bool)
+    depths = np.full(len(angles), 8.)
+    coverage = angles, valid, np.array([.25, 0.]), depths
+
+    def active(sign):
+        detour = RouteGuidance().detour
+        detour.origin = np.array([0., 0.])
+        detour.axis = np.array([1., 0.])
+        detour.normal = np.array([0., 1.])
+        detour.front, detour.start_cross, detour.offset = 5., 0., sign * 3.
+        detour.aisle_anchor = detour.fixed_anchor = np.array([9., 0.])
+        detour.aisle_approach = np.array([8.35, 0.])
+        detour.flank_gate = (4.15, sign * 3.)
+        detour.aisle_revision, detour.last_anchor_scan = 1, 0.
+        return detour
+
+    for sign in (-1, 1):
+        robot = RobotState(1., sign * .4, 0.)
+        wall = np.column_stack((np.full(60, 4.), sign * np.linspace(-1.5, 1.55, 60) - robot.y))
+        goal = (13., 0.)
+        path = [(1., robot.y), (5., sign * 2.65), (5.75, sign * 2.65),
+                (6.6, sign * 2.85), (8., sign * 2.85), (9., sign * 2.), goal]
+        detour = active(sign)
+        route = detour.select(1., robot, path, goal, wall, coverage, True, path_revision=2, scan_stamp=1.)
+        assert detour.live_passage and not detour.blocked
+        assert route[-2:] == path[-2:]
+        assert tuple(detour.fixed_anchor) not in route
+        assert route[1][1] == sign * 3.
+        # The tail is live, and stale data cannot extend command authority.
+        detour.select(1.6, robot, path, goal, wall, coverage, True, path_revision=2, scan_stamp=1.)
+        assert detour.blocked
+        detour.select(1.7, robot, path, goal, wall, coverage, True, path_revision=2, scan_stamp=1.7)
+        assert detour.live_passage and not detour.blocked
+        # A newly obscured exit stays stopped even with a valid opening before it.
+        hidden = np.vstack((wall, surface(4.6, sign * 2.7 - robot.y - .4, sign * 2.7 - robot.y + .4),
+                            surface(5.4, sign * 2.8 - robot.y - .4, sign * 2.8 - robot.y + .4)))
+        detour.select(1.8, robot, path, goal, hidden, coverage, True, path_revision=2, scan_stamp=1.8)
+        assert detour.blocked
+        opposite = [(x, -y) for x, y in path]
+        detour = active(sign)
+        detour.select(1., robot, opposite, goal, wall, coverage, True, path_revision=2, scan_stamp=1.)
+        assert detour.blocked and not detour.live_passage
+
+
+def test_visible_terminal_bridge_uses_actual_goal_and_releases_to_docking():
+    detour = RouteGuidance().detour
+    detour.origin = np.zeros(2)
+    detour.axis, detour.normal = np.array([1., 0.]), np.array([0., 1.])
+    detour.front, detour.offset, detour.start_cross = 4., -2.9, 0.
+    detour.flank_gate = (3.15, -2.9)
+    detour.aisle_anchor = detour.fixed_anchor = np.array([7.6, 0.])
+    detour.aisle_approach = np.array([6.95, 0.])
+    detour.live_passage, detour.aisle_revision, detour.last_anchor_scan = True, 2, 1.
+    robot = RobotState(4.6, -2.9, 0.)
+    goal = (8., 0.)
+    path = [(4.6, -2.9), (3.1, -2.9), (3.1, 2.), (7.5, 2.), goal]
+    angles = np.linspace(-math.pi, math.pi, 720)
+    coverage = angles, np.ones(len(angles), dtype=bool), np.array([.25, 0.]), np.full(len(angles), 8.)
+    cloud = np.empty((0, 2))
+    route = detour.select(1.1, robot, path, goal, cloud, coverage, True, path_revision=3, scan_stamp=1.1)
+    assert route == [(robot.x, robot.y), goal] and not detour.blocked
+    robot = RobotState(7.1, 0., 0.)
+    detour.select(2., robot, path, goal, cloud, coverage, True, path_revision=4, scan_stamp=2.)
+    assert detour.origin is None
+
+
+def test_displaced_astar_witness_requires_a_continuous_face_in_both_scans():
+    angles = np.linspace(-math.pi, math.pi, 720)
+    coverage = angles, np.ones(len(angles), dtype=bool)
+    robot = RobotState(0., 0., 0.)
+    for sign in (-1, 1):
+        face = np.column_stack((np.full(100, 5.), sign * np.linspace(-2.4, 1.8, 100)))
+        route = [(0., 0.), (5., 0.), (6.5, -1.25 * sign), (9., -1.25 * sign), (11., -1.25 * sign)]
+        detour = RouteGuidance().detour
+        detour.origin = np.zeros(2)
+        detour.axis, detour.normal = np.array([1., 0.]), np.array([0., 1.])
+        detour.front, detour.start_cross = 5., 0.
+        detour.fixed_anchor = np.array([9., 0.])
+        detour.face_span = tuple(sorted((-2.4 * sign, 1.8 * sign)))
+        assert detour.observed_replacement(robot, route, route[-1], face, coverage)
+        assert np.allclose(detour.aisle_anchor, (9., -1.25 * sign))
+        split = face[np.abs(sign * face[:, 1] + .90) > .25]
+        assert detour.observed_replacement(robot, route, route[-1], split, coverage) is None
+        detour.face_span = (-1.1, 1.1)
+        assert detour.observed_replacement(robot, route, route[-1], face, coverage) is None
+
+
+def test_dock_diagonal_is_registered_only_inside_the_original_finite_observed_aisle():
+    angles = np.linspace(-math.pi, math.pi, 720)
+    coverage = angles, np.ones(len(angles), dtype=bool)
+    robot = RobotState(0., 0., 0.)
+    face = np.column_stack((np.full(80, 5.5), np.linspace(-2.15, 2.15, 80)))
+    for end, expected in (([(10., 1.25), (11., 1.25)], True),
+                          ([(10., 3.), (11., 3.)], False),
+                          ([(10., .7), (9.4, .8), (11., 1.)], False)):
+        path = [(0., 0.), (9., 0.), *end]
+        detour = RouteGuidance().detour
+        for stamp in (0., .8):
+            detour.select(stamp, robot, path, path[-1], face, coverage, True, path_revision=1, scan_stamp=stamp)
+        assert np.allclose(detour.fixed_anchor, [9., 0.])
+        assert detour.terminal_in_aisle == expected

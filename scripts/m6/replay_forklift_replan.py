@@ -37,7 +37,7 @@ CORE = "integrations/ros2/amr_learned_planner/amr_learned_planner/core"
 CONDITIONS = ("measured", "negative_calibration_offset", "positive_calibration_offset", "blind")
 
 
-def load_controller(revision, *, with_guidance=False):
+def frozen_modules(revision, *, with_guidance=False):
     """Import the detour and its matching aisle geometry from the same Git revision."""
     revision = subprocess.check_output(["git", "rev-parse", revision + "^{commit}"], cwd=ROOT, text=True).strip()
     modules, sources = {}, {}
@@ -55,8 +55,14 @@ def load_controller(revision, *, with_guidance=False):
             modules[module_name] = module
             with patch.dict(sys.modules, modules):
                 spec.loader.exec_module(module)
-    cls = module.RouteGuidance if with_guidance else module.ScanDetour
-    return cls, {"revision": revision, "source_sha256": sources}
+    return modules, {"revision": revision, "source_sha256": sources}
+
+
+def load_controller(revision, *, with_guidance=False):
+    modules, sources = frozen_modules(revision, with_guidance=with_guidance)
+    cls = (modules["amr_learned_planner.core.route_guidance"].RouteGuidance if with_guidance else
+           modules["amr_learned_planner.core.scan_detour"].ScanDetour)
+    return cls, sources
 
 
 @dataclass
@@ -77,9 +83,10 @@ class Frame:
     retained: bool
     shield_mode: str
     published_command: tuple
+    map_to_odom: tuple
 
 
-def frames(directory, run, begin=73., end=108., *, include_retained=False):
+def frames(directory, run, begin=73., end=108., *, include_retained=False, raw_beams=False):
     store = get_typestore(Stores.ROS2_HUMBLE)
     transforms, odometry, paths, health = [], [], {}, {}
     channels = {"/tf", "/amr1/odometry/filtered", "/amr1/global_path", "/amr1/learned_planner/health"}
@@ -146,10 +153,15 @@ def frames(directory, run, begin=73., end=108., *, include_retained=False):
             points = transform_points(points, pose, (robot.x, robot.y, robot.theta))
             angles = angle + np.arange(len(values)) * increment + mount.mount_yaw + pose[2] - robot.theta
             valid = np.isposinf(values) | ((low <= values) & (values <= high))
+            coverage = angles, valid
+            if raw_beams:
+                origin = transform_points(np.array([[mount.mount_x, mount.mount_y]]), pose,
+                                          (robot.x, robot.y, robot.theta))[0]
+                coverage = (*coverage, origin, np.minimum(values, min(high, 8.)))
             yield Frame(elapsed, report["stamp"], robot, list(map(tuple, path)), tuple(goal),
-                        points, (angles, valid), report["navigation_mode"], report["path_revision"], stamp,
+                        points, coverage, report["navigation_mode"], report["path_revision"], stamp,
                         active_path, tuple(tick["command"]["target"]), tuple(report["target"]), report["retained_corridor"],
-                        report["shield_mode"], tuple(report["command"]))
+                        report["shield_mode"], tuple(report["command"]), tr)
 
 
 def step(controller, frame):

@@ -257,7 +257,7 @@ class M3PolicyNode(Node):
                 values, angle_min, increment, range_min, range_max = args[3:]
                 rays = angle_min + np.arange(len(values)) * increment + mount.mount_yaw
                 valid = np.isposinf(values) | ((range_min <= values) & (values <= range_max))
-                self.navigation_coverage = rays, valid
+                self.navigation_coverage = rays, valid, np.minimum(values, min(range_max, self.guidance.scan_range))
 
     def receive_goal(self, msg):
         now = self.clock_time()
@@ -336,10 +336,13 @@ class M3PolicyNode(Node):
                     points = transform_points(captures, capture_pose, pose)
                     # Sector coverage was sampled at the scan pose, not at the
                     # current odometry heading used for local path selection.
-                    angles, valid = self.navigation_coverage
+                    angles, valid, depths = self.navigation_coverage
                     coverage = angles + capture_pose[2] - robot.theta, valid
                     previous = [to_local(p) for p in self.previous_corridor] if self.previous_corridor else None
                     current = self.guidance.select_corridor(now, robot, current, previous, points, coverage)
+                    mount = self.io.raw_scan
+                    origin = transform_points(np.array([[mount.mount_x, mount.mount_y]]), capture_pose, pose)[0]
+                    coverage = (*coverage, origin, depths)
                     current = self.guidance.detour.select(now, robot, current, goal, points, coverage,
                         allow_entry=not self.guidance.retained, path_revision=self.path_revision, scan_stamp=stamp)
             self.route_compute_ms = 1000.0 * (time.perf_counter() - selection_started)

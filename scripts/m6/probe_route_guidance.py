@@ -39,6 +39,8 @@ class GuidanceInputs(StampedPolicyIO):
             values = np.asarray(ranges)
             self.coverage = (angle_min + np.arange(len(values)) * angle_increment + mount.mount_yaw,
                              np.isposinf(values) | ((range_min <= values) & (values <= range_max)))
+            self.beam_depths = np.minimum(values, min(range_max, RouteGuidance.scan_range))
+            self.navigation_stamp = stamp
         return accepted
 
 
@@ -65,8 +67,12 @@ def run(runtime, mission, seed, selection):
             coverage = angles + env.scan_pose[2] - env.robot.theta, valid
             straight = guidance.straight_corridor(env.path, env.goal)
             path = guidance.select_corridor(env.clock, env.robot, env.path, env.path if straight else None, points, coverage)
-            path = guidance.detour.select(env.clock, env.robot, path, env.goal, points, coverage,
-                                          allow_entry=not guidance.retained)
+            mount = env.io.raw_scan
+            sensor_origin = transform_points(np.array([[mount.mount_x, mount.mount_y]]), env.scan_pose, env._pose())[0]
+            path = guidance.detour.select(env.clock, env.robot, path, env.goal, points,
+                                          (*coverage, sensor_origin, env.io.beam_depths),
+                                          allow_entry=not guidance.retained, path_revision=1,
+                                          scan_stamp=env.io.navigation_stamp)
             sample = env.io.observe(env.clock, env.clock, env.robot, path)
             proposal = env.io.actuate(runtime.predict(sample.tensor), env.robot)
             if proposal.fault:
@@ -93,6 +99,7 @@ def main():
     rows = [run(runtime, m, args.sensor_seed, selection) for m in missions]
     report = {"scope": "Lite development only, exact odometry, known training and selection routes",
               "sensor_seed": args.sensor_seed, "goal_tolerance_m": .10, "linear_cap_m_s": .45,
+              "beam_depth_horizon_m": RouteGuidance.scan_range, "global_route_revisions": 1,
               "angular_cap_rad_s": .60, "source_sha256": hashlib.sha256(GUIDANCE.read_bytes()).hexdigest(),
               "detour_sha256": hashlib.sha256(GUIDANCE.with_name("scan_detour.py").read_bytes()).hexdigest(),
               "aisle_rejoin_sha256": hashlib.sha256(GUIDANCE.with_name("aisle_rejoin.py").read_bytes()).hexdigest(),

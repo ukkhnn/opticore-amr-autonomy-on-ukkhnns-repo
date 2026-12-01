@@ -1,0 +1,532 @@
+{
+  "scope": "Pre-shield targets from two frozen controllers on fixed historical poses, raw scans and actor inputs. Physical timings are measured on original trajectories and revisions only.",
+  "method": "Compare v,w at absolute tolerance 0.0002. For every accepted live handoff verify the unmodified suffix of the latest recorded A*, forward progress, measured flank or local dock, and all intersecting raw rays for each 0.82 m wide connecting leg and its 1.35 m lookahead. A dock join can use a visible terminal even when earlier A* vertices turn away. All data use the original selection split.",
+  "physical_method": "Interpolate the original 50 Hz world ground-truth poses at the dispatch and terminal bounds. Integrate travelled planar distance and time in speed bands at the first decreasing map-x crossings. Pair all final cmd_vel values to arbiter messages and integrate the stamped commands. The forklift region scan time requires three returns within 8 m in the open map box x=(5.9,8.1), y=(12.9,17.1).",
+  "baseline": {
+    "revision": "b123bd14e512ef2f7229f0f7f90ca77adf494970",
+    "source_sha256": {
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/aisle_rejoin.py": "88642dda55b9a2ac3650b9a57daf2f02564eef1ec46b84f0e3cb2d6e1def7814",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/scan_detour.py": "d15636ae67041aad3ae1454371a94869dc1a9a026f0d396c032028d0e149b802",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/route_guidance.py": "cc33a4a5812dae5077a1fefd286fcd5850a1bd5139a84bbb652bac67e0e29c00"
+    }
+  },
+  "candidate": {
+    "revision": "ca22394eab0ef765fd6ef7757efdae2e71d9d090",
+    "source_sha256": {
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/aisle_rejoin.py": "88642dda55b9a2ac3650b9a57daf2f02564eef1ec46b84f0e3cb2d6e1def7814",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/scan_detour.py": "4d4e7eb40b379677d5fbae2f1c7677356975ddaf328551cf4baf681cf8c5a9c9",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/route_guidance.py": "cc33a4a5812dae5077a1fefd286fcd5850a1bd5139a84bbb652bac67e0e29c00"
+    }
+  },
+  "shared_reconstruction_sha256": {
+    "packages/amr_lite/amr_lite/planning/path_utils.py": "73baf2142661fc0f02e71098ee10385235b0486e37a0192fa278fb4ba58bf0ac",
+    "packages/amr_lite/amr_lite/planning/scan_shield.py": "3f06b94875177d79719b50f189328462cf81d5a76bad8f4229c36d0efdc4a2c5",
+    "packages/amr_lite/amr_lite/sensors/lidar.py": "1334215deb8d1d33e22847e5b360ccae4cc0f556321cdf4055398d774169b471"
+  },
+  "recorded_physical_segment_columns": [
+    "from_x_m",
+    "to_x_m_or_episode_end",
+    "duration_s",
+    "travel_m",
+    "speed_below_0.03_s",
+    "speed_0.03_to_0.30_s",
+    "final_command_below_0.03_s"
+  ],
+  "replay_sha256": {
+    "replay_forklift_handoff.py": "67aaf6ff3cd0fc009861b86d96f5f0f87bd810a3eadc29e8728c5a6773127d99",
+    "forklift_distance_budget.py": "95637b82dff20316b7ebc7f4c1cec2e9f5480178d2414bcf6903ce9695a0f2d5",
+    "replay_forklift_replan.py": "72c65b1f342b0126fb41ff9335b7ad8561432b28f20605eb63ec17f6522ac168",
+    "replay_forklift_return.py": "e8f9622618a8a3b17e430a4930c43d834b02800a7df087e2cb994a0377fd8642",
+    "audit_hybrid_commands.py": "544615e9f6d172432f749f7188ec9e9f0101082527dfc3c87984fd513726692e",
+    "replay_survey_reacquisition.py": "0d485667445e7548adb4e6e8715bc2f0a657c550aab45924b1559d2cde47cf28"
+  },
+  "trials": [
+    {
+      "directory": ".cowork/m5/live-QJ0vWdeP/output/study/development/selection-static",
+      "run_id": "14efece1ef744f79b746113fa0e5636d",
+      "recorded_revision": "93d2ef06576d4c595cc89f06741a4af44197b69c",
+      "recorded_outcome": "success",
+      "recorded_physical_goal_error_m": 0.07557414441344153,
+      "sha256": {
+        "bag": {
+          "metadata.yaml": "83e59cb337b07b7a7484007c655d92bd8f6302182ffb051e03d2aceea7e8ad52",
+          "bag_0.db3": "37f2898c8da81aeafd966b3aa4eb057a50974fc13a4278ca05ec1422ef5f8bc9"
+        },
+        "run.json": "2ee3e0b5a824af82ea313a40d18ef3c4ae247b9ba731f09d99e861f796bcd676",
+        "replay.jsonl": "c5b6ad7eda496e488bfd16a97b54401327481a977baed3932dfbbfb2aa71a8fc",
+        "episodes.csv": "98e5bf00ef78a511f2eb7b164b346c739487c193a699c84d75323b381bdae3dd"
+      },
+      "fixed_pose_replay": {
+        "counts": {
+          "active_ticks": 2330,
+          "changed_targets": 0,
+          "baseline_detour_blocked": 0,
+          "baseline_align_after_106s": 0,
+          "candidate_detour_blocked": 0,
+          "candidate_align_after_106s": 0,
+          "stop_to_above_0p20_mps": 0,
+          "forward_to_zero": 0
+        },
+        "accepted_ticks_by_actual_astar_join": {},
+        "first_accepted": {},
+        "first_frame_rejections_per_join_type": {},
+        "minimum_swept_beam_depth_margin_m": null
+      },
+      "recorded_physical_timing": {
+        "initial_map_x_y_yaw": [
+          50.0,
+          15.0,
+          0.0
+        ],
+        "first_8m_scan_with_three_forklift_region_returns_s": 84.156,
+        "first_recorded_detour_s": 86.656,
+        "40m_physical_travel_s": 96.072,
+        "first_within_2m_of_dock_s": 112.628,
+        "remaining_goal_distance_m": 0.0756,
+        "mean_speed_final_half_second_mps": 0.3622,
+        "segments": [
+          [
+            50,
+            40,
+            26.648,
+            10.111,
+            0.62,
+            4.66,
+            4.408
+          ],
+          [
+            40,
+            36,
+            12.835,
+            4.471,
+            0.0,
+            4.34,
+            0.0
+          ],
+          [
+            36,
+            16,
+            44.616,
+            20.052,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            16,
+            14,
+            4.666,
+            2.078,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            14,
+            10,
+            9.638,
+            4.336,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            10,
+            8,
+            4.667,
+            2.06,
+            0.0,
+            0.01,
+            0.0
+          ],
+          [
+            8,
+            7,
+            2.84,
+            1.005,
+            0.0,
+            0.89,
+            0.0
+          ],
+          [
+            7,
+            "end",
+            11.098,
+            4.232,
+            0.0,
+            2.688,
+            0.152
+          ]
+        ]
+      }
+    },
+    {
+      "directory": ".cowork/m5/live-EnMHU9lI/output/study/development/selection-static",
+      "run_id": "3562d4ae2aef44c9b1cd30f9897399bc",
+      "recorded_revision": "93d2ef06576d4c595cc89f06741a4af44197b69c",
+      "recorded_outcome": "timeout",
+      "recorded_physical_goal_error_m": 4.813535324163383,
+      "sha256": {
+        "bag": {
+          "metadata.yaml": "804552883024e29bcaf095bd987ae0f5b868f952cdbae5c5be5682b8ddf3f53b",
+          "bag_0.db3": "8f49b4137699e4396c3e9e3c76fa356335827a79335a556eca4e19499c358618"
+        },
+        "run.json": "b5f9cc6c1e90d2f28d6b644b4f166169f071bfa923aca81722edab55e1f19d54",
+        "replay.jsonl": "9063ffb4acb51bcdb2f7b0325dd3a318c824804be215d7e8a28637a9525b5453",
+        "episodes.csv": "753a30a0abc097e1b2a1916f9e385639f6113dbe95d8eb57572264198cb6a2d6"
+      },
+      "fixed_pose_replay": {
+        "counts": {
+          "active_ticks": 2306,
+          "changed_targets": 0,
+          "baseline_detour_blocked": 0,
+          "baseline_align_after_106s": 0,
+          "candidate_detour_blocked": 0,
+          "candidate_align_after_106s": 0,
+          "stop_to_above_0p20_mps": 0,
+          "forward_to_zero": 0
+        },
+        "accepted_ticks_by_actual_astar_join": {},
+        "first_accepted": {},
+        "first_frame_rejections_per_join_type": {},
+        "minimum_swept_beam_depth_margin_m": null
+      }
+    },
+    {
+      "directory": ".cowork/m5/live-u7iOUNtD/output/study/development/selection-static",
+      "run_id": "696c9f5470f144578c3aa0f01f0349a1",
+      "recorded_revision": "b123bd14e512ef2f7229f0f7f90ca77adf494970",
+      "recorded_outcome": "timeout",
+      "recorded_physical_goal_error_m": 1.8208508060457094,
+      "sha256": {
+        "bag": {
+          "metadata.yaml": "00c0e178e290bf447168e993aaa4625d729a5b344115b26441c2617aa6339c4b",
+          "bag_0.db3": "51a9c8a7532c540817423c5fd11931ba55a7f8c2cdb4352cd0800e3ed7827a27"
+        },
+        "run.json": "fe4752c55dd063b081a47b4ea481eb297eb5d3cbed9b217bbb2aaec512153062",
+        "replay.jsonl": "5fbaca95342d3d2508b03976ccdb3cf2bee33655c5ff2de808ace35eaa2a5bf3",
+        "episodes.csv": "e2d666e24baef9fadcd0ce064b1902268535e2bf1d64ff1847c249e1ebe48f0c"
+      },
+      "fixed_pose_replay": {
+        "counts": {
+          "active_ticks": 2391,
+          "changed_targets": 536,
+          "baseline_detour_blocked": 73,
+          "baseline_align_after_106s": 0,
+          "candidate_detour_blocked": 0,
+          "candidate_align_after_106s": 0,
+          "stop_to_above_0p20_mps": 73,
+          "forward_to_zero": 0
+        },
+        "accepted_ticks_by_actual_astar_join": {
+          "flank": 348,
+          "dock": 204
+        },
+        "first_accepted": {
+          "flank": {
+            "elapsed_s": 92.44,
+            "revision": 16,
+            "scan_age_s": 0.052,
+            "astar_join_index": 107,
+            "astar_suffix_vertices": 62,
+            "connector_legs": 2,
+            "join_map_xy_m": [
+              7.045,
+              11.925
+            ],
+            "join_lateral_m": 2.623,
+            "acquired_passage_lateral_m": 3.186,
+            "goal_to_astar_endpoint_m": 0.0255
+          },
+          "dock": {
+            "elapsed_s": 109.84,
+            "revision": 23,
+            "scan_age_s": 0.052,
+            "astar_join_index": 110,
+            "astar_suffix_vertices": 1,
+            "connector_legs": 2,
+            "join_map_xy_m": [
+              3.995,
+              14.975
+            ],
+            "join_lateral_m": -0.212,
+            "acquired_passage_lateral_m": 3.186,
+            "goal_to_astar_endpoint_m": 0.0255
+          }
+        },
+        "first_frame_rejections_per_join_type": {
+          "flank": [
+            "invalid_beams",
+            "occluded_at_0p6m",
+            "different_goal"
+          ],
+          "dock": [
+            "invalid_beams",
+            "occluded_at_0p6m",
+            "different_goal"
+          ]
+        },
+        "minimum_swept_beam_depth_margin_m": 0.17985,
+        "baseline_vs_recorded_target": {
+          "matched_within_0p0002": 2389,
+          "max_component_error": 0.00147224
+        }
+      },
+      "recorded_physical_timing": {
+        "initial_map_x_y_yaw": [
+          50.0,
+          15.0,
+          -0.0
+        ],
+        "first_8m_scan_with_three_forklift_region_returns_s": 83.588,
+        "first_recorded_detour_s": 86.088,
+        "40m_physical_travel_s": 100.523,
+        "first_within_2m_of_dock_s": 119.595,
+        "remaining_goal_distance_m": 1.8209,
+        "mean_speed_final_half_second_mps": 0.4485,
+        "segments": [
+          [
+            50,
+            40,
+            26.752,
+            10.111,
+            0.692,
+            4.78,
+            4.44
+          ],
+          [
+            40,
+            36,
+            12.261,
+            4.479,
+            0.0,
+            2.6,
+            0.348
+          ],
+          [
+            36,
+            16,
+            44.553,
+            20.026,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            16,
+            14,
+            4.68,
+            2.08,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            14,
+            10,
+            14.58,
+            4.226,
+            4.26,
+            1.34,
+            4.252
+          ],
+          [
+            10,
+            8,
+            7.249,
+            2.938,
+            0.0,
+            0.64,
+            0.0
+          ],
+          [
+            8,
+            7,
+            2.287,
+            1.022,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            7,
+            "end",
+            7.639,
+            3.165,
+            0.0,
+            0.76,
+            0.0
+          ]
+        ]
+      }
+    },
+    {
+      "directory": ".cowork/m5/live-Y9hW04nr/output/study/development/selection-static",
+      "run_id": "0727ea1e6ede4e5490e5097fdc8db455",
+      "recorded_revision": "b123bd14e512ef2f7229f0f7f90ca77adf494970",
+      "recorded_outcome": "timeout",
+      "recorded_physical_goal_error_m": 1.650565214390245,
+      "sha256": {
+        "bag": {
+          "metadata.yaml": "a987829f998de6fc2880daaa04183c1b9f748b13065cb7c85a5871b7487517b8",
+          "bag_0.db3": "725d97b29009f1313aa7365901403fb0399c0f664102c1588b568f3b6a56819c"
+        },
+        "run.json": "da824a490e2cb131c5a5a5863a2d1c66a0d1fd6f25af12266e80920c9ba95934",
+        "replay.jsonl": "d5e97b69dc3ff6fe82e0c82afb0d43d65b7153eab5329a0497091c5c0c58d208",
+        "episodes.csv": "75038ec47c0579e92be0598e22993b944783b04bd82af8664c24878fe9b9316e"
+      },
+      "fixed_pose_replay": {
+        "counts": {
+          "active_ticks": 2391,
+          "changed_targets": 365,
+          "baseline_detour_blocked": 19,
+          "baseline_align_after_106s": 45,
+          "candidate_detour_blocked": 0,
+          "candidate_align_after_106s": 0,
+          "stop_to_above_0p20_mps": 19,
+          "forward_to_zero": 0
+        },
+        "accepted_ticks_by_actual_astar_join": {
+          "flank": 74,
+          "dock": 291
+        },
+        "first_accepted": {
+          "flank": {
+            "elapsed_s": 101.776,
+            "revision": 25,
+            "scan_age_s": 0.052,
+            "astar_join_index": 48,
+            "astar_suffix_vertices": 85,
+            "connector_legs": 2,
+            "join_map_xy_m": [
+              6.445,
+              18.275
+            ],
+            "join_lateral_m": -3.914,
+            "acquired_passage_lateral_m": -3.504,
+            "goal_to_astar_endpoint_m": 0.0255
+          },
+          "dock": {
+            "elapsed_s": 105.476,
+            "revision": 28,
+            "scan_age_s": 0.052,
+            "astar_join_index": 108,
+            "astar_suffix_vertices": 1,
+            "connector_legs": 2,
+            "join_map_xy_m": [
+              3.995,
+              14.975
+            ],
+            "join_lateral_m": -0.679,
+            "acquired_passage_lateral_m": -3.504,
+            "goal_to_astar_endpoint_m": 0.0255
+          }
+        },
+        "first_frame_rejections_per_join_type": {
+          "flank": [
+            "invalid_beams",
+            "occluded_at_0p6m",
+            "different_goal"
+          ],
+          "dock": [
+            "invalid_beams",
+            "occluded_at_0p6m",
+            "different_goal"
+          ]
+        },
+        "minimum_swept_beam_depth_margin_m": 0.15699,
+        "baseline_vs_recorded_target": {
+          "matched_within_0p0002": 2391,
+          "max_component_error": 2e-08
+        }
+      },
+      "recorded_physical_timing": {
+        "initial_map_x_y_yaw": [
+          50.0,
+          15.0,
+          -0.0
+        ],
+        "first_8m_scan_with_three_forklift_region_returns_s": 82.924,
+        "first_recorded_detour_s": 86.824,
+        "40m_physical_travel_s": 95.081,
+        "first_within_2m_of_dock_s": 119.18,
+        "remaining_goal_distance_m": 1.6506,
+        "mean_speed_final_half_second_mps": 0.4369,
+        "segments": [
+          [
+            50,
+            40,
+            26.797,
+            10.11,
+            0.688,
+            4.8,
+            4.476
+          ],
+          [
+            40,
+            36,
+            11.533,
+            4.445,
+            0.0,
+            2.02,
+            0.5
+          ],
+          [
+            36,
+            16,
+            44.58,
+            20.037,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            16,
+            14,
+            4.545,
+            2.003,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            14,
+            10,
+            11.039,
+            4.777,
+            0.0,
+            0.44,
+            0.0
+          ],
+          [
+            10,
+            8,
+            6.252,
+            2.139,
+            0.56,
+            0.86,
+            0.552
+          ],
+          [
+            8,
+            7,
+            7.403,
+            1.259,
+            1.46,
+            3.94,
+            3.552
+          ],
+          [
+            7,
+            "end",
+            7.851,
+            3.205,
+            0.0,
+            0.3,
+            0.0
+          ]
+        ]
+      }
+    }
+  ]
+}
