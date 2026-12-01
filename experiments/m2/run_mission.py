@@ -55,6 +55,24 @@ def seconds(stamp):
     return stamp.sec + stamp.nanosec * 1e-9
 
 
+def drain_terminal_ground_truth(ended, observed_at, spin, latest_truth):
+    """Leave the bag open for two distinct world poses after observing the terminal row."""
+    threshold = max(ended, observed_at)
+    wall_deadline = time.monotonic() + 3.0
+    samples = []
+    while time.monotonic() < wall_deadline:
+        now = spin()
+        stamp = latest_truth()
+        if now > threshold + 0.5:
+            break
+        if stamp is not None and stamp > (samples[-1] if samples else threshold):
+            samples.append(stamp)
+            if len(samples) == 2:
+                return {"ended": ended, "observed_at": observed_at, "post_terminal_stamps": samples}
+    raise RuntimeError(f"post-terminal /amr1/ground_truth timeout: ended={ended}, "
+                       f"observed_at={observed_at}, received={samples}, latest={latest_truth()}")
+
+
 def ownership_error(node, planner, driver="/m2_mission_driver"):
     expected = {"/amr1/cmd_vel": "/amr1/" + ("dwa_planner" if planner == "b0" else "cmd_arbiter"),
                 "/amr1/goal_pose": driver}
@@ -299,6 +317,9 @@ def observe(out, case, run, stack, *, extra_launch=(), extra_nodes=()):
                     wall_sec = time.monotonic() - wall_start
                     run.update(wall_seconds=wall_sec, simulation_seconds=elapsed,
                                real_time_factor=elapsed / wall_sec)
+                    run["terminal_ground_truth"] = drain_terminal_ground_truth(
+                        float(row["ended"]), start + elapsed, spin,
+                        lambda: seconds(seen["ground_truth"].header.stamp))
                     return
             if obstacle and elapsed >= next_update:
                 if elapsed - next_update > 0.5:
@@ -329,6 +350,33 @@ def check_evidence(out):
         raise RuntimeError(f"required signals absent from bag: {missing}")
     if not (out / "episodes.events.jsonl").stat().st_size:
         raise RuntimeError("recorder event log missing")
+
+
+def recorded_truth_bracket(bag, ended):
+    """Check the flushed bag, independently of what the live driver received."""
+    import rosbag2_py
+    from nav_msgs.msg import Odometry
+    from rclpy.serialization import deserialize_message
+
+    reader = rosbag2_py.SequentialReader()
+    reader.open(rosbag2_py.StorageOptions(uri=str(bag), storage_id=""),
+                rosbag2_py.ConverterOptions("", ""))
+    reader.set_filter(rosbag2_py.StorageFilter(topics=["/amr1/ground_truth"]))
+    before = after = None
+    while reader.has_next():
+        _, raw, _ = reader.read_next()
+        msg = deserialize_message(raw, Odometry)
+        if msg.header.frame_id.lstrip("/") != "world":
+            continue
+        stamp = seconds(msg.header.stamp)
+        if stamp <= ended and (before is None or stamp > before):
+            before = stamp
+        if stamp > ended and (after is None or stamp < after):
+            after = stamp
+    if before is None or after is None:
+        raise RuntimeError(f"recorded /amr1/ground_truth does not bracket {ended}: "
+                           f"before={before}, after={after}")
+    return [before, after]
 
 
 def main():
@@ -395,6 +443,8 @@ def run_trial(case, planner, seed, domain, output, *, extra_launch=(), extra_nod
                 capture_output=True, text=True, check=True).stdout.strip()
             observe(out, case, run, stack, extra_launch=extra_launch, extra_nodes=extra_nodes)
         check_evidence(out)
+        terminal = run["terminal_ground_truth"]
+        terminal["recorded_bracket"] = recorded_truth_bracket(out / "bag", terminal["ended"])
         run["status"] = "recorded"
     except BaseException as exc:
         run.update(status="invalid", error=f"{type(exc).__name__}: {exc}")

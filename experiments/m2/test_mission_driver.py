@@ -5,12 +5,28 @@ import sys
 import tempfile
 from types import SimpleNamespace
 import unittest
+from unittest.mock import Mock, patch
 
-from run_mission import ownership_error, verify_actor_position
+from run_mission import drain_terminal_ground_truth, ownership_error, verify_actor_position
 from scene import Actor
 
 
 class DriverTest(unittest.TestCase):
+    def test_drains_two_new_poses_after_terminal_row_observed(self):
+        spin = Mock(side_effect=[35.000, 35.010, 35.012, 35.016, 35.035])
+        # A pose after collision but before we noticed it and duplicate callbacks do not count.
+        stamps = Mock(side_effect=[34.988, 34.998, 35.008, 35.008, 35.028])
+        receipt = drain_terminal_ground_truth(34.996, 35.000, spin, stamps)
+        self.assertEqual(receipt["post_terminal_stamps"], [35.008, 35.028])
+        self.assertEqual(receipt["ended"], 34.996)
+
+    def test_missing_tail_has_sim_and_wall_limits(self):
+        with self.assertRaisesRegex(RuntimeError, "ground_truth timeout"):
+            drain_terminal_ground_truth(34.996, 35.000, lambda: 35.504, lambda: 34.988)
+        with patch("run_mission.time.monotonic", side_effect=[100., 100., 103.1]):
+            with self.assertRaisesRegex(RuntimeError, "latest=34.988"):
+                drain_terminal_ground_truth(34.996, 35.000, lambda: 35.000, lambda: 34.988)
+
     def test_measured_timed_poses_and_removal(self):
         a = Actor((0.5, 0.5, 1.), ((0, 1, 0), (2, 3, 0), (4, 3, 2)), 6.)
         verify_actor_position(a, 2.2, [5.9, 15.0])
