@@ -1,0 +1,105 @@
+{
+  "frozen_revision": "e73106fccc450f3410538e82fe9a09b5038e82bd",
+  "scope": [
+    "primary",
+    "reference"
+  ],
+  "primary": {
+    "scheduled_slots": 160,
+    "measured_rows_raw_verified": 159,
+    "raw_run_events_actor_and_bag_files_rehashed": 795,
+    "directory_files_sha256": {
+      "plan.json": "6b92806472a37894c1e04fe677446065bb5d532af7a06919a4de1aaa562c5ca2",
+      "results.json": "d0467df897886a3fd56a73bca1040df356d68b75172a52fc1e0892994bb1c812",
+      "assessment.json": "314d3ed2e0733c14ccb7babf651ab9f6fe9088d7d0d5b011483af746d4867857"
+    },
+    "native_assessment_reproduced_exactly": true,
+    "counts_by_mission_then_arm": {
+      "test-static": {
+        "b1": {
+          "arrival_outside_radius": 6,
+          "timeout": 14
+        },
+        "operational": {
+          "timeout": 19,
+          "success": 1
+        }
+      },
+      "test-crossing": {
+        "b1": {
+          "timeout": 18,
+          "arrival_outside_radius": 2
+        },
+        "operational": {
+          "success": 20
+        }
+      },
+      "test-headon": {
+        "b1": {
+          "collision": 17,
+          "timeout": 1,
+          "arrival_outside_radius": 1,
+          "unknown": 1
+        },
+        "operational": {
+          "timeout": 14,
+          "collision": 6
+        }
+      },
+      "test-blockage": {
+        "b1": {
+          "timeout": 19,
+          "arrival_outside_radius": 1
+        },
+        "operational": {
+          "timeout": 20
+        }
+      }
+    },
+    "operational_measured_trials": {
+      "n": 80,
+      "fallback_count": 0,
+      "fallback_time_s": 0.0,
+      "trials_with_fallback": 0,
+      "deadline_misses": 0,
+      "trials_with_deadline_misses": 0,
+      "max_inference_ms": 2.2204590004548663
+    }
+  },
+  "reference": {
+    "scheduled_slots": 80,
+    "measured_rows_raw_verified": 80,
+    "raw_run_events_actor_and_bag_files_rehashed": 400,
+    "directory_files_sha256": {
+      "plan.json": "b6c24dff51333ff959e90a794d668ea8c020c68769f5e42f47a2dfa3f8521fc2",
+      "results.json": "40de0997c96fd767caedbcdd0304413f091fd26966b97338751a5a1f73df6699",
+      "assessment.json": "8b2ada88ee76b9d0ce203aaa87bf1bbc6f42a541cb042469ec52c18b313c7c36"
+    },
+    "native_assessment_reproduced_exactly": true,
+    "counts_by_mission_then_arm": {
+      "test-static": {
+        "b0": {
+          "timeout": 12,
+          "arrival_outside_radius": 8
+        }
+      },
+      "test-crossing": {
+        "b0": {
+          "timeout": 16,
+          "arrival_outside_radius": 4
+        }
+      },
+      "test-headon": {
+        "b0": {
+          "collision": 20
+        }
+      },
+      "test-blockage": {
+        "b0": {
+          "timeout": 19,
+          "arrival_outside_radius": 1
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "frozen_revision": "e73106fccc450f3410538e82fe9a09b5038e82bd",
+  "observation": "One scheduled arm-slot counts once when a matching ROS recorder goal callback or stored CDR PoseStamped on /amr1/goal_pose confirms dispatch. Both sources may observe one message.",
+  "intent": ".started marks the batch starting an attempt. goal_stamp marks the driver's persisted intent immediately before goal.publish(msg). Either alone is insufficient to prove message receipt.",
+  "primary": {
+    "total_scheduled": 160,
+    "attempt_markers": 160,
+    "attempts_with_goal_stamp": 160,
+    "slots_with_any_attempt": 160,
+    "slots_with_confirmed_goal": 160,
+    "slots_with_goal_stamp": 160,
+    "slots_goal_intent_only": 0,
+    "slots_confirmed_by_recorder_and_bag": 160,
+    "attempts_by_disposition": {
+      "goal_confirmed": 160
+    },
+    "native_slot_outcomes": {
+      "arrival_outside_radius": 10,
+      "timeout": 105,
+      "success": 21,
+      "collision": 23,
+      "unknown": 1
+    },
+    "unknown_records": [
+      {
+        "slot": 84,
+        "mission": "test-headon",
+        "arm": "b1",
+        "repeat": 10,
+        "outcome": "unknown",
+        "official_error": "RuntimeError: Gazebo set_pose rejected request:  Service call timed out\n",
+        "attempts": [
+          {
+            "attempt_directory": "084-test-headon-b1-10-attempt-0",
+            "batch_attempt_started": true,
+            "run_id": "2cf7896e18d64c9fa89305990c729881",
+            "raw_status": "invalid",
+            "raw_error": "RuntimeError: Gazebo set_pose rejected request:  Service call timed out\n",
+            "goal_stamp_intent": 18.12,
+            "available_sha256": {
+              "run.json": "15d552c129ba4d764cd02aea83d337239e6f71fac28a8f679b193330bb7edbdc",
+              "episodes.csv": "7a87938e95a9f59ee2354a1012591f4de5832444a0ef42b7350cda4b7286ead9",
+              "episodes.events.jsonl": "ddf7c971b64590c4227002f3daeb1915537939240970a46c55ad9708f08a9e69",
+              "actor.jsonl": "4a288105bbe88055cdc46c7475eb3e41335ba8bcfa76aba1d89eedf0ecb3e3da",
+              "launch.log": "00c5d14ecb5d2c2001eb1ca726fcb8a81c4eb47ccf2657d37d46afe232f35515",
+              "trial.log": "59052c7d3c43268407a04ae204c4c91ce06b924efc7b51b9db5ab2d73e840016",
+              "attempt_started": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "bag/bag_0.db3": "9562f55a6c7b0b0953501ec633ff46a8cb1354ec34a1b21282c4af6b01c3535a",
+              "bag/metadata.yaml": "7a1a68e93d4ed46b27ef312a2b4e8767ef69a48cf64a30ff99007ed3465c10db"
+            },
+            "recorder_matched_goal_ids": [
+              "map:18.120000000"
+            ],
+            "bag_matched_goal_ids": [
+              "map:18.120000000"
+            ],
+            "goal_confirmed": true,
+            "disposition": "goal_confirmed",
+            "recorder_ends": [
+              {
+                "run_id": "2cf7896e18d64c9fa89305990c729881",
+                "goal_id": "map:18.120000000",
+                "time": 30.084000000000003,
+                "reason": "INTERRUPTED"
+              }
+            ],
+            "csv_episodes": [
+              {
+                "run_id": "2cf7896e18d64c9fa89305990c729881",
+                "goal_id": "map:18.120000000",
+                "termination_reason": "INTERRUPTED",
+                "started": "18.12",
+                "ended": "30.084000000000003"
+              }
+            ],
+            "interrupted_recorder_episode": true
+          }
+        ]
+      }
+    ],
+    "other_unmeasured_records": [],
+    "pairs_with_both_goals_confirmed": 80
+  },
+  "reference": {
+    "total_scheduled": 80,
+    "attempt_markers": 81,
+    "attempts_with_goal_stamp": 80,
+    "slots_with_any_attempt": 80,
+    "slots_with_confirmed_goal": 80,
+    "slots_with_goal_stamp": 80,
+    "slots_goal_intent_only": 0,
+    "slots_confirmed_by_recorder_and_bag": 80,
+    "attempts_by_disposition": {
+      "goal_confirmed": 80,
+      "confirmed_pre_dispatch_failure": 1
+    },
+    "native_slot_outcomes": {
+      "timeout": 47,
+      "collision": 20,
+      "arrival_outside_radius": 13
+    },
+    "unknown_records": [],
+    "other_unmeasured_records": []
+  }
+}
