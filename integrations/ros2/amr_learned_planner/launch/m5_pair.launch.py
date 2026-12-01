@@ -16,6 +16,9 @@ def start(context):
         return LaunchConfiguration(name).perform(context)
 
     manager = value("fleet_manager")
+    guidance = value("followup_navigation")
+    if guidance not in {"true", "false"}:
+        raise ValueError("followup_navigation must be true or false")
     if manager not in {"true", "false"}:
         raise ValueError("fleet_manager must be true or false")
     output, bundle = Path(value("output")), Path(value("bundle"))
@@ -34,7 +37,8 @@ def start(context):
     for robot, (x, y) in spawns.items():
         actions.extend(robot_nodes(bringup / "launch/multi_robot.launch.py", robot, x, y, "b1",
                                    bridge_clock=robot == "amr1", survey_registration=True))
-        actions.extend(operational_nodes(robot, bundle, output / f"{robot}.jsonl"))
+        actions.extend(operational_nodes(robot, bundle, output / f"{robot}.jsonl",
+                                         followup_navigation=guidance == "true"))
         actions.append(Node(package="ros_gz_bridge", executable="parameter_bridge", name="m2_contact_bridge",
                             namespace=robot, output="screen",
                             arguments=[f"/{robot}/m2/contacts@std_msgs/msg/String[ignition.msgs.StringMsg"]))
@@ -54,4 +58,5 @@ def generate_launch_description():
     return LaunchDescription([DeclareLaunchArgument("bundle"), DeclareLaunchArgument("output"),
                               DeclareLaunchArgument("models_dir", default_value=""),
                               DeclareLaunchArgument("fleet_manager", default_value="false"),
+                              DeclareLaunchArgument("followup_navigation", default_value="false"),
                               OpaqueFunction(function=start)])

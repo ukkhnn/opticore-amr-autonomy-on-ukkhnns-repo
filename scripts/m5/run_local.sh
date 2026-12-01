@@ -4,7 +4,7 @@ set -euo pipefail
 repo=$(cd "$(dirname "$0")/../.." && pwd -P)
 suite=${1:-all}
 [[ $# -le 1 ]] || { echo "Expected at most one suite name." >&2; exit 2; }
-case "$suite" in paired|baseline|blockage|all|faults|pair|fleet|transport|sequence|selected|m6-smoke|m6-preflight|m6-primary|m6-reference|m6-development) ;; *) echo "Usage: $0 [paired|baseline|blockage|all|faults|pair|fleet|transport|sequence|selected|m6-smoke|m6-preflight|m6-primary|m6-reference|m6-development]" >&2; exit 2;; esac
+case "$suite" in paired|baseline|blockage|all|faults|pair|fleet|transport|sequence|selected|m6-smoke|m6-preflight|m6-primary|m6-reference|m6-development|m6-confirm-primary|m6-confirm-reference) ;; *) echo "Usage: $0 [paired|baseline|blockage|all|faults|pair|fleet|transport|sequence|selected|m6-smoke|m6-preflight|m6-primary|m6-reference|m6-development|m6-confirm-primary|m6-confirm-reference]" >&2; exit 2;; esac
 if [[ $suite == selected ]]; then
   [[ -n ${M6_SELECTION_REPORT:-} && -z ${M5_SEED:-} && -z ${M5_CANDIDATE_SET:-} ]] || {
     echo "Set M6_SELECTION_REPORT to the committed winner report for the selected suite." >&2; exit 2;
@@ -14,6 +14,10 @@ elif [[ -n ${M6_SELECTION_REPORT:-} ]]; then
 fi
 if [[ $suite == m6-preflight || $suite == m6-primary || $suite == m6-reference ]]; then
   [[ -n ${M6_OPERATIONS_REPORT:-} ]] || { echo "Set M6_OPERATIONS_REPORT to the selected winner's committed seven-condition report." >&2; exit 2; }
+fi
+if [[ $suite == m6-confirm-* && -z ${M6_DEVELOPMENT_GATE:-} ]]; then
+  echo "Set M6_DEVELOPMENT_GATE to the committed eight-mission candidate development report." >&2
+  exit 2
 fi
 kit=${M5_PILOT_KIT:-"$repo/.cowork/m5/input/kit.tgz"}
 candidates=${M5_RUNS:-"$repo/.cowork/m4-mixed/runs"}
@@ -54,6 +58,8 @@ if [[ $suite == m6-* ]]; then
   seeds=()
   if [[ $suite == m6-smoke || $suite == m6-preflight || $suite == m6-development ]]; then
     study_dir="$run/output/study"
+  elif [[ $suite == m6-confirm-* ]]; then
+    study_dir="$repo/.cowork/m6/confirmation"
   else
     study_dir="$repo/.cowork/m6/gazebo"
   fi
@@ -81,6 +87,8 @@ echo "Results: $run/output"
     --mount "type=bind,source=$run/output,target=/results" \
     ${study_mount[@]+"${study_mount[@]}"} -e M6_OPERATIONS_REPORT="${M6_OPERATIONS_REPORT:-}" \
     -e M6_SELECTION_REPORT="${M6_SELECTION_REPORT:-}" -e M5_SEED="${M5_SEED:-}" -e M5_CANDIDATE_SET="${M5_CANDIDATE_SET:-}" \
+    -e M6_DEVELOPMENT_GATE="${M6_DEVELOPMENT_GATE:-}" \
+    -e M5_FOLLOWUP_NAVIGATION="${M5_FOLLOWUP_NAVIGATION:-}" \
     -e M6_DEV_MODE="${M6_DEV_MODE:-candidate}" -e M6_DEV_MISSIONS="${M6_DEV_MISSIONS:-}" \
     -e LIBGL_ALWAYS_SOFTWARE=1 -e GALLIUM_DRIVER=llvmpipe \
     "$image_id" bash -ec '

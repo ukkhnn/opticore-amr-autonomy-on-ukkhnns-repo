@@ -52,7 +52,7 @@ def assess_single(report, case):
     return {"checks": checks, "passed": all(checks.values()), "leg_outcomes": statuses}
 
 
-def run_case(folder, candidates, case, seed, index, selected=None):
+def run_case(folder, candidates, case, seed, index, selected=None, followup_navigation=False):
     here = Path(__file__).resolve().parent
     two_robots = case in ("pair", "fleet")
     command = [sys.executable, str(here / (f"run_{case}.py" if two_robots else "run_single.py")),
@@ -63,6 +63,8 @@ def run_case(folder, candidates, case, seed, index, selected=None):
         command.extend((flag, selected.evidence["path"]))
     if not two_robots:
         command.extend(("--case", case))
+    if followup_navigation:
+        command.append("--followup-navigation")
     with folder.with_suffix(".log").open("x") as log:
         rc = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT).returncode
     path = folder / "run.json"
@@ -71,6 +73,8 @@ def run_case(folder, candidates, case, seed, index, selected=None):
         return {**result, "status": "invalid", "error": "missing run.json"}
     try:
         report = json.loads(path.read_text())
+        if followup_navigation and report.get("followup_navigation") is not True:
+            raise ValueError("operational regression did not request the follow-up controller")
         if selected and (report.get("candidate_set") != selected.evidence
                          or report.get("training_seed", report.get("seed")) != seed
                          or report.get("candidate_hashes", report.get("bundle_sha256")) != selected.models[str(seed)]):
@@ -131,7 +135,8 @@ def main():
     for index, case, seed in jobs:
         name = f"{index+1:02d}-{case}-{seed}"
         print(f"Starting {name}", flush=True)
-        result = run_case(output / name, args.candidates.resolve(), case, seed, index, selected)
+        result = run_case(output / name, args.candidates.resolve(), case, seed, index,
+                          selected, args.followup_navigation)
         report["results"].append(result)
         report["finished_trials"] = len(report["results"])
         report["finished_at_utc"] = datetime.now(timezone.utc).isoformat() if len(report["results"]) == len(jobs) else None

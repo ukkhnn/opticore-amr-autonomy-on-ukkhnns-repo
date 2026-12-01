@@ -16,3 +16,13 @@
 - 384회 전부 유효하고 동적 완료율 차이 추정 ≥ +5%p, 95% 하한 > 0, 전체 접촉률 차이 95% 상한 ≤ 0, 정적 완료율 차이 하한 ≥ 0, 정적 시간 초과율 차이 상한 ≤ 0일 때 이 창고의 네 경로에서만 채택할 수 있다. 동적 세 임무에 각 1/3 가중치를 주고, 나머지 통계 판정과 세 가지 결과 분류는 원래 분석 함수를 그대로 쓴다. 시행을 모두 끝내거나 정해진 예산이 소진됐을 때 평가를 닫는다. 중간 결과에 따른 조기 종료, 연장, 임무 교체, 재학습 또는 반복 추가는 하지 않는다. 불명·누락·상충하는 결과와 실패한 개발 시도도 보존한다. [원래 측정·판정 규약](gazebo-comparison.md)
 
 같은 창고를 반복 사용하므로 이 확인 시험은 새 건물이나 실물 로봇 배포에 대한 근거를 제공하지 않는다. 이전 독립 시험의 결론을 교체하거나 주 평가의 시행을 합산하지 않는다.
+
+## 실행
+
+개발 보고서와 운용 소스를 커밋한 후 저장소 루트에서 실행한다. 두 단계 모두 동일한 소스 커밋을 사용한다. 원본 실행 디렉터리는 `.cowork/m6/confirmation/{primary,reference}`다. 각 단계의 `plan.json`은 사전 등록·모델·개발 게이트·환경의 식별값과 실제 순서를, `results.json`은 슬롯별 원본 해시와 결과를, `assessment.json`은 종합 판정을 담는다.
+
+```sh
+export M6_DEVELOPMENT_GATE=experiments/m6/confirmation-development.json
+bash scripts/m5/run_local.sh m6-confirm-primary
+bash scripts/m5/run_local.sh m6-confirm-reference
+```

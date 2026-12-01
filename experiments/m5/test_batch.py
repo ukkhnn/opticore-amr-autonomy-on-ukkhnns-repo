@@ -124,10 +124,11 @@ def test_pair_uses_pair_driver_verdict(tmp_path, monkeypatch, driver_status, exi
 
 def test_retry_one_candidate_preserves_domain_and_finishes_subset(tmp_path, monkeypatch):
     output = tmp_path / "retry"
-    monkeypatch.setattr(run_batch.sys, "argv", ["run_batch", "--suite", "sequence", "--seed", "31",
+    monkeypatch.setattr(run_batch.sys, "argv", ["run_batch", "--suite", "sequence", "--seed", "31", "--followup-navigation",
                                                 "--out", str(output), "--candidates", str(tmp_path)])
-    def record(folder, candidates, case, seed, index, selected):
+    def record(folder, candidates, case, seed, index, selected, followup_navigation):
         assert selected is None
+        assert followup_navigation
         assert (folder.name, case, seed, index) == ("03-sequence-31", "sequence", 31, 2)
         return {"status": "recorded", "passed": False}
 

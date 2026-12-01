@@ -46,6 +46,8 @@ def load_candidate_set(path, revision="HEAD"):
 
 
 def add_candidate_arguments(parser):
+    parser.add_argument("--followup-navigation", action="store_true",
+                        help="exercise the optional M6 route and LiDAR guidance")
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--candidate-set", help="repository-relative committed M5 development manifest")
     group.add_argument("--selection-report", help="repository-relative committed M6 selection result")

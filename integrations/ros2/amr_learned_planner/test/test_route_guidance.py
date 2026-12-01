@@ -1,0 +1,71 @@
+import math
+
+import numpy as np
+
+from amr_learned_planner.core.route_guidance import RouteGuidance
+from amr_lite.envs.dynamics import RobotState
+from amr_lite.planning.path_utils import path_state
+
+
+def surface(x, low, high):
+    return np.column_stack((np.full(15, x), np.linspace(low, high, 15)))
+
+
+def test_compact_obstacle_sets_lane_early_and_releases_after_passing():
+    guide = RouteGuidance()
+    path = [(0., 0.), (30., 0.)]
+    robot = RobotState(0., 0., 0.)
+    state = path_state(path, robot, .65)
+    # The left alternative is obstructed; the right lane is visible.
+    hits = np.vstack((surface(7, -.22, .22), surface(4, .6, 1.1)))
+    _, w = guide.target(1., robot, path, state, path[-1], hits, (.55, .4))
+    assert guide.mode == "PASS" and -.95 <= guide.offset < -.75 and w < 0
+    guide.target(1.8, robot, path, state, path[-1], np.empty((0, 2)), (.55, 0))
+    assert guide.mode == "PASS"
+    guide.target(2.5, robot, path, state, path[-1], np.empty((0, 2)), (.55, 0))
+    assert guide.mode == "TRACK"
+
+
+def test_spanning_surface_requires_yield_until_scan_clears():
+    guide = RouteGuidance()
+    robot = RobotState(0., 0., 0.)
+    path = [(0., 0.), (6., 0.)]
+    state = path_state(path, robot, .65)
+    v, _ = guide.target(5., robot, path, state, path[-1], surface(.67, -.9, .9), (.55, 0))
+    assert v == 0 and guide.mode == "YIELD"
+    v, _ = guide.target(6., robot, path, state, path[-1], np.empty((0, 2)), (.55, 0))
+    assert v > .43 and guide.mode == "TRACK"
+
+
+def test_reversal_choice_is_stable_and_terminal_uses_exact_goal():
+    guide = RouteGuidance()
+    path = [(0., 0.), (-10., 0.)]
+    empty = np.empty((0, 2))
+    turns = []
+    for theta in (-.001, .001):
+        robot = RobotState(0., 0., theta)
+        _, w = guide.target(1., robot, path, path_state(path, robot, .65), path[-1], empty, (.55, 0))
+        turns.append(w)
+    assert turns[0]*turns[1] > 0
+    robot = RobotState(-9.6, 0., math.pi)
+    # The valid grid path may end some distance short of the requested dock.
+    v, w = guide.target(3., robot, path, path_state(path, robot, .65), (-9.7, .2), empty, (.5, .2))
+    assert guide.mode == "DOCK" and w < 0 and v < .2
+
+
+def test_new_surface_in_selected_side_brakes_before_changing_lanes():
+    guide = RouteGuidance()
+    path = [(0., 0.), (30., 0.)]
+    clear = np.empty((0, 2))
+    obstacle = surface(6, -.2, .2)
+    robot = RobotState(0., 0., 0.)
+    state = path_state(path, robot, .65)
+    v, _ = guide.target(0., robot, path, state, path[-1], clear, (0., 0.))
+    assert v == 0
+    guide.target(1., robot, path, state, path[-1], obstacle, (0., 0.))
+    assert guide.offset < 0
+    new_surface = surface(1.0, guide.offset - .2, guide.offset + .2)
+    v, _ = guide.target(1.1, robot, path, state, path[-1], new_surface, (.60, 0.))
+    assert guide.mode == "YIELD" and guide.offset == 0 and v == 0
+    v, _ = guide.target(1.2, robot, path, state, path[-1], clear, (.60, 0.))
+    assert v == 0

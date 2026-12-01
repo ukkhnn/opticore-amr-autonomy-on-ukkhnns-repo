@@ -36,11 +36,18 @@ def file_hash(path):
     return checksum.hexdigest()
 
 
+def resolve_case(mission_id, policy):
+    path = policy.get("mission_manifest_path")
+    return resolve(mission_id, ROOT / path) if path else resolve(mission_id)
+
+
 def jobs(mode, policy):
     if mode == "smoke":
         return [(policy["smoke_mission"], arm, 0) for arm in (*policy["primary_arms"], policy["reference_arm"])]
     by_family = {}
-    for case in load_cases()["missions"]:
+    path = policy.get("mission_manifest_path")
+    manifest = load_cases(ROOT / path) if path else load_cases()
+    for case in manifest["missions"]:
         if case["split"] == policy["split"]:
             if case["family"] in by_family:
                 raise ValueError("ambiguous family in the frozen split")
@@ -48,7 +55,10 @@ def jobs(mode, policy):
     if set(by_family) != set(policy["families"]):
         raise ValueError("incomplete or unexpected independent mission family")
     result = []
-    for repeat in range(policy["repeats_per_family"]):
+    repeats = policy["repeats_per_family"]
+    if mode == "reference":
+        repeats = policy.get("reference_repeats_per_family", repeats)
+    for repeat in range(repeats):
         arms = policy["primary_arms"][::(-1 if repeat % 2 else 1)]
         for family in policy["families"]:
             for arm in arms if mode == "primary" else [policy["reference_arm"]]:
@@ -103,18 +113,18 @@ def setup(args, policy):
 
 def acquire_one(out, job, bundle, policy, evidence, domain):
     mission, arm, repeat = job
-    case = resolve(mission)
+    case = resolve_case(mission, policy)
     if case["timeout_sec"] != policy["deadline_sim_s"]:
         raise ValueError("mission deadline differs from the frozen protocol")
     launch = [policy["localization"], policy["navigation_tuning"]]
     nodes = ["survey_localization"]
     if arm == "operational":
-        launch += ["command:=operational", f"m3_bundle:={bundle}", f"m3_trace:={out / 'replay.jsonl'}"]
+        launch += [*policy.get("candidate_launch", ["command:=operational"]), f"m3_bundle:={bundle}", f"m3_trace:={out / 'replay.jsonl'}"]
         nodes.append("m3_policy")
     else:
         launch += ["command:=pass"]
     run_trial(case, "b0" if arm == "b0" else "b1", repeat, domain, out, extra_launch=launch,
-              extra_nodes=nodes, evidence={**evidence, "arm": arm})
+              extra_nodes=nodes, evidence={**evidence, "arm": arm}, persistent_actor=policy.get("persistent_actor", False))
 
 
 def check_span(stamps, start, end, max_gap):
@@ -187,7 +197,7 @@ def score(out, job, policy, evidence):
         before = run["status"] == "invalid" and "goal_stamp" not in run
         return {"outcome": "pre_dispatch_failure" if before else "unknown",
                 "detail": run.get("error", run["status"])}
-    case = resolve(mission)
+    case = resolve_case(mission, policy)
     outcome, detail = recorded_result(out, run, case, recorder_label=arm, early_timeouts=("BLOCKED_TIMEOUT", "PATH_TIMEOUT"))
     with (out / "episodes.csv").open(newline="") as stream:
         row = next(csv.DictReader(stream))
@@ -202,6 +212,10 @@ def score(out, job, policy, evidence):
         params = yaml.safe_load((out / "parameters" / (node + ".yaml")).read_bytes())["/amr1/" + node]["ros__parameters"]
         if params[name] != value:
             raise ValueError(f"effective {node}/{name} differs from the frozen active configuration")
+        if node == "m3_policy" and "candidate_launch" in policy:
+            if (params["followup_navigation"] is not True or digest(out / "parameters/m3_policy.yaml")
+                    != run["effective_parameter_sha256"]["/amr1/m3_policy"]):
+                raise ValueError("follow-up operating mode was not active in the measured candidate")
     info = yaml.safe_load((out / "bag/metadata.yaml").read_bytes())["rosbag2_bagfile_information"]
     counts = {r["topic_metadata"]["name"]: r["message_count"] for r in info["topics_with_message_count"]}
     required = ["/amr1/lidar", "/amr1/odometry/filtered", "/tf"]
@@ -271,6 +285,8 @@ def execute(args, policy, evidence, bundle, schedule):
                            "--environment", str(args.environment), "--trial", str(index), "--attempt", str(attempt)]
                     if args.operations_report:
                         cmd.extend(("--operations-report", args.operations_report))
+                    if args.confirmation_gate:
+                        cmd.extend(("--confirmation-gate", args.confirmation_gate))
                     print(f"{index+1}/{len(schedule)} {job} attempt {attempt}", flush=True)
                     with log.open("x") as stream:
                         proc = subprocess.Popen(cmd, stdout=stream, stderr=subprocess.STDOUT)
@@ -301,7 +317,9 @@ def execute(args, policy, evidence, bundle, schedule):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=("smoke", "preflight", "primary", "reference"))
-    parser.add_argument("--operations-report", help="committed operational evidence for the selected winner")
+    gates = parser.add_mutually_exclusive_group()
+    gates.add_argument("--confirmation-gate", help="committed development gate for the fresh follow-up study")
+    gates.add_argument("--operations-report", help="committed operational evidence for the selected winner")
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--environment", required=True, type=Path, help="calibrated run_on_humble trials directory")
     parser.add_argument("--trial", type=int, help=argparse.SUPPRESS)
@@ -309,8 +327,15 @@ def main():
     args = parser.parse_args()
     if args.mode == "preflight" and (args.trial is not None or args.attempt):
         parser.error("preflight does not accept a trial or attempt")
-    policy = read(PROTOCOL)
-    evidence, bundle = setup(args, policy)
+    if args.confirmation_gate:
+        if args.mode not in ("primary", "reference"):
+            parser.error("fresh confirmation supports primary and reference only")
+        import confirmation_study
+        policy = read(confirmation_study.PROTOCOL)
+        evidence, bundle = confirmation_study.setup(args, policy)
+    else:
+        policy = read(PROTOCOL)
+        evidence, bundle = setup(args, policy)
     if args.mode == "preflight":
         args.out.mkdir(parents=True, exist_ok=False)
         save(args.out / "readiness.json", {"scope": "M6 independent Gazebo readiness", "verified": True,

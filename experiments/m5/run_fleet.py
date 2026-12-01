@@ -148,9 +148,12 @@ def run(args, result, stack):
            for name, ns in node.get_node_names_and_namespaces()):
         raise RuntimeError("ROS domain already contains fleet nodes")
     witness = stack.enter_context(child([str(scratch / "m5_goal_witness")], args.out / "witness-node.log"))
-    launch = stack.enter_context(child(["ros2", "launch", "amr_learned_planner", "m5_pair.launch.py",
-                                        "fleet_manager:=true", f"bundle:={args.bundle}",
-                                        f"output:={args.out / 'policies'}"], args.out / "launch.log"))
+    cmd = ["ros2", "launch", "amr_learned_planner", "m5_pair.launch.py", "fleet_manager:=true",
+           f"bundle:={args.bundle}", f"output:={args.out / 'policies'}"]
+    if args.followup_navigation:
+        cmd.append("followup_navigation:=true")
+        result["followup_navigation"] = True
+    launch = stack.enter_context(child(cmd, args.out / "launch.log"))
     log = stack.enter_context((args.out / "witness.jsonl").open("x", buffering=1))
     rows = {r: {} for r in START}
     accepted = {r: set() for r in START}

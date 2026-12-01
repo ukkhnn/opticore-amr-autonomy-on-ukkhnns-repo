@@ -194,9 +194,12 @@ def run(args, report, stack):
         rclpy.spin_once(node, timeout_sec=.05)
     if any(ns in {"/amr1", "/amr2"} for _, ns in node.get_node_names_and_namespaces()):
         raise RuntimeError("ROS domain already contains a robot")
-    launch = stack.enter_context(child([
-        "ros2", "launch", "amr_learned_planner", "m5_pair.launch.py", f"bundle:={args.bundle}",
-        f"output:={args.out / 'policies'}"], args.out / "launch.log"))
+    cmd = ["ros2", "launch", "amr_learned_planner", "m5_pair.launch.py",
+           f"bundle:={args.bundle}", f"output:={args.out / 'policies'}"]
+    if args.followup_navigation:
+        cmd.append("followup_navigation:=true")
+        report["followup_navigation"] = True
+    launch = stack.enter_context(child(cmd, args.out / "launch.log"))
 
     def wait(phase, predicate, wall_budget, sim_budget=None):
         report["phase"] = phase

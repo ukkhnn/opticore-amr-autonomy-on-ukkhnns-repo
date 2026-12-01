@@ -124,7 +124,8 @@ def test_selected_suite_recomputes_ranking_and_sends_only_winner_to_all_seven(fr
     winner_set = candidate_set.load_selected_report("report.json")
     assert winner_set.evidence["selected_seed"] == winner and set(winner_set.models) == {"55"}
     seen = []
-    def record(folder, candidates, case, seed, index, selected):
+    def record(folder, candidates, case, seed, index, selected, followup_navigation):
+        assert not followup_navigation
         assert selected == winner_set
         seen.append((case, seed))
         return {"status": "recorded", "passed": True}

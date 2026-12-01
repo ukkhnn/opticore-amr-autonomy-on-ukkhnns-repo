@@ -51,8 +51,11 @@ def start(context):
     actions.append(Node(package="ros_gz_bridge", executable="parameter_bridge", name="m2_contact_bridge",
                         namespace=robot, output="screen",
                         arguments=[f"/{robot}/m2/contacts@std_msgs/msg/String[ignition.msgs.StringMsg"]))
+    followup = value("followup_navigation") == "true"
+    if followup and command != "operational":
+        raise ValueError("followup_navigation requires command:=operational")
     if command == "operational":
-        actions.extend(operational_nodes(robot, bundle, trace))
+        actions.extend(operational_nodes(robot, bundle, trace, followup_navigation=followup))
     elif planner == "b1":
         mode = "dwa" if command == "pass" else command
         settings = {"use_sim_time": True, "mode": mode}
@@ -91,6 +94,7 @@ def generate_launch_description():
     args = [
         DeclareLaunchArgument("planner", default_value="b0", choices=["b0", "b1"]),
         DeclareLaunchArgument("command", default_value="pass", choices=["pass", "stop", "shadow", "learned", "operational"]),
+        DeclareLaunchArgument("followup_navigation", default_value="false", choices=["true", "false"]),
         DeclareLaunchArgument("m3_bundle", default_value=""),
         DeclareLaunchArgument("m3_trace", default_value=""),
         DeclareLaunchArgument("tuning", default_value="resolved", choices=["upstream", "resolved"]),

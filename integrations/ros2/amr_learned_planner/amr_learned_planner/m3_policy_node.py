@@ -25,6 +25,7 @@ from amr_lite.learning.stamped_io import M3_IO_ID, StampedPolicyIO
 from amr_lite.learning.stamped_replay import ReplayTrace
 from amr_lite.planning.scan_shield import ScanObstacleTracker, ScanSafetyShield, transform_points
 from amr_lite.sensors.lidar import scan_points
+from amr_learned_planner.core.route_guidance import RouteGuidance
 from amr_learned_planner.operational_arbiter_node import finite_number, numeric_pair
 from amr_learned_planner.ros_common import (
     RELIABLE_QOS, SENSOR_QOS, declare_parameters, json_message, now_seconds,
@@ -74,7 +75,7 @@ class M3PolicyNode(Node):
         self.params = declare_parameters(self, DEFAULTS)
         if self.params["operational"]:
             self.params.update(declare_parameters(self, {
-                "diagnostic_drop_scans": False, "diagnostic_inference_delay_ms": 0.0,
+                "diagnostic_drop_scans": False, "diagnostic_inference_delay_ms": 0.0, "followup_navigation": False,
             }))
             if not 0 <= self.params["diagnostic_inference_delay_ms"] <= 100.0:
                 raise ValueError("diagnostic_inference_delay_ms must be within 0..100 ms")
@@ -94,6 +95,8 @@ class M3PolicyNode(Node):
         safety = self.runtime.manifest["safety"]
         self.shield = ScanSafetyShield({**self.runtime.robot_profile["values"], "scan_shield": safety["scan_shield"]})
         self.tracker = ScanObstacleTracker(safety["scan_tracker"])
+        self.guidance = RouteGuidance() if self.params.get("followup_navigation") else None
+        self.navigation_scan = None
         self.odom_history = deque(maxlen=40)
         self.pending_scans = deque(maxlen=16)
         self.shield_scan = None
@@ -168,6 +171,9 @@ class M3PolicyNode(Node):
         self.pending_scans.clear()
         self.shield_scan = None
         self.tracker.reset()
+        if self.guidance is not None:
+            self.guidance.reset()
+            self.navigation_scan = None
         if self.trace:
             self.trace.reset()
 
@@ -233,6 +239,10 @@ class M3PolicyNode(Node):
                                  max_distance=float(self.shield.settings["max_point_range"]) + 0.4)
             self.tracker.update(points, pose, stamp)
             self.shield_scan = stamp, pose, points
+            if self.guidance is not None:
+                self.navigation_scan = stamp, pose, scan_points(
+                    *args[3:], mount_x=mount.mount_x, mount_y=mount.mount_y, mount_yaw=mount.mount_yaw,
+                    max_distance=self.guidance.scan_range)
 
     def receive_goal(self, msg):
         now = self.clock_time()
@@ -318,6 +328,7 @@ class M3PolicyNode(Node):
             "support_ready": bool(observation is not None and observation.tensor is not None
                                   and observation.fault is None and self.shield_scan is not None
                                   and self.shield_scan[0] == observation.stamps[-1]),
+            **({"navigation_mode": self.guidance.mode} if self.guidance else {}),
             "action": action.tolist() if action is not None and np.isfinite(action).all() else None,
             "target": target, "command": command, "inference_ms": inference_ms,
             "shield_mode": shield.mode if shield else None, "risk": shield.risk_source if shield else None,
@@ -368,7 +379,7 @@ class M3PolicyNode(Node):
         path, goal = route if route else ([], None)
         observation = self.io.observe(now, odom_stamp, robot, path)
         action = command = None
-        inference_ms = 0.0
+        inference_ms = actor_ms = 0.0
         if observation.tensor is not None and observation.fault is None:
             if self.reached or math.dist((robot.x, robot.y), goal) <= self.goal_tolerance_m:
                 self.reached = True
@@ -383,15 +394,23 @@ class M3PolicyNode(Node):
                     action = self.runtime.predict(observation.tensor)
                 except (ValueError, RuntimeError, FloatingPointError):
                     action = np.full(2, np.nan, dtype=np.float32)
-                inference_ms = 1000.0 * (time.perf_counter() - started)
+                inference_ms = actor_ms = 1000.0 * (time.perf_counter() - started)
                 command = self.io.actuate(action, robot, inference_ms=inference_ms)
-                fault, limited, shield = self.support_command(observation, command, robot, now)
+                supported = command
+                if (self.guidance and not command.fault and self.navigation_scan is not None
+                        and self.navigation_scan[0] == observation.stamps[-1]):
+                    _, captured, points = self.navigation_scan
+                    current = transform_points(points, captured, (robot.x, robot.y, robot.theta))
+                    v, w = self.guidance.target(now, robot, path, observation.path, goal, current, command.target)
+                    inference_ms = 1000.0 * (time.perf_counter() - started)
+                    supported = self.io.actuate((v / .75 - 1.0, w / 1.5), robot, inference_ms=inference_ms)
+                fault, limited, shield = self.support_command(observation, supported, robot, now)
                 self.publish(now, "STOPPED" if fault else "NORMAL", fault, observation,
-                             action, command.target, limited, inference_ms, shield)
+                             action, supported.target, limited, inference_ms, shield)
         else:
             self.publish(now, "STOPPED", observation.fault or "OBSERVATION_UNAVAILABLE", observation)
         if self.trace:
-            self.trace.tick(now, odom_stamp, robot, path, observation, action, command, inference_ms=inference_ms,
+            self.trace.tick(now, odom_stamp, robot, path, observation, action, command, inference_ms=actor_ms,
                             goal_id=self.goal[2] if self.goal else "", path_revision=self.path_revision)
 
     def destroy_node(self):

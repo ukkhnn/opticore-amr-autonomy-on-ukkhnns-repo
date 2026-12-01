@@ -161,6 +161,9 @@ def run_world(args, case, run, stack):
            f"record_csv:={csv_path}", f"scenario_id:={case['id']}", f"run_id:={run['run_id']}",
            f"timeout_sec:={case['timeout_sec']}", f"seed:={run['training_seed']}",
            f"m3_bundle:={args.bundle}", f"m3_trace:={out / 'replay.jsonl'}"]
+    if args.followup_navigation:
+        cmd.append("followup_navigation:=true")
+        run["followup_navigation"] = True
     run["commands"] = [cmd]
     write_status(out, run)
     launch_log = out / "launch.log"

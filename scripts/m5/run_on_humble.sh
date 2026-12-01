@@ -2,14 +2,14 @@
 # Build and calibrate once, then run serially in isolated ROS domains and Gazebo partitions.
 set -eo pipefail
 if [[ $# != 4 ]]; then
-  echo "Usage: $0 UPSTREAM CANDIDATES NEW_RESULTS {all|paired|baseline|blockage|faults|pair|fleet|transport|sequence|selected|m6-smoke|m6-preflight|m6-primary|m6-reference|m6-development}" >&2
+  echo "Usage: $0 UPSTREAM CANDIDATES NEW_RESULTS {all|paired|baseline|blockage|faults|pair|fleet|transport|sequence|selected|m6-smoke|m6-preflight|m6-primary|m6-reference|m6-development|m6-confirm-primary|m6-confirm-reference}" >&2
   exit 2
 fi
 repo=$(cd "$(dirname "$0")/../.." && pwd -P)
 upstream=$(cd "$1" && pwd -P)
 candidates=$(cd "$2" && pwd -P)
 suite=$4
-case "$suite" in all|paired|baseline|blockage|faults|pair|fleet|transport|sequence|selected|m6-smoke|m6-preflight|m6-primary|m6-reference|m6-development) ;; *) exit 2;; esac
+case "$suite" in all|paired|baseline|blockage|faults|pair|fleet|transport|sequence|selected|m6-smoke|m6-preflight|m6-primary|m6-reference|m6-development|m6-confirm-primary|m6-confirm-reference) ;; *) exit 2;; esac
 mkdir -p "$(dirname "$3")"
 mkdir "$3"
 out=$(cd "$3" && pwd -P)
@@ -66,12 +66,19 @@ if [[ $suite == m6-development ]]; then
 fi
 if [[ $suite == m6-* ]]; then
   comparison_args=()
-  if [[ -n ${M6_OPERATIONS_REPORT:-} ]]; then comparison_args+=(--operations-report "$M6_OPERATIONS_REPORT"); fi
-  python3 experiments/m6/run_comparison.py "${suite#m6-}" --environment "$out" --out "/study/${suite#m6-}" "${comparison_args[@]}"
+  phase_name=${suite#m6-}
+  if [[ $suite == m6-confirm-* ]]; then
+    phase_name=${suite#m6-confirm-}
+    comparison_args+=(--confirmation-gate "${M6_DEVELOPMENT_GATE:?missing development gate}")
+  elif [[ -n ${M6_OPERATIONS_REPORT:-} ]]; then
+    comparison_args+=(--operations-report "$M6_OPERATIONS_REPORT")
+  fi
+  python3 experiments/m6/run_comparison.py "$phase_name" --environment "$out" --out "/study/$phase_name" "${comparison_args[@]}"
   phase=complete
   exit 0
 fi
 candidate_args=()
+if [[ ${M5_FOLLOWUP_NAVIGATION:-} == true ]]; then candidate_args+=(--followup-navigation); fi
 if [[ -n ${M6_SELECTION_REPORT:-} ]]; then candidate_args+=(--selection-report "$M6_SELECTION_REPORT"); fi
 if [[ -n ${M5_CANDIDATE_SET:-} ]]; then candidate_args+=(--candidate-set "$M5_CANDIDATE_SET"); fi
 if [[ -n ${M5_SEED:-} ]]; then candidate_args+=(--seed "$M5_SEED"); fi
