@@ -103,16 +103,23 @@ def check_dual(directory, case, run, summary, map_hash, manager_hash):
     return {"active_health_modes": modes, "phases_witnessed": phases}
 
 
-def summarize(output, gate_path):
+def summarize(output, gate_path, replication=False):
     base = output/"trials"
     summary_path = base/"development/summary.json"
     batch = read(summary_path)
     revision = (base/"autonomy.sha").read_text().strip()
     image = (output/"docker-image-id").read_text().strip()
     upstream = (base/"upstream.sha").read_text().strip()
-    prereg = read(PROTOCOL)
-    old = prereg["previous_release_revision"]
-    ready = json.loads(committed_file(old, "experiments/m6/return-readiness.json"))
+    if replication:
+        from replication import study
+        prereg = read(study.PROTOCOL)
+        old = prereg["previous_release_revision"]
+        ready, selected = study.inherited_model(prereg)
+    else:
+        prereg = read(PROTOCOL)
+        old = prereg["previous_release_revision"]
+        ready = json.loads(committed_file(old, "experiments/m6/return-readiness.json"))
+        selected = load_selected_report(ready["model_source"]["path"], old)
     gate = read(gate_path)
     validate_gate(gate, prereg, ready["hashes"], image)
     # The gate and M5 batch may finish in either order. Compare the software that drives the robots.
@@ -123,7 +130,6 @@ def summarize(output, gate_path):
             "M5 session did not pass both contact calibrations")
     require((output.parent/"input/revision").read_text().strip() == revision, "M5 input and built revisions differ")
     seed = ready["seed"]
-    selected = load_selected_report(ready["model_source"]["path"], old)
     candidates = load_candidate_set(batch["candidate_set"]["path"], revision)
     require(batch["candidate_set"] == candidates.evidence
             and candidates.models[str(seed)] == selected.models[str(seed)] == ready["hashes"], "wrong seed 7 bundle")
@@ -181,8 +187,9 @@ def main():
     parser.add_argument("session", type=Path, help="run_local's output directory for a finished all suite, M5_SEED=7")
     parser.add_argument("--gate", required=True, type=Path, help="the qualified eight-mission development report")
     parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument("--replication", action="store_true", help="verify the bundle from the audited post-squash release")
     args = parser.parse_args()
-    report = summarize(args.session.resolve(), args.gate.resolve())
+    report = summarize(args.session.resolve(), args.gate.resolve(), args.replication)
     with args.out.open("x") as f:
         json.dump(report, f, indent=2, allow_nan=False)
         f.write("\n")

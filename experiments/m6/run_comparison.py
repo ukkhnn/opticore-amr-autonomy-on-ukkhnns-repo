@@ -19,7 +19,7 @@ from run_batch import SINGLE_CASES
 from run_mission import run_trial, seconds
 from scene import world_xy
 from summarize_baseline import recorded_result
-from comparison_scores import MEASURED, summarize
+from comparison_scores import MEASURED, summarize as summarize_original
 
 PROTOCOL = Path(__file__).with_name("gazebo-protocol.json")
 
@@ -41,6 +41,13 @@ def resolve_case(mission_id, policy):
     return resolve(mission_id, ROOT / path) if path else resolve(mission_id)
 
 
+def summarize(rows, schedule, mode, policy):
+    if "repeats_by_family" in policy:
+        from replication.scores import summarize as summarize_replication
+        return summarize_replication(rows, schedule, mode, policy)
+    return summarize_original(rows, schedule, mode, policy)
+
+
 def jobs(mode, policy):
     if mode == "smoke":
         return [(policy["smoke_mission"], arm, 0) for arm in (*policy["primary_arms"], policy["reference_arm"])]
@@ -54,6 +61,15 @@ def jobs(mode, policy):
             by_family[case["family"]] = case["id"]
     if set(by_family) != set(policy["families"]):
         raise ValueError("incomplete or unexpected independent mission family")
+    if "repeats_by_family" in policy:
+        from replication.schedule import jobs as replication_jobs
+        if by_family != policy["mission_by_family"]:
+            raise ValueError("replication families differ from the preregistration")
+        schedule = replication_jobs(mode, policy, by_family)
+        raw = (json.dumps(schedule, indent=2) + "\n").encode()
+        if hashlib.sha256(raw).hexdigest() != policy["schedule_sha256"][mode]:
+            raise ValueError("randomized schedule differs from the preregistration")
+        return schedule
     result = []
     repeats = policy["repeats_per_family"]
     if mode == "reference":
@@ -287,6 +303,8 @@ def execute(args, policy, evidence, bundle, schedule):
                         cmd.extend(("--operations-report", args.operations_report))
                     if args.confirmation_gate:
                         cmd.extend(("--confirmation-gate", args.confirmation_gate))
+                    if getattr(args, "replication_operations", None):
+                        cmd.extend(("--replication-operations", args.replication_operations))
                     print(f"{index+1}/{len(schedule)} {job} attempt {attempt}", flush=True)
                     with log.open("x") as stream:
                         proc = subprocess.Popen(cmd, stdout=stream, stderr=subprocess.STDOUT)
@@ -320,6 +338,7 @@ def main():
     gates = parser.add_mutually_exclusive_group()
     gates.add_argument("--confirmation-gate", help="committed development gate for the fresh follow-up study")
     gates.add_argument("--operations-report", help="committed operational evidence for the selected winner")
+    parser.add_argument("--replication-operations", help="M5 report for the new 256-pair replication")
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--environment", required=True, type=Path, help="calibrated run_on_humble trials directory")
     parser.add_argument("--trial", type=int, help=argparse.SUPPRESS)
@@ -327,7 +346,13 @@ def main():
     args = parser.parse_args()
     if args.mode == "preflight" and (args.trial is not None or args.attempt):
         parser.error("preflight does not accept a trial or attempt")
-    if args.confirmation_gate:
+    if args.replication_operations:
+        if not args.confirmation_gate or args.mode not in ("primary", "reference"):
+            parser.error("replication requires the development gate and a primary or reference phase")
+        from replication import study
+        policy = read(study.PROTOCOL)
+        evidence, bundle = study.setup(args, policy)
+    elif args.confirmation_gate:
         if args.mode not in ("primary", "reference"):
             parser.error("fresh confirmation supports primary and reference only")
         import confirmation_study

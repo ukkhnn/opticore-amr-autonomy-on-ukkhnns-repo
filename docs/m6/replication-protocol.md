@@ -19,3 +19,27 @@
 후보는 고정 seed 7 가중치와 `command:=operational followup_navigation:=true`를 사용한다. 모델·실행 코드·이미지·업스트림이 일치하는 커밋의 8개 학습·선정 물리 임무와 따로 기록한 M5 운용 7조건 통과를 확인한 후 개봉한다. B1·B0와 후보는 동일 위치추정·지도·물리 센서·종료 뒤 위치 표본 보존 방식을 쓴다. 종료 시각은 원래 기록기의 종료 시각이다. 120초 내 무접촉 도착 및 Gazebo 실제 위치 오차 0.25m를 성공으로 센다. 0.40m는 보조 분석이다. 정적은 112쌍 전체, 동적은 각 임무의 48쌍 전체를 쓰고, 동적 완료율은 세 임무를 각각 1/3로, 전체 접촉은 네 임무를 각각 1/4로 집계한다. 짝별 부트스트랩과 다중 비교를 보정한 유한 표본 이항 구간의 외피를 원래 95% 구간으로 쓴다. [원래 짝 통계](../../experiments/m6/comparison_scores.py) · [불균등 표본 집계](../../experiments/m6/replication/scores.py)
 
 512개 결과 모두 유효하며, 동적 완료율 차이 ≥+5%p와 95% 하한 >0, 전체 접촉률 차이의 상한 ≤0, 정적 완료율 차이의 하한 ≥0, 정적 시간 초과율 차이의 상한 ≤0을 모두 만족해야 채택한다. 명백한 미달과 근거 부족의 구분도 기존 판정식을 따른다. B0는 별도 기술 통계다. 두 단계 종료 후 목표 수신과 사건 로그, 원본 bag, 소스·로그 해시 및 종료 판정을 검산하고 세 가지 결론 중 하나를 발행한다. 여러 연구에서 성공할 때까지 시험을 거듭하면 그 전체 과정의 오류율은 각 연구의 명목 95% 구간으로 통제되지 않는다. 이전 두 번의 판정과 이번 결론을 나란히 보존한다.
+
+## 로컬 실행과 결과 검산
+
+동일 후보의 8개 개발 임무를 통과하면 그 원본을 `experiments/m6/replication-development.json`에 커밋한다. 같은 운용 코드·가중치에서 M5의 seed 7 `all` 세션이 끝난 뒤 아래처럼 결과를 검산하고 `experiments/m6/replication-operations.json`을 커밋한다. 새 실행기는 닫힌 연구의 공개 증거와 소스 해시를 현재 이력의 `b4a6d24`에서 검증한다. 보존된 이전 Git 태그를 컨테이너에 가져올 필요가 없다.
+
+```sh
+python3 scripts/m6/summarize_confirmation_operations.py --replication "$M5_SESSION/output" \
+  --gate experiments/m6/replication-development.json --out experiments/m6/replication-operations.json
+export M6_DEVELOPMENT_GATE=experiments/m6/replication-development.json
+export M6_OPERATIONS_REPORT=experiments/m6/replication-operations.json
+bash scripts/m5/run_local.sh m6-replication-primary
+bash scripts/m5/run_local.sh m6-replication-reference
+```
+
+기본 원본 경로는 `.cowork/m6/replication`이다. `M6_REPLICATION_DIR`로 지정한 다른 로컬 경로를 쓰는 경우 두 단계에서 같은 값을 사용한다. 두 단계는 같은 고정 Git 체크아웃과 고정 Humble/Fortress 이미지로 실행한다. 원래 시간 예산은 중단 후에도 경과한다. 도착 성적에 관계없이 각 단계의 `assessment.json`이 생성되면, 획득에 쓴 Git 체크아웃에서 ROS 환경을 로드하고 원본 전체를 검산한다.
+
+```sh
+source /opt/ros/humble/setup.bash
+python3 scripts/m6/publish_confirmation.py --replication \
+  --study "${M6_REPLICATION_DIR:-.cowork/m6/replication}" \
+  --primary-environment "$PRIMARY_SESSION/output/trials" \
+  --reference-environment "$REFERENCE_SESSION/output/trials" \
+  --out experiments/m6/replication-results
+```

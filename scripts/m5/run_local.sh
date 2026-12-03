@@ -4,7 +4,7 @@ set -euo pipefail
 repo=$(cd "$(dirname "$0")/../.." && pwd -P)
 suite=${1:-all}
 [[ $# -le 1 ]] || { echo "Expected at most one suite name." >&2; exit 2; }
-case "$suite" in paired|baseline|blockage|all|faults|pair|fleet|transport|sequence|selected|m6-smoke|m6-preflight|m6-primary|m6-reference|m6-development|m6-confirm-primary|m6-confirm-reference) ;; *) echo "Usage: $0 [paired|baseline|blockage|all|faults|pair|fleet|transport|sequence|selected|m6-smoke|m6-preflight|m6-primary|m6-reference|m6-development|m6-confirm-primary|m6-confirm-reference]" >&2; exit 2;; esac
+case "$suite" in paired|baseline|blockage|all|faults|pair|fleet|transport|sequence|selected|m6-smoke|m6-preflight|m6-primary|m6-reference|m6-development|m6-confirm-primary|m6-confirm-reference|m6-replication-primary|m6-replication-reference) ;; *) echo "Usage: $0 [paired|baseline|blockage|all|faults|pair|fleet|transport|sequence|selected|m6-smoke|m6-preflight|m6-primary|m6-reference|m6-development|m6-confirm-primary|m6-confirm-reference|m6-replication-primary|m6-replication-reference]" >&2; exit 2;; esac
 if [[ $suite == selected ]]; then
   [[ -n ${M6_SELECTION_REPORT:-} && -z ${M5_SEED:-} && -z ${M5_CANDIDATE_SET:-} ]] || {
     echo "Set M6_SELECTION_REPORT to the committed winner report for the selected suite." >&2; exit 2;
@@ -12,10 +12,10 @@ if [[ $suite == selected ]]; then
 elif [[ -n ${M6_SELECTION_REPORT:-} ]]; then
   echo "M6_SELECTION_REPORT requires the selected suite." >&2; exit 2
 fi
-if [[ $suite == m6-preflight || $suite == m6-primary || $suite == m6-reference ]]; then
+if [[ $suite == m6-preflight || $suite == m6-primary || $suite == m6-reference || $suite == m6-replication-* ]]; then
   [[ -n ${M6_OPERATIONS_REPORT:-} ]] || { echo "Set M6_OPERATIONS_REPORT to the selected winner's committed seven-condition report." >&2; exit 2; }
 fi
-if [[ $suite == m6-confirm-* && -z ${M6_DEVELOPMENT_GATE:-} ]]; then
+if [[ ( $suite == m6-confirm-* || $suite == m6-replication-* ) && -z ${M6_DEVELOPMENT_GATE:-} ]]; then
   echo "Set M6_DEVELOPMENT_GATE to the committed eight-mission candidate development report." >&2
   exit 2
 fi
@@ -58,12 +58,15 @@ if [[ $suite == m6-* ]]; then
   seeds=()
   if [[ $suite == m6-smoke || $suite == m6-preflight || $suite == m6-development ]]; then
     study_dir="$run/output/study"
+  elif [[ $suite == m6-replication-* ]]; then
+    study_dir=${M6_REPLICATION_DIR:-"$repo/.cowork/m6/replication"}
   elif [[ $suite == m6-confirm-* ]]; then
     study_dir="$repo/.cowork/m6/confirmation"
   else
     study_dir="$repo/.cowork/m6/gazebo"
   fi
   mkdir -p "$study_dir"
+  study_dir=$(cd "$study_dir" && pwd -P)
   study_mount=(--mount "type=bind,source=$study_dir,target=/study")
 elif [[ $suite == selected ]]; then
   winner=$(git -C "$repo" cat-file blob "$revision:$M6_SELECTION_REPORT" | python3 -c 'import json, sys; print(json.load(sys.stdin)["selected_seed"])')

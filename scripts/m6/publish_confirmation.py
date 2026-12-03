@@ -249,15 +249,17 @@ def check_session(env, plan, policy, mode):
 
 def markdown(report, phases):
     main = report["primary"]
+    pairs = main["schedule_slots"] // 2
     decision = main["native_decision"]
     verdict = {"insufficient": "채택을 보류하고 기존 B1을 유지한다.",
                "does_not_meet_preregistered_thresholds": "사전 기준에 미달해 기존 B1을 유지한다.",
                "meets_preregistered_thresholds_on_this_warehouse": "이 Gazebo 창고의 확인 경로에서 학습 구성을 채택한다."}[decision]
     if any(report[phase]["additional_integrity_findings"] for phase in phases):
         verdict = "추가 무결성 발견 사항을 확인할 때까지 채택을 보류한다."
-    lines = ["# 후속 독립 Gazebo 확인 시험", "", f"**{verdict}** 평가기의 원본 판정은 `{decision}`이다.",
-             "", f"주 비교 {main['pairs_with_both_goals_confirmed']}/192쌍에서 양쪽 목표 수신이 확인됐다. "
-             f"양쪽 결과가 모두 유효한 쌍은 {main['pairs_both_measured']}/192쌍이다. "
+    title = "# 독립 Gazebo 재현 시험" if "operations_report" in report.get("evidence", {}) else "# 후속 독립 Gazebo 확인 시험"
+    lines = [title, "", f"**{verdict}** 평가기의 원본 판정은 `{decision}`이다.",
+             "", f"주 비교 {main['pairs_with_both_goals_confirmed']}/{pairs}쌍에서 양쪽 목표 수신이 확인됐다. "
+             f"양쪽 결과가 모두 유효한 쌍은 {main['pairs_both_measured']}/{pairs}쌍이다. "
              "B0는 같은 네 경로의 별도 참조 측정이다.", "",
              "| 단계 | 최초 빌드 시작 KST | 계획 시행 | 목표 수신 | 원본 재채점 시행 | 발행 전 재시도 |",
              "| --- | --- | --- | --- | --- | --- |"]
@@ -306,13 +308,27 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("study", "primary-environment", "reference-environment", "out"):
         parser.add_argument("--"+name, type=Path, required=True)
+    parser.add_argument("--replication", action="store_true", help="audit the registered 256-pair independent study")
     args = parser.parse_args()
     require(not args.out.exists(), "use a new publication directory")
-    policy = runner.read(design.PROTOCOL)
     primary = runner.read(args.study/"primary/plan.json")["plan"]["evidence"]
-    evidence = check_source(primary["autonomy_revision"], primary["development_gate"]["path"], policy,
-                            primary["docker_image_id"])
-    report = {"scope": "M6 follow-up fresh Gazebo confirmation", "evidence": evidence}
+    revision = primary["autonomy_revision"]
+    if args.replication:
+        from replication import study
+        policy = runner.read(study.PROTOCOL)
+        # Use the acquisition versions for raw ROS decoding, physical criteria and study inputs.
+        for name in ("experiments/m2/mission_spec.py", "experiments/m2/scene.py", "experiments/m2/run_mission.py",
+                     "scripts/m2/summarize_baseline.py", "experiments/m6/run_comparison.py", "experiments/m6/replication/study.py",
+                     "experiments/m6/confirmation_study.py", "experiments/m5/candidate_set.py"):
+            require((ROOT/name).read_bytes() == runner.committed_file(revision, name), f"audit with acquisition version of {name}")
+        evidence = study.evidence_at(revision, primary["development_gate"]["path"], primary["operations_report"]["path"],
+                                     policy, primary["docker_image_id"])
+        scope = "M6 preregistered warehouse replication"
+    else:
+        policy = runner.read(design.PROTOCOL)
+        evidence = check_source(revision, primary["development_gate"]["path"], policy, primary["docker_image_id"])
+        scope = "M6 follow-up fresh Gazebo confirmation"
+    report = {"scope": scope, "evidence": evidence}
     seen_ids, seen_bags = set(), set()
     for mode, env in (("primary", args.primary_environment), ("reference", args.reference_environment)):
         folder = args.study/mode
