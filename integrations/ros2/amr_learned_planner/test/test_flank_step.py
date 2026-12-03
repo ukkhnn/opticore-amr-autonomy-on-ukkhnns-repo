@@ -2,6 +2,7 @@ import numpy as np
 import pytest
 
 from amr_learned_planner.core.route_guidance import RouteGuidance
+from amr_learned_planner.core.scan_detour import observed_passage
 from amr_lite.envs.dynamics import RobotState
 from amr_lite.planning.path_utils import path_state
 
@@ -69,3 +70,23 @@ def test_short_flank_needs_the_same_face_fresh_beams_and_forward_global_corridor
     for now, stamp, revision in ((2.1, 1.9, 6), (2.1, 2.1, 5), (2.7, 2.1, 6)):
         assert d.select(now, robot, path, goal, points, scan, True, path_revision=revision, scan_stamp=stamp) == path
         assert d.blocked and not d.partial
+
+def test_turn_entirely_beside_lidar_needs_full_near_beams_and_the_remaining_swept_legs():
+    _, _, _, _, _, _, scan = fixture(1.)
+    empty = np.empty((0, 2))
+    trace = tuple(np.array(p) for p in ((.45, .008), (1., .08), (1.42, .11)))
+    def visible(coverage=scan, points=empty):
+        return observed_passage(points, coverage, *trace, verify_near_turn=True)
+    assert not observed_passage(empty, scan, *trace)
+    assert visible()
+    angles, valid, origin, depths = scan
+    # A rear beam crosses only the near part of the departure rectangle.
+    missing = valid.copy()
+    missing[0] = False
+    assert not visible((angles, missing, origin, depths))
+    blocked = depths.copy()
+    blocked[0] = .15
+    assert not visible((angles, valid, origin, blocked))
+    assert not visible((angles[30:-30], valid[30:-30], origin, depths[30:-30]))
+    # A hit in the braking leg still vetoes the entire step.
+    assert not visible(points=np.array([[1.50, .08]]))

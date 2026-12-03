@@ -62,7 +62,7 @@ def measured_lane(points, direction, side, front, previous):
     return None
 
 
-def observed_passage(points, coverage, *ends):
+def observed_passage(points, coverage, *ends, verify_near_turn=False):
     """Measure each finite swept leg and sightlines to its footprint edges."""
     if len(coverage) != 4:
         return False
@@ -73,17 +73,33 @@ def observed_passage(points, coverage, *ends):
     mid = (angles[0] + angles[-1]) * .5
     half_fov = abs(angles[-1] - angles[0]) * .5 + abs(angles[1] - angles[0]) * .5
     start = np.zeros(2)
-    for end in ends:
+    for index, end in enumerate(ends):
         leg = end - start
         length = float(np.linalg.norm(leg))
-        if length < .12 or clearance(points - start, leg) < .49:
+        if length < .12:
             return False
         along = leg / length
         side = np.array([-along[1], along[0]])
+        corners = (start - .41 * side, start + .41 * side, end - .41 * side, end + .41 * side)
+        near_turn = (verify_near_turn and index == 0 and length < .65
+                     and all(np.linalg.norm(corner - origin) <= .49 for corner in corners))
+        if near_turn:
+            # A front-mounted scanner can put the entire departure rectangle
+            # inside .49m. Prove a superset out to the tracking lookahead,
+            # including every intersecting near beam. The next actual leg
+            # still starts at the original turn point.
+            if half_fov < math.pi:
+                return False
+            length = .65
+            leg = length * along
+            measured_end = start + leg
+            corners = (corners[0], corners[1], measured_end - .41 * side, measured_end + .41 * side)
+        if clearance(points - start, leg) < .49:
+            return False
         if not visible(coverage, math.atan2(end[1], end[0])):
             return False
         # An array with a partial field of view cannot certify an unseen edge.
-        for corner in (start - .41 * side, start + .41 * side, end - .41 * side, end + .41 * side):
+        for corner in corners:
             if np.linalg.norm(corner - origin) <= .49:
                 continue
             bearing = math.atan2(corner[1] - origin[1], corner[0] - origin[0])
@@ -103,7 +119,7 @@ def observed_passage(points, coverage, *ends):
             far = np.minimum(far, np.where(parallel, np.inf, np.maximum(a, b)))
             far[parallel & ((component < low) | (component > high))] = -np.inf
         # The starting footprint itself was checked against full scan returns.
-        crossed = (far >= near) & (far > .49)
+        crossed = (far >= near) & (far > (0. if near_turn else .49))
         if not np.any(crossed) or not np.all(valid[crossed] & (depths[crossed] >= far[crossed] + .05)):
             return False
         start = end
@@ -347,7 +363,7 @@ class ScanDetour:
                 continue
             if (inside_forward_corridor(path, state, pos, pos + body.T @ arc_start, pos + body.T @ stop)
                     and observed_passage(points, coverage, stop)
-                    and observed_passage(points, coverage, arc_start, end, stop)):
+                    and observed_passage(points, coverage, arc_start, end, stop, verify_near_turn=True)):
                 return [tuple(pos), tuple(pos + body.T @ end)]
         return None
 
