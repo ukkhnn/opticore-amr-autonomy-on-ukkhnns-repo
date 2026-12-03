@@ -1,0 +1,676 @@
+{
+  "scope": "First 45 seconds at fixed recorded poses. Commands precede the final physical shield. Only the original physical run has a measured disposition.",
+  "baseline": {
+    "revision": "5529e800ab4031836592c8fbe897f5d8633980f5",
+    "source_sha256": {
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/aisle_rejoin.py": "1a245e41fd7486fc6f5c220ac3b418ddc2f8018ff9ee65b828f04e76c40b2354",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/scan_detour.py": "6de994be333e6a34f23ef70744b772a40ea159ecc6460aa1ca176143348c9249",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/crossing_pass.py": "bfcdb6c6255f42c5549be45044d106176242ac3e71f02e796829d2dab315bc0a",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/visible_rejoin.py": "2f39d5eb7a6f8b9325add24f6bad7f2569e0eed2bc7735aa085775b0d3883698",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/route_guidance.py": "98ab77930c449be2011cfeeb4100834a2d72306b4e57777f36e0413f04a9d8f1"
+    }
+  },
+  "candidate": {
+    "revision": "5ea98a05932248010d056b4698e64ecb5de7e361",
+    "source_sha256": {
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/aisle_rejoin.py": "1a245e41fd7486fc6f5c220ac3b418ddc2f8018ff9ee65b828f04e76c40b2354",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/scan_detour.py": "6de994be333e6a34f23ef70744b772a40ea159ecc6460aa1ca176143348c9249",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/visible_rejoin.py": "66ed389cb406f144597b1651e69a7084ee9f93d6c85c3b0c59e50f02e67870c9",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/crossing_link.py": "6d514c67346c1b4ff5e744a0288bc19d10dfa4fc1e24a4c40aebbb0c6ba65aea",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/crossing_pass.py": "30aba5c70506de09fd92d571118e997841a9f899dc9bb5385a501645b17502b5",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/route_guidance.py": "0f33fe0a5064c5b15cdf10bd5fe99fd9bab058d5f6cbc73721387fcda8af663f"
+    }
+  },
+  "policy_bundle_sha256": {
+    "bundle.json": "af9ff8dc913d7a8b3cece4e3dd07e7c2f517bc7f139d5bb5421100926c4fffb4",
+    "weights.npz": "f71c048c5c6b41214ff760e415225f9407727fb76f0071d3b89c01e1d0dbd7b3",
+    "golden.npz": "4352a86d76879d71eb752874d2afcc7f573dc2aed45f4325d424b51eb9034146"
+  },
+  "groups": {
+    "published_arrivals": [
+      {
+        "source": ".cowork/m6/confirmation/primary/010-confirm-crossing-operational-01-attempt-0",
+        "recorded_revision": "9ac8e44c6858ea67bd1c5b8262394e7beb3247e4",
+        "recorded_disposition": "ARRIVED",
+        "recorded_goal_error_m": 0.0732,
+        "run_sha256": "ee3f50cb23c4c0563d12a5eabfd116f732162c192441baed48bdaba60ee8bfed",
+        "bag_sha256": {
+          "metadata.yaml": "a35295514e8d1cd1a11556dbcc8b28807b47fcfb39862c167ebac716042070df",
+          "bag_0.db3": "fcd470a38a78678aa3feea822b449b3d50b83d1f972b0254964fd328df74148e"
+        },
+        "trace_sha256": "0c6cbaebdafb0f3e6b713436a3ee97d7553674e8f3029d4d5dacf94806cb0d52",
+        "counts": {
+          "normal_ticks": 886,
+          "baseline_guarded_target_matches_recording": 218,
+          "recorded_actor_recomputed": 221,
+          "recorded_actor_matches_at_0p0002": 221
+        },
+        "first_registered_crossing": {
+          "elapsed_s": 20.288,
+          "path_revision": 15,
+          "side": "left"
+        },
+        "policy_input": {
+          "CROSS": {
+            "ticks": 94,
+            "mean_mps": {
+              "recorded_actor_mps": 0.59814,
+              "new_actor_mps": 0.57097,
+              "guarded_mps": 0.41233
+            },
+            "recorded_actor_below_0p15_ticks": 0,
+            "low_mean_mps": null,
+            "low_elapsed_range_s": null
+          },
+          "REJOIN": {
+            "ticks": 127,
+            "mean_mps": {
+              "recorded_actor_mps": 0.77595,
+              "new_actor_mps": 0.71191,
+              "guarded_mps": 0.44524
+            },
+            "recorded_actor_below_0p15_ticks": 0,
+            "low_mean_mps": null,
+            "low_elapsed_range_s": null
+          }
+        }
+      },
+      {
+        "source": ".cowork/m6/confirmation/primary/058-confirm-crossing-operational-07-attempt-0",
+        "recorded_revision": "9ac8e44c6858ea67bd1c5b8262394e7beb3247e4",
+        "recorded_disposition": "ARRIVED",
+        "recorded_goal_error_m": 0.0712,
+        "run_sha256": "f6b6b655c9f2ab085f2ab7593bb8e1a7591a2a9b7673ed2c215b6685347dce7a",
+        "bag_sha256": {
+          "metadata.yaml": "93cb6d763c08796a2b973d9d62a1b47f2185a9f378f0f3ed2f50c0d9d9f84fe0",
+          "bag_0.db3": "2b20e5a0acea7574c16354c90b125c8b009422db1e946b5888041bf980c08593"
+        },
+        "trace_sha256": "0ead3826919e5a58b9db092c3dff2049660a2151b785fb517bfbd7b0a5c96700",
+        "counts": {
+          "normal_ticks": 887,
+          "baseline_guarded_target_matches_recording": 223,
+          "recorded_actor_recomputed": 227,
+          "recorded_actor_matches_at_0p0002": 227,
+          "recorded_detour_blocked_ticks": 34,
+          "recorded_detour_blocked_still_zero": 34,
+          "additional_crossing_holds": 6
+        },
+        "first_registered_crossing": {
+          "elapsed_s": 20.236,
+          "path_revision": 14,
+          "side": "left"
+        },
+        "policy_input": {
+          "CROSS": {
+            "ticks": 59,
+            "mean_mps": {
+              "recorded_actor_mps": 0.65714,
+              "new_actor_mps": 0.60545,
+              "guarded_mps": 0.41657
+            },
+            "recorded_actor_below_0p15_ticks": 0,
+            "low_mean_mps": null,
+            "low_elapsed_range_s": null
+          },
+          "REJOIN": {
+            "ticks": 168,
+            "mean_mps": {
+              "recorded_actor_mps": 0.78466,
+              "new_actor_mps": 0.77201,
+              "guarded_mps": 0.44927
+            },
+            "recorded_actor_below_0p15_ticks": 0,
+            "low_mean_mps": null,
+            "low_elapsed_range_s": null
+          }
+        }
+      },
+      {
+        "source": ".cowork/m6/confirmation/primary/291-confirm-crossing-operational-36-attempt-0",
+        "recorded_revision": "9ac8e44c6858ea67bd1c5b8262394e7beb3247e4",
+        "recorded_disposition": "ARRIVED",
+        "recorded_goal_error_m": 0.0785,
+        "run_sha256": "f021361f7ffd651123dfde6cf31ce10baac044573f6aa0df747efa5b026b883d",
+        "bag_sha256": {
+          "metadata.yaml": "c1d12f7852de6112cec88cc0fcfadb6cf8798b82bf8c859a784500b658719762",
+          "bag_0.db3": "8e98296f4a3dbd20a116c07bf6978c72e9ed7934d58844c62492e7c115726495"
+        },
+        "trace_sha256": "56966c43d2c8bada4738cc51196b42b0834f19b84a4b2b8d647852ce061333c1",
+        "counts": {
+          "normal_ticks": 890,
+          "baseline_guarded_target_matches_recording": 221,
+          "recorded_actor_recomputed": 159,
+          "recorded_actor_matches_at_0p0002": 159,
+          "recorded_detour_blocked_ticks": 25,
+          "recorded_detour_blocked_still_zero": 25,
+          "additional_crossing_holds": 2
+        },
+        "first_registered_crossing": {
+          "elapsed_s": 19.868,
+          "path_revision": 17,
+          "side": "left"
+        },
+        "policy_input": {
+          "CROSS": {
+            "ticks": 93,
+            "mean_mps": {
+              "recorded_actor_mps": 0.66208,
+              "new_actor_mps": 0.6666,
+              "guarded_mps": 0.4352
+            },
+            "recorded_actor_below_0p15_ticks": 0,
+            "low_mean_mps": null,
+            "low_elapsed_range_s": null
+          },
+          "REJOIN": {
+            "ticks": 66,
+            "mean_mps": {
+              "recorded_actor_mps": 0.72295,
+              "new_actor_mps": 0.55872,
+              "guarded_mps": 0.41618
+            },
+            "recorded_actor_below_0p15_ticks": 0,
+            "low_mean_mps": null,
+            "low_elapsed_range_s": null
+          }
+        }
+      }
+    ],
+    "before_visible_rejoin": [
+      {
+        "source": ".cowork/m5/live-2jAyzIUN/output/study/development/confirm-crossing-00",
+        "recorded_revision": "6f2b2c79763ccab48613bf9d2a726862d9c98fa6",
+        "recorded_disposition": "TIMEOUT",
+        "recorded_goal_error_m": 5.4119,
+        "run_sha256": "840b6b67ed30f9fedf435b9b2002f7bd926789fc53b422a54dd4db1644276212",
+        "bag_sha256": {
+          "metadata.yaml": "3c145f4be273262606b75417d49bff402c25b2eb9c9cf932a592c7322252c59c",
+          "bag_0.db3": "2549dbda2ef700dc0f5a452e089e0a56d701a146ca14582c1d218a18c1f71211"
+        },
+        "trace_sha256": "ed0d2a233e574937e686f64aef83fe3e84931fa7c628d7e3b3e1f14b3bcc720d",
+        "counts": {
+          "normal_ticks": 887,
+          "baseline_guarded_target_matches_recording": 327,
+          "recorded_actor_recomputed": 438,
+          "recorded_actor_matches_at_0p0002": 438
+        },
+        "first_registered_crossing": {
+          "elapsed_s": 19.768,
+          "path_revision": 11,
+          "side": "left"
+        },
+        "policy_input": {
+          "CROSS": {
+            "ticks": 92,
+            "mean_mps": {
+              "recorded_actor_mps": 0.34896,
+              "new_actor_mps": 0.58853,
+              "guarded_mps": 0.43057
+            },
+            "recorded_actor_below_0p15_ticks": 16,
+            "low_mean_mps": {
+              "recorded_actor_mps": 0.06109,
+              "new_actor_mps": 0.4875,
+              "guarded_mps": 0.39449
+            },
+            "low_elapsed_range_s": [
+              20.068,
+              20.816
+            ]
+          },
+          "REJOIN": {
+            "ticks": 346,
+            "mean_mps": {
+              "recorded_actor_mps": 0.445,
+              "new_actor_mps": 0.60902,
+              "guarded_mps": 0.4004
+            },
+            "recorded_actor_below_0p15_ticks": 143,
+            "low_mean_mps": {
+              "recorded_actor_mps": 0.04703,
+              "new_actor_mps": 0.6535,
+              "guarded_mps": 0.43886
+            },
+            "low_elapsed_range_s": [
+              24.488,
+              31.668
+            ]
+          }
+        }
+      },
+      {
+        "source": ".cowork/m5/live-2jAyzIUN/output/study/development/confirm-crossing-01",
+        "recorded_revision": "6f2b2c79763ccab48613bf9d2a726862d9c98fa6",
+        "recorded_disposition": "TIMEOUT",
+        "recorded_goal_error_m": 5.9658,
+        "run_sha256": "fe02ec358edc168060106b1a76480dc29a2b4086fd1f9faa9aa92beacba2a337",
+        "bag_sha256": {
+          "metadata.yaml": "e3718ddf84da442a690eaae84d3e6e9c7c4ec752a19c5e4764fb4f43d23d8b23",
+          "bag_0.db3": "fd87a0f72e00acd03343aabab49c79be0db85b20cb46bfc7fec6b4a568571ff0"
+        },
+        "trace_sha256": "b8d76705c92a7c4ff363cb213bd25a3247782ca2e508a46df5173e67dc4b094e",
+        "counts": {
+          "normal_ticks": 888,
+          "baseline_guarded_target_matches_recording": 737,
+          "recorded_actor_recomputed": 301,
+          "recorded_actor_matches_at_0p0002": 301
+        },
+        "first_registered_crossing": {
+          "elapsed_s": 19.916,
+          "path_revision": 11,
+          "side": "left"
+        },
+        "policy_input": {
+          "CROSS": {
+            "ticks": 119,
+            "mean_mps": {
+              "recorded_actor_mps": 0.30781,
+              "new_actor_mps": 0.6334,
+              "guarded_mps": 0.44969
+            },
+            "recorded_actor_below_0p15_ticks": 23,
+            "low_mean_mps": {
+              "recorded_actor_mps": 0.0,
+              "new_actor_mps": 0.67162,
+              "guarded_mps": 0.44993
+            },
+            "low_elapsed_range_s": [
+              24.76,
+              25.816
+            ]
+          },
+          "REJOIN": {
+            "ticks": 182,
+            "mean_mps": {
+              "recorded_actor_mps": 0.4758,
+              "new_actor_mps": 0.6296,
+              "guarded_mps": 0.40036
+            },
+            "recorded_actor_below_0p15_ticks": 40,
+            "low_mean_mps": {
+              "recorded_actor_mps": 0.04258,
+              "new_actor_mps": 0.48895,
+              "guarded_mps": 0.35817
+            },
+            "low_elapsed_range_s": [
+              11.764,
+              26.964
+            ]
+          }
+        }
+      },
+      {
+        "source": ".cowork/m5/live-2jAyzIUN/output/study/development/confirm-crossing-02",
+        "recorded_revision": "6f2b2c79763ccab48613bf9d2a726862d9c98fa6",
+        "recorded_disposition": "TIMEOUT",
+        "recorded_goal_error_m": 2.6614,
+        "run_sha256": "1fcee850a8b17783eed9a65fb656cd20254fa3bad4e549486a260f7ef82b2524",
+        "bag_sha256": {
+          "metadata.yaml": "0c3c771beaec33c9ef888d46fbf654a3577d7cf9690805a6fad15499a5692137",
+          "bag_0.db3": "3af971d0a7e40570f80caf1ad1df86ec299fef7054dbbccf108180d39ca36149"
+        },
+        "trace_sha256": "e71c9066c7df52def3530cf065403e88608dee8188db3e3f6f634b6b52612ce1",
+        "counts": {
+          "normal_ticks": 884,
+          "baseline_guarded_target_matches_recording": 729,
+          "recorded_detour_blocked_ticks": 67,
+          "recorded_detour_blocked_still_zero": 67,
+          "recorded_actor_recomputed": 165,
+          "recorded_actor_matches_at_0p0002": 165
+        },
+        "first_registered_crossing": null,
+        "policy_input": {
+          "REJOIN": {
+            "ticks": 165,
+            "mean_mps": {
+              "recorded_actor_mps": 0.41885,
+              "new_actor_mps": 0.54231,
+              "guarded_mps": 0.38689
+            },
+            "recorded_actor_below_0p15_ticks": 48,
+            "low_mean_mps": {
+              "recorded_actor_mps": 0.0194,
+              "new_actor_mps": 0.34494,
+              "guarded_mps": 0.29455
+            },
+            "low_elapsed_range_s": [
+              15.092,
+              30.44
+            ]
+          }
+        }
+      },
+      {
+        "source": ".cowork/m5/live-2jAyzIUN/output/study/development/confirm-crossing-03",
+        "recorded_revision": "6f2b2c79763ccab48613bf9d2a726862d9c98fa6",
+        "recorded_disposition": "TIMEOUT",
+        "recorded_goal_error_m": 5.8976,
+        "run_sha256": "9311261621a7c4d955a7729e274512c814301e4e5684c91148e1f46d700cdea8",
+        "bag_sha256": {
+          "metadata.yaml": "04da020e27dd7af48e47eb862ae766618d5d95596e16547c6963b67254c7cf48",
+          "bag_0.db3": "b7902aff6fe592c039b01ca3ccb7a377c74639199bf2aa4eab5424585d9b622c"
+        },
+        "trace_sha256": "33573917784d8e9cd2500ebd889b0b9f9c819de5abe38a52bcb8d602bebe3b99",
+        "counts": {
+          "normal_ticks": 885,
+          "baseline_guarded_target_matches_recording": 485,
+          "recorded_actor_recomputed": 191,
+          "recorded_actor_matches_at_0p0002": 191,
+          "additional_crossing_holds": 5
+        },
+        "first_registered_crossing": {
+          "elapsed_s": 20.052,
+          "path_revision": 16,
+          "side": "left"
+        },
+        "policy_input": {
+          "CROSS": {
+            "ticks": 141,
+            "mean_mps": {
+              "recorded_actor_mps": 0.18909,
+              "new_actor_mps": 0.62977,
+              "guarded_mps": 0.44534
+            },
+            "recorded_actor_below_0p15_ticks": 76,
+            "low_mean_mps": {
+              "recorded_actor_mps": 9e-05,
+              "new_actor_mps": 0.6067,
+              "guarded_mps": 0.44621
+            },
+            "low_elapsed_range_s": [
+              23.652,
+              27.5
+            ]
+          },
+          "REJOIN": {
+            "ticks": 50,
+            "mean_mps": {
+              "recorded_actor_mps": 0.19611,
+              "new_actor_mps": 0.51533,
+              "guarded_mps": 0.36529
+            },
+            "recorded_actor_below_0p15_ticks": 34,
+            "low_mean_mps": {
+              "recorded_actor_mps": 0.0091,
+              "new_actor_mps": 0.63489,
+              "guarded_mps": 0.42941
+            },
+            "low_elapsed_range_s": [
+              41.552,
+              43.2
+            ]
+          }
+        }
+      }
+    ],
+    "visible_rejoin": [
+      {
+        "source": ".cowork/m5/live-ZjKLDhIO/output/study/development/confirm-crossing-00",
+        "recorded_revision": "5529e800ab4031836592c8fbe897f5d8633980f5",
+        "recorded_disposition": "TIMEOUT",
+        "recorded_goal_error_m": 6.1631,
+        "run_sha256": "e249a86f5b5436fc1e9ea4ce7e5280346d0dc707ab35ac8d8de637de847ee2fd",
+        "bag_sha256": {
+          "metadata.yaml": "eaceb3b1108e87c954c81496a5db03ae29d18201daac99c49e923e3cf6bf446e",
+          "bag_0.db3": "e40501a1f7c59f48a8a8eebea4a74902374809a6d1b409c73cf9e0479c8840c7"
+        },
+        "trace_sha256": "8976ee42da1901bffff5c4f94c42d6bdf7b29b854e089177b274e125ef6a2038",
+        "counts": {
+          "normal_ticks": 889,
+          "baseline_guarded_target_matches_recording": 883,
+          "recorded_actor_recomputed": 350,
+          "recorded_actor_matches_at_0p0002": 350,
+          "additional_crossing_holds": 2
+        },
+        "first_registered_crossing": {
+          "elapsed_s": 19.864,
+          "path_revision": 15,
+          "side": "left"
+        },
+        "policy_input": {
+          "CROSS": {
+            "ticks": 108,
+            "mean_mps": {
+              "recorded_actor_mps": 0.20746,
+              "new_actor_mps": 0.60398,
+              "guarded_mps": 0.43976
+            },
+            "recorded_actor_below_0p15_ticks": 60,
+            "low_mean_mps": {
+              "recorded_actor_mps": 0.00948,
+              "new_actor_mps": 0.56647,
+              "guarded_mps": 0.4344
+            },
+            "low_elapsed_range_s": [
+              22.364,
+              25.312
+            ]
+          },
+          "REJOIN": {
+            "ticks": 242,
+            "mean_mps": {
+              "recorded_actor_mps": 0.47925,
+              "new_actor_mps": 0.71822,
+              "guarded_mps": 0.43258
+            },
+            "recorded_actor_below_0p15_ticks": 57,
+            "low_mean_mps": {
+              "recorded_actor_mps": 0.0,
+              "new_actor_mps": 0.53087,
+              "guarded_mps": 0.42322
+            },
+            "low_elapsed_range_s": [
+              26.064,
+              28.864
+            ]
+          }
+        }
+      },
+      {
+        "source": ".cowork/m5/live-ZjKLDhIO/output/study/development/confirm-crossing-01",
+        "recorded_revision": "5529e800ab4031836592c8fbe897f5d8633980f5",
+        "recorded_disposition": "TIMEOUT",
+        "recorded_goal_error_m": 3.4481,
+        "run_sha256": "36b6c924567966018e88b87011227b216753e89a7d95d9dea10f4846d6df064d",
+        "bag_sha256": {
+          "metadata.yaml": "388b33a157db35722e1b82b06533a8826fa752ef19ae1d5c8ec4560565a2c4cf",
+          "bag_0.db3": "9268c4946fdc15d02a3ec12c1020946daeba6e5b9388adb7dc96be6e7c695daf"
+        },
+        "trace_sha256": "cfe394c80ddb37955070293360b88b7a23dbfcab3468361b82ce73d21f8ce1ee",
+        "counts": {
+          "normal_ticks": 883,
+          "baseline_guarded_target_matches_recording": 825,
+          "recorded_actor_recomputed": 319,
+          "recorded_actor_matches_at_0p0002": 319
+        },
+        "first_registered_crossing": {
+          "elapsed_s": 20.42,
+          "path_revision": 12,
+          "side": "left"
+        },
+        "policy_input": {
+          "CROSS": {
+            "ticks": 94,
+            "mean_mps": {
+              "recorded_actor_mps": 0.42899,
+              "new_actor_mps": 0.47249,
+              "guarded_mps": 0.36159
+            },
+            "recorded_actor_below_0p15_ticks": 20,
+            "low_mean_mps": {
+              "recorded_actor_mps": 0.0535,
+              "new_actor_mps": 0.25898,
+              "guarded_mps": 0.24467
+            },
+            "low_elapsed_range_s": [
+              24.036,
+              25.12
+            ]
+          },
+          "REJOIN": {
+            "ticks": 225,
+            "mean_mps": {
+              "recorded_actor_mps": 0.64254,
+              "new_actor_mps": 0.74255,
+              "guarded_mps": 0.42913
+            },
+            "recorded_actor_below_0p15_ticks": 11,
+            "low_mean_mps": {
+              "recorded_actor_mps": 0.10608,
+              "new_actor_mps": 0.45346,
+              "guarded_mps": 0.34364
+            },
+            "low_elapsed_range_s": [
+              33.468,
+              34.12
+            ]
+          }
+        }
+      },
+      {
+        "source": ".cowork/m5/live-ZjKLDhIO/output/study/development/confirm-crossing-02",
+        "recorded_revision": "5529e800ab4031836592c8fbe897f5d8633980f5",
+        "recorded_disposition": "TIMEOUT",
+        "recorded_goal_error_m": 3.0129,
+        "run_sha256": "2b9add8ad228bdc6374f378d5e0c344af134fb8c340caac8090204ea0e679f2f",
+        "bag_sha256": {
+          "metadata.yaml": "0fb451611775138bb81b4f68345a0ea31c42b545b1b14c51516b783a468b562e",
+          "bag_0.db3": "8a1e62633636b3a9f78656c3e8592befd1b7d79d2e1d0dbe55e150867e801618"
+        },
+        "trace_sha256": "b1d637df72f50c1edce57aeb7b65d80c41fea2d3b78cdc68e8f14e2ac4d0e7f5",
+        "counts": {
+          "normal_ticks": 882,
+          "baseline_guarded_target_matches_recording": 720,
+          "recorded_actor_recomputed": 251,
+          "recorded_actor_matches_at_0p0002": 251
+        },
+        "first_registered_crossing": null,
+        "policy_input": {
+          "REJOIN": {
+            "ticks": 251,
+            "mean_mps": {
+              "recorded_actor_mps": 0.56044,
+              "new_actor_mps": 0.74877,
+              "guarded_mps": 0.43864
+            },
+            "recorded_actor_below_0p15_ticks": 27,
+            "low_mean_mps": {
+              "recorded_actor_mps": 0.02115,
+              "new_actor_mps": 0.67846,
+              "guarded_mps": 0.44894
+            },
+            "low_elapsed_range_s": [
+              36.988,
+              38.288
+            ]
+          }
+        }
+      },
+      {
+        "source": ".cowork/m5/live-ZjKLDhIO/output/study/development/confirm-crossing-03",
+        "recorded_revision": "5529e800ab4031836592c8fbe897f5d8633980f5",
+        "recorded_disposition": "TIMEOUT",
+        "recorded_goal_error_m": 5.4151,
+        "run_sha256": "3fb44c53942c512d12d183b1d0a3e7fc2b7fc48b3b2daf74ab775bc70b40b978",
+        "bag_sha256": {
+          "metadata.yaml": "09d39da3e8e88fdd8d374a01373d20b33d0c76caee86302f541d5a7425896b5d",
+          "bag_0.db3": "bab86c33369e2560a82bce7685eb1e6c65db1ac3304fdd36636f85e67e94ae5a"
+        },
+        "trace_sha256": "954a678a96caa3b8e03a05e798f47ccf8311363761d62e8bc34101fa8ca905fc",
+        "counts": {
+          "normal_ticks": 887,
+          "baseline_guarded_target_matches_recording": 884,
+          "recorded_actor_recomputed": 237,
+          "recorded_actor_matches_at_0p0002": 237,
+          "additional_crossing_holds": 2
+        },
+        "first_registered_crossing": {
+          "elapsed_s": 19.976,
+          "path_revision": 12,
+          "side": "left"
+        },
+        "policy_input": {
+          "CROSS": {
+            "ticks": 145,
+            "mean_mps": {
+              "recorded_actor_mps": 0.23226,
+              "new_actor_mps": 0.64231,
+              "guarded_mps": 0.44555
+            },
+            "recorded_actor_below_0p15_ticks": 68,
+            "low_mean_mps": {
+              "recorded_actor_mps": 0.0,
+              "new_actor_mps": 0.62768,
+              "guarded_mps": 0.44675
+            },
+            "low_elapsed_range_s": [
+              23.976,
+              28.324
+            ]
+          },
+          "REJOIN": {
+            "ticks": 92,
+            "mean_mps": {
+              "recorded_actor_mps": 0.3433,
+              "new_actor_mps": 0.59383,
+              "guarded_mps": 0.40444
+            },
+            "recorded_actor_below_0p15_ticks": 8,
+            "low_mean_mps": {
+              "recorded_actor_mps": 0.1135,
+              "new_actor_mps": 0.66511,
+              "guarded_mps": 0.4444
+            },
+            "low_elapsed_range_s": [
+              41.976,
+              43.424
+            ]
+          }
+        }
+      }
+    ],
+    "shifted_development": [
+      {
+        "source": ".cowork/m5/live-j5CNjldf/output/study/development/dev-forklift-crossing",
+        "recorded_revision": "ded2c93fed4651f9d28aa2e11318ce0283878338",
+        "recorded_disposition": "ARRIVED",
+        "recorded_goal_error_m": 0.074,
+        "run_sha256": "1e072609888a373e1b22e4d467994f3b1cbff7c1df348ebdde0545f14896b617",
+        "bag_sha256": {
+          "metadata.yaml": "49d776d12f37b6824946ad7e19c292415894cbe8c1fd5bb327373e18adaa169c",
+          "bag_0.db3": "471d51098685613e2920567b0c3a1e866002192bc7da194c21ab92715ee2afe9"
+        },
+        "trace_sha256": "5a0ce81e3eba7b806fb9dbcaff6db5c21e3ec3382c9e7f2c6f464e86ff69bf44",
+        "counts": {
+          "normal_ticks": 891,
+          "baseline_guarded_target_matches_recording": 688,
+          "recorded_detour_blocked_ticks": 26,
+          "recorded_detour_blocked_still_zero": 26,
+          "recorded_actor_recomputed": 192,
+          "recorded_actor_matches_at_0p0002": 192
+        },
+        "first_registered_crossing": null,
+        "policy_input": {
+          "REJOIN": {
+            "ticks": 192,
+            "mean_mps": {
+              "recorded_actor_mps": 0.74863,
+              "new_actor_mps": 0.63637,
+              "guarded_mps": 0.40584
+            },
+            "recorded_actor_below_0p15_ticks": 8,
+            "low_mean_mps": {
+              "recorded_actor_mps": 0.08558,
+              "new_actor_mps": 0.21232,
+              "guarded_mps": 0.21232
+            },
+            "low_elapsed_range_s": [
+              16.964,
+              17.316
+            ]
+          }
+        }
+      }
+    ]
+  }
+}
