@@ -8,6 +8,7 @@ import run_comparison as compare
 
 REVIEW_MANIFEST = Path("experiments/m6/confirmation/missions.json")
 REVIEW_MISSIONS = ("confirm-crossing", "confirm-head_on")
+VARIANT_MANIFEST = Path("experiments/m6/motion-development-missions.json")
 
 
 def return_blockages(spec):
@@ -29,7 +30,8 @@ def main():
     diagnostics = {r["id"] for r in reverse["missions"]}
     mode = os.environ.get("M6_DEV_MODE", "candidate")
     review = mode in ("motion-pilot", "motion-review")
-    if mode not in ("candidate", "baseline") and not review:
+    variants = mode == "motion-variants"
+    if mode not in ("candidate", "baseline") and not (review or variants):
         raise ValueError(f"unknown development mode: {mode}")
     launch = ["command:=operational"]
     if mode != "baseline":
@@ -37,6 +39,10 @@ def main():
     requested = os.environ.get("M6_DEV_MISSIONS", "").split()
     eligible = set(REVIEW_MISSIONS) if review else available | diagnostics
     missions = requested or (list(REVIEW_MISSIONS) if review else sorted(available))
+    if variants:
+        names = [row["id"] for row in compare.load_cases(compare.ROOT / VARIANT_MANIFEST)["missions"]]
+        eligible = set(names)
+        missions = requested or names
     if not set(missions) <= eligible or len(missions) != len(set(missions)):
         raise ValueError("mission is duplicated or outside the selected development suite")
     policy = compare.read(compare.PROTOCOL)
@@ -61,6 +67,10 @@ def main():
         policy = {**policy, "mission_manifest_path": str(REVIEW_MANIFEST)}
         report.update(scope="Development regression on the published 192-pair study",
                       retired_manifest_sha256=checksum)
+    if variants:
+        policy = {**policy, "mission_manifest_path": str(VARIANT_MANIFEST)}
+        report.update(scope="Moving-obstacle development variants",
+                      variant_manifest_sha256=compare.digest(compare.ROOT / VARIANT_MANIFEST))
     args.out.mkdir(parents=True, exist_ok=False)
     reverse_path = args.out.resolve() / "return-blockages.json"
     if set(missions) & diagnostics:

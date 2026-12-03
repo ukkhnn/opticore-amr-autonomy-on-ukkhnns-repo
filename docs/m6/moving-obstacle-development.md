@@ -10,3 +10,5 @@
 export M5_IMAGE=sha256:80c1de731d0aa032aec28e2ab6d49a819326ae1a5aec6557f250c356f67f388b
 M6_DEV_MODE=motion-review bash scripts/m5/run_local.sh m6-development
 ```
+
+`M6_DEV_MODE=motion-variants`는 같은 두 공개 통로에서 개발용 변형 세 개를 실행한다. 지게차 통로에서는 출발 위치와 횡단물체 시각을 바꾼다. 정면 통로에서는 좌우 1.50m에서 약 9°로 중심선에 접근하는 물체를 각각 만나게 한다. 목표를 36~37m 거리로 두어, 제한시간 안에 초기 회피와 경로 복귀를 분리해 확인한다. [고정 개발 변형](../../experiments/m6/motion-development-missions.json)

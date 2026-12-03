@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "frame": "map",
+  "start_yaw_rad": 0.0,
+  "timeout_sec": 120.0,
+  "map_sha256": "9c05eb3ca202e7d370830ef1abf9c86a8757a12e4606bb4b3096a289d5ddc7ea",
+  "stations": {
+    "forklift-start": [3.75, 13.75],
+    "forklift-dock": [40.0, 13.75],
+    "oncoming-start": [51.5, -13.0],
+    "oncoming-dock": [14.5, -13.0]
+  },
+  "missions": [
+    {"id":"dev-forklift-crossing","split":"train","family":"crossing","from":"forklift-start","to":"forklift-dock","actor":{"size":[0.5,0.5,1.3],"knots":[[0,16,10.75],[25,16,10.75],[33,16,16.75]]}},
+    {"id":"dev-oncoming-north","split":"train","family":"head_on","from":"oncoming-start","to":"oncoming-dock","actor":{"size":[0.5,0.5,1.3],"knots":[[0,31,-11.5],[2,31,-11.5],[26,46.65,-13.98]]}},
+    {"id":"dev-oncoming-south","split":"train","family":"head_on","from":"oncoming-start","to":"oncoming-dock","actor":{"size":[0.5,0.5,1.3],"knots":[[0,31,-14.5],[2,31,-14.5],[26,46.65,-12.02]]}}
+  ]
+}
