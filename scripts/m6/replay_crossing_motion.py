@@ -37,7 +37,7 @@ def physical_interval(directory, run, store):
             "travel_m": round(float(np.linalg.norm(np.diff(section[:, 1:], axis=0), axis=1).sum()), 3)}
 
 
-def replay(directory, row, versions, store):
+def replay(directory, row, versions, store, *, count_alignment=False):
     run = json.loads((directory / "run.json").read_text())
     if (run["run_id"] != row["run_id"] or sha256_file(directory / "run.json") != row["run_sha256"]
             or any(sha256_file(directory / "bag" / f) != digest for f, digest in row["bag_sha256"].items())):
@@ -58,6 +58,8 @@ def replay(directory, row, versions, store):
         if new.crossing is None:
             continue
         counts["crossing_wait_ticks"] += int(new.mode == "YIELD")
+        if count_alignment:
+            counts["crossing_alignment_ticks"] += int(new.mode == "ALIGN")
         if first is None:
             track = next(t for t in new.oncoming.tracker.tracks if t.track_id == new.crossing.track_id)
             velocity = rotation(f.map_to_odom[2]) @ [track.vx, track.vy]
@@ -77,8 +79,11 @@ def replay(directory, row, versions, store):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument("--curved-approaches", action="store_true",
+                        help="compare the measured A* connector with its straight-aisle predecessor")
     args = parser.parse_args()
-    versions = [load_controller(rev, with_guidance=True) for rev in ("ded2c93", "6626d1d")]
+    revisions = ("6626d1d", "6f2b2c7") if args.curved_approaches else ("ded2c93", "6626d1d")
+    versions = [load_controller(rev, with_guidance=True) for rev in revisions]
     store = get_typestore(Stores.ROS2_HUMBLE)
     groups = {"published_arrivals": (PRIMARY, PUBLISHED, "rows", "confirm-crossing", {1, 7, 36})}
     for session, group, mission, repeats in (
@@ -87,6 +92,9 @@ def main():
             ("j5CNjldf", "shifted_development", "dev-forklift-crossing", {0})):
         directory = ROOT / f".cowork/m5/live-{session}/output/study/development"
         groups[group] = directory, directory/"report.json", "trials", mission, repeats
+    if args.curved_approaches:
+        directory = ROOT / ".cowork/m5/live-aCvuNfmb/output/study/development"
+        groups["curved_approaches"] = directory, directory / "report.json", "trials", "confirm-crossing", {0, 1}
     report = {"scope": "Frozen controller replay at recorded poses and velocities through 45 seconds. "
                        "Physical timing and disposition belong to the original runs. X coordinates are map metres. "
                        "The new vehicle motion, shield and arrival time are not simulated.",
@@ -96,7 +104,9 @@ def main():
                 and r["arm"] == "operational" and r["repeat"] in repeats]
         if sorted(r["repeat"] for r in rows) != sorted(repeats):
             raise ValueError(f"incomplete development group {name}")
-        report["groups"][name] = [replay(directory / r.get("directory", r["mission"]), r, [v[0] for v in versions], store) for r in rows]
+        report["groups"][name] = [
+            replay(directory / r.get("directory", r["mission"]), r, [v[0] for v in versions], store,
+                   count_alignment=args.curved_approaches) for r in rows]
     with args.out.open("x") as stream:
         stream.write(json.dumps(report, indent=2, allow_nan=False) + "\n")
 
