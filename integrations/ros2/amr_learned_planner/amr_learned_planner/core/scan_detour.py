@@ -1,5 +1,6 @@
 """Construct a bounded, scan-visible local path around an obstruction on a straight A* route."""
 import math
+from itertools import chain
 
 import numpy as np
 
@@ -24,6 +25,22 @@ def clearance(points, target):
     unit = np.asarray(target) / length
     t = np.clip(points @ unit, 0., length)
     return float(np.min(np.hypot(*(points - t[:, None] * unit).T), initial=8.))
+
+
+def stepped_faces(groups, along, side, left):
+    """Adjacent dense returns can span the wheel track across a short depth step."""
+    for first, second in zip(groups, groups[1:]):
+        if min(len(first), len(second)) < 8:
+            continue
+        a, b = first[-1], second[0]
+        # A transverse hole this small is narrower than a wheel-to-centre
+        # clearance. The allowed depth step stays within one chassis length.
+        if abs(side[b] - side[a]) > .12 or abs(along[b] - along[a]) > .45:
+            continue
+        halves = [side[group] + left for group in (first, second)]
+        if any(lateral.min() < -.38 and lateral.max() > .38 for lateral in halves):
+            continue
+        yield np.concatenate((first, second))
 
 
 def measured_lane(points, direction, side, front, previous):
@@ -441,7 +458,12 @@ class ScanDetour:
             physical_goal = math.dist((robot.x, robot.y), goal)
             groups = np.split(np.arange(len(points)), np.flatnonzero(np.hypot(*np.diff(points, axis=0).T) > .28) + 1)
             alternatives = []
-            for group in groups:
+            # Keep single-face matches first. A split face is corroborated by
+            # both full raw-beam swept legs into the measured outside opening.
+            joined = stepped_faces(groups, along, side, left) if len(coverage) == 4 else ()
+            for i, group in enumerate(chain(groups, joined)):
+                if i == len(groups) and alternatives:
+                    break
                 if len(group) < 8:
                     continue
                 x, y = along[group], side[group]
@@ -460,7 +482,8 @@ class ScanDetour:
                         side_gap = float(np.min(np.abs(side[zone] - offset), initial=8.))
                         gap = min(clearance(points, entry), clearance(points, flank), side_gap)
                         required_gap = .46 if margin == .90 else .52
-                        if gap >= required_gap and visible(coverage, math.atan2(flank[1], flank[0])):
+                        if (gap >= required_gap and visible(coverage, math.atan2(flank[1], flank[0]))
+                                and (i < len(groups) or observed_passage(points, coverage, entry, flank))):
                             alternatives.append((front, margin != .90, -min(gap, 1.), abs(offset), offset, lo, hi))
             if not alternatives:
                 self.last_face = None
