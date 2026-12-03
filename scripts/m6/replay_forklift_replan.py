@@ -86,7 +86,7 @@ class Frame:
     map_to_odom: tuple
 
 
-def frames(directory, run, begin=73., end=108., *, include_retained=False, raw_beams=False):
+def frames(directory, run, begin=73., end=108., *, include_retained=False, raw_beams=False, include_warmup=False):
     store = get_typestore(Stores.ROS2_HUMBLE)
     transforms, odometry, paths, health = [], [], {}, {}
     channels = {"/tf", "/amr1/odometry/filtered", "/amr1/global_path", "/amr1/learned_planner/health"}
@@ -120,22 +120,29 @@ def frames(directory, run, begin=73., end=108., *, include_retained=False, raw_b
             if tick["event"] == "path":
                 active_path = tick["points"]
                 continue
-            if tick["event"] != "tick" or tick["action"] is None:
+            if tick["event"] != "tick" or (not include_warmup and tick["action"] is None):
                 continue
             elapsed = tick["now"] - run["goal_stamp"]
             if not begin <= elapsed <= end:
                 continue
             report = health[round(tick["now"], 6)]
-            if report["status"] != "NORMAL":
+            ready = report["status"] == "NORMAL" and tick["command"] is not None and report["target"] is not None
+            if not ready and (not include_warmup or report["path_stamp"] is None or report["shield_scan_stamp"] is None
+                              or report["odom_stamp"] is None or report["path_waiting"]):
                 continue
             # The test window uses the actual new A* route. A retained corridor
             # would require replaying the earlier corridor arbitration as well.
             if report["retained_corridor"] and not include_retained:
                 raise ValueError(f"unexpected retained corridor in {directory}")
+            path_stamp = round(report["path_stamp"], 6)
+            if include_warmup and (path_stamp not in paths or len(paths[path_stamp]) < 2):
+                continue
             tr = interpolate(transforms, report["odom_stamp"])
+            if include_warmup and (tr is None or round(report["shield_scan_stamp"], 6) not in scans):
+                continue
             c, s = math.cos(tr[2]), math.sin(tr[2])
             rotation = np.array([[c, -s], [s, c]])
-            path = (paths[round(report["path_stamp"], 6)] - tr[:2]) @ rotation
+            path = (paths[path_stamp] - tr[:2]) @ rotation
             goal = (np.asarray(run["goal"]) - tr[:2]) @ rotation
 
             stamp = report["shield_scan_stamp"]
@@ -160,7 +167,8 @@ def frames(directory, run, begin=73., end=108., *, include_retained=False, raw_b
                 coverage = (*coverage, origin, np.minimum(values, min(high, 8.)))
             yield Frame(elapsed, report["stamp"], robot, list(map(tuple, path)), tuple(goal),
                         points, coverage, report["navigation_mode"], report["path_revision"], stamp,
-                        active_path, tuple(tick["command"]["target"]), tuple(report["target"]), report["retained_corridor"],
+                        active_path, tuple(tick["command"]["target"]) if ready else (), tuple(report["target"]) if ready else (),
+                        report["retained_corridor"],
                         report["shield_mode"], tuple(report["command"]), tr)
 
 

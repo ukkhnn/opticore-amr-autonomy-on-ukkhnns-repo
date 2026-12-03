@@ -1,0 +1,874 @@
+{
+  "scope": "Fixed-pose replay of the published crossing trials with their recorded model proposals. Motion, shield responses and physical outcomes are not resimulated.",
+  "published_results_sha256": "16eb8439d8c4f26d967d7556a0100857920942b15ca3d564dcd85dfc163726ea",
+  "baseline": {
+    "revision": "b4a6d2430ebbe14b265df659b1be138494385c59",
+    "source_sha256": {
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/aisle_rejoin.py": "1a245e41fd7486fc6f5c220ac3b418ddc2f8018ff9ee65b828f04e76c40b2354",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/scan_detour.py": "7b0a82aef35948d91e6ab53d4cd69bcd8c8fba67ab31a6a3fe9fa807a9697d41",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/route_guidance.py": "158390c1a857b95f546269f9ad321cf41861e2a994cfad9886a4ff219ba17646"
+    }
+  },
+  "candidate": {
+    "revision": "ecf017ce854aec102473b6a5629cfaa33b41d8ff",
+    "source_sha256": {
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/aisle_rejoin.py": "1a245e41fd7486fc6f5c220ac3b418ddc2f8018ff9ee65b828f04e76c40b2354",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/scan_detour.py": "4ca55953fb3434781a76e1108454262a7b1165ed7a3c544ff3416d6c88130909",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/route_guidance.py": "158390c1a857b95f546269f9ad321cf41861e2a994cfad9886a4ff219ba17646"
+    }
+  },
+  "rows": [
+    {
+      "repeat": 0,
+      "run_id": "138d281496a84f8c83d6e5aa9736f91a",
+      "recorded_termination": "BLOCKED_TIMEOUT",
+      "input_trace_sha256": "e5977703128514f1c151053cce6a8e772aae21b1c63d09901797cf24106d0682",
+      "compared_ticks": 558,
+      "baseline_matches_recorded_target": 557,
+      "changed_targets": 329,
+      "final_five_seconds_ticks": 99,
+      "recorded_stationary_targets": 99,
+      "baseline_stationary_targets": 99,
+      "candidate_stationary_targets": 0,
+      "candidate_stationary_turn_targets": 0,
+      "candidate_final_modes": {
+        "TRACK": 41,
+        "PASS": 58
+      }
+    },
+    {
+      "repeat": 1,
+      "run_id": "b16d3230b2554df1acde1f9931e521e1",
+      "recorded_termination": "ARRIVED",
+      "input_trace_sha256": "0c6cbaebdafb0f3e6b713436a3ee97d7553674e8f3029d4d5dacf94806cb0d52",
+      "compared_ticks": 2264,
+      "baseline_matches_recorded_target": 2262,
+      "changed_targets": 776,
+      "final_five_seconds_ticks": 101,
+      "recorded_stationary_targets": 0,
+      "baseline_stationary_targets": 0,
+      "candidate_stationary_targets": 0,
+      "candidate_stationary_turn_targets": 0,
+      "candidate_final_modes": {
+        "TRACK": 60,
+        "DOCK": 41
+      }
+    },
+    {
+      "repeat": 2,
+      "run_id": "1b031d76a1224def82161304e4d0a7a6",
+      "recorded_termination": "BLOCKED_TIMEOUT",
+      "input_trace_sha256": "92bce02f2988f341eeeb96e2a55dd3d3284bde85ba56befc7831809a58e5e65d",
+      "compared_ticks": 570,
+      "baseline_matches_recorded_target": 570,
+      "changed_targets": 327,
+      "final_five_seconds_ticks": 101,
+      "recorded_stationary_targets": 101,
+      "baseline_stationary_targets": 101,
+      "candidate_stationary_targets": 0,
+      "candidate_stationary_turn_targets": 0,
+      "candidate_final_modes": {
+        "TRACK": 48,
+        "PASS": 53
+      }
+    },
+    {
+      "repeat": 3,
+      "run_id": "866d90a27e8a4f38bbc84d241bee262a",
+      "recorded_termination": "BLOCKED_TIMEOUT",
+      "input_trace_sha256": "70bb1a011f10480e58f7f450742452bb039b956eedae8e3aa89b454a0fdbf548",
+      "compared_ticks": 561,
+      "baseline_matches_recorded_target": 560,
+      "changed_targets": 333,
+      "final_five_seconds_ticks": 101,
+      "recorded_stationary_targets": 101,
+      "baseline_stationary_targets": 101,
+      "candidate_stationary_targets": 0,
+      "candidate_stationary_turn_targets": 0,
+      "candidate_final_modes": {
+        "TRACK": 48,
+        "PASS": 53
+      }
+    },
+    {
+      "repeat": 4,
+      "run_id": "8c5912bf18a349c3aba9c447a3b35942",
+      "recorded_termination": "BLOCKED_TIMEOUT",
+      "input_trace_sha256": "5228ff2743c39fa3eef24a6d6a0bcb59ae4a48afb0ab24aba5a73b49bbe859ac",
+      "compared_ticks": 531,
+      "baseline_matches_recorded_target": 528,
+      "changed_targets": 317,
+      "final_five_seconds_ticks": 101,
+      "recorded_stationary_targets": 101,
+      "baseline_stationary_targets": 101,
+      "candidate_stationary_targets": 0,
+      "candidate_stationary_turn_targets": 0,
+      "candidate_final_modes": {
+        "TRACK": 61,
+        "PASS": 40
+      }
+    },
+    {
+      "repeat": 5,
+      "run_id": "fcf2e4b167ce49dca7551b51838b87da",
+      "recorded_termination": "BLOCKED_TIMEOUT",
+      "input_trace_sha256": "0fd587f14438b4cd2609c351f5ca5204589cdd69dd68d117de5f23240e270f55",
+      "compared_ticks": 537,
+      "baseline_matches_recorded_target": 536,
+      "changed_targets": 324,
+      "final_five_seconds_ticks": 101,
+      "recorded_stationary_targets": 101,
+      "baseline_stationary_targets": 101,
+      "candidate_stationary_targets": 0,
+      "candidate_stationary_turn_targets": 0,
+      "candidate_final_modes": {
+        "TRACK": 55,
+        "PASS": 46
+      }
+    },
+    {
+      "repeat": 6,
+      "run_id": "7e7801b3ad9c4374b84c7d9f8025533b",
+      "recorded_termination": "BLOCKED_TIMEOUT",
+      "input_trace_sha256": "d865f03dc0857dbae4d445ff04ab18516068252a0166bd90ae7564a8dc82e533",
+      "compared_ticks": 561,
+      "baseline_matches_recorded_target": 560,
+      "changed_targets": 303,
+      "final_five_seconds_ticks": 101,
+      "recorded_stationary_targets": 101,
+      "baseline_stationary_targets": 101,
+      "candidate_stationary_targets": 0,
+      "candidate_stationary_turn_targets": 0,
+      "candidate_final_modes": {
+        "TRACK": 65,
+        "PASS": 36
+      }
+    },
+    {
+      "repeat": 7,
+      "run_id": "2145e1795d5b4faeb4895b1bfe11a62e",
+      "recorded_termination": "ARRIVED",
+      "input_trace_sha256": "0ead3826919e5a58b9db092c3dff2049660a2151b785fb517bfbd7b0a5c96700",
+      "compared_ticks": 2276,
+      "baseline_matches_recorded_target": 2274,
+      "changed_targets": 780,
+      "final_five_seconds_ticks": 101,
+      "recorded_stationary_targets": 0,
+      "baseline_stationary_targets": 0,
+      "candidate_stationary_targets": 0,
+      "candidate_stationary_turn_targets": 0,
+      "candidate_final_modes": {
+        "TRACK": 59,
+        "DOCK": 42
+      }
+    },
+    {
+      "repeat": 8,
+      "run_id": "f3fd2a8a4e164cdcaccaf533fee1abc5",
+      "recorded_termination": "BLOCKED_TIMEOUT",
+      "input_trace_sha256": "e9f761e67d1f0575ad70fe0765faec7c265afe31452544470aecfae4e84387c4",
+      "compared_ticks": 539,
+      "baseline_matches_recorded_target": 538,
+      "changed_targets": 301,
+      "final_five_seconds_ticks": 100,
+      "recorded_stationary_targets": 100,
+      "baseline_stationary_targets": 100,
+      "candidate_stationary_targets": 100,
+      "candidate_stationary_turn_targets": 100,
+      "candidate_final_modes": {
+        "ALIGN": 100
+      }
+    },
+    {
+      "repeat": 9,
+      "run_id": "d7f117bdaff04371b0439a1a9baa98d7",
+      "recorded_termination": "BLOCKED_TIMEOUT",
+      "input_trace_sha256": "a561a73113df88d5b3b38ee40cb41138d253af2f23e65651cfe9f566bf3cd620",
+      "compared_ticks": 554,
+      "baseline_matches_recorded_target": 469,
+      "changed_targets": 312,
+      "final_five_seconds_ticks": 100,
+      "recorded_stationary_targets": 100,
+      "baseline_stationary_targets": 100,
+      "candidate_stationary_targets": 0,
+      "candidate_stationary_turn_targets": 0,
+      "candidate_final_modes": {
+        "TRACK": 45,
+        "PASS": 55
+      }
+    },
+    {
+      "repeat": 10,
+      "run_id": "16dd192c02db4dcebe7a77ccf9d49a22",
+      "recorded_termination": "BLOCKED_TIMEOUT",
+      "input_trace_sha256": "c21d187732b1096d697648387d3dcf7a40343798e6c95cc627a8254ae3978d60",
+      "compared_ticks": 371,
+      "baseline_matches_recorded_target": 371,
+      "changed_targets": 315,
+      "final_five_seconds_ticks": 101,
+      "recorded_stationary_targets": 101,
+      "baseline_stationary_targets": 101,
+      "candidate_stationary_targets": 0,
+      "candidate_stationary_turn_targets": 0,
+      "candidate_final_modes": {
+        "DETOUR": 101
+      }
+    },
+    {
+      "repeat": 11,
+      "run_id": "4fa9e2ca6f0e4f88a56b39bc263e03e6",
+      "recorded_termination": "TIMEOUT",
+      "input_trace_sha256": "c6f6a3f0e480216a5c8b7f692dee1313db2d5ff24951caaed8c75fdbf8237a4a",
+      "compared_ticks": 2383,
+      "baseline_matches_recorded_target": 2381,
+      "changed_targets": 0,
+      "final_five_seconds_ticks": 101,
+      "recorded_stationary_targets": 0,
+      "baseline_stationary_targets": 0,
+      "candidate_stationary_targets": 0,
+      "candidate_stationary_turn_targets": 0,
+      "candidate_final_modes": {
+        "TRACK": 101
+      }
+    },
+    {
+      "repeat": 12,
+      "run_id": "2a89246297864a3eb82cfeb10580c17e",
+      "recorded_termination": "BLOCKED_TIMEOUT",
+      "input_trace_sha256": "2cd29273ed948731e03bfb4be04007db9d658a8b639063493d2569e464f33cd8",
+      "compared_ticks": 543,
+      "baseline_matches_recorded_target": 542,
+      "changed_targets": 316,
+      "final_five_seconds_ticks": 100,
+      "recorded_stationary_targets": 100,
+      "baseline_stationary_targets": 100,
+      "candidate_stationary_targets": 0,
+      "candidate_stationary_turn_targets": 0,
+      "candidate_final_modes": {
+        "TRACK": 48,
+        "PASS": 52
+      }
+    },
+    {
+      "repeat": 13,
+      "run_id": "3b02290d6c994ca5b63e4960a5d141bb",
+      "recorded_termination": "BLOCKED_TIMEOUT",
+      "input_trace_sha256": "c6a8624fbb4f4befc0b1b89f22fadb4eedcd01c0f3f9ec4bb1f814e55b916cfa",
+      "compared_ticks": 559,
+      "baseline_matches_recorded_target": 398,
+      "changed_targets": 332,
+      "final_five_seconds_ticks": 100,
+      "recorded_stationary_targets": 100,
+      "baseline_stationary_targets": 100,
+      "candidate_stationary_targets": 0,
+      "candidate_stationary_turn_targets": 0,
+      "candidate_final_modes": {
+        "TRACK": 38,
+        "PASS": 62
+      }
+    },
+    {
+      "repeat": 14,
+      "run_id": "a2660b0660234225827b7e789f61b464",
+      "recorded_termination": "BLOCKED_TIMEOUT",
+      "input_trace_sha256": "83c159ea6cb0730685534c725fcb4e6cc671551c1fa5bc88f31ce6c32664e54b",
+      "compared_ticks": 563,
+      "baseline_matches_recorded_target": 510,
+      "changed_targets": 333,
+      "final_five_seconds_ticks": 101,
+      "recorded_stationary_targets": 101,
+      "baseline_stationary_targets": 101,
+      "candidate_stationary_targets": 0,
+      "candidate_stationary_turn_targets": 0,
+      "candidate_final_modes": {
+        "TRACK": 46,
+        "PASS": 55
+      }
+    },
+    {
+      "repeat": 15,
+      "run_id": "c14fdf0a9dca458d8cb64d30f3273a83",
+      "recorded_termination": "BLOCKED_TIMEOUT",
+      "input_trace_sha256": "5154e7160a7cda4f76572819e701a1a9f25fc5f006d1eb4a222a3aa65fd7495d",
+      "compared_ticks": 562,
+      "baseline_matches_recorded_target": 561,
+      "changed_targets": 303,
+      "final_five_seconds_ticks": 100,
+      "recorded_stationary_targets": 100,
+      "baseline_stationary_targets": 100,
+      "candidate_stationary_targets": 0,
+      "candidate_stationary_turn_targets": 0,
+      "candidate_final_modes": {
+        "TRACK": 45,
+        "PASS": 55
+      }
+    },
+    {
+      "repeat": 16,
+      "run_id": "65089be9939244c98adb05a033dce6a5",
+      "recorded_termination": "BLOCKED_TIMEOUT",
+      "input_trace_sha256": "6ef255a13e6cade142bac24abd3056cac3d407928ffb784fb483a5567577498c",
+      "compared_ticks": 555,
+      "baseline_matches_recorded_target": 554,
+      "changed_targets": 284,
+      "final_five_seconds_ticks": 101,
+      "recorded_stationary_targets": 101,
+      "baseline_stationary_targets": 101,
+      "candidate_stationary_targets": 0,
+      "candidate_stationary_turn_targets": 0,
+      "candidate_final_modes": {
+        "TRACK": 48,
+        "PASS": 53
+      }
+    },
+    {
+      "repeat": 17,
+      "run_id": "b3373b7ae8cb45f091aaf348e3a25290",
+      "recorded_termination": "TIMEOUT",
+      "input_trace_sha256": "ef3a8d4d9bfaafaa5611b0a95954c21a1960f04d45e200787e6cc00f828fad11",
+      "compared_ticks": 2387,
+      "baseline_matches_recorded_target": 2383,
+      "changed_targets": 0,
+      "final_five_seconds_ticks": 101,
+      "recorded_stationary_targets": 0,
+      "baseline_stationary_targets": 0,
+      "candidate_stationary_targets": 0,
+      "candidate_stationary_turn_targets": 0,
+      "candidate_final_modes": {
+        "TRACK": 101
+      }
+    },
+    {
+      "repeat": 18,
+      "run_id": "0ef80426e65d43aab0ec02625eb82aa2",
+      "recorded_termination": "BLOCKED_TIMEOUT",
+      "input_trace_sha256": "355fe702c5caf92304421c75cad29c40527a6d23f500bd67262c225d149cf728",
+      "compared_ticks": 399,
+      "baseline_matches_recorded_target": 399,
+      "changed_targets": 314,
+      "final_five_seconds_ticks": 101,
+      "recorded_stationary_targets": 101,
+      "baseline_stationary_targets": 101,
+      "candidate_stationary_targets": 0,
+      "candidate_stationary_turn_targets": 0,
+      "candidate_final_modes": {
+        "DETOUR": 101
+      }
+    },
+    {
+      "repeat": 19,
+      "run_id": "c12842424d034aa19f03f1ec8c3550f7",
+      "recorded_termination": "BLOCKED_TIMEOUT",
+      "input_trace_sha256": "7fe49e2ff0565d572e9653595221c226830af4b6be8543cd6b3aad03892a031a",
+      "compared_ticks": 538,
+      "baseline_matches_recorded_target": 380,
+      "changed_targets": 321,
+      "final_five_seconds_ticks": 101,
+      "recorded_stationary_targets": 101,
+      "baseline_stationary_targets": 101,
+      "candidate_stationary_targets": 0,
+      "candidate_stationary_turn_targets": 0,
+      "candidate_final_modes": {
+        "TRACK": 46,
+        "PASS": 55
+      }
+    },
+    {
+      "repeat": 20,
+      "run_id": "8b1dac1dcda84498ad3cddaa91cb6ecf",
+      "recorded_termination": "BLOCKED_TIMEOUT",
+      "input_trace_sha256": "663d908aee884b8d21ee10a007e6505f60ea88c1f78a7aad2f0ebfaf518bdf76",
+      "compared_ticks": 582,
+      "baseline_matches_recorded_target": 582,
+      "changed_targets": 342,
+      "final_five_seconds_ticks": 101,
+      "recorded_stationary_targets": 101,
+      "baseline_stationary_targets": 101,
+      "candidate_stationary_targets": 0,
+      "candidate_stationary_turn_targets": 0,
+      "candidate_final_modes": {
+        "TRACK": 47,
+        "PASS": 54
+      }
+    },
+    {
+      "repeat": 21,
+      "run_id": "cb611364e8ec4b248aa381d8f81191f0",
+      "recorded_termination": "BLOCKED_TIMEOUT",
+      "input_trace_sha256": "26394e886df70c7b0ba27151184832a816378afe35ea42a466aaa647f28e4b17",
+      "compared_ticks": 558,
+      "baseline_matches_recorded_target": 556,
+      "changed_targets": 330,
+      "final_five_seconds_ticks": 101,
+      "recorded_stationary_targets": 101,
+      "baseline_stationary_targets": 101,
+      "candidate_stationary_targets": 0,
+      "candidate_stationary_turn_targets": 0,
+      "candidate_final_modes": {
+        "TRACK": 48,
+        "PASS": 53
+      }
+    },
+    {
+      "repeat": 22,
+      "run_id": "4b449fbfa6934657882d06dea8dbd8f0",
+      "recorded_termination": "TIMEOUT",
+      "input_trace_sha256": "d0207c2ffbe7b99998a30021c5b548604dae620c03be06c0d54d1e88637843c0",
+      "compared_ticks": 2384,
+      "baseline_matches_recorded_target": 2380,
+      "changed_targets": 802,
+      "final_five_seconds_ticks": 101,
+      "recorded_stationary_targets": 0,
+      "baseline_stationary_targets": 0,
+      "candidate_stationary_targets": 0,
+      "candidate_stationary_turn_targets": 0,
+      "candidate_final_modes": {
+        "TRACK": 101
+      }
+    },
+    {
+      "repeat": 23,
+      "run_id": "acf8cd0c73984abbb8a90c671266f8c5",
+      "recorded_termination": "BLOCKED_TIMEOUT",
+      "input_trace_sha256": "464c2399ac0ebca043dfd551d8580383b2449cd8e705913e64ec48db36b90f2b",
+      "compared_ticks": 533,
+      "baseline_matches_recorded_target": 532,
+      "changed_targets": 250,
+      "final_five_seconds_ticks": 99,
+      "recorded_stationary_targets": 99,
+      "baseline_stationary_targets": 99,
+      "candidate_stationary_targets": 0,
+      "candidate_stationary_turn_targets": 0,
+      "candidate_final_modes": {
+        "PASS": 99
+      }
+    },
+    {
+      "repeat": 24,
+      "run_id": "9d5b41b3d96849358d5e83968a979d5a",
+      "recorded_termination": "BLOCKED_TIMEOUT",
+      "input_trace_sha256": "7d5e4d41e3b9acc1cf080413509d37889be0e6b82a5cffe8813d4b0bcbca3323",
+      "compared_ticks": 563,
+      "baseline_matches_recorded_target": 563,
+      "changed_targets": 327,
+      "final_five_seconds_ticks": 101,
+      "recorded_stationary_targets": 99,
+      "baseline_stationary_targets": 99,
+      "candidate_stationary_targets": 0,
+      "candidate_stationary_turn_targets": 0,
+      "candidate_final_modes": {
+        "TRACK": 44,
+        "PASS": 57
+      }
+    },
+    {
+      "repeat": 25,
+      "run_id": "3df60bfeba7548fe9ac4e443903eecef",
+      "recorded_termination": "BLOCKED_TIMEOUT",
+      "input_trace_sha256": "880b2f8c5aac5069163f180295a4aa5ff948a1b8ec0d3f6306f0cb9e14a6cfc3",
+      "compared_ticks": 575,
+      "baseline_matches_recorded_target": 563,
+      "changed_targets": 355,
+      "final_five_seconds_ticks": 100,
+      "recorded_stationary_targets": 100,
+      "baseline_stationary_targets": 100,
+      "candidate_stationary_targets": 0,
+      "candidate_stationary_turn_targets": 0,
+      "candidate_final_modes": {
+        "PASS": 100
+      }
+    },
+    {
+      "repeat": 26,
+      "run_id": "01b978a93ab94d8894028a0177fa7c71",
+      "recorded_termination": "TIMEOUT",
+      "input_trace_sha256": "3099107e8c2cb93adeb6a537138681032f0a0c5878e6056e90c35064cb67f53d",
+      "compared_ticks": 2388,
+      "baseline_matches_recorded_target": 2382,
+      "changed_targets": 28,
+      "final_five_seconds_ticks": 101,
+      "recorded_stationary_targets": 0,
+      "baseline_stationary_targets": 0,
+      "candidate_stationary_targets": 0,
+      "candidate_stationary_turn_targets": 0,
+      "candidate_final_modes": {
+        "TRACK": 101
+      }
+    },
+    {
+      "repeat": 27,
+      "run_id": "70d4729a0e2e4f82a54f5a2c7f39dd4a",
+      "recorded_termination": "BLOCKED_TIMEOUT",
+      "input_trace_sha256": "2db7fd6258f84cacb9ee7e501c2cc250b971977d3b30371cff7f30affcb45c3b",
+      "compared_ticks": 584,
+      "baseline_matches_recorded_target": 582,
+      "changed_targets": 339,
+      "final_five_seconds_ticks": 101,
+      "recorded_stationary_targets": 101,
+      "baseline_stationary_targets": 101,
+      "candidate_stationary_targets": 0,
+      "candidate_stationary_turn_targets": 0,
+      "candidate_final_modes": {
+        "TRACK": 47,
+        "PASS": 54
+      }
+    },
+    {
+      "repeat": 28,
+      "run_id": "9e6670cf804a4b9fbe452117c20fe9f2",
+      "recorded_termination": "BLOCKED_TIMEOUT",
+      "input_trace_sha256": "229236d3f8a8703f61524ffc0cb3668f90e2045021cc5bb2a027306f5b17ebdb",
+      "compared_ticks": 585,
+      "baseline_matches_recorded_target": 505,
+      "changed_targets": 0,
+      "final_five_seconds_ticks": 101,
+      "recorded_stationary_targets": 101,
+      "baseline_stationary_targets": 101,
+      "candidate_stationary_targets": 101,
+      "candidate_stationary_turn_targets": 0,
+      "candidate_final_modes": {
+        "DETOUR_BLOCKED": 100,
+        "YIELD": 1
+      }
+    },
+    {
+      "repeat": 29,
+      "run_id": "a8e77d5578ed449ebbe56fb80020ce5c",
+      "recorded_termination": "BLOCKED_TIMEOUT",
+      "input_trace_sha256": "01fcb3ca098a73d0af950d0deb3fa31fe7fe5284220db63f07c686e51a1cdf0f",
+      "compared_ticks": 578,
+      "baseline_matches_recorded_target": 578,
+      "changed_targets": 357,
+      "final_five_seconds_ticks": 101,
+      "recorded_stationary_targets": 101,
+      "baseline_stationary_targets": 101,
+      "candidate_stationary_targets": 0,
+      "candidate_stationary_turn_targets": 0,
+      "candidate_final_modes": {
+        "TRACK": 23,
+        "PASS": 74,
+        "CENTER": 4
+      }
+    },
+    {
+      "repeat": 30,
+      "run_id": "44b03bc64154487891a4ee0e02e24e67",
+      "recorded_termination": "BLOCKED_TIMEOUT",
+      "input_trace_sha256": "ab567d55a7f5fe77bb61f76c6f29a5c09c3cfb8fc424c571aaa40086c6c45349",
+      "compared_ticks": 400,
+      "baseline_matches_recorded_target": 400,
+      "changed_targets": 0,
+      "final_five_seconds_ticks": 99,
+      "recorded_stationary_targets": 99,
+      "baseline_stationary_targets": 99,
+      "candidate_stationary_targets": 99,
+      "candidate_stationary_turn_targets": 0,
+      "candidate_final_modes": {
+        "YIELD": 99
+      }
+    },
+    {
+      "repeat": 31,
+      "run_id": "47901f759d9c4b7993291d152f287bfb",
+      "recorded_termination": "TIMEOUT",
+      "input_trace_sha256": "024bff684f9be61bcdbb68a51c024ff1b3aec4c83e25cd83c2b48bdc26b56ce7",
+      "compared_ticks": 2379,
+      "baseline_matches_recorded_target": 2351,
+      "changed_targets": 881,
+      "final_five_seconds_ticks": 101,
+      "recorded_stationary_targets": 0,
+      "baseline_stationary_targets": 0,
+      "candidate_stationary_targets": 0,
+      "candidate_stationary_turn_targets": 0,
+      "candidate_final_modes": {
+        "TRACK": 101
+      }
+    },
+    {
+      "repeat": 32,
+      "run_id": "0839724f7bd34fc289f567824007e890",
+      "recorded_termination": "BLOCKED_TIMEOUT",
+      "input_trace_sha256": "fb7013dd432001b9052fe44cc18bd28f137b3b712e40e9beae40a8cd02794495",
+      "compared_ticks": 544,
+      "baseline_matches_recorded_target": 543,
+      "changed_targets": 331,
+      "final_five_seconds_ticks": 101,
+      "recorded_stationary_targets": 101,
+      "baseline_stationary_targets": 101,
+      "candidate_stationary_targets": 0,
+      "candidate_stationary_turn_targets": 0,
+      "candidate_final_modes": {
+        "TRACK": 47,
+        "PASS": 54
+      }
+    },
+    {
+      "repeat": 33,
+      "run_id": "619928fa4fc64e43ad4d6c644afb74bf",
+      "recorded_termination": "BLOCKED_TIMEOUT",
+      "input_trace_sha256": "5aae85a27b419f04c6b007cd0f86aeba30918a111f573409ce5db977a59f4f91",
+      "compared_ticks": 464,
+      "baseline_matches_recorded_target": 463,
+      "changed_targets": 42,
+      "final_five_seconds_ticks": 99,
+      "recorded_stationary_targets": 99,
+      "baseline_stationary_targets": 99,
+      "candidate_stationary_targets": 99,
+      "candidate_stationary_turn_targets": 0,
+      "candidate_final_modes": {
+        "DETOUR_BLOCKED": 99
+      }
+    },
+    {
+      "repeat": 34,
+      "run_id": "81bef00a6d7b41b3bc49ebde43b43925",
+      "recorded_termination": "BLOCKED_TIMEOUT",
+      "input_trace_sha256": "f32323921ebf04361bd430fff721a45ddb3cd8f185867ef19f3a06a238764a78",
+      "compared_ticks": 551,
+      "baseline_matches_recorded_target": 550,
+      "changed_targets": 327,
+      "final_five_seconds_ticks": 101,
+      "recorded_stationary_targets": 101,
+      "baseline_stationary_targets": 101,
+      "candidate_stationary_targets": 0,
+      "candidate_stationary_turn_targets": 0,
+      "candidate_final_modes": {
+        "TRACK": 46,
+        "PASS": 55
+      }
+    },
+    {
+      "repeat": 35,
+      "run_id": "344b8a4c5df847ada4935002a03365e1",
+      "recorded_termination": "BLOCKED_TIMEOUT",
+      "input_trace_sha256": "233908909b6bc084fbbf38b603dc07745c1f595641c606194e6926a94ee7adb9",
+      "compared_ticks": 525,
+      "baseline_matches_recorded_target": 524,
+      "changed_targets": 325,
+      "final_five_seconds_ticks": 101,
+      "recorded_stationary_targets": 101,
+      "baseline_stationary_targets": 101,
+      "candidate_stationary_targets": 0,
+      "candidate_stationary_turn_targets": 0,
+      "candidate_final_modes": {
+        "TRACK": 67,
+        "PASS": 34
+      }
+    },
+    {
+      "repeat": 36,
+      "run_id": "6dfe314f97b245f3a8239725ecb31029",
+      "recorded_termination": "ARRIVED",
+      "input_trace_sha256": "56966c43d2c8bada4738cc51196b42b0834f19b84a4b2b8d647852ce061333c1",
+      "compared_ticks": 2269,
+      "baseline_matches_recorded_target": 2265,
+      "changed_targets": 774,
+      "final_five_seconds_ticks": 101,
+      "recorded_stationary_targets": 0,
+      "baseline_stationary_targets": 0,
+      "candidate_stationary_targets": 0,
+      "candidate_stationary_turn_targets": 0,
+      "candidate_final_modes": {
+        "TRACK": 61,
+        "DOCK": 40
+      }
+    },
+    {
+      "repeat": 37,
+      "run_id": "89a386b099a143a5a105112022056fe1",
+      "recorded_termination": "BLOCKED_TIMEOUT",
+      "input_trace_sha256": "91668a4eb4c9bc0c9c47721d494a40e9c31effb7553a72b98c5d85ba2e17b206",
+      "compared_ticks": 533,
+      "baseline_matches_recorded_target": 532,
+      "changed_targets": 317,
+      "final_five_seconds_ticks": 101,
+      "recorded_stationary_targets": 101,
+      "baseline_stationary_targets": 101,
+      "candidate_stationary_targets": 0,
+      "candidate_stationary_turn_targets": 0,
+      "candidate_final_modes": {
+        "TRACK": 47,
+        "PASS": 54
+      }
+    },
+    {
+      "repeat": 38,
+      "run_id": "fe053f62f2e74543997824351c793c15",
+      "recorded_termination": "BLOCKED_TIMEOUT",
+      "input_trace_sha256": "be00577165c11ab017b5cc31c2f8dcb934e12882b27411ce7843645d15107052",
+      "compared_ticks": 540,
+      "baseline_matches_recorded_target": 540,
+      "changed_targets": 319,
+      "final_five_seconds_ticks": 101,
+      "recorded_stationary_targets": 101,
+      "baseline_stationary_targets": 101,
+      "candidate_stationary_targets": 0,
+      "candidate_stationary_turn_targets": 0,
+      "candidate_final_modes": {
+        "TRACK": 44,
+        "PASS": 57
+      }
+    },
+    {
+      "repeat": 39,
+      "run_id": "2a4ade9fae924a5ca3b5447428551f60",
+      "recorded_termination": "BLOCKED_TIMEOUT",
+      "input_trace_sha256": "f7c5548ff3dbb83d6362f7c3c0dd17c7bfa9e2b8d3aed13023eb081e6d888702",
+      "compared_ticks": 566,
+      "baseline_matches_recorded_target": 563,
+      "changed_targets": 334,
+      "final_five_seconds_ticks": 101,
+      "recorded_stationary_targets": 101,
+      "baseline_stationary_targets": 101,
+      "candidate_stationary_targets": 0,
+      "candidate_stationary_turn_targets": 0,
+      "candidate_final_modes": {
+        "TRACK": 47,
+        "PASS": 54
+      }
+    },
+    {
+      "repeat": 40,
+      "run_id": "ddf775eddc3642b39c4e4544a94e1636",
+      "recorded_termination": "BLOCKED_TIMEOUT",
+      "input_trace_sha256": "518e8eef721a0f9dd37a2431e93e47d4cc2fcd705b7446c3ac9fce5e08ca44df",
+      "compared_ticks": 530,
+      "baseline_matches_recorded_target": 529,
+      "changed_targets": 325,
+      "final_five_seconds_ticks": 100,
+      "recorded_stationary_targets": 100,
+      "baseline_stationary_targets": 100,
+      "candidate_stationary_targets": 0,
+      "candidate_stationary_turn_targets": 0,
+      "candidate_final_modes": {
+        "TRACK": 74,
+        "PASS": 26
+      }
+    },
+    {
+      "repeat": 41,
+      "run_id": "c1b2602319e642b1966bea192fb2e8e4",
+      "recorded_termination": "BLOCKED_TIMEOUT",
+      "input_trace_sha256": "40769292076e86f40a152bdbb68da0a82f0bb5ea72b5cba969f74f51fc58b54f",
+      "compared_ticks": 556,
+      "baseline_matches_recorded_target": 480,
+      "changed_targets": 327,
+      "final_five_seconds_ticks": 100,
+      "recorded_stationary_targets": 100,
+      "baseline_stationary_targets": 100,
+      "candidate_stationary_targets": 0,
+      "candidate_stationary_turn_targets": 0,
+      "candidate_final_modes": {
+        "TRACK": 44,
+        "PASS": 56
+      }
+    },
+    {
+      "repeat": 42,
+      "run_id": "2e76c842d8e444579f2c59aec0f3c4c0",
+      "recorded_termination": "BLOCKED_TIMEOUT",
+      "input_trace_sha256": "0dc06e7b612015486a359fe9e627b4030a5bdb1e1c9f10a25af98c65f58087c6",
+      "compared_ticks": 387,
+      "baseline_matches_recorded_target": 386,
+      "changed_targets": 304,
+      "final_five_seconds_ticks": 101,
+      "recorded_stationary_targets": 101,
+      "baseline_stationary_targets": 101,
+      "candidate_stationary_targets": 0,
+      "candidate_stationary_turn_targets": 0,
+      "candidate_final_modes": {
+        "DETOUR": 101
+      }
+    },
+    {
+      "repeat": 43,
+      "run_id": "cf85629aeb4b4c7197e799c0c0d2952a",
+      "recorded_termination": "BLOCKED_TIMEOUT",
+      "input_trace_sha256": "6f88c37bc83e959d83b5a803b512074ed4c15db8c23ec59e5070b9f2ab61f465",
+      "compared_ticks": 523,
+      "baseline_matches_recorded_target": 361,
+      "changed_targets": 326,
+      "final_five_seconds_ticks": 101,
+      "recorded_stationary_targets": 101,
+      "baseline_stationary_targets": 101,
+      "candidate_stationary_targets": 0,
+      "candidate_stationary_turn_targets": 0,
+      "candidate_final_modes": {
+        "TRACK": 69,
+        "PASS": 32
+      }
+    },
+    {
+      "repeat": 44,
+      "run_id": "e7aa903933db45858fd5a09687ec944f",
+      "recorded_termination": "BLOCKED_TIMEOUT",
+      "input_trace_sha256": "837a0da142864275969bba802df44fcf2581ddb1bf4460612072a5ea6a0d9d3b",
+      "compared_ticks": 550,
+      "baseline_matches_recorded_target": 549,
+      "changed_targets": 317,
+      "final_five_seconds_ticks": 96,
+      "recorded_stationary_targets": 96,
+      "baseline_stationary_targets": 96,
+      "candidate_stationary_targets": 0,
+      "candidate_stationary_turn_targets": 0,
+      "candidate_final_modes": {
+        "TRACK": 46,
+        "PASS": 50
+      }
+    },
+    {
+      "repeat": 45,
+      "run_id": "0b984582a7ef407f9058ff2469ff0906",
+      "recorded_termination": "BLOCKED_TIMEOUT",
+      "input_trace_sha256": "9206f568e84297515317367ade69c653290a33d8ad21d84d36c6c2361ac25653",
+      "compared_ticks": 568,
+      "baseline_matches_recorded_target": 568,
+      "changed_targets": 330,
+      "final_five_seconds_ticks": 101,
+      "recorded_stationary_targets": 101,
+      "baseline_stationary_targets": 101,
+      "candidate_stationary_targets": 0,
+      "candidate_stationary_turn_targets": 0,
+      "candidate_final_modes": {
+        "TRACK": 48,
+        "PASS": 53
+      }
+    },
+    {
+      "repeat": 46,
+      "run_id": "96cad59e13fa49a89c405aa6d4acb614",
+      "recorded_termination": "BLOCKED_TIMEOUT",
+      "input_trace_sha256": "e429bef5683043ab6e807a4ac705c63413a139f86c82264d8d814a83949c466e",
+      "compared_ticks": 562,
+      "baseline_matches_recorded_target": 562,
+      "changed_targets": 326,
+      "final_five_seconds_ticks": 100,
+      "recorded_stationary_targets": 100,
+      "baseline_stationary_targets": 100,
+      "candidate_stationary_targets": 0,
+      "candidate_stationary_turn_targets": 0,
+      "candidate_final_modes": {
+        "TRACK": 46,
+        "PASS": 54
+      }
+    },
+    {
+      "repeat": 47,
+      "run_id": "3431ad9a390e4b2a8db2590c20c75492",
+      "recorded_termination": "BLOCKED_TIMEOUT",
+      "input_trace_sha256": "59eae686eddd889e2632533a6168330d2f8c5ca7757e8cc7f7e712e45c42c39b",
+      "compared_ticks": 570,
+      "baseline_matches_recorded_target": 570,
+      "changed_targets": 330,
+      "final_five_seconds_ticks": 101,
+      "recorded_stationary_targets": 101,
+      "baseline_stationary_targets": 101,
+      "candidate_stationary_targets": 0,
+      "candidate_stationary_turn_targets": 0,
+      "candidate_final_modes": {
+        "TRACK": 48,
+        "PASS": 53
+      }
+    }
+  ]
+}
