@@ -54,7 +54,14 @@ def test_replication_statistics_reproduce_the_complete_prior_assessment():
     for phase in ('primary','reference'):
         source = runner.read(path/phase/'results.json')
         schedule = list(map(tuple, source['plan']['schedule']))
-        assert summarize(source['rows'],schedule,phase,policy) == runner.read(path/phase/'assessment.json')
+        result = summarize(source['rows'],schedule,phase,policy)
+        assert result == runner.summarize(source['rows'],schedule,phase,old)
+        # Different SciPy builds round the same beta quantile a few ulps apart.
+        # Check the archived report's fields and decisions exactly and only allow
+        # this rounding for its floating-point values.
+        archived = json.loads((path/phase/'assessment.json').read_bytes(),
+                              parse_float=lambda value: pytest.approx(float(value), abs=1e-14, rel=0))
+        assert result == archived
 
 
 def test_closed_missing_or_duplicate_slots_cannot_authorize_adoption():

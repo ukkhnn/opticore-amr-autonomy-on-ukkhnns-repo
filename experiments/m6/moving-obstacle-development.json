@@ -1,0 +1,239 @@
+{
+  "scope": "M6 moving-obstacle development evidence; independent replication excluded",
+  "sessions": [
+    {
+      "scope": "Development regression on the published 192-pair study",
+      "candidate_launch": [
+        "command:=operational",
+        "followup_navigation:=true"
+      ],
+      "autonomy_revision": "aa013d6154d7ff80c4ab22106e8b9be86353529e",
+      "docker_image_id": "sha256:80c1de731d0aa032aec28e2ab6d49a819326ae1a5aec6557f250c356f67f388b",
+      "upstream": "e8c9197ac2801c2770c83a7ee696b2b992d473b8",
+      "protocol_sha256": "f08c835ea2352892eb96f82205fa2d6290bed73ca7898f24d96c7a10abd07cea",
+      "seed": 7,
+      "bundle_hashes": {
+        "bundle.json": "af9ff8dc913d7a8b3cece4e3dd07e7c2f517bc7f139d5bb5421100926c4fffb4",
+        "weights.npz": "f71c048c5c6b41214ff760e415225f9407727fb76f0071d3b89c01e1d0dbd7b3",
+        "golden.npz": "4352a86d76879d71eb752874d2afcc7f573dc2aed45f4325d424b51eb9034146"
+      },
+      "source_overrides": {},
+      "contact_calibration_sha256": "91d44164f84552d998f0c020831b17f812238e6ea42634c4ad9ecd0249839a3a",
+      "retired_manifest_sha256": "28589a4de2f150f37152e20655b54a6923266721588e0a9b11bd27e82130f5c5",
+      "session": "live-qqRzxJON",
+      "label": "baseline",
+      "report_sha256": "c7f673841870e5d10ec890ec944367fc02fc117709a89254197e7d800711f8a2",
+      "verdict": "development_only",
+      "rows": [
+        {
+          "mission": "confirm-crossing",
+          "repeat": 0,
+          "arm": "operational",
+          "outcome": "timeout",
+          "detail": "TIMEOUT",
+          "physical_goal_error_m": 3.0626967933606957,
+          "elapsed_s": 120.0,
+          "fallback_count": 0,
+          "fallback_time_s": 0.0,
+          "max_inference_ms": 4.046251000005441,
+          "deadline_misses": 0,
+          "faults": "SCAN_WARMUP",
+          "run_id": "86ee8581126a43fdaff18535b9c911ad",
+          "run_sha256": "47b5f8f069c0bcbb5e0b3a99de8fea92bbce6aeb795b8f48a59e2c6bd95a9648",
+          "events_sha256": "24938b6f7d4fe714fbc243abef488766900b2a5f34c3c029c1a54b64b322d983",
+          "actor_sha256": "8d640dc8329e946184287db31e7e068cd716131e4dba6685c2bd4f479e53937f",
+          "bag_sha256": {
+            "metadata.yaml": "34db7e02b9956c6b3273c7bd597d19548807c36c994c31efb73f16c70a99854d",
+            "bag_0.db3": "db1a7356fcd53c354e303c69a6c6829ae5c53488ee7a36758d9f81792fe9223b"
+          },
+          "directory": "confirm-crossing-00",
+          "termination_reason": "TIMEOUT",
+          "physical_collision": false
+        },
+        {
+          "mission": "confirm-head_on",
+          "repeat": 0,
+          "arm": "operational",
+          "outcome": "timeout",
+          "detail": "TIMEOUT",
+          "physical_goal_error_m": 0.909967027184397,
+          "elapsed_s": 120.0,
+          "fallback_count": 0,
+          "fallback_time_s": 0.0,
+          "max_inference_ms": 9.614333999991231,
+          "deadline_misses": 0,
+          "faults": "SCAN_WARMUP",
+          "run_id": "01141a733e1a4447b98e0a3122771d91",
+          "run_sha256": "292f33cdeae2f2ac4ec27142d51317e761bef89bc788a7395d8eb1413176365d",
+          "events_sha256": "34a29dadfe5bd288478faadfe71f95e9461b918f608246ed5b64a56c8c149b09",
+          "actor_sha256": "70d0c02f88ccd78937ec47bc059c6d38c95e011ec0a57729fd75cc653fef95d1",
+          "bag_sha256": {
+            "metadata.yaml": "411f14952a1cea9139d9242e9995c0851c2b8eff07aa40aa2b91f0ea3f3913c5",
+            "bag_0.db3": "1b7803bcc303cc5d829daf4192e6c82bbfa5de3442f83733eeb4c261d1cba351"
+          },
+          "directory": "confirm-head_on-00",
+          "termination_reason": "TIMEOUT",
+          "physical_collision": false
+        },
+        {
+          "mission": "confirm-crossing",
+          "repeat": 1,
+          "arm": "operational",
+          "outcome": "timeout",
+          "detail": "BLOCKED_TIMEOUT",
+          "physical_goal_error_m": 44.59826829623213,
+          "elapsed_s": 28.884000000000004,
+          "fallback_count": 0,
+          "fallback_time_s": 0.0,
+          "max_inference_ms": 3.5162919999720543,
+          "deadline_misses": 0,
+          "faults": "SCAN_WARMUP",
+          "run_id": "3cd59c3429b2410fba674bc1f65bcab7",
+          "run_sha256": "9ce8f1169e1d196cdbdc8a8f043206caca6d4dfecb86bf3f3a5d0d7336f61b51",
+          "events_sha256": "66fabf5ed3542edf58f5307b21e3937a95ffb3df2d3dabae3ae5667b1bf1b985",
+          "actor_sha256": "36ea1b3c458844aaf20ec21957b831bbbca1bf6efd9cb4fc388f102097080c33",
+          "bag_sha256": {
+            "metadata.yaml": "933a2959495dacd5411e028738cf87700e3745948b8c3c35df6c6f15821cc894",
+            "bag_0.db3": "e2630110de0747b4756d73f558e95342b252c543545dbb783e6b335704a0d1ef"
+          },
+          "directory": "confirm-crossing-01",
+          "termination_reason": "BLOCKED_TIMEOUT",
+          "physical_collision": false
+        },
+        {
+          "mission": "confirm-head_on",
+          "repeat": 1,
+          "arm": "operational",
+          "outcome": "timeout",
+          "detail": "TIMEOUT",
+          "physical_goal_error_m": 2.1749024417374816,
+          "elapsed_s": 120.0,
+          "fallback_count": 0,
+          "fallback_time_s": 0.0,
+          "max_inference_ms": 8.166957999947044,
+          "deadline_misses": 0,
+          "faults": "PATH_UNAVAILABLE;SCAN_WARMUP",
+          "run_id": "a57ee7254cba4cd18e584fd63799ddee",
+          "run_sha256": "64982ee8b3f663ae53e4e221360612d3a845e7cf7a316abf6911e84edaf8ef1c",
+          "events_sha256": "3897e11f43a523207e748518ca68f3b60b3412616a6c74725387a3170785e936",
+          "actor_sha256": "e1fb0e18f8f78588157535d1c79c31093d9a8cabecd010c2250f3606472e3958",
+          "bag_sha256": {
+            "metadata.yaml": "02c01df97ec438f1744fa2e8b8fee69e535720e5dc30c4efd72f503f0067c9ed",
+            "bag_0.db3": "26bb19a5f64ac83ae6ad83acd98adfe1d5c6d4d81b33114947e8334ac3a57875"
+          },
+          "directory": "confirm-head_on-01",
+          "termination_reason": "TIMEOUT",
+          "physical_collision": false
+        },
+        {
+          "mission": "confirm-crossing",
+          "repeat": 2,
+          "arm": "operational",
+          "outcome": "timeout",
+          "detail": "BLOCKED_TIMEOUT",
+          "physical_goal_error_m": 44.91519044705534,
+          "elapsed_s": 27.628000000000007,
+          "fallback_count": 0,
+          "fallback_time_s": 0.0,
+          "max_inference_ms": 3.7653339999224045,
+          "deadline_misses": 0,
+          "faults": "SCAN_WARMUP",
+          "run_id": "d9e70b80c9204ce39df6b6fc34b24a06",
+          "run_sha256": "95e89842572a21613d0019728da218a42bdcdc2c75e5f74c20e6a056aef16b20",
+          "events_sha256": "1e17eb88f2173d4a6217fe42d01d235303d0b278b87293e005e27285c5334cfb",
+          "actor_sha256": "d0970e464ef1dc222a771f0e5427c419fe53051ca09a3666c45275a58aee4a13",
+          "bag_sha256": {
+            "metadata.yaml": "d62f0f78de468f557187277fef4879727fac47d178b26222174a664d5015c729",
+            "bag_0.db3": "18fad6d188c56f64901513e8940a472fb19046b48739fa80e827d226427c1afa"
+          },
+          "directory": "confirm-crossing-02",
+          "termination_reason": "BLOCKED_TIMEOUT",
+          "physical_collision": false
+        },
+        {
+          "mission": "confirm-head_on",
+          "repeat": 2,
+          "arm": "operational",
+          "outcome": "timeout",
+          "detail": "TIMEOUT",
+          "physical_goal_error_m": 0.1345726590689063,
+          "elapsed_s": 120.00000000000001,
+          "fallback_count": 0,
+          "fallback_time_s": 0.0,
+          "max_inference_ms": 5.781709000075352,
+          "deadline_misses": 0,
+          "faults": "SCAN_WARMUP",
+          "run_id": "c47ce59d50ec4d3fb67e6a54316c8f8b",
+          "run_sha256": "a945b364d5136b21faa413257a676bba5aa6f50e60566e7c4533b82c6c3861ef",
+          "events_sha256": "957f258a48182a523615dfdfc5cc491013b4721a3d1d2e8e13f5a9cf0d7ba98c",
+          "actor_sha256": "15b262a3299fe1285cd7334c19b86fc066701275c7087de08e85b08ff94d4291",
+          "bag_sha256": {
+            "metadata.yaml": "30f2cc651da277ca67f2dd7a21386c414c8acf8ddfbad08d5acefbb3c025b2b8",
+            "bag_0.db3": "b7dd1b63007c7fc22125495af35c413586e93747ec961172c9350be6d62529a2"
+          },
+          "directory": "confirm-head_on-02",
+          "termination_reason": "TIMEOUT",
+          "physical_collision": false
+        },
+        {
+          "mission": "confirm-crossing",
+          "repeat": 3,
+          "arm": "operational",
+          "outcome": "timeout",
+          "detail": "TIMEOUT",
+          "physical_goal_error_m": 2.7221371494347357,
+          "elapsed_s": 120.0,
+          "fallback_count": 0,
+          "fallback_time_s": 0.0,
+          "max_inference_ms": 5.277874999933374,
+          "deadline_misses": 0,
+          "faults": "SCAN_WARMUP",
+          "run_id": "b08eaed79781496eaf3f1169bfb50df4",
+          "run_sha256": "d817457b4afc9cfda1369e06f0e5d4cf17918ba32771705aa66b6f176dc60455",
+          "events_sha256": "2dbce5b082c735ca47be18cd226780d1f3f7b70bcedd47b3dd473f0ae1f7ad18",
+          "actor_sha256": "9a31fcc85c9e6bbdf1cfedf54dce11debe095d3a3279beaa3cb94c12e3eb8f2d",
+          "bag_sha256": {
+            "metadata.yaml": "dd33fbee485cf1f1e778ce751baff83cf2c2ae895387e12a826a7376d7dadae5",
+            "bag_0.db3": "0f9fbcf9d4dac8d67193a6c125c49e45644e3ace87a32ecf76a6bb07f9457b38"
+          },
+          "directory": "confirm-crossing-03",
+          "termination_reason": "TIMEOUT",
+          "physical_collision": false
+        },
+        {
+          "mission": "confirm-head_on",
+          "repeat": 3,
+          "arm": "operational",
+          "outcome": "timeout",
+          "detail": "TIMEOUT",
+          "physical_goal_error_m": 1.1607321119126364,
+          "elapsed_s": 120.0,
+          "fallback_count": 0,
+          "fallback_time_s": 0.0,
+          "max_inference_ms": 3.3938329997909022,
+          "deadline_misses": 0,
+          "faults": "SCAN_WARMUP",
+          "run_id": "1e4c7b69e5d44f8483a8a2220ece9f95",
+          "run_sha256": "3bb8938460d190bbe33ef3e4a176e3b45ce2596d50acc91b51e5439ce3c6eaca",
+          "events_sha256": "49cf7cd03c24b0d29d29b8b9437e5bdeb57c36d6bc9cc4c090d4d8da3d3a66b0",
+          "actor_sha256": "af72681292ab649d1e98a4d7b6d80316969e74b3cc21a191496b8ce345af5531",
+          "bag_sha256": {
+            "metadata.yaml": "7d05a09382364c1caa5222c5cff5f1f4279b0b0cbb1fc6ab249a2f0500a8d345",
+            "bag_0.db3": "fddb0e891cd024f8e39aaa7d84ecaeefa0698a30bb224fade40a490109208898"
+          },
+          "directory": "confirm-head_on-03",
+          "termination_reason": "TIMEOUT",
+          "physical_collision": false
+        }
+      ],
+      "counts_by_mission": {
+        "confirm-crossing": {
+          "timeout": 4
+        },
+        "confirm-head_on": {
+          "timeout": 4
+        }
+      }
+    }
+  ]
+}
