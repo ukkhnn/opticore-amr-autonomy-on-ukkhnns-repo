@@ -9,7 +9,7 @@ from amr_learned_planner.core.scan_detour import observed_passage
 from amr_lite.planning.path_utils import sample_ahead
 
 
-def visible_downstream_crossing(robot, path, state, points, coverage, relative, velocity):
+def visible_downstream_crossing(robot, path, state, points, coverage, relative, velocity, track_radius=None):
     """Register a curved A* only through a measured passage to its actual onward segment."""
     anchor = np.asarray(sample_ahead(path, state.segment_index, state.projection, 6.))
     near = np.asarray(sample_ahead(path, state.segment_index, state.projection, 4.))
@@ -27,15 +27,33 @@ def visible_downstream_crossing(robot, path, state, points, coverage, relative, 
     side_change = lead @ normal
     ahead = relative @ axis
     if (not 1.8 < ahead < lead @ axis - .55 or length >= 7.8
-            or not .45 < abs(side_change) < 1.8 or side_change * crossing >= 0.
+            or abs(side_change) >= 1.8 or side_change * crossing >= 0.
             or (relative @ normal) * crossing >= 0.):
         return None
     delta_v = velocity - .45 * lead / length
     closest = float(np.clip(-relative @ delta_v / (delta_v @ delta_v), 0., 8.))
     c, sn = math.cos(robot.theta), math.sin(robot.theta)
-    local = np.array([[c, sn], [-sn, c]]) @ lead
-    if (local[0] <= abs(local[1]) or np.linalg.norm(relative + delta_v * closest) >= 1.15
-            or not observed_passage(points, coverage, local)):
+    body = np.array([[c, sn], [-sn, c]])
+    local = body @ lead
+    separation = relative + delta_v * closest
+    if local[0] <= abs(local[1]) or np.linalg.norm(separation) >= 1.15:
+        return None
+    if abs(side_change) <= .45:
+        # A curved proximal route may point nearly along the measured distal
+        # aisle. Use the actual crossing geometry to register that aisle.
+        # The closest predicted approach must leave the measured footprint
+        # behind the moving object, with a visible onward segment on the A*.
+        beyond = np.asarray(sample_ahead(path, state.segment_index, state.projection, 7.))
+        side = -math.copysign(1., crossing)
+        closing = -(delta_v @ axis)
+        abeam = ahead / closing if closing > 0. else math.inf
+        if (track_radius is None or not 0. < closest <= abeam < 8.
+                or np.linalg.norm(separation) < .49 + track_radius
+                or -side * ((relative + delta_v * abeam) @ normal) < .49 + track_radius
+                or (beyond - anchor) @ axis < .75
+                or not observed_passage(points, coverage, local, body @ (beyond - [robot.x, robot.y]))):
+            return None
+    elif not observed_passage(points, coverage, local):
         return None
     return axis, -math.copysign(1., crossing), max(1.5, ahead - .55)
 
@@ -91,7 +109,7 @@ class CrossingPass:
             straight_encounter = (aligned and abs(along) <= .35 * abs(across) and .28 < abs(across) < 1.6
                                   and 1.8 < ahead < 6. and 0. < encounter < 8. and side * across < 0.
                                   and abs(side + across * encounter) <= 1.15)
-            connector = visible_downstream_crossing(robot, path, state, points, coverage, relative, velocity)
+            connector = visible_downstream_crossing(robot, path, state, points, coverage, relative, velocity, track.radius)
             if connector is not None:
                 return cls(track.track_id, pos, *connector, stamp, np.asarray(path[-1]),
                            register_crossing_route(path, state))

@@ -143,3 +143,27 @@ def test_prediction_sees_only_the_verified_crossing_leg_and_checks_a_second_trac
         100, intersection[0], intersection[1] + 2.5, 0., -1., .2, 20, stamp))
     assert guide.prepare(*args, coverage=VIEW, scan_stamp=stamp) == (0., 0.)
     assert guide.mode == "YIELD"
+
+
+@pytest.mark.parametrize("side", (-1., 1.))
+def test_shallow_bend_registers_only_a_visible_onward_astar_behind_the_measured_crossing(side):
+    from amr_learned_planner.core.crossing_pass import visible_downstream_crossing
+
+    robot = RobotState(0., 0., 0., .4, 0.)
+    path = [(0., 0.), (.6, side*.4), (1.6, -side*.2), (3., side*.25), (8., side*.25), (18., 0.)]
+    args = robot, path, path_state(path, robot, .65)
+    velocity = np.array([0., -side*.60])
+    actor = np.array([3., side*2.4])
+    points = cloud(*actor)
+    connector = visible_downstream_crossing(*args, points, VIEW, actor, velocity, .30)
+    assert connector is not None and connector[1] == side
+
+    # Scaling the separation by the measured object radius matters even
+    # when the global A* and the sensor sightline have not changed.
+    assert visible_downstream_crossing(*args, points, VIEW, actor, velocity, .55) is None
+    assert visible_downstream_crossing(*args, points, VIEW, np.array([3., side*3.]), velocity, .30) is None
+    assert visible_downstream_crossing(*args, points, VIEW, actor, -velocity, .30) is None
+    assert visible_downstream_crossing(*args, points, VIEW, actor, np.zeros(2), .30) is None
+    # The initial chord is clear. A wall on the following A* leg blocks registration.
+    blocked = np.vstack((points, cloud(6.42, side*.25)))
+    assert visible_downstream_crossing(*args, blocked, VIEW, actor, velocity, .30) is None
