@@ -5,6 +5,7 @@ import numpy as np
 
 from amr_learned_planner.core.scan_detour import observed_passage
 from amr_learned_planner.core.visible_rejoin import observed_approach
+from amr_lite.planning.path_utils import path_state
 
 
 def register_crossing_route(path, state):
@@ -36,7 +37,20 @@ def moving_clearance(legs, tracks, stamp):
     return True
 
 
-def crossing_link(crossing, now, stamp, robot, path, state, points, coverage, tracks):
+def crossing_gates(crossing, robot, earlier):
+    yield from crossing.registered
+    if earlier is None:
+        return
+    # The original surveyed A* is a second source of candidate points
+    # in this aisle. Every point still needs a live, fully visible exit.
+    old = path_state(earlier, robot, .65)
+    direction = np.subtract(earlier[-1], earlier[0])
+    if (abs(old.cross_track_error) <= 1.8
+            and direction @ crossing.axis > math.cos(.35) * np.linalg.norm(direction)):
+        yield from register_crossing_route(earlier, old)
+
+
+def crossing_link(crossing, now, stamp, robot, path, state, points, coverage, tracks, *, earlier=None):
     """Only the first re-observed leg may use the old route. The exit must be on the current route."""
     if (crossing.registered is None or stamp is None or not 0. <= now - stamp <= .50
             or now - crossing.started > 12. or coverage is None or len(coverage) != 4):
@@ -60,7 +74,7 @@ def crossing_link(crossing, now, stamp, robot, path, state, points, coverage, tr
     anchors = np.column_stack([np.interp(stations, arc, dim) for dim in route.T])
     ends = np.column_stack([np.interp(stations + 1., arc, dim) for dim in route.T])
     onward = (ends - anchors) @ axis > .65
-    for gate in crossing.registered:
+    for gate in crossing_gates(crossing, robot, earlier):
         chord = gate - pos
         distance = float(np.linalg.norm(chord))
         forward = chord @ axis

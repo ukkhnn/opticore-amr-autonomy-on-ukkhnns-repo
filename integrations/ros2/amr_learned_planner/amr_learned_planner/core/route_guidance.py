@@ -270,6 +270,7 @@ class RouteGuidance:
         self.moving_pass = None
         self.oncoming = OncomingPass()
         self.crossing = None
+        self.crossing_corridor = None
         self.rejoin = None
         self.last_obstacle = -math.inf
         self.sparse_surface = None
@@ -303,6 +304,9 @@ class RouteGuidance:
         Both routes match the active goal. The current path still supplies the
         arbiter's replan acknowledgment. Only the local reference is retained.
         """
+        # The node transforms the original same-goal route into the current
+        # odometry frame on every scan. Never reuse last tick's transform.
+        self.crossing_corridor = (scan_stamp, previous) if previous and scan_stamp is not None else None
         # Keep sensing the already identified approach across a command hold.
         # The finite A* corridor and normal command checks still run independently.
         if (self.oncoming.aisle is not None and self.oncoming.track_id is not None
@@ -545,8 +549,13 @@ class RouteGuidance:
             motion, aim = self.rejoin.target(now, scan_stamp, robot, path, state, points, coverage,
                                              self.oncoming.tracker.tracks, self.crossing)
             if motion != "REJOIN":
+                earlier = None
+                if self.crossing_corridor is not None and self.crossing_corridor[0] == scan_stamp:
+                    original = self.crossing_corridor[1]
+                    if self.straight_corridor(original, goal):
+                        earlier = original
                 link = crossing_link(self.crossing, now, scan_stamp, robot, path, state, points, coverage,
-                                     self.oncoming.tracker.tracks)
+                                     self.oncoming.tracker.tracks, earlier=earlier)
                 if link:
                     self.rejoin.active, self.rejoin.policy_path = True, link
                     motion, aim = "REJOIN", link[1]
