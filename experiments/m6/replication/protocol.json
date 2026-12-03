@@ -1,0 +1,79 @@
+{
+  "schema": "m6-warehouse-replication-v1",
+  "mission_manifest_sha256": "2a580e0360a54e980670ee53f96fdfcb31af50194c17ef55e0cf535c11d2c72f",
+  "upstream_revision": "e8c9197ac2801c2770c83a7ee696b2b992d473b8",
+  "families": [
+    "static",
+    "crossing",
+    "head_on",
+    "blockage"
+  ],
+  "primary_arms": [
+    "b1",
+    "operational"
+  ],
+  "reference_arm": "b0",
+  "split": "test",
+  "deadline_sim_s": 120,
+  "worker_count": 1,
+  "primary_wall_hours": 20,
+  "reference_wall_hours": 3.5,
+  "pre_dispatch_retries": 1,
+  "physical_arrival_radius_m": 0.25,
+  "sensitivity_arrival_radius_m": 0.4,
+  "b1_dwa_arrival_tolerance_m": 0.4,
+  "operational_arrival_tolerance_m": 0.1,
+  "max_truth_interpolation_span_s": 0.25,
+  "max_sensor_tf_gap_s": 1.0,
+  "localization": "survey_registration:=true",
+  "navigation_tuning": "tuning:=resolved",
+  "required_dynamic_completion_gain": 0.05,
+  "maximum_contact_increase": 0.0,
+  "maximum_static_completion_loss": 0.0,
+  "maximum_static_timeout_increase": 0.0,
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 20261123,
+  "mission_manifest_path": "experiments/m6/replication/missions.json",
+  "reference_repeats_per_family": 20,
+  "previous_release_revision": "b4a6d2430ebbe14b265df659b1be138494385c59",
+  "original_protocol_sha256": "f08c835ea2352892eb96f82205fa2d6290bed73ca7898f24d96c7a10abd07cea",
+  "original_manifest_sha256": "905bd935b6a384c885f0a771bc447e526303ab6e22fb26a84a3f1dca26a1e2c5",
+  "scoring_sha256": "4b9ec148549a99b24b938d79bb7087294a86c9e71f30e4c8ce3d1c033491700f",
+  "generator_sha256": "30ca5ade32c9002b8b804dbd391da91fe111e84af16d9e1744fe3d4c08fea23f",
+  "candidate_launch": [
+    "command:=operational",
+    "followup_navigation:=true"
+  ],
+  "persistent_actor": true,
+  "gate_missions": [
+    "train-static",
+    "train-crossing",
+    "train-headon",
+    "train-blockage",
+    "selection-static",
+    "selection-crossing",
+    "selection-headon",
+    "selection-blockage"
+  ],
+  "repeats_by_family": {
+    "static": 112,
+    "crossing": 48,
+    "head_on": 48,
+    "blockage": 48
+  },
+  "mission_by_family": {
+    "static": "replicate-static",
+    "crossing": "replicate-crossing",
+    "head_on": "replicate-head_on",
+    "blockage": "replicate-blockage"
+  },
+  "schedule_seed": "b4a6d2430ebbe14b265df659b1be138494385c59",
+  "replication_scoring_sha256": "0c361061825c705f4c07ae6a8a84f04b86b040fe438069c158a254e7d6a2504c",
+  "schedule_code_sha256": "6b7023e07d99708c9f1ba18495c1a953ebf86afa60ec0d7a5a66acafa3881659",
+  "previous_confirmation_manifest_sha256": "28589a4de2f150f37152e20655b54a6923266721588e0a9b11bd27e82130f5c5",
+  "previous_confirmation_verification_sha256": "44a928f8454440c525ad49c384c4291cba21c10c1d60e998e583c3c8449f4f6b",
+  "schedule_sha256": {
+    "primary": "0bfb5a387eb07599e157eef83857c4346bb5346dd0ecdbc79c255eb262b069a3",
+    "reference": "39d0a1c2d2031f4d41eab8474ccf3c09108096e4688d9fb9deaa51bd1746e1a3"
+  }
+}
