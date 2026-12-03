@@ -17,7 +17,7 @@ from replay_headon_aisle import advance, takes_path_revision
 from replay_moving_pass import in_map, in_odom
 
 
-def prepare(guide, frame, previous):
+def prepare(guide, frame, previous, *, return_route=False):
     route = frame.path
     if 0. <= frame.now - frame.scan_stamp <= .50:
         metadata = {"path_revision": frame.revision} if takes_path_revision(type(guide).select_corridor) else {}
@@ -25,9 +25,11 @@ def prepare(guide, frame, previous):
                                       frame.coverage[:2], scan_stamp=frame.scan_stamp, **metadata)
         route = guide.detour.select(frame.now, frame.robot, route, frame.goal, frame.points, frame.coverage,
                                     not guide.retained, path_revision=frame.revision, scan_stamp=frame.scan_stamp)
+    plan = None
     if frame.actor_target:
-        return guide.prepare(frame.now, frame.robot, route, path_state(route, frame.robot, .65), frame.goal,
+        plan = guide.prepare(frame.now, frame.robot, route, path_state(route, frame.robot, .65), frame.goal,
                              frame.points, coverage=frame.coverage, scan_stamp=frame.scan_stamp)
+    return (plan, route) if return_route else plan
 
 
 def measured_inputs(path, end):

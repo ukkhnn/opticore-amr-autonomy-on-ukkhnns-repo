@@ -1,0 +1,144 @@
+{
+  "scope": "Replay through 45 seconds at recorded poses. Physical outcomes belong to the original runs. Both frozen controllers rebuild the full seed7 input from their effective routes before producing pre-shield targets. Recorded holds skip prediction and retain sensor updates.",
+  "baseline": {
+    "revision": "5ea98a05932248010d056b4698e64ecb5de7e361",
+    "source_sha256": {
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/aisle_rejoin.py": "1a245e41fd7486fc6f5c220ac3b418ddc2f8018ff9ee65b828f04e76c40b2354",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/scan_detour.py": "6de994be333e6a34f23ef70744b772a40ea159ecc6460aa1ca176143348c9249",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/visible_rejoin.py": "66ed389cb406f144597b1651e69a7084ee9f93d6c85c3b0c59e50f02e67870c9",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/crossing_link.py": "6d514c67346c1b4ff5e744a0288bc19d10dfa4fc1e24a4c40aebbb0c6ba65aea",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/crossing_pass.py": "30aba5c70506de09fd92d571118e997841a9f899dc9bb5385a501645b17502b5",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/route_guidance.py": "0f33fe0a5064c5b15cdf10bd5fe99fd9bab058d5f6cbc73721387fcda8af663f"
+    }
+  },
+  "candidate": {
+    "revision": "193afdeda599ce96c90979c40281002f64614b72",
+    "source_sha256": {
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/aisle_rejoin.py": "1a245e41fd7486fc6f5c220ac3b418ddc2f8018ff9ee65b828f04e76c40b2354",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/scan_detour.py": "6de994be333e6a34f23ef70744b772a40ea159ecc6460aa1ca176143348c9249",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/visible_rejoin.py": "66ed389cb406f144597b1651e69a7084ee9f93d6c85c3b0c59e50f02e67870c9",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/crossing_link.py": "b6f083e471ecf6ed6a3ba87beb2dda6bbdadc96fab8220012891be8de2f89d99",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/crossing_pass.py": "30aba5c70506de09fd92d571118e997841a9f899dc9bb5385a501645b17502b5",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/route_guidance.py": "421bed0d7905b3777349d74860c001264eeb63e744c4780feb62fe5117c0d38e"
+    }
+  },
+  "weights_sha256": "f71c048c5c6b41214ff760e415225f9407727fb76f0071d3b89c01e1d0dbd7b3",
+  "rows": [
+    {
+      "directory": ".cowork/m5/live-ASSutAtE/output/study/development/confirm-crossing-00",
+      "recorded_disposition": "TIMEOUT",
+      "goal_error_m": 4.8663,
+      "bag_sha256": {
+        "metadata.yaml": "cc6f1c13453586ea9dcf82aa52d41f7f7c21605e85fdf850a7ef9a660cf4c962",
+        "bag_0.db3": "f22147ef1aba9f8bdebe8321987ef13924001135c11cc6930d885c7246e1b01b"
+      },
+      "trace_sha256": "ff43c0e0baebc77a33e54a2216bbcc1bda3f784cdd344f46de6a20be5d403c36",
+      "run_sha256": "ec1f1b18536dc16817bc7beab9bdae640a80b2fce62597987645b2c4ed0aa705",
+      "counts": {
+        "no_prediction_or_command": 6,
+        "reconstructed_recorded_input_ticks": 886,
+        "frozen_baseline_input_matches_0p0002": 882,
+        "frozen_baseline_target_matches_0p0002": 883
+      },
+      "changed_guarded_targets": {
+        "YIELD_to_REJOIN": {
+          "ticks": 49,
+          "first_s": 26.716,
+          "last_s": 29.116,
+          "mean_mps": 0.4499
+        }
+      }
+    },
+    {
+      "directory": ".cowork/m5/live-ASSutAtE/output/study/development/confirm-crossing-01",
+      "recorded_disposition": "TIMEOUT",
+      "goal_error_m": 6.9448,
+      "bag_sha256": {
+        "metadata.yaml": "b2e21b7115dbc1512029274f0ff0a664f90bded36fac61d24cad1172a082c328",
+        "bag_0.db3": "f255b4d5f08bc1eefd92f2f8739a66edbd084d837e4c43372b40c8025b55c8b1"
+      },
+      "trace_sha256": "87cef2020820a69694d70b0480bd851c80c93b14557b6eb0a3eaa729efec0dcd",
+      "run_sha256": "6fbf2d8a72d06e7f330cca2effbdbf7b7110737202ae4cabd865391399b909b3",
+      "counts": {
+        "reconstructed_recorded_input_ticks": 856,
+        "frozen_baseline_input_matches_0p0002": 829,
+        "frozen_baseline_target_matches_0p0002": 828,
+        "no_prediction_or_command": 19
+      },
+      "changed_guarded_targets": {
+        "YIELD_to_REJOIN": {
+          "ticks": 1,
+          "first_s": 28.264,
+          "last_s": 28.264,
+          "mean_mps": 0.4494
+        },
+        "ALIGN_to_REJOIN": {
+          "ticks": 28,
+          "first_s": 28.304,
+          "last_s": 29.656,
+          "mean_mps": 0.4375
+        },
+        "TRACK_to_REJOIN": {
+          "ticks": 1,
+          "first_s": 29.704,
+          "last_s": 29.704,
+          "mean_mps": 0.3869
+        },
+        "ALIGN_to_YIELD": {
+          "ticks": 1,
+          "first_s": 29.756,
+          "last_s": 29.756,
+          "mean_mps": 0.0
+        },
+        "TRACK_to_YIELD": {
+          "ticks": 50,
+          "first_s": 29.804,
+          "last_s": 33.604,
+          "mean_mps": 0.0
+        },
+        "PASS_to_YIELD": {
+          "ticks": 26,
+          "first_s": 31.156,
+          "last_s": 32.456,
+          "mean_mps": 0.0
+        }
+      }
+    },
+    {
+      "directory": ".cowork/m5/live-ASSutAtE/output/study/development/confirm-crossing-02",
+      "recorded_disposition": "BLOCKED_TIMEOUT",
+      "goal_error_m": 47.8981,
+      "bag_sha256": {
+        "metadata.yaml": "d10ef4c16a6c73be9c4e3711ab61f078d1b48ddb7e153bffc60c6402ae766d69",
+        "bag_0.db3": "72d7722f2482c7d63eb2296c7cc33512512de80dd38f26f9c358a493a5a7f05c"
+      },
+      "trace_sha256": "2478f15d5148c3db94e22223093a4095d01757a92b7d0218b19324657176adb3",
+      "run_sha256": "9abb75ff2d191a629ef18baac0fc03cf9be346bebaf03cd6e330f061aca9f81a",
+      "counts": {
+        "no_prediction_or_command": 6,
+        "reconstructed_recorded_input_ticks": 358,
+        "frozen_baseline_input_matches_0p0002": 306,
+        "frozen_baseline_target_matches_0p0002": 307
+      },
+      "changed_guarded_targets": {}
+    },
+    {
+      "directory": ".cowork/m5/live-ASSutAtE/output/study/development/confirm-crossing-03",
+      "recorded_disposition": "BLOCKED_TIMEOUT",
+      "goal_error_m": 45.6717,
+      "bag_sha256": {
+        "metadata.yaml": "89f9b1d9e933fa89158f58fb86b089bbe1a925df6f58fe832ccc8eeb8733f7ac",
+        "bag_0.db3": "5005cf7dc39b0ee56cf3bd9b20a457e3f1082b25ab3ec3ea79957f6e95eb2834"
+      },
+      "trace_sha256": "a4a7d0a27c2424e4cb38226e64861d424b5c01c8bc5317c38e769ec3266dacef",
+      "run_sha256": "9608aa683a50defb7427780fb931887da2757178807c572f826fe001ccf93767",
+      "counts": {
+        "no_prediction_or_command": 4,
+        "reconstructed_recorded_input_ticks": 477,
+        "frozen_baseline_input_matches_0p0002": 474,
+        "frozen_baseline_target_matches_0p0002": 475
+      },
+      "changed_guarded_targets": {}
+    }
+  ]
+}
