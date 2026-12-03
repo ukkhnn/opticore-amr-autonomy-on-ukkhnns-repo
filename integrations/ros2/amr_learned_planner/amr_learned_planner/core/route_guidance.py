@@ -69,6 +69,7 @@ class PassingAisle:
     goal: np.ndarray
     intervened: bool = False
     cleared: float | None = None
+    handoff_revision: int | None = None
 
     @classmethod
     def from_route(cls, path, state, axis, offset, stamp):
@@ -82,7 +83,7 @@ class PassingAisle:
             return None
         return cls(np.asarray(state.projection), axis, math.copysign(.88, offset), stamp, np.asarray(path[-1]))
 
-    def target(self, stamp, robot, path, state, points, coverage, heading, along):
+    def target(self, stamp, robot, path, state, points, coverage, heading, along, revision=None):
         normal = np.array([-self.axis[1], self.axis[0]])
         position = np.array([robot.x, robot.y])
         local = position - self.origin
@@ -96,8 +97,22 @@ class PassingAisle:
         # entire observed 1.38 m leg behind the 0.65 m rear clearance point.
         handoff = along < -.65 - 1.38 and alignment > .85
         if (stamp - self.acquired > 12. or self.cleared is not None
-                and (not self.intervened or handoff or stamp - self.cleared > 3.2)):
+                and (not self.intervened or stamp - self.cleared > 3.2)):
             return "RELEASE", None
+        if self.handoff_revision is not None:
+            if revision is None or revision < self.handoff_revision:
+                return "RELEASE", None
+            if revision == self.handoff_revision:
+                return "WATCH", None
+            # Only a newly published, backward-pointing plan can reopen the
+            # measured passage. Normal tracking owns the initial forward plan.
+            if alignment >= 0. or along >= -.65:
+                return "RELEASE", None
+        elif handoff:
+            if revision is None:
+                return "RELEASE", None
+            self.handoff_revision = revision
+            return "WATCH", None
         if not self.intervened:
             return None, None
 
@@ -127,7 +142,7 @@ class PassingAisle:
         # Alongside the object its flank can occlude the far corners. Only an
         # already aligned vehicle can follow the separately observed short leg.
         short = lane + self.axis
-        if (along_route + 1. <= 6. and abs(self.offset - cross) < .24
+        if (self.handoff_revision is None and along_route + 1. <= 6. and abs(self.offset - cross) < .24
                 and observed_passage(points, coverage, base @ short)):
             return "PASS", position + short
         return "YIELD", None
@@ -141,6 +156,8 @@ class OncomingPass:
         self.stamp = -math.inf
         self.history = {}
         self.track_id = None
+        self.watch_id = None
+        self.path_revision = None
         self.origin = self.axis = None
         self.aisle = None
         self.offset = 0.
@@ -151,7 +168,7 @@ class OncomingPass:
         if stamp < self.stamp or stamp - self.stamp > .5:
             self.tracker.reset()
             self.history.clear()
-            self.track_id = None
+            self.track_id = self.watch_id = None
         self.stamp = stamp
         tracks = self.tracker.update(points, (robot.x, robot.y, robot.theta), stamp)
         history = {}
@@ -219,18 +236,29 @@ class OncomingPass:
         self.observe(stamp, robot, points)
         if self.track_id is None:
             self.acquire(robot, path, state, heading, destination, incumbent)
-        if self.track_id is None:
+            if self.track_id is not None:
+                self.watch_id = None
+        retained_id = self.track_id if self.track_id is not None else self.watch_id
+        if retained_id is None:
             return None, None
-        track = next((t for t in self.tracker.tracks if t.track_id == self.track_id), None)
+        track = next((t for t in self.tracker.tracks if t.track_id == retained_id), None)
         if track is None or now - track.last_seen > .45:
-            self.track_id = None
-            return "YIELD", None
+            mode = "YIELD" if self.track_id is not None else None
+            self.track_id = self.watch_id = None
+            return mode, None
         along = np.array([track.x - robot.x, track.y - robot.y]) @ self.axis
         if self.aisle is not None:
-            mode, aim = self.aisle.target(stamp, robot, path, state, points, coverage, heading, along)
+            mode, aim = self.aisle.target(stamp, robot, path, state, points, coverage, heading, along,
+                                          self.path_revision)
             if mode in ("RELEASE", "RELEASE_STOP"):
-                self.track_id = None
+                self.track_id = self.watch_id = None
                 return ("YIELD", None) if mode == "RELEASE_STOP" else (None, None)
+            if mode == "WATCH":
+                # Keep observing this identity while other obstacle handlers
+                # and the current A* continue to produce the normal commands.
+                self.track_id, self.watch_id = None, retained_id
+                return None, None
+            self.track_id, self.watch_id = retained_id, None
             return mode, aim
         if along < -.70:
             self.track_id = None
@@ -298,7 +326,7 @@ class RouteGuidance:
         projected = (offset[:, 0] * delta[0] + offset[:, 1] * delta[1]) / length
         return bool(np.max(np.abs(across)) <= .12 and np.min(np.diff(projected)) >= -.01)
 
-    def select_corridor(self, now, robot, current, previous, points, coverage, *, scan_stamp=None):
+    def select_corridor(self, now, robot, current, previous, points, coverage, *, scan_stamp=None, path_revision=None):
         """Wait out a sensed blockage on an earlier A* corridor when a replan backtracks.
 
         Both routes match the active goal. The current path still supplies the
@@ -309,7 +337,8 @@ class RouteGuidance:
         self.crossing_corridor = (scan_stamp, previous) if previous and scan_stamp is not None else None
         # Keep sensing the already identified approach across a command hold.
         # The finite A* corridor and normal command checks still run independently.
-        if (self.oncoming.aisle is not None and self.oncoming.track_id is not None
+        self.oncoming.path_revision = path_revision
+        if (self.oncoming.aisle is not None and (self.oncoming.track_id is not None or self.oncoming.watch_id is not None)
                 and scan_stamp is not None and -1.e-9 <= now - scan_stamp <= .5):
             self.oncoming.observe(scan_stamp, robot, points)
         self.retained = False

@@ -67,7 +67,7 @@ def run_guided_episode(runtime, env, guidance, seed, observe_step=None):
     env.config["goal_tolerance"] = .10
     env.io = GuidanceInputs(guidance.scan_range)
     stamped = "scan_stamp" in inspect.signature(guidance.target).parameters
-    stamped_route = "scan_stamp" in inspect.signature(guidance.select_corridor).parameters
+    route_parameters = inspect.signature(guidance.select_corridor).parameters
     modes = Counter()
     try:
         obs, _ = env.reset(seed=seed)
@@ -76,7 +76,9 @@ def run_guided_episode(runtime, env, guidance, seed, observe_step=None):
             angles, valid = env.io.coverage
             coverage = angles + env.scan_pose[2] - env.robot.theta, valid
             straight = guidance.straight_corridor(env.path, env.goal)
-            route_stamp = {"scan_stamp": env.io.navigation_stamp} if stamped_route else {}
+            route_stamp = {"scan_stamp": env.io.navigation_stamp} if "scan_stamp" in route_parameters else {}
+            if "path_revision" in route_parameters:
+                route_stamp["path_revision"] = 1
             path = guidance.select_corridor(env.clock, env.robot, env.path, env.path if straight else None,
                                             points, coverage, **route_stamp)
             mount = env.io.raw_scan

@@ -138,3 +138,51 @@ def test_axial_handoff_needs_a_full_visible_leg_behind_the_robot():
     assert aisle.target(1., robot, ROUTE, state, cloud, VIEW, 0., -.8)[0] == 'PASS'
     assert aisle.target(1.2, robot, ROUTE, state, cloud, VIEW, math.pi, -2.1)[0] == 'PASS'
     assert aisle.target(1.3, robot, ROUTE, state, cloud, VIEW, 0., -2.1)[0] == 'RELEASE'
+
+
+def test_handoff_reopens_only_on_a_new_backward_plan_and_two_visible_legs():
+    from amr_learned_planner.core.route_guidance import PassingAisle
+
+    robot = RobotState(2., .88, 0.)
+    state = path_state(ROUTE, robot, .65)
+    cloud = np.empty((0, 2))
+    aisle = PassingAisle(np.zeros(2), np.array([1., 0.]), .88, 0., np.asarray(ROUTE[-1]), True)
+    def handoff(stamp, revision, heading, view=VIEW, points=cloud):
+        return aisle.target(stamp, robot, ROUTE, state, points, view, heading, -2.2, revision)[0]
+
+    assert handoff(2., 11, 0.) == 'WATCH'
+    # A different nearest segment on the very same A* is not a new revision.
+    assert handoff(2.2, 11, math.pi) == 'WATCH'
+    assert handoff(2.4, 12, math.pi) == 'PASS'
+    # Even a clear short leg cannot certify the full 1.38 m handoff when the
+    # scan reports an obstacle 1.25 m ahead of the base at its 0.25 m mount.
+    shallow = (ANGLES, VIEW[1], VIEW[2], np.full(720, 1.))
+    assert handoff(2.5, 12, math.pi, shallow) == 'YIELD'
+    assert handoff(2.6, 12, math.pi, points=returns(.8, 0.)) == 'YIELD'
+    assert handoff(2.7, 13, 0.) == 'RELEASE'
+
+    # Handoff watches time out at the same rear-clearance and acquisition bounds.
+    assert handoff(5.21, 12, math.pi) == 'RELEASE'
+    assert handoff(12.1, 12, math.pi) == 'RELEASE'
+
+
+def test_forward_handoff_releases_command_authority_until_the_actual_reversal():
+    from amr_learned_planner.core.route_guidance import PassingAisle
+    from amr_lite.planning.scan_shield import ScanTrack
+
+    guide = RouteGuidance()
+    robot = RobotState(2., .88, 0.)
+    state = path_state(ROUTE, robot, .65)
+    watch = guide.oncoming
+    watch.axis, watch.origin, watch.offset = np.array([1., 0.]), np.zeros(2), .88
+    watch.aisle = PassingAisle(watch.origin, watch.axis, .88, 0., np.asarray(ROUTE[-1]), True)
+    watch.track_id = 7
+    watch.stamp = 2.
+    watch.tracker.tracks = [ScanTrack(7, -.2, 0., -.75, 0., .2, 12, 2.)]
+    watch.history[7] = []
+    points = np.empty((0, 2))
+    for revision, heading, expected in ((11, 0., None), (11, math.pi, None), (12, math.pi, 'PASS')):
+        guide.select_corridor(2., robot, ROUTE, None, points, VIEW[:2], scan_stamp=2., path_revision=revision)
+        mode, _ = watch.target(2., 2., robot, ROUTE, state, points, VIEW, heading, 16., 0.)
+        assert mode == expected
+        assert (watch.track_id, watch.watch_id) == ((7, None) if expected else (None, 7))

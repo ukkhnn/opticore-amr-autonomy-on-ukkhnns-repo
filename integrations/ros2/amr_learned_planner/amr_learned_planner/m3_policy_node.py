@@ -341,7 +341,7 @@ class M3PolicyNode(Node):
                     coverage = angles + capture_pose[2] - robot.theta, valid
                     previous = [to_local(p) for p in self.previous_corridor] if self.previous_corridor else None
                     current = self.guidance.select_corridor(now, robot, current, previous, points, coverage,
-                                                            scan_stamp=stamp)
+                                                            scan_stamp=stamp, path_revision=self.path_revision)
                     mount = self.io.raw_scan
                     origin = transform_points(np.array([[mount.mount_x, mount.mount_y]]), capture_pose, pose)[0]
                     coverage = (*coverage, origin, depths)

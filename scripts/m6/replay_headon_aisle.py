@@ -32,13 +32,20 @@ def takes_scan_stamp(method):
     return "scan_stamp" in signature(method).parameters
 
 
+@cache
+def takes_path_revision(method):
+    return "path_revision" in signature(method).parameters
+
+
 def advance(guide, f, previous, stamp=None, *, return_route=False):
     if stamp is None:
         stamp = {"scan_stamp": f.scan_stamp}
     methods = type(guide)
     route = f.path
     if 0. <= f.now - f.scan_stamp <= .5:
-        route_stamp = stamp if takes_scan_stamp(methods.select_corridor) else {}
+        route_stamp = dict(stamp) if takes_scan_stamp(methods.select_corridor) else {}
+        if takes_path_revision(methods.select_corridor):
+            route_stamp["path_revision"] = f.revision
         route = guide.select_corridor(f.now, f.robot, route, previous, f.points, f.coverage[:2], **route_stamp)
         route = guide.detour.select(f.now, f.robot, route, f.goal, f.points, f.coverage, not guide.retained,
                                     path_revision=f.revision, scan_stamp=f.scan_stamp)

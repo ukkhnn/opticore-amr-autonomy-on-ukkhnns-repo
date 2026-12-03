@@ -13,15 +13,16 @@ from amr_lite.planning.path_utils import path_state
 from probe_route_guidance import BUNDLE
 from replay_crossing_exit import PRIMARY, PUBLISHED
 from replay_forklift_replan import ROOT, frames, load_controller, sha256_file
-from replay_headon_aisle import advance
+from replay_headon_aisle import advance, takes_path_revision
 from replay_moving_pass import in_map, in_odom
 
 
 def prepare(guide, frame, previous):
     route = frame.path
     if 0. <= frame.now - frame.scan_stamp <= .50:
+        metadata = {"path_revision": frame.revision} if takes_path_revision(type(guide).select_corridor) else {}
         route = guide.select_corridor(frame.now, frame.robot, route, previous, frame.points,
-                                      frame.coverage[:2], scan_stamp=frame.scan_stamp)
+                                      frame.coverage[:2], scan_stamp=frame.scan_stamp, **metadata)
         route = guide.detour.select(frame.now, frame.robot, route, frame.goal, frame.points, frame.coverage,
                                     not guide.retained, path_revision=frame.revision, scan_stamp=frame.scan_stamp)
     if frame.actor_target:
