@@ -1,0 +1,261 @@
+{
+  "method": "Replay original filtered poses, stamped A*, raw LiDAR angles, validity, depth and mount, and recorded learned proposals through each frozen controller until the native episode ended. Compare pre-shield (v,w) at absolute tolerance 0.0002. Integrate candidate minus baseline forward targets over adjacent recorded ticks up to 0.25 s apart. This integral does not predict time saved. Audit axial PASS against the measured footprint and count modes when the first downstream A* return to the acquired aisle (within 1 m lateral, over 1.8 m ahead) is 16\u201320 m ahead. Recorded travel, first 15 m of projected start\u2013goal progress, and actor-centre distances use original Gazebo ground truth. A null crossing means the run ended before 15 m. YIELD is a guidance mode and may still carry a decelerating forward target. Shield, contact and vehicle dynamics are not resimulated.",
+  "baseline": {
+    "revision": "6626d1ddbcf228cc20264ff540c945e0d7fae7e4",
+    "source_sha256": {
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/aisle_rejoin.py": "1a245e41fd7486fc6f5c220ac3b418ddc2f8018ff9ee65b828f04e76c40b2354",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/scan_detour.py": "4ca55953fb3434781a76e1108454262a7b1165ed7a3c544ff3416d6c88130909",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/crossing_pass.py": "465d328b0923dbec13a04fa9b2dd3e8e5dbc486c87968a6ebe098639d0d214fa",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/route_guidance.py": "2b40149bb7c7db8f8cdf943fc6540fe5a907b7eb72a1af7343232936f40018ac"
+    }
+  },
+  "candidate": {
+    "revision": "c53d616c2ca65061590a98e842ba4c1a5525d9c0",
+    "source_sha256": {
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/aisle_rejoin.py": "1a245e41fd7486fc6f5c220ac3b418ddc2f8018ff9ee65b828f04e76c40b2354",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/scan_detour.py": "4ca55953fb3434781a76e1108454262a7b1165ed7a3c544ff3416d6c88130909",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/crossing_pass.py": "c6421f00b03b27188421205d72c1f1a69ba7e528011d2df04c7178f0062983e9",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/route_guidance.py": "f6b53bbfb62aabc22462ab5082710110b229bbef093e55261efe9137d83b39b0"
+    }
+  },
+  "hold_method": "On the first 15 m of recorded axial progress, use native health to identify inhibited ticks and the first later consecutive normal YIELD interval. Recalculate the 1.0 m finite-path distance gate for both frozen routes even when no actor proposal exists. Count distinct last_seen stamps of the identified LiDAR track during the hold. Compare post-hold pre-shield targets at the original poses.",
+  "development_repeats": {
+    "index": ".cowork/m5/live-aCvuNfmb/output/study/development/report.json",
+    "index_sha256": "a4ef71a6ea3279738dc9f11ea2ef06e457c9c1fd50014200eb584f588c7628fd",
+    "trials": [
+      {
+        "directory": ".cowork/m5/live-aCvuNfmb/output/study/development/confirm-head_on-00",
+        "run_id": "1d3b40f3040347eb8ce0ee46dc922299",
+        "acquisition_revision": "6626d1ddbcf228cc20264ff540c945e0d7fae7e4",
+        "repeat": 0,
+        "hashes": {
+          "run.json": "c3dc59b4f952c32639dc4fbcf9413483d96883c91ff7143eb6a916868b7e3296",
+          "actor.jsonl": "2253fb25f0302162f9811d06944dcb8a4ca1561fa0bf04ad5ebbea581e88f3e6",
+          "episodes.csv": "a1999357970284f9a522cd0fb358a1a5e39161edc10e381a67a6f9dc48ddaac4",
+          "episodes.events.jsonl": "13663a2f7990efacf125d8d100157a7e3f09b082a32dc909cd03ed02e2a58695",
+          "replay.jsonl": "c7c6d8794ab4eb4802468c72dcab217b6b62100008b4196bafb73e5d7e3b439e",
+          "bag": {
+            "metadata.yaml": "c653505bfad667e6fed9bb9ec1f90a9760f1f19374ca6541eed05bd85a52b9b9",
+            "bag_0.db3": "fefa48991db231a9c46cd3b2f51be983268b9c8741cad08f17428d33a0ded7b7"
+          }
+        },
+        "recorded": {
+          "outcome": "ARRIVED",
+          "elapsed_s": 117.372,
+          "goal_error_m": 0.0755,
+          "travel_m": 49.7899,
+          "first_15m_s": 41.769,
+          "nearest_actor_centres_m": 0.9527
+        },
+        "fixed_pose": {
+          "ticks": 2330,
+          "baseline_matches_recorded_target": 2329,
+          "changed_target_ticks": 42,
+          "changed_targets_by_mode": {
+            "PASS to PASS": 8,
+            "PASS to TRACK": 18,
+            "TRACK to PASS": 16
+          },
+          "delta_pre_shield_forward_target_integral_m": 0.1355,
+          "axial_pass_raw_checks": {
+            "two_legs_to_1p38m": 107
+          },
+          "far_astar_return_modes": {},
+          "axial_yield": {
+            "ticks": 0,
+            "positive_forward_target_ticks": 0,
+            "first_elapsed_s": null
+          },
+          "recorded_approach_hold": {
+            "held_ticks": 0,
+            "first_following_yield_ticks": 0
+          }
+        }
+      },
+      {
+        "directory": ".cowork/m5/live-aCvuNfmb/output/study/development/confirm-head_on-01",
+        "run_id": "53bb0f3e80154d739260ecbdb3d3ae84",
+        "acquisition_revision": "6626d1ddbcf228cc20264ff540c945e0d7fae7e4",
+        "repeat": 1,
+        "hashes": {
+          "run.json": "90f83da18c1db7daba5b2759c976b3ea97fd0703581f653dfeb57b2e39406908",
+          "actor.jsonl": "aa2e18bcc644e5119848574fea4bf2854c9e16af38f1b9f8fd9cef47f476503d",
+          "episodes.csv": "8d2a04f253fd28b0b87a85736f21796f342581ad4d20f2fd5fc72f490b4b00f7",
+          "episodes.events.jsonl": "b21d3941d8c29eeded48d9120af4c1f59a71a592e02fc7fd22c7e7c5139ae817",
+          "replay.jsonl": "584c778d9bb416903dfd6556c0adc099660426001c9390db7fb0e2db85f87d5a",
+          "bag": {
+            "metadata.yaml": "9ad812dcd78192ad9ccd281db95d8dde903b226c5b04737599a17035883f7c4f",
+            "bag_0.db3": "e59711e5a6d8a0e12decfa548eed954ddef02bf95377d747b70cc20242f126a6"
+          }
+        },
+        "recorded": {
+          "outcome": "ARRIVED",
+          "elapsed_s": 117.032,
+          "goal_error_m": 0.074,
+          "travel_m": 49.6414,
+          "first_15m_s": 41.337,
+          "nearest_actor_centres_m": 1.0165
+        },
+        "fixed_pose": {
+          "ticks": 2328,
+          "baseline_matches_recorded_target": 2327,
+          "changed_target_ticks": 24,
+          "changed_targets_by_mode": {
+            "TRACK to PASS": 24
+          },
+          "delta_pre_shield_forward_target_integral_m": -0.0001,
+          "axial_pass_raw_checks": {
+            "two_legs_to_1p38m": 121
+          },
+          "far_astar_return_modes": {},
+          "axial_yield": {
+            "ticks": 0,
+            "positive_forward_target_ticks": 0,
+            "first_elapsed_s": null
+          },
+          "recorded_approach_hold": {
+            "held_ticks": 0,
+            "first_following_yield_ticks": 0
+          }
+        }
+      },
+      {
+        "directory": ".cowork/m5/live-aCvuNfmb/output/study/development/confirm-head_on-02",
+        "run_id": "ad0c0a1944634814a2a2f4a040de2bfd",
+        "acquisition_revision": "6626d1ddbcf228cc20264ff540c945e0d7fae7e4",
+        "repeat": 2,
+        "hashes": {
+          "run.json": "8ee84596a92dc4ecdcbd036264cd8bf4cd9d40b76e95ab478c8f0f75dab59f14",
+          "actor.jsonl": "0a0b6cff25acb71f1054c604f584cb39097363e5dfdd87fe05561c0b781f02f8",
+          "episodes.csv": "abe874304bb30f3f61433c240ad7173d2c6ca125ebcee6c547ad15b5a96443bc",
+          "episodes.events.jsonl": "a1309b1a611c36e5c0a36d8ef36006f63930c27704baa45b6448de117f1905f6",
+          "replay.jsonl": "70b9ce1e804631f080d7f1e89e7f560268790846243cec1dd85216b6e3f2c88a",
+          "bag": {
+            "metadata.yaml": "f694515753b593beb76b386d22af80e4b5ffc8b7606ec315315848f5c3a302d4",
+            "bag_0.db3": "841f0cf7e56f0b380a174a81c8ce847c2e4cfe13c20bb3bd34996671a60ef22e"
+          }
+        },
+        "recorded": {
+          "outcome": "TIMEOUT",
+          "elapsed_s": 120.0,
+          "goal_error_m": 1.3134,
+          "travel_m": 48.78,
+          "first_15m_s": 47.069,
+          "nearest_actor_centres_m": 1.0269
+        },
+        "fixed_pose": {
+          "ticks": 2368,
+          "baseline_matches_recorded_target": 2368,
+          "changed_target_ticks": 104,
+          "changed_targets_by_mode": {
+            "PASS to PASS": 13,
+            "PASS to TRACK": 22,
+            "TRACK to PASS": 33,
+            "YIELD to PASS": 36
+          },
+          "delta_pre_shield_forward_target_integral_m": 1.183,
+          "axial_pass_raw_checks": {
+            "two_legs_to_1p38m": 146
+          },
+          "far_astar_return_modes": {
+            "PASS": 7
+          },
+          "axial_yield": {
+            "ticks": 0,
+            "positive_forward_target_ticks": 0,
+            "first_elapsed_s": null
+          },
+          "recorded_approach_hold": {
+            "held_ticks": 14,
+            "first_following_yield_ticks": 36,
+            "held_elapsed_range_s": [
+              22.432,
+              23.08
+            ],
+            "held_duration_s": 0.748,
+            "min_finite_path_distance_m_old_new": [
+              1.0078,
+              1.0078
+            ],
+            "distinct_raw_scan_stamps": 7,
+            "distinct_track_observation_stamps_old_new": [
+              1,
+              7
+            ],
+            "distinct_active_track_ids_old_new": [
+              1,
+              1
+            ],
+            "observed_at_current_scan_ticks_old_new": [
+              0,
+              14
+            ],
+            "held_ticks_with_no_target_and_zero_published_command": 14,
+            "yield_elapsed_range_s": [
+              25.464,
+              27.18
+            ],
+            "yield_duration_s": 1.808,
+            "baseline_yield_ticks": 36,
+            "new_modes": {
+              "PASS": 36
+            },
+            "new_forward_target_mps_range": [
+              0.4216,
+              0.435
+            ],
+            "new_forward_target_above_0p03_ticks": 36
+          }
+        }
+      },
+      {
+        "directory": ".cowork/m5/live-aCvuNfmb/output/study/development/confirm-head_on-03",
+        "run_id": "3d08c6da289941b195b8493fc4140fc8",
+        "acquisition_revision": "6626d1ddbcf228cc20264ff540c945e0d7fae7e4",
+        "repeat": 3,
+        "hashes": {
+          "run.json": "2d4596245af167ed79996bbad2c0c0d3cf60f1477b487ea05bb2d6d53f94bcb2",
+          "actor.jsonl": "e90bf6fb9804ebfa07b856951a85e7c6332c1b6fd34ba4442d65920c9d6a1366",
+          "episodes.csv": "d8b657046f0cb7f6b057dc368c2faf06fbcab3eec37a2417cbb5b04ebbd37aca",
+          "episodes.events.jsonl": "8d4e9cb7a1fa0439383dc5cfaad94184a53a0d76f5f47de03dd6648675738d89",
+          "replay.jsonl": "d43eb3290c6705f5e8f6cf6751356e2c134ea46f4251936cd06dc573c1599c75",
+          "bag": {
+            "metadata.yaml": "99767ce73923c0398801bd54a14e54b0ec6be0efc9ace8f65b451e439f22092d",
+            "bag_0.db3": "0b434070cab8ee98893e3af60f0888e0fa3d227f288e8f7299a46d0b4dbbaf72"
+          }
+        },
+        "recorded": {
+          "outcome": "ARRIVED",
+          "elapsed_s": 117.32,
+          "goal_error_m": 0.078,
+          "travel_m": 49.5997,
+          "first_15m_s": 41.754,
+          "nearest_actor_centres_m": 1.023
+        },
+        "fixed_pose": {
+          "ticks": 2332,
+          "baseline_matches_recorded_target": 2331,
+          "changed_target_ticks": 24,
+          "changed_targets_by_mode": {
+            "CENTER to PASS": 3,
+            "TRACK to PASS": 21
+          },
+          "delta_pre_shield_forward_target_integral_m": 0.001,
+          "axial_pass_raw_checks": {
+            "two_legs_to_1p38m": 119
+          },
+          "far_astar_return_modes": {},
+          "axial_yield": {
+            "ticks": 0,
+            "positive_forward_target_ticks": 0,
+            "first_elapsed_s": null
+          },
+          "recorded_approach_hold": {
+            "held_ticks": 0,
+            "first_following_yield_ticks": 0
+          }
+        }
+      }
+    ]
+  }
+}
