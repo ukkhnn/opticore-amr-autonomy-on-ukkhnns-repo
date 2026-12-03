@@ -106,7 +106,7 @@ def controller(source):
         return load_controller(source, with_guidance=True)
     paths = [GUIDANCE, GUIDANCE.with_name("aisle_rejoin.py"), GUIDANCE.with_name("scan_detour.py"),
              GUIDANCE.with_name("crossing_pass.py"), GUIDANCE.with_name("visible_rejoin.py"),
-             GUIDANCE.with_name("crossing_link.py")]
+             GUIDANCE.with_name("crossing_link.py"), GUIDANCE.with_name("static_aisle_return.py")]
     return RouteGuidance, {"revision": "worktree", "source_sha256":
                           {str(p.relative_to(ROOT)): sha256_file(p) for p in paths}}
 

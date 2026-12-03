@@ -41,6 +41,7 @@ class VisibleRejoin:
     minimum_progress: float = .4
     active: bool = False
     policy_path: list | None = None
+    flank_edge: float | None = None
 
     def target(self, now, stamp, robot, path, state, points, coverage, tracks, crossing=None):
         self.policy_path = None

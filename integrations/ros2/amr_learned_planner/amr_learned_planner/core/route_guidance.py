@@ -7,6 +7,7 @@ import numpy as np
 from amr_learned_planner.core.crossing_link import crossing_link
 from amr_learned_planner.core.crossing_pass import CrossingPass
 from amr_learned_planner.core.scan_detour import ScanDetour, observed_passage
+from amr_learned_planner.core.static_aisle_return import static_aisle_return
 from amr_learned_planner.core.visible_rejoin import VisibleRejoin, observed_approach
 from amr_lite.planning.path_utils import path_state, remaining_path_distance, sample_ahead
 from amr_lite.planning.scan_shield import ScanObstacleTracker
@@ -541,6 +542,10 @@ class RouteGuidance:
         if wide:
             self.rejoin = VisibleRejoin(self.detour.origin + self.detour.axis * self.detour.front,
                                         self.detour.axis, now)
+            if self.detour.face_span is not None:
+                edge = self.detour.face_span[0 if self.detour.offset < 0. else 1]
+                if edge * self.detour.offset > 0.:
+                    self.rejoin.flank_edge = edge
         if wide and self.moving_pass is not None:
             self.moving_pass = None
             self.offset = 0.
@@ -570,6 +575,7 @@ class RouteGuidance:
             if motion in ("RELEASE", "LOST"):
                 self.crossing = None
                 motion = "YIELD" if motion == "LOST" else None
+        check_original = False
         if motion == "REPLAN":
             # Only an actually observed A* chord passing behind this same
             # crossing object can transfer command away from its holding state.
@@ -595,6 +601,8 @@ class RouteGuidance:
               and motion is None and self.oncoming.track_id is None and now >= self.wait_until):
             motion, aim = self.rejoin.target(now, scan_stamp, robot, path, state, points, coverage,
                                              self.oncoming.tracker.tracks)
+            check_original = (motion is None and self.rejoin.flank_edge is not None and self.crossing_corridor is not None
+                              and self.crossing_corridor[0] == scan_stamp)
         elif self.rejoin is not None:
             self.rejoin.active = False
         if motion == "TURN":
@@ -673,6 +681,17 @@ class RouteGuidance:
         else:
             aim = lead
             self.mode = "DETOUR" if wide else "TRACK"
+
+        if check_original and self.mode == "TRACK" and self.spanning_distance is None:
+            original = self.crossing_corridor[1]
+            if self.straight_corridor(original, goal):
+                link = static_aisle_return(self.rejoin, original, now, scan_stamp, robot, path, state,
+                                           points, coverage, self.oncoming.tracker.tracks)
+                if link:
+                    self.rejoin.active, self.rejoin.policy_path = True, link
+                    self.mode, aim, policy_path = "REJOIN", link[1], link
+                    heading = math.atan2(aim[1] - robot.y, aim[0] - robot.x)
+                    along, cross = relative_geometry(robot, points, (robot.x, robot.y), heading)
 
         error = math.remainder(math.atan2(aim[1] - robot.y, aim[0] - robot.x) - robot.theta, math.tau)
         if abs(error) > 2.6:
