@@ -62,6 +62,7 @@ def test_reobserve_the_original_same_goal_corridor_only_through_the_live_rejoin(
         guide = RouteGuidance()
         guide.oncoming.target = lambda *args: (None, None)
         guide.oncoming.tracker.tracks = [centre]
+        guide.oncoming.stamp = stamp
         guide.crossing = SimpleNamespace(
             track_id=3, origin=np.array([-.5, 0.]), axis=np.array([1., 0.]), side=side, started=1.,
             registered=register_crossing_route(blocked_gates, path_state(blocked_gates, robot, .65)),

@@ -338,8 +338,9 @@ class RouteGuidance:
         # Keep sensing the already identified approach across a command hold.
         # The finite A* corridor and normal command checks still run independently.
         self.oncoming.path_revision = path_revision
-        if (self.oncoming.aisle is not None and (self.oncoming.track_id is not None or self.oncoming.watch_id is not None)
-                and scan_stamp is not None and -1.e-9 <= now - scan_stamp <= .5):
+        following_oncoming = self.oncoming.aisle is not None and (
+            self.oncoming.track_id is not None or self.oncoming.watch_id is not None)
+        if (self.crossing is not None or following_oncoming) and scan_stamp is not None and -1.e-9 <= now - scan_stamp <= .5:
             self.oncoming.observe(scan_stamp, robot, points)
         self.retained = False
         self.spanning_distance = None

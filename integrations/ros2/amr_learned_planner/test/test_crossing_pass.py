@@ -167,3 +167,24 @@ def test_shallow_bend_registers_only_a_visible_onward_astar_behind_the_measured_
     # The initial chord is clear. A wall on the following A* leg blocks registration.
     blocked = np.vstack((points, cloud(6.42, side*.25)))
     assert visible_downstream_crossing(*args, blocked, VIEW, actor, velocity, .30) is None
+
+
+@pytest.mark.parametrize("side", (-1., 1.))
+def test_current_crossing_track_stays_observed_without_issuing_commands_during_a_corridor_hold(side):
+    guide = acquire(side)
+    robot = RobotState(0., 0., 0., .0, 0.)
+    track_id = guide.crossing.track_id
+    # An outside-corridor hold skips guidance.prepare and prediction. The raw
+    # scan remains healthy for the full interval before the new A* arrives.
+    for stamp in np.arange(1.3, 2.31, .10):
+        points = cloud(2.8, side*(4. - .60*stamp))
+        assert guide.select_corridor(stamp, robot, ROUTE, None, points, VIEW[:2], scan_stamp=stamp) == ROUTE
+    original = next(t for t in guide.oncoming.tracker.tracks if t.track_id == track_id)
+    assert original.last_seen == stamp and guide.oncoming.history[track_id][-1][0] == stamp
+    v, _ = tick(guide, stamp+.05, points, robot=robot, stamp=stamp)
+    assert guide.mode == "CROSS" and guide.crossing.track_id == track_id and v > 0.
+    guide.select_corridor(stamp+1., robot, ROUTE, None, points, VIEW[:2], scan_stamp=stamp+.1)
+    assert original.last_seen == stamp
+    for t in np.arange(stamp+.1, stamp+.8, .1):
+        guide.select_corridor(t, robot, ROUTE, None, np.empty((0, 2)), VIEW[:2], scan_stamp=t)
+    assert tick(guide, t, np.empty((0, 2)), robot=robot, stamp=t) == (0., 0.)
