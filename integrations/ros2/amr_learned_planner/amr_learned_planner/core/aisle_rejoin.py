@@ -113,3 +113,23 @@ def obstruction_ahead(path, state, robot, points):
     relative = hits[:, None, :] - start
     fraction = np.clip(np.sum(relative * legs, axis=2) / np.sum(legs**2, axis=1), 0., 1.)
     return bool(np.any(np.sum((relative - fraction[:, :, None] * legs)**2, axis=2) < .41**2))
+
+
+def inside_forward_corridor(path, state, position, turn, stop):
+    """Certify the short approach and braking extension inside the live 1m route corridor."""
+    route = np.asarray([state.projection, *path[state.segment_index + 1:]])
+    stations = np.r_[0., np.cumsum(np.linalg.norm(np.diff(route, axis=0), axis=1))]
+    if stations[-1] < 2.:
+        return False
+    distances = np.linspace(0., min(3., stations[-1]), 31)
+    ahead = np.column_stack([np.interp(distances, stations, values) for values in route.T])
+    # Distance to a finite route is 1-Lipschitz. With samples at most .2m
+    # apart, a .90m bound here certifies every intervening pose within 1m.
+    for waypoints in ((position, stop), (position, turn, stop)):
+        query = []
+        for a, b in zip(waypoints, waypoints[1:]):
+            query.extend(np.linspace(a, b, max(2, math.ceil(np.linalg.norm(b-a) / .20) + 1)))
+        gaps = np.linalg.norm(np.asarray(query)[:, None] - ahead, axis=2)
+        if gaps.min(axis=1).max() > .90 or distances[gaps[-1].argmin()] <= distances[gaps[0].argmin()] + .65:
+            return False
+    return True

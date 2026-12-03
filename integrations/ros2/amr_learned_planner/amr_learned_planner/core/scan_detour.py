@@ -5,7 +5,7 @@ from itertools import chain
 import numpy as np
 
 from amr_learned_planner.core.aisle_rejoin import (
-    approach_to_anchor, matching_suffix, obstruction_ahead, same_aisle_replacement, straight_prefix,
+    approach_to_anchor, inside_forward_corridor, matching_suffix, obstruction_ahead, same_aisle_replacement, straight_prefix,
 )
 from amr_lite.envs.dynamics import RobotState
 from amr_lite.planning.path_utils import path_state, sample_ahead
@@ -165,6 +165,8 @@ class ScanDetour:
         self.flank_from = None
         self.flank_gate = None
         self.live_passage = False
+        self.partial = False
+        self.partial_revision = self.partial_scan = None
         self.dock_offset = 0.0
         self.last_adjustment = -math.inf
         self.blocked = False
@@ -304,7 +306,77 @@ class ScanDetour:
                     return route
         return None
 
+    def flank_step(self, robot, path, goal, points, coverage):
+        """Permit only the next measured step beside a registered face."""
+        pos = np.array([robot.x, robot.y])
+        if (self.flank_gate is None or self.face_span is None or self.return_from is not None
+                or len(coverage) != 4 or math.dist(path[-1], goal) > .12 or math.dist(pos, goal) <= 7.9):
+            return None
+        c, s = math.cos(robot.theta), math.sin(robot.theta)
+        body = np.array([[c, s], [-s, c]])
+        sign = math.copysign(1., self.offset)
+        axis, lateral = body @ self.axis, body @ (sign * self.normal)
+        progress, cross = (pos - self.origin) @ self.axis, (pos - self.origin) @ self.normal
+        # Both boundaries of the original opening and the edge of the same
+        # transverse face must be visible in this scan.
+        ahead = self.front - progress
+        depth = points @ axis
+        side = points @ lateral
+        edge = min(self.face_span) if sign < 0. else max(self.face_span)
+        if np.count_nonzero((np.abs(depth - ahead) <= .65) & (np.abs(side + sign*(cross-edge)) <= .45)) < 3:
+            return None
+        old_lane = sign * (self.offset - cross)
+        lane = measured_lane(points, axis, lateral, max(ahead, .85), old_lane)
+        if lane is None:
+            return None
+        local = max(ahead + .10, 1.35) * axis + lane * lateral
+        direction = local / np.linalg.norm(local)
+        bearing = math.atan2(direction[1], direction[0])
+        if abs(bearing) > .65:
+            return None
+        # At the drive cap reserve the .50s scan lease, one control tick
+        # and braking distance at .60m/s² beyond the end of the leg.
+        speed = max(.45, robot.v)
+        brake = speed * .55 + speed**2 / 1.2
+        state = path_state(path, robot, .65)
+        arc_start = .45 * np.array([math.cos(.5*bearing), math.sin(.5*bearing)])
+        for length in (1.35, 1.0):
+            end = direction * length
+            stop = direction * (length + brake)
+            if progress + stop @ axis > self.front + 2.1:
+                continue
+            if (inside_forward_corridor(path, state, pos, pos + body.T @ arc_start, pos + body.T @ stop)
+                    and observed_passage(points, coverage, stop)
+                    and observed_passage(points, coverage, arc_start, end, stop)):
+                return [tuple(pos), tuple(pos + body.T @ end)]
+        return None
+
     def select(self, now, robot, path, goal, points, coverage, allow_entry, *, path_revision=None, scan_stamp=None):
+        # A partial step is single-tick authority. The full route logic starts
+        # from its blocked state again on every fresh control cycle.
+        if self.partial:
+            self.blocked = True
+            self.partial = False
+        if self.partial_scan is not None and (
+                scan_stamp is None or scan_stamp < self.partial_scan or not 0. <= now - scan_stamp <= .50
+                or path_revision is None or path_revision < self.partial_revision):
+            self.blocked = True
+            return path
+        result = self.select_route(now, robot, path, goal, points, coverage, allow_entry,
+                                   path_revision=path_revision, scan_stamp=scan_stamp)
+        if (not self.blocked or self.withdrawn is None or self.aisle_revision is None
+                or path_revision is None or path_revision < self.aisle_revision
+                or scan_stamp is None or not 0. <= now - scan_stamp <= .50
+                or self.last_anchor_scan is not None and scan_stamp < self.last_anchor_scan):
+            return result
+        step = self.flank_step(robot, path, goal, points, coverage)
+        if step is None:
+            return result
+        self.partial, self.blocked = True, False
+        self.partial_revision, self.partial_scan = path_revision, scan_stamp
+        return step
+
+    def select_route(self, now, robot, path, goal, points, coverage, allow_entry, *, path_revision=None, scan_stamp=None):
         # Even an unchanged A* revision moves in odom when localization
         # updates map->odom. Revalidate its live geometry on a fresh scan.
         current_plan = (self.aisle_revision is not None and path_revision is not None

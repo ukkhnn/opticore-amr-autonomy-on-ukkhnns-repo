@@ -680,7 +680,7 @@ class RouteGuidance:
             self.mode = "PASS" if passing else "CENTER"
         else:
             aim = lead
-            self.mode = "DETOUR" if wide else "TRACK"
+            self.mode = ("DETOUR_APPROACH" if self.detour.partial else "DETOUR") if wide else "TRACK"
 
         if check_original and self.mode == "TRACK" and self.spanning_distance is None:
             original = self.crossing_corridor[1]
@@ -744,7 +744,11 @@ class RouteGuidance:
         v = min(max_speed, max(0.0, proposal[0]))
         if plan.passing and plan.motion != "CROSS":
             v = min(max_speed, max(v, .435))
-        if plan.wide:
+        if plan.wide and self.detour.partial:
+            # The far exit is still occluded. Only use the learned proposal
+            # on this short leg and keep the robot below its approach cap.
+            v = min(v, .30)
+        elif plan.wide:
             # The immediate swept segment was verified in select(). A slow
             # positive command is sufficient for an actor facing the old wall.
             v = min(max_speed, max(v, .20))
