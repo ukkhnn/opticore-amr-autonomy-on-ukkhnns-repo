@@ -28,21 +28,23 @@ def decide(guide, f, previous, vector, runtime):
     actual = getattr(plan, "policy_path", None) or selected
     tensor = rebuild(vector, f, actual)
     proposal = StampedPolicyIO.actuate(runtime.predict(tensor), f.robot).target
-    return tensor, guide.command(plan, proposal)
+    return tensor, guide.command(plan, proposal), actual
 
 
-def compare(directory, row, versions, runtime, weights):
+def compare(directory, row, versions, runtime, weights, *, inspect_flank=False):
     run = json.loads((directory / "run.json").read_text())
     if (run["run_id"] != row["run_id"] or run["comparison"]["hashes"]["weights.npz"] != weights
             or sha256_file(directory / "run.json") != row["run_sha256"]
             or any(sha256_file(directory / "bag" / name) != digest for name, digest in row["bag_sha256"].items())):
         raise ValueError(f"source mismatch {directory}")
-    vectors = measured_inputs(directory / "replay.jsonl", run["goal_stamp"] + 45.)
+    end = min(45., row["elapsed_s"]) if inspect_flank else 45.
+    vectors = measured_inputs(directory / "replay.jsonl", run["goal_stamp"] + end)
     guides = [v[0]() for v in versions]
     previous_map = None
     counts = Counter()
     changes = defaultdict(list)
-    for f in frames(directory, run, begin=0., end=45., include_warmup=True, include_retained=True, raw_beams=True):
+    steps = []
+    for f in frames(directory, run, begin=0., end=end, include_warmup=True, include_retained=True, raw_beams=True):
         if previous_map is None and guides[0].straight_corridor(f.path, f.goal):
             previous_map = in_map(f.path, f)
         previous = in_odom(previous_map, f) if previous_map is not None else None
@@ -61,12 +63,25 @@ def compare(directory, row, versions, runtime, weights):
         counts["reconstructed_recorded_input_ticks"] += 1
         counts["frozen_baseline_input_matches_0p0002"] += int(np.max(np.abs(old[0] - vector)) <= .0002)
         counts["frozen_baseline_target_matches_0p0002"] += int(np.max(np.abs(np.subtract(old[1], f.measured_target))) <= .0002)
+        if inspect_flank and guides[1].detour.partial:
+            route = np.asarray(new[2])
+            if len(route) != 2 or not np.array_equal(route[0], [f.robot.x, f.robot.y]):
+                raise ValueError("partial route must start at the actual position and end on its single finite leg")
+            length = float(np.linalg.norm(route[1] - route[0]))
+            if not .9999 <= length <= 1.3501 or not 0. <= new[1][0] <= .3001:
+                raise ValueError("step exceeded its limited distance or speed")
+            steps.append((f.elapsed, length, new[1][0]))
         if np.max(np.abs(np.subtract(old[1], new[1]))) > .0002:
             changes[f"{guides[0].mode}_to_{guides[1].mode}"].append((f.elapsed, *new[1]))
     return {"directory": str(directory.relative_to(ROOT)), "recorded_disposition": row["detail"],
             "goal_error_m": round(row["physical_goal_error_m"], 4), "bag_sha256": row["bag_sha256"],
             "trace_sha256": sha256_file(directory / "replay.jsonl"), "run_sha256": row["run_sha256"],
-            "counts": dict(counts), "changed_guarded_targets": {
+            "counts": dict(counts), **({"window_end_elapsed_s": round(end, 3), "observed_steps": {
+                "ticks": len(steps), "first_s": round(steps[0][0], 3) if steps else None,
+                "last_s": round(steps[-1][0], 3) if steps else None,
+                "max_length_m": round(max(s[1] for s in steps), 4) if steps else None,
+                "max_mps": round(max(s[2] for s in steps), 4) if steps else None}} if inspect_flank else {}),
+            "changed_guarded_targets": {
                 k: {"ticks": len(v), "first_s": round(v[0][0], 3), "last_s": round(v[-1][0], 3),
                     "mean_mps": round(float(np.mean([speed for _, speed, _ in v])), 4)}
                 for k, v in changes.items()}}
@@ -75,20 +90,32 @@ def compare(directory, row, versions, runtime, weights):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--flank", action="store_true", help="replay the bounded approach to the static flank")
     args = parser.parse_args()
-    versions = [load_controller(rev, with_guidance=True) for rev in ("5ea98a0", "193afde")]
+    revisions = ("7e43cc9", "13b664a") if args.flank else ("5ea98a0", "193afde")
+    versions = [load_controller(rev, with_guidance=True) for rev in revisions]
     runtime = PolicyRuntime.load(BUNDLE)
     weights = sha256_file(BUNDLE / "weights.npz")
-    root = ROOT / ".cowork/m5/live-ASSutAtE/output/study/development"
-    rows = [r for r in json.loads((root / "report.json").read_text())["trials"]
-            if r["mission"] == "confirm-crossing" and r["arm"] == "operational"]
-    if sorted(r["repeat"] for r in rows) != list(range(4)):
-        raise ValueError("requires all four completed development repeats")
+    groups = [("ASSutAtE", "confirm-crossing", {0, 1, 2, 3})]
+    if args.flank:
+        groups.extend([("RXreumyS", "confirm-crossing", {0, 1}), ("2jAyzIUN", "confirm-crossing", {2}),
+                       ("j5CNjldf", "dev-forklift-crossing", {0})])
+    sources = []
+    for session, mission, repeats in groups:
+        root = ROOT / f".cowork/m5/live-{session}/output/study/development"
+        rows = [r for r in json.loads((root / "report.json").read_text())["trials"]
+                if r["mission"] == mission and r["arm"] == "operational" and r["repeat"] in repeats]
+        if sorted(r["repeat"] for r in rows) != sorted(repeats):
+            raise ValueError(f"requires all specified completed development repeats in {session}")
+        sources.extend((root / r.get("directory", mission), r) for r in rows)
     result = {"scope": "Replay through 45 seconds at recorded poses. Physical outcomes belong to the original runs. "
                        "Both frozen controllers rebuild the full seed7 input from their effective routes before "
                        "producing pre-shield targets. Recorded holds skip prediction and retain sensor updates.",
               "baseline": versions[0][1], "candidate": versions[1][1], "weights_sha256": weights,
-              "rows": [compare(root / r["directory"], r, versions, runtime, weights) for r in rows]}
+              "rows": [compare(directory, row, versions, runtime, weights, inspect_flank=args.flank)
+                       for directory, row in sources]}
+    if args.flank:
+        result["scope"] += " Each flank comparison ends at 45 seconds or recorded mission termination, whichever comes first."
     with args.out.open("x") as stream:
         stream.write(json.dumps(result, indent=2, allow_nan=False) + "\n")
 
