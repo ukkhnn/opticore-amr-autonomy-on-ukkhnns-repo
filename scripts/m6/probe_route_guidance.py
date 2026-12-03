@@ -2,6 +2,7 @@
 import argparse
 from collections import Counter
 import hashlib
+import inspect
 import json
 from pathlib import Path
 import sys
@@ -28,6 +29,10 @@ FAMILIES = ("headon", "blockage", "static", "crossing")
 
 class GuidanceInputs(StampedPolicyIO):
     """Keep the same LiDAR acquisition for the longer passing horizon and the original actor."""
+    def __init__(self, navigation_range=RouteGuidance.scan_range):
+        super().__init__()
+        self.navigation_range = navigation_range
+
     def ingest_scan(self, namespace, frame, stamp, ranges, angle_min, angle_increment, range_min, range_max):
         accepted = super().ingest_scan(namespace, frame, stamp, ranges, angle_min, angle_increment, range_min, range_max)
         if accepted:
@@ -35,11 +40,11 @@ class GuidanceInputs(StampedPolicyIO):
             self.navigation_points = scan_points(
                 ranges, angle_min, angle_increment, range_min, range_max,
                 mount_x=mount.mount_x, mount_y=mount.mount_y, mount_yaw=mount.mount_yaw,
-                max_distance=RouteGuidance.scan_range)
+                max_distance=self.navigation_range)
             values = np.asarray(ranges)
             self.coverage = (angle_min + np.arange(len(values)) * angle_increment + mount.mount_yaw,
                              np.isposinf(values) | ((range_min <= values) & (values <= range_max)))
-            self.beam_depths = np.minimum(values, min(range_max, RouteGuidance.scan_range))
+            self.beam_depths = np.minimum(values, min(range_max, self.navigation_range))
             self.navigation_stamp = stamp
         return accepted
 
@@ -55,9 +60,13 @@ def run(runtime, mission, seed, selection):
         env = OperationalTrainEnv(mission)
     else:
         env = SelectionEnv(mission, DynamicsProfile(), selection)
+    return run_guided_episode(runtime, env, RouteGuidance(), seed)
+
+
+def run_guided_episode(runtime, env, guidance, seed, observe_step=None):
     env.config["goal_tolerance"] = .10
-    env.io = GuidanceInputs()
-    guidance = RouteGuidance()
+    env.io = GuidanceInputs(guidance.scan_range)
+    stamped = "scan_stamp" in inspect.signature(guidance.target).parameters
     modes = Counter()
     try:
         obs, _ = env.reset(seed=seed)
@@ -77,11 +86,18 @@ def run(runtime, mission, seed, selection):
             proposal = env.io.actuate(runtime.predict(sample.tensor), env.robot)
             if proposal.fault:
                 raise RuntimeError(proposal.fault)
-            v, w = guidance.target(env.clock, env.robot, path, sample.path, env.goal, points, proposal.target, coverage=coverage)
+            # Represent the actual acquisition and control stamps at ROS nanosecond precision.
+            scan_timing = {"scan_stamp": round(env.io.navigation_stamp, 9)} if stamped else {}
+            now = round(env.clock, 9)
+            previous = env.robot
+            v, w = guidance.target(now, previous, path, sample.path, env.goal, points, proposal.target,
+                                   coverage=coverage, **scan_timing)
             modes[guidance.mode] += 1
             obs, _, done, timeout, info = env.step(normalize_command(v, w, 1.5, 1.5))
+            if observe_step is not None:
+                observe_step(previous, sample.path, env, guidance)
             if done or timeout:
-                return {"mission": mission, "sensor_seed": seed, "outcome": info["disposition"],
+                return {"mission": env.mission_id, "sensor_seed": seed, "outcome": info["disposition"],
                         "elapsed_s": info["elapsed"], "physical_goal_error_m": info["goal_error"],
                         "minimum_clearance_m": info["min_clearance"], "guide_mode_ticks": dict(modes)}
     finally:

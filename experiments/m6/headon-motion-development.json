@@ -1,0 +1,598 @@
+{
+  "scope": "Closed-loop Lite with exact odometry, a circular robot footprint and a fixed A* route. Original cases use the registered development actors. Stress cases change the robot and actor approaches on the same train and selection routes.",
+  "method": "The shared actor, LiDAR, shield and drive model run in closed loop. Lateral offsets are positive to the left of robot travel. Actor course is lateral displacement per metre of original actor travel. First 15 m is elapsed time at the first forward axial crossing from launch. Path offsets and actor clearance are measured at 20 Hz. Overall clearance uses 100 Hz physics. Tracked ticks count the oncoming controller's retained track. Null denotes no observation.",
+  "controllers": {
+    "baseline": {
+      "revision": "b4a6d2430ebbe14b265df659b1be138494385c59",
+      "source_sha256": {
+        "integrations/ros2/amr_learned_planner/amr_learned_planner/core/aisle_rejoin.py": "1a245e41fd7486fc6f5c220ac3b418ddc2f8018ff9ee65b828f04e76c40b2354",
+        "integrations/ros2/amr_learned_planner/amr_learned_planner/core/scan_detour.py": "7b0a82aef35948d91e6ab53d4cd69bcd8c8fba67ab31a6a3fe9fa807a9697d41",
+        "integrations/ros2/amr_learned_planner/amr_learned_planner/core/route_guidance.py": "158390c1a857b95f546269f9ad321cf41861e2a994cfad9886a4ff219ba17646"
+      }
+    },
+    "candidate": {
+      "revision": "5cdd27a2535fac69d61ad88e48485ac4260f5cba",
+      "source_sha256": {
+        "integrations/ros2/amr_learned_planner/amr_learned_planner/core/aisle_rejoin.py": "1a245e41fd7486fc6f5c220ac3b418ddc2f8018ff9ee65b828f04e76c40b2354",
+        "integrations/ros2/amr_learned_planner/amr_learned_planner/core/scan_detour.py": "4ca55953fb3434781a76e1108454262a7b1165ed7a3c544ff3416d6c88130909",
+        "integrations/ros2/amr_learned_planner/amr_learned_planner/core/route_guidance.py": "c684c33c2e97a2f0126ba34cd973507e9333bd940f3dd950dbd9459263d9eec5"
+      }
+    }
+  },
+  "inputs_sha256": {
+    "scripts/m6/probe_headon_motion.py": "816e6f07fac816be66f404adc4ad9ee3de44694865d67762edc5436d3881fe7f",
+    "scripts/m6/probe_route_guidance.py": "b7a2ed0a57c0040716e630dbaf51f45894f28494319baba739ff089edd73d665",
+    "scripts/m6/select_candidate.py": "8d10aa975d5ddb22edd0a52ec9a8cdeea54b619f10a2a57f7495a1659435bd85",
+    "experiments/m2/missions.json": "905bd935b6a384c885f0a771bc447e526303ab6e22fb26a84a3f1dca26a1e2c5",
+    "experiments/m6/selection-protocol.json": "8e63e980105ee32b162405e1858d98065d3718697bbc88428d5c93800a28cfde",
+    "experiments/m6/return-selection.json": "1da30d938bcf1172f039f60efd93658f0cf9e50c7dcc772bb75e1f5912f0e256",
+    "experiments/m6/models/return-bc-passing-v2/7/bundle/weights.npz": "f71c048c5c6b41214ff760e415225f9407727fb76f0071d3b89c01e1d0dbd7b3",
+    "packages/amr_lite/amr_lite/envs/m3_warehouse.py": "c5b86c47ff3542bf61b00427177c2d655ab1784034eb8c9af2f2bda4ce1b2e32",
+    "packages/amr_lite/amr_lite/envs/dynamics.py": "e4fc2473f0af5c5cf178a27cb1941c626b36457bdd694b397dfae6e88831c390",
+    "packages/amr_lite/amr_lite/planning/scan_shield.py": "3f06b94875177d79719b50f189328462cf81d5a76bad8f4229c36d0efdc4a2c5",
+    "packages/amr_lite/amr_lite/sensors/lidar.py": "1334215deb8d1d33e22847e5b360ccae4cc0f556321cdf4055398d774169b471",
+    "packages/amr_lite/amr_lite/learning/stamped_io.py": "17360abdd67dde24374d4ec73bf9a0b27d3deb59c541dc38da469767b31bc99d"
+  },
+  "profiles": {
+    "nominal": {
+      "scan_period": 0.1,
+      "drive_delay_ticks": 0,
+      "drive_accel": 2.0,
+      "drive_decel": 2.0,
+      "drive_angular_accel": 1.5,
+      "scan_noise_std": 0.03
+    },
+    "measured": {
+      "scan_period": 0.1,
+      "drive_delay_ticks": 1,
+      "drive_accel": 2.0,
+      "drive_decel": 2.0,
+      "drive_angular_accel": 1.5,
+      "scan_noise_std": 0.030172339774251208
+    }
+  },
+  "conditions": {
+    "original-871": {
+      "seed": 871,
+      "profile": "nominal",
+      "start_cross_m": 0.0,
+      "start_yaw_offset_deg": 0.0,
+      "actor_start_cross_m": 0.0,
+      "actor_course_deg": 0.0,
+      "actor_speed_factor": 1.0
+    },
+    "original-1904": {
+      "seed": 1904,
+      "profile": "nominal",
+      "start_cross_m": 0.0,
+      "start_yaw_offset_deg": 0.0,
+      "actor_start_cross_m": 0.0,
+      "actor_course_deg": 0.0,
+      "actor_speed_factor": 1.0
+    },
+    "left-offset": {
+      "seed": 871,
+      "profile": "measured",
+      "start_cross_m": 0.32,
+      "start_yaw_offset_deg": 10,
+      "actor_start_cross_m": 0.0,
+      "actor_course_deg": 0.0,
+      "actor_speed_factor": 1.0
+    },
+    "right-offset": {
+      "seed": 871,
+      "profile": "measured",
+      "start_cross_m": -0.32,
+      "start_yaw_offset_deg": -10,
+      "actor_start_cross_m": 0.0,
+      "actor_course_deg": 0.0,
+      "actor_speed_factor": 1.0
+    },
+    "closing-left": {
+      "seed": 1904,
+      "profile": "measured",
+      "start_cross_m": -0.24,
+      "start_yaw_offset_deg": 8,
+      "actor_start_cross_m": 0.75,
+      "actor_course_deg": -5,
+      "actor_speed_factor": 1.18
+    },
+    "closing-right": {
+      "seed": 1904,
+      "profile": "measured",
+      "start_cross_m": 0.24,
+      "start_yaw_offset_deg": -8,
+      "actor_start_cross_m": -0.75,
+      "actor_course_deg": 5,
+      "actor_speed_factor": 1.18
+    },
+    "diagonal-left": {
+      "seed": 871,
+      "profile": "measured",
+      "start_cross_m": 0.2,
+      "start_yaw_offset_deg": -10,
+      "actor_start_cross_m": 1.5,
+      "actor_course_deg": -9,
+      "actor_speed_factor": 0.88
+    },
+    "diagonal-right": {
+      "seed": 871,
+      "profile": "measured",
+      "start_cross_m": -0.2,
+      "start_yaw_offset_deg": 10,
+      "actor_start_cross_m": -1.5,
+      "actor_course_deg": 9,
+      "actor_speed_factor": 0.88
+    }
+  },
+  "outcomes": {
+    "baseline": {
+      "success": 14,
+      "collision": 2
+    },
+    "candidate": {
+      "success": 16
+    }
+  },
+  "maximum_path_offsets": {
+    "baseline": {
+      "whole_episode_m": 1.275,
+      "during_oncoming_tracking_m": null
+    },
+    "candidate": {
+      "whole_episode_m": 1.275,
+      "during_oncoming_tracking_m": 0.9146
+    }
+  },
+  "conditions_with_identical_reported_measurements": 8,
+  "trials": [
+    {
+      "mission": "train-headon",
+      "condition": "original-871",
+      "baseline": {
+        "outcome": "success",
+        "elapsed_s": 115.05,
+        "first_15m_s": 37.378,
+        "goal_error_m": 0.0973,
+        "minimum_clearance_m": 0.3666,
+        "minimum_actor_clearance_m": 0.3669,
+        "robot_minus_actor_cross_at_closest_m": 0.9589,
+        "max_path_offset_m": 1.2196,
+        "tracked_ticks": 0,
+        "max_tracked_path_offset_m": null
+      },
+      "candidate": {
+        "outcome": "success",
+        "elapsed_s": 115.05,
+        "first_15m_s": 37.378,
+        "goal_error_m": 0.0973,
+        "minimum_clearance_m": 0.3666,
+        "minimum_actor_clearance_m": 0.3669,
+        "robot_minus_actor_cross_at_closest_m": 0.9589,
+        "max_path_offset_m": 1.2196,
+        "tracked_ticks": 0,
+        "max_tracked_path_offset_m": null
+      }
+    },
+    {
+      "mission": "train-headon",
+      "condition": "original-1904",
+      "baseline": {
+        "outcome": "success",
+        "elapsed_s": 115.2,
+        "first_15m_s": 37.523,
+        "goal_error_m": 0.0964,
+        "minimum_clearance_m": 0.368,
+        "minimum_actor_clearance_m": 0.368,
+        "robot_minus_actor_cross_at_closest_m": 0.9612,
+        "max_path_offset_m": 1.2324,
+        "tracked_ticks": 0,
+        "max_tracked_path_offset_m": null
+      },
+      "candidate": {
+        "outcome": "success",
+        "elapsed_s": 115.2,
+        "first_15m_s": 37.523,
+        "goal_error_m": 0.0964,
+        "minimum_clearance_m": 0.368,
+        "minimum_actor_clearance_m": 0.368,
+        "robot_minus_actor_cross_at_closest_m": 0.9612,
+        "max_path_offset_m": 1.2324,
+        "tracked_ticks": 0,
+        "max_tracked_path_offset_m": null
+      }
+    },
+    {
+      "mission": "train-headon",
+      "condition": "left-offset",
+      "baseline": {
+        "outcome": "success",
+        "elapsed_s": 116.05,
+        "first_15m_s": 38.393,
+        "goal_error_m": 0.0913,
+        "minimum_clearance_m": 0.3264,
+        "minimum_actor_clearance_m": 0.3267,
+        "robot_minus_actor_cross_at_closest_m": 0.9186,
+        "max_path_offset_m": 1.2528,
+        "tracked_ticks": 0,
+        "max_tracked_path_offset_m": null
+      },
+      "candidate": {
+        "outcome": "success",
+        "elapsed_s": 116.05,
+        "first_15m_s": 38.393,
+        "goal_error_m": 0.0913,
+        "minimum_clearance_m": 0.3264,
+        "minimum_actor_clearance_m": 0.3267,
+        "robot_minus_actor_cross_at_closest_m": 0.9186,
+        "max_path_offset_m": 1.2528,
+        "tracked_ticks": 0,
+        "max_tracked_path_offset_m": null
+      }
+    },
+    {
+      "mission": "train-headon",
+      "condition": "right-offset",
+      "baseline": {
+        "outcome": "success",
+        "elapsed_s": 117.05,
+        "first_15m_s": 39.38,
+        "goal_error_m": 0.0886,
+        "minimum_clearance_m": 0.3225,
+        "minimum_actor_clearance_m": 0.3227,
+        "robot_minus_actor_cross_at_closest_m": 0.9156,
+        "max_path_offset_m": 1.251,
+        "tracked_ticks": 0,
+        "max_tracked_path_offset_m": null
+      },
+      "candidate": {
+        "outcome": "success",
+        "elapsed_s": 117.05,
+        "first_15m_s": 39.38,
+        "goal_error_m": 0.0886,
+        "minimum_clearance_m": 0.3225,
+        "minimum_actor_clearance_m": 0.3227,
+        "robot_minus_actor_cross_at_closest_m": 0.9156,
+        "max_path_offset_m": 1.251,
+        "tracked_ticks": 0,
+        "max_tracked_path_offset_m": null
+      }
+    },
+    {
+      "mission": "train-headon",
+      "condition": "closing-left",
+      "baseline": {
+        "outcome": "success",
+        "elapsed_s": 113.1,
+        "first_15m_s": 35.453,
+        "goal_error_m": 0.0935,
+        "minimum_clearance_m": 0.6717,
+        "minimum_actor_clearance_m": 0.6717,
+        "robot_minus_actor_cross_at_closest_m": 1.2792,
+        "max_path_offset_m": 0.7901,
+        "tracked_ticks": 0,
+        "max_tracked_path_offset_m": null
+      },
+      "candidate": {
+        "outcome": "success",
+        "elapsed_s": 113.15,
+        "first_15m_s": 35.501,
+        "goal_error_m": 0.0931,
+        "minimum_clearance_m": 0.7576,
+        "minimum_actor_clearance_m": 0.7576,
+        "robot_minus_actor_cross_at_closest_m": 1.363,
+        "max_path_offset_m": 0.9033,
+        "tracked_ticks": 122,
+        "max_tracked_path_offset_m": 0.9003
+      }
+    },
+    {
+      "mission": "train-headon",
+      "condition": "closing-right",
+      "baseline": {
+        "outcome": "success",
+        "elapsed_s": 112.9,
+        "first_15m_s": 35.23,
+        "goal_error_m": 0.0886,
+        "minimum_clearance_m": 0.6718,
+        "minimum_actor_clearance_m": 0.6718,
+        "robot_minus_actor_cross_at_closest_m": -1.2801,
+        "max_path_offset_m": 0.7947,
+        "tracked_ticks": 0,
+        "max_tracked_path_offset_m": null
+      },
+      "candidate": {
+        "outcome": "success",
+        "elapsed_s": 112.8,
+        "first_15m_s": 35.168,
+        "goal_error_m": 0.0974,
+        "minimum_clearance_m": 0.7618,
+        "minimum_actor_clearance_m": 0.7621,
+        "robot_minus_actor_cross_at_closest_m": -1.3646,
+        "max_path_offset_m": 0.9108,
+        "tracked_ticks": 124,
+        "max_tracked_path_offset_m": 0.9073
+      }
+    },
+    {
+      "mission": "train-headon",
+      "condition": "diagonal-left",
+      "baseline": {
+        "outcome": "collision",
+        "elapsed_s": 22.12,
+        "first_15m_s": null,
+        "goal_error_m": 41.893,
+        "minimum_clearance_m": -0.004,
+        "minimum_actor_clearance_m": -0.004,
+        "robot_minus_actor_cross_at_closest_m": -0.2054,
+        "max_path_offset_m": 0.8367,
+        "tracked_ticks": 0,
+        "max_tracked_path_offset_m": null
+      },
+      "candidate": {
+        "outcome": "success",
+        "elapsed_s": 113.7,
+        "first_15m_s": 36.053,
+        "goal_error_m": 0.0935,
+        "minimum_clearance_m": 0.8123,
+        "minimum_actor_clearance_m": 0.8124,
+        "robot_minus_actor_cross_at_closest_m": 1.4093,
+        "max_path_offset_m": 0.9073,
+        "tracked_ticks": 157,
+        "max_tracked_path_offset_m": 0.906
+      }
+    },
+    {
+      "mission": "train-headon",
+      "condition": "diagonal-right",
+      "baseline": {
+        "outcome": "collision",
+        "elapsed_s": 22.0,
+        "first_15m_s": null,
+        "goal_error_m": 41.8163,
+        "minimum_clearance_m": -0.0011,
+        "minimum_actor_clearance_m": -0.0011,
+        "robot_minus_actor_cross_at_closest_m": 0.1978,
+        "max_path_offset_m": 0.816,
+        "tracked_ticks": 0,
+        "max_tracked_path_offset_m": null
+      },
+      "candidate": {
+        "outcome": "success",
+        "elapsed_s": 113.25,
+        "first_15m_s": 35.587,
+        "goal_error_m": 0.0901,
+        "minimum_clearance_m": 0.8138,
+        "minimum_actor_clearance_m": 0.8139,
+        "robot_minus_actor_cross_at_closest_m": -1.4162,
+        "max_path_offset_m": 0.9166,
+        "tracked_ticks": 155,
+        "max_tracked_path_offset_m": 0.9146
+      }
+    },
+    {
+      "mission": "selection-headon",
+      "condition": "original-871",
+      "baseline": {
+        "outcome": "success",
+        "elapsed_s": 110.1,
+        "first_15m_s": 41.294,
+        "goal_error_m": 0.0929,
+        "minimum_clearance_m": 0.3727,
+        "minimum_actor_clearance_m": 0.3727,
+        "robot_minus_actor_cross_at_closest_m": 0.9692,
+        "max_path_offset_m": 1.2131,
+        "tracked_ticks": 0,
+        "max_tracked_path_offset_m": null
+      },
+      "candidate": {
+        "outcome": "success",
+        "elapsed_s": 110.1,
+        "first_15m_s": 41.294,
+        "goal_error_m": 0.0929,
+        "minimum_clearance_m": 0.3727,
+        "minimum_actor_clearance_m": 0.3727,
+        "robot_minus_actor_cross_at_closest_m": 0.9692,
+        "max_path_offset_m": 1.2131,
+        "tracked_ticks": 0,
+        "max_tracked_path_offset_m": null
+      }
+    },
+    {
+      "mission": "selection-headon",
+      "condition": "original-1904",
+      "baseline": {
+        "outcome": "success",
+        "elapsed_s": 110.15,
+        "first_15m_s": 41.377,
+        "goal_error_m": 0.0994,
+        "minimum_clearance_m": 0.3663,
+        "minimum_actor_clearance_m": 0.3666,
+        "robot_minus_actor_cross_at_closest_m": 0.9666,
+        "max_path_offset_m": 1.2163,
+        "tracked_ticks": 0,
+        "max_tracked_path_offset_m": null
+      },
+      "candidate": {
+        "outcome": "success",
+        "elapsed_s": 110.15,
+        "first_15m_s": 41.377,
+        "goal_error_m": 0.0994,
+        "minimum_clearance_m": 0.3663,
+        "minimum_actor_clearance_m": 0.3666,
+        "robot_minus_actor_cross_at_closest_m": 0.9666,
+        "max_path_offset_m": 1.2163,
+        "tracked_ticks": 0,
+        "max_tracked_path_offset_m": null
+      }
+    },
+    {
+      "mission": "selection-headon",
+      "condition": "left-offset",
+      "baseline": {
+        "outcome": "success",
+        "elapsed_s": 111.15,
+        "first_15m_s": 42.403,
+        "goal_error_m": 0.0962,
+        "minimum_clearance_m": 0.3038,
+        "minimum_actor_clearance_m": 0.3044,
+        "robot_minus_actor_cross_at_closest_m": 0.8966,
+        "max_path_offset_m": 1.275,
+        "tracked_ticks": 0,
+        "max_tracked_path_offset_m": null
+      },
+      "candidate": {
+        "outcome": "success",
+        "elapsed_s": 111.15,
+        "first_15m_s": 42.403,
+        "goal_error_m": 0.0962,
+        "minimum_clearance_m": 0.3038,
+        "minimum_actor_clearance_m": 0.3044,
+        "robot_minus_actor_cross_at_closest_m": 0.8966,
+        "max_path_offset_m": 1.275,
+        "tracked_ticks": 0,
+        "max_tracked_path_offset_m": null
+      }
+    },
+    {
+      "mission": "selection-headon",
+      "condition": "right-offset",
+      "baseline": {
+        "outcome": "success",
+        "elapsed_s": 110.55,
+        "first_15m_s": 41.798,
+        "goal_error_m": 0.095,
+        "minimum_clearance_m": 0.3381,
+        "minimum_actor_clearance_m": 0.3381,
+        "robot_minus_actor_cross_at_closest_m": 0.934,
+        "max_path_offset_m": 1.2529,
+        "tracked_ticks": 0,
+        "max_tracked_path_offset_m": null
+      },
+      "candidate": {
+        "outcome": "success",
+        "elapsed_s": 110.55,
+        "first_15m_s": 41.798,
+        "goal_error_m": 0.095,
+        "minimum_clearance_m": 0.3381,
+        "minimum_actor_clearance_m": 0.3381,
+        "robot_minus_actor_cross_at_closest_m": 0.934,
+        "max_path_offset_m": 1.2529,
+        "tracked_ticks": 0,
+        "max_tracked_path_offset_m": null
+      }
+    },
+    {
+      "mission": "selection-headon",
+      "condition": "closing-left",
+      "baseline": {
+        "outcome": "success",
+        "elapsed_s": 108.4,
+        "first_15m_s": 39.625,
+        "goal_error_m": 0.0898,
+        "minimum_clearance_m": 0.9086,
+        "minimum_actor_clearance_m": 0.9086,
+        "robot_minus_actor_cross_at_closest_m": 1.5152,
+        "max_path_offset_m": 0.7901,
+        "tracked_ticks": 0,
+        "max_tracked_path_offset_m": null
+      },
+      "candidate": {
+        "outcome": "success",
+        "elapsed_s": 108.45,
+        "first_15m_s": 39.678,
+        "goal_error_m": 0.0905,
+        "minimum_clearance_m": 0.9913,
+        "minimum_actor_clearance_m": 0.9913,
+        "robot_minus_actor_cross_at_closest_m": 1.5952,
+        "max_path_offset_m": 0.9094,
+        "tracked_ticks": 149,
+        "max_tracked_path_offset_m": 0.9094
+      }
+    },
+    {
+      "mission": "selection-headon",
+      "condition": "closing-right",
+      "baseline": {
+        "outcome": "success",
+        "elapsed_s": 108.25,
+        "first_15m_s": 39.473,
+        "goal_error_m": 0.0895,
+        "minimum_clearance_m": 0.9089,
+        "minimum_actor_clearance_m": 0.9089,
+        "robot_minus_actor_cross_at_closest_m": -1.5162,
+        "max_path_offset_m": 0.7901,
+        "tracked_ticks": 0,
+        "max_tracked_path_offset_m": null
+      },
+      "candidate": {
+        "outcome": "success",
+        "elapsed_s": 108.4,
+        "first_15m_s": 39.637,
+        "goal_error_m": 0.0924,
+        "minimum_clearance_m": 1.0082,
+        "minimum_actor_clearance_m": 1.0083,
+        "robot_minus_actor_cross_at_closest_m": -1.6145,
+        "max_path_offset_m": 0.9093,
+        "tracked_ticks": 136,
+        "max_tracked_path_offset_m": 0.9093
+      }
+    },
+    {
+      "mission": "selection-headon",
+      "condition": "diagonal-left",
+      "baseline": {
+        "outcome": "success",
+        "elapsed_s": 108.4,
+        "first_15m_s": 39.658,
+        "goal_error_m": 0.0976,
+        "minimum_clearance_m": 1.096,
+        "minimum_actor_clearance_m": 1.0962,
+        "robot_minus_actor_cross_at_closest_m": 1.6972,
+        "max_path_offset_m": 0.7901,
+        "tracked_ticks": 0,
+        "max_tracked_path_offset_m": null
+      },
+      "candidate": {
+        "outcome": "success",
+        "elapsed_s": 108.5,
+        "first_15m_s": 39.739,
+        "goal_error_m": 0.0929,
+        "minimum_clearance_m": 1.0963,
+        "minimum_actor_clearance_m": 1.1985,
+        "robot_minus_actor_cross_at_closest_m": 1.7991,
+        "max_path_offset_m": 0.9083,
+        "tracked_ticks": 148,
+        "max_tracked_path_offset_m": 0.9079
+      }
+    },
+    {
+      "mission": "selection-headon",
+      "condition": "diagonal-right",
+      "baseline": {
+        "outcome": "success",
+        "elapsed_s": 108.2,
+        "first_15m_s": 39.451,
+        "goal_error_m": 0.0958,
+        "minimum_clearance_m": 1.0934,
+        "minimum_actor_clearance_m": 1.0934,
+        "robot_minus_actor_cross_at_closest_m": -1.6973,
+        "max_path_offset_m": 0.7901,
+        "tracked_ticks": 0,
+        "max_tracked_path_offset_m": null
+      },
+      "candidate": {
+        "outcome": "success",
+        "elapsed_s": 108.3,
+        "first_15m_s": 39.542,
+        "goal_error_m": 0.0937,
+        "minimum_clearance_m": 1.1957,
+        "minimum_actor_clearance_m": 1.1958,
+        "robot_minus_actor_cross_at_closest_m": -1.7932,
+        "max_path_offset_m": 0.9084,
+        "tracked_ticks": 148,
+        "max_tracked_path_offset_m": 0.908
+      }
+    }
+  ]
+}
