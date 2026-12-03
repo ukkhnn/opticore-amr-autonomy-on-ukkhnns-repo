@@ -1,4 +1,4 @@
-"""Follow the vacated side of a transversely moving return across a straight aisle."""
+"""Follow the vacated side of a transversely moving return across a measured aisle."""
 import math
 from dataclasses import dataclass
 
@@ -6,6 +6,50 @@ import numpy as np
 
 from amr_learned_planner.core.scan_detour import observed_passage
 from amr_lite.planning.path_utils import sample_ahead
+
+
+def visible_downstream_crossing(robot, path, state, points, coverage, relative, velocity):
+    """Register a curved A* only through a measured passage to its actual onward segment."""
+    anchor = np.asarray(sample_ahead(path, state.segment_index, state.projection, 6.))
+    near = np.asarray(sample_ahead(path, state.segment_index, state.projection, 4.))
+    outward = anchor - near
+    span = float(np.linalg.norm(outward))
+    if span <= 1.75:
+        return None
+    axis = outward / span
+    normal = np.array([-axis[1], axis[0]])
+    crossing, forward = velocity @ normal, velocity @ axis
+    if not .28 < abs(crossing) < 1.6 or abs(forward) >= .35 * abs(crossing):
+        return None
+    lead = anchor - [robot.x, robot.y]
+    length = float(np.linalg.norm(lead))
+    side_change = lead @ normal
+    ahead = relative @ axis
+    if (not 1.8 < ahead < lead @ axis - .55 or length >= 7.8
+            or not .45 < abs(side_change) < 1.8 or side_change * crossing >= 0.
+            or (relative @ normal) * crossing >= 0.):
+        return None
+    delta_v = velocity - .45 * lead / length
+    closest = float(np.clip(-relative @ delta_v / (delta_v @ delta_v), 0., 8.))
+    c, sn = math.cos(robot.theta), math.sin(robot.theta)
+    local = np.array([[c, sn], [-sn, c]]) @ lead
+    if (local[0] <= abs(local[1]) or np.linalg.norm(relative + delta_v * closest) >= 1.15
+            or not observed_passage(points, coverage, local)):
+        return None
+    return axis, -math.copysign(1., crossing), max(1.5, ahead - .55)
+
+
+def visible_turn(coverage, speed):
+    """Check the complete rotating footprint plus current braking travel from the actual sensor origin."""
+    angles, valid, origin, depths = coverage
+    if len(angles) < 2 or abs(angles[-1] - angles[0]) + abs(angles[1] - angles[0]) < math.tau - .01:
+        return False
+    radius = .49 + max(0., speed) ** 2 / 1.2
+    if np.linalg.norm(origin) >= radius:
+        return False
+    dot = np.cos(angles) * origin[0] + np.sin(angles) * origin[1]
+    extent = -dot + np.sqrt(dot ** 2 + radius ** 2 - origin @ origin)
+    return np.all(valid & (depths >= extent + .05))
 
 
 @dataclass
@@ -19,12 +63,11 @@ class CrossingPass:
     goal: np.ndarray
 
     @classmethod
-    def acquire(cls, tracks, stamp, robot, path, state, heading):
+    def acquire(cls, tracks, stamp, robot, path, state, heading, points, coverage):
         pos = np.array([robot.x, robot.y])
         axis = np.array([math.cos(heading), math.sin(heading)])
         normal = np.array([-axis[1], axis[0]])
-        if abs(math.remainder(robot.theta - heading, math.tau)) > .35:
-            return None
+        aligned = abs(math.remainder(robot.theta - heading, math.tau)) <= .35
         for track in tracks.tracker.tracks:
             samples = tracks.history[track.track_id]
             if track.last_seen != stamp or not .15 <= track.radius <= .55 or len(samples) < 8:
@@ -36,15 +79,20 @@ class CrossingPass:
             times -= times.mean()
             velocity = times @ centers / (times @ times)
             residual = centers - (centers.mean(axis=0) + times[:, None] * velocity)
-            across, along = velocity @ normal, velocity @ axis
-            if (not .28 < abs(across) < 1.6 or abs(along) > .35 * abs(across)
+            if (not .28 < np.linalg.norm(velocity) < 1.65
                     or np.max(np.linalg.norm(residual, axis=1)) > .16):
                 continue
             relative = centers[-1] - pos
+            across, along = velocity @ normal, velocity @ axis
             ahead, side = relative @ axis, relative @ normal
             encounter = ahead / max(.1, .45 - along)
-            if (not 1.8 < ahead < 6. or not 0. < encounter < 8. or side * across >= 0.
-                    or abs(side + across * encounter) > 1.15):
+            straight_encounter = (aligned and abs(along) <= .35 * abs(across) and .28 < abs(across) < 1.6
+                                  and 1.8 < ahead < 6. and 0. < encounter < 8. and side * across < 0.
+                                  and abs(side + across * encounter) <= 1.15)
+            connector = visible_downstream_crossing(robot, path, state, points, coverage, relative, velocity)
+            if connector is not None:
+                return cls(track.track_id, pos, *connector, stamp, np.asarray(path[-1]))
+            if not straight_encounter:
                 continue
             # The entire registered four-metre A* prefix must stay in the
             # same aisle. Looking at two endpoints would miss a local bend.
@@ -102,10 +150,16 @@ class CrossingPass:
         offset = self.side * min(1., max(0., (progress + lead) / self.entry_length))
         aim = self.origin + self.axis * (progress + lead) + normal * offset
         local = base @ (aim - position)
-        if local[0] < abs(local[1]) or not observed_passage(points, coverage, local):
+        if not observed_passage(points, coverage, local):
             return "WAIT", None
         # Check the approaching track over the control horizon as well as
         # every raw ray through the immediate, currently free drive chord.
+        if local[0] < abs(local[1]):
+            speed = np.array([track.vx, track.vy])
+            t = float(np.clip(-relative @ speed / max(.001, speed @ speed), 0., 2.))
+            if visible_turn(coverage, robot.v) and np.linalg.norm(relative + speed * t) > track.radius + .65:
+                return "TURN", aim
+            return "WAIT", None
         direction = (aim - position) / np.linalg.norm(aim - position)
         dv = np.array([track.vx, track.vy]) - .45 * direction
         t = float(np.clip(-relative @ dv / max(.001, dv @ dv), 0., 2.))

@@ -493,13 +493,20 @@ class RouteGuidance:
             now, scan_stamp, robot, path, state, points, coverage, heading, destination, self.offset)
         if wide or self.oncoming.track_id is not None:
             self.crossing = None
-        elif self.crossing is None and scan_stamp is not None and self.oncoming.stamp == scan_stamp:
-            self.crossing = CrossingPass.acquire(self.oncoming, scan_stamp, robot, path, state, heading)
+        elif (self.crossing is None and scan_stamp is not None and self.oncoming.stamp == scan_stamp
+              and 0. <= now - scan_stamp <= .50 and coverage is not None and len(coverage) == 4):
+            self.crossing = CrossingPass.acquire(self.oncoming, scan_stamp, robot, path, state, heading, points, coverage)
         if self.crossing is not None:
             motion, aim = self.crossing.target(self.oncoming, now, scan_stamp, robot, path, state, points, coverage)
             if motion in ("RELEASE", "LOST"):
                 self.crossing = None
                 motion = "YIELD" if motion == "LOST" else None
+        if motion == "TURN":
+            self.mode = "ALIGN"
+            angle = math.atan2(aim[1] - robot.y, aim[0] - robot.x)
+            error = math.remainder(angle - robot.theta, math.tau)
+            self.turn_error = abs(error)
+            return 0., math.copysign(.6, error)
         if motion in ("YIELD", "WAIT"):
             self.mode = "YIELD"
             return 0., 0.

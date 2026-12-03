@@ -81,3 +81,38 @@ def test_crossing_respects_a_learned_stop_and_checks_the_live_rejoin():
     blocked = np.vstack((actor, cloud(.6, -.3)))
     assert crossing.target(guide.oncoming, 1.3, 1.3, robot, ROUTE, state, blocked, VIEW)[0] == 'WAIT'
     assert crossing.target(guide.oncoming, 1.3, 1.3, robot, ROUTE, state, actor, VIEW)[0] == 'RELEASE'
+
+
+@pytest.mark.parametrize("sign", [-1., 1.])
+def test_curved_astar_needs_a_visible_downstream_point_on_the_side_being_vacated(sign):
+    from amr_learned_planner.core.crossing_pass import visible_downstream_crossing
+
+    robot = RobotState(0., 0., 0., .35, 0.)
+    route = [(0., 0.), (.8, 0.), (2., sign*.9), (3., sign*1.2), (8., sign*1.2), (20., 0.)]
+    state = path_state(route, robot, .65)
+    relative, velocity = np.array([3., 4.*sign]), np.array([0., -.6*sign])
+    actor = cloud(*relative)
+    args = robot, route, state
+    got = visible_downstream_crossing(*args, actor, VIEW, relative, velocity)
+    assert got is not None and got[1] == sign
+    assert visible_downstream_crossing(*args, actor, VIEW, relative, -velocity) is None
+    hidden = (ANGLES, VIEW[1], VIEW[2], np.full(720, 3.))
+    assert visible_downstream_crossing(*args, actor, hidden, relative, velocity) is None
+    wall = np.vstack((actor, cloud(4., sign*.9)))
+    assert visible_downstream_crossing(*args, wall, VIEW, relative, velocity) is None
+
+
+def test_stationary_alignment_requires_clear_rear_turning_and_braking_footprint():
+    guide = acquire(1.)
+    crossing = guide.crossing
+    robot = RobotState(0., 0., -.7, .4, 0.)
+    state = path_state(ROUTE, robot, .65)
+    # The tracked actor remains distant. The visible exit lies to the left
+    # of the current heading. One occluded rear beam prevents the pivot.
+    stamp = guide.oncoming.stamp
+    actor = cloud(3., 6.)
+    assert crossing.target(guide.oncoming, stamp, stamp, robot, ROUTE, state, actor, VIEW)[0] == 'TURN'
+    depths = VIEW[3].copy()
+    depths[10] = .50
+    assert crossing.target(guide.oncoming, stamp, stamp, robot, ROUTE, state, actor,
+                           (*VIEW[:3], depths))[0] == 'WAIT'
