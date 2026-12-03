@@ -1,0 +1,322 @@
+{
+  "method": "Replay original filtered poses, stamped A*, raw LiDAR angles, validity, depth and mount, and recorded learned proposals through each frozen controller until the native episode ended. Compare pre-shield (v,w) at absolute tolerance 0.0002. Integrate candidate minus baseline forward targets over adjacent recorded ticks up to 0.25 s apart. This integral does not predict time saved. Audit axial PASS against the measured footprint and count modes when the first downstream A* return to the acquired aisle (within 1 m lateral, over 1.8 m ahead) is 16\u201320 m ahead. Recorded travel, first 15 m of projected start\u2013goal progress, and actor-centre distances use original Gazebo ground truth. A null crossing means the run ended before 15 m. YIELD is a guidance mode and may still carry a decelerating forward target. Shield, contact and vehicle dynamics are not resimulated.",
+  "baseline": {
+    "revision": "aa013d6154d7ff80c4ab22106e8b9be86353529e",
+    "source_sha256": {
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/aisle_rejoin.py": "1a245e41fd7486fc6f5c220ac3b418ddc2f8018ff9ee65b828f04e76c40b2354",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/scan_detour.py": "7b0a82aef35948d91e6ab53d4cd69bcd8c8fba67ab31a6a3fe9fa807a9697d41",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/route_guidance.py": "158390c1a857b95f546269f9ad321cf41861e2a994cfad9886a4ff219ba17646"
+    }
+  },
+  "candidate": {
+    "revision": "ded2c93fed4651f9d28aa2e11318ce0283878338",
+    "source_sha256": {
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/aisle_rejoin.py": "1a245e41fd7486fc6f5c220ac3b418ddc2f8018ff9ee65b828f04e76c40b2354",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/scan_detour.py": "4ca55953fb3434781a76e1108454262a7b1165ed7a3c544ff3416d6c88130909",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/route_guidance.py": "098d1525ed594564890005744821342960e9c0e821014f94e6921043a4b92016"
+    }
+  },
+  "development_repeats": {
+    "index": ".cowork/m5/live-qqRzxJON/output/study/development/report.json",
+    "index_sha256": "c7f673841870e5d10ec890ec944367fc02fc117709a89254197e7d800711f8a2",
+    "trials": [
+      {
+        "directory": ".cowork/m5/live-qqRzxJON/output/study/development/confirm-head_on-00",
+        "run_id": "01141a733e1a4447b98e0a3122771d91",
+        "acquisition_revision": "aa013d6154d7ff80c4ab22106e8b9be86353529e",
+        "repeat": 0,
+        "hashes": {
+          "run.json": "292f33cdeae2f2ac4ec27142d51317e761bef89bc788a7395d8eb1413176365d",
+          "actor.jsonl": "70d0c02f88ccd78937ec47bc059c6d38c95e011ec0a57729fd75cc653fef95d1",
+          "episodes.csv": "00b3ef8fff2794503bc1686660085355f814c6bcf6ae536d33a35bbffd1aabe8",
+          "episodes.events.jsonl": "34a29dadfe5bd288478faadfe71f95e9461b918f608246ed5b64a56c8c149b09",
+          "replay.jsonl": "3ad5fee82e179d7d35d4606cfb57047d3954626edbdf7c6bcc1754d7c4c47d84",
+          "bag": {
+            "metadata.yaml": "411f14952a1cea9139d9242e9995c0851c2b8eff07aa40aa2b91f0ea3f3913c5",
+            "bag_0.db3": "1b7803bcc303cc5d829daf4192e6c82bbfa5de3442f83733eeb4c261d1cba351"
+          }
+        },
+        "recorded": {
+          "outcome": "TIMEOUT",
+          "elapsed_s": 120.0,
+          "goal_error_m": 0.91,
+          "travel_m": 48.9426,
+          "first_15m_s": 46.406,
+          "nearest_actor_centres_m": 0.908
+        },
+        "fixed_pose": {
+          "ticks": 2388,
+          "baseline_matches_recorded_target": 2388,
+          "changed_target_ticks": 149,
+          "changed_targets_by_mode": {
+            "ALIGN to PASS": 59,
+            "ALIGN to YIELD": 4,
+            "PASS to PASS": 18,
+            "TRACK to PASS": 42,
+            "YIELD to PASS": 26
+          },
+          "delta_pre_shield_forward_target_integral_m": 1.8592,
+          "axial_pass_raw_checks": {
+            "two_legs_to_1p38m": 145
+          },
+          "far_astar_return_modes": {
+            "PASS": 69
+          },
+          "axial_yield": {
+            "ticks": 3,
+            "positive_forward_target_ticks": 0,
+            "first_elapsed_s": 25.816
+          }
+        }
+      },
+      {
+        "directory": ".cowork/m5/live-qqRzxJON/output/study/development/confirm-head_on-01",
+        "run_id": "a57ee7254cba4cd18e584fd63799ddee",
+        "acquisition_revision": "aa013d6154d7ff80c4ab22106e8b9be86353529e",
+        "repeat": 1,
+        "hashes": {
+          "run.json": "64982ee8b3f663ae53e4e221360612d3a845e7cf7a316abf6911e84edaf8ef1c",
+          "actor.jsonl": "e1fb0e18f8f78588157535d1c79c31093d9a8cabecd010c2250f3606472e3958",
+          "episodes.csv": "8775934f84653547c4a6714a801a418b3357e2458b2943b4fbf57297d6fdd485",
+          "episodes.events.jsonl": "3897e11f43a523207e748518ca68f3b60b3412616a6c74725387a3170785e936",
+          "replay.jsonl": "c1cfd6d1250f7c2b2380567c2c2aaa8fbc6622f0a912aeb9d1caf79b360a2a00",
+          "bag": {
+            "metadata.yaml": "02c01df97ec438f1744fa2e8b8fee69e535720e5dc30c4efd72f503f0067c9ed",
+            "bag_0.db3": "26bb19a5f64ac83ae6ad83acd98adfe1d5c6d4d81b33114947e8334ac3a57875"
+          }
+        },
+        "recorded": {
+          "outcome": "TIMEOUT",
+          "elapsed_s": 120.0,
+          "goal_error_m": 2.1749,
+          "travel_m": 47.7069,
+          "first_15m_s": 49.069,
+          "nearest_actor_centres_m": 0.7848
+        },
+        "fixed_pose": {
+          "ticks": 2374,
+          "baseline_matches_recorded_target": 2374,
+          "changed_target_ticks": 161,
+          "changed_targets_by_mode": {
+            "ALIGN to PASS": 90,
+            "CENTER to PASS": 7,
+            "TRACK to PASS": 35,
+            "YIELD to PASS": 17,
+            "YIELD to YIELD": 12
+          },
+          "delta_pre_shield_forward_target_integral_m": 2.4348,
+          "axial_pass_raw_checks": {
+            "two_legs_to_1p38m": 149
+          },
+          "far_astar_return_modes": {
+            "PASS": 62,
+            "YIELD": 12
+          },
+          "axial_yield": {
+            "ticks": 12,
+            "positive_forward_target_ticks": 0,
+            "first_elapsed_s": 23.28
+          }
+        }
+      },
+      {
+        "directory": ".cowork/m5/live-qqRzxJON/output/study/development/confirm-head_on-02",
+        "run_id": "c47ce59d50ec4d3fb67e6a54316c8f8b",
+        "acquisition_revision": "aa013d6154d7ff80c4ab22106e8b9be86353529e",
+        "repeat": 2,
+        "hashes": {
+          "run.json": "a945b364d5136b21faa413257a676bba5aa6f50e60566e7c4533b82c6c3861ef",
+          "actor.jsonl": "15b262a3299fe1285cd7334c19b86fc066701275c7087de08e85b08ff94d4291",
+          "episodes.csv": "fdd0de1492eb9578b4776fc02af1c62c31dff32ebad9e3358bf172450c34483f",
+          "episodes.events.jsonl": "957f258a48182a523615dfdfc5cc491013b4721a3d1d2e8e13f5a9cf0d7ba98c",
+          "replay.jsonl": "eba14a571103b9c2577e9111fa77251821cb26a5779bee5addd7f41d6c66d48b",
+          "bag": {
+            "metadata.yaml": "30f2cc651da277ca67f2dd7a21386c414c8acf8ddfbad08d5acefbb3c025b2b8",
+            "bag_0.db3": "b7dd1b63007c7fc22125495af35c413586e93747ec961172c9350be6d62529a2"
+          }
+        },
+        "recorded": {
+          "outcome": "TIMEOUT",
+          "elapsed_s": 120.0,
+          "goal_error_m": 0.1346,
+          "travel_m": 49.6227,
+          "first_15m_s": 44.613,
+          "nearest_actor_centres_m": 0.8657
+        },
+        "fixed_pose": {
+          "ticks": 2388,
+          "baseline_matches_recorded_target": 2384,
+          "changed_target_ticks": 113,
+          "changed_targets_by_mode": {
+            "PASS to PASS": 15,
+            "PASS to TRACK": 3,
+            "TRACK to PASS": 79,
+            "YIELD to PASS": 16
+          },
+          "delta_pre_shield_forward_target_integral_m": 0.2384,
+          "axial_pass_raw_checks": {
+            "two_legs_to_1p38m": 110
+          },
+          "far_astar_return_modes": {},
+          "axial_yield": {
+            "ticks": 0,
+            "positive_forward_target_ticks": 0,
+            "first_elapsed_s": null
+          }
+        }
+      },
+      {
+        "directory": ".cowork/m5/live-qqRzxJON/output/study/development/confirm-head_on-03",
+        "run_id": "1e4c7b69e5d44f8483a8a2220ece9f95",
+        "acquisition_revision": "aa013d6154d7ff80c4ab22106e8b9be86353529e",
+        "repeat": 3,
+        "hashes": {
+          "run.json": "3bb8938460d190bbe33ef3e4a176e3b45ce2596d50acc91b51e5439ce3c6eaca",
+          "actor.jsonl": "af72681292ab649d1e98a4d7b6d80316969e74b3cc21a191496b8ce345af5531",
+          "episodes.csv": "66fb3c53c92b69b377481359830c902e82be09e3bcee3650322a35dbbcd0c337",
+          "episodes.events.jsonl": "49cf7cd03c24b0d29d29b8b9437e5bdeb57c36d6bc9cc4c090d4d8da3d3a66b0",
+          "replay.jsonl": "bc409c54783e4a52994e2da51c787c629487a020945966a7f5d44a4e266bd13c",
+          "bag": {
+            "metadata.yaml": "7d05a09382364c1caa5222c5cff5f1f4279b0b0cbb1fc6ab249a2f0500a8d345",
+            "bag_0.db3": "fddb0e891cd024f8e39aaa7d84ecaeefa0698a30bb224fade40a490109208898"
+          }
+        },
+        "recorded": {
+          "outcome": "TIMEOUT",
+          "elapsed_s": 120.0,
+          "goal_error_m": 1.1607,
+          "travel_m": 48.8314,
+          "first_15m_s": 46.728,
+          "nearest_actor_centres_m": 0.8204
+        },
+        "fixed_pose": {
+          "ticks": 2383,
+          "baseline_matches_recorded_target": 2382,
+          "changed_target_ticks": 128,
+          "changed_targets_by_mode": {
+            "ALIGN to PASS": 34,
+            "CENTER to PASS": 64,
+            "PASS to PASS": 10,
+            "TRACK to PASS": 9,
+            "YIELD to PASS": 11
+          },
+          "delta_pre_shield_forward_target_integral_m": 1.3411,
+          "axial_pass_raw_checks": {
+            "two_legs_to_1p38m": 128
+          },
+          "far_astar_return_modes": {
+            "PASS": 18
+          },
+          "axial_yield": {
+            "ticks": 0,
+            "positive_forward_target_ticks": 0,
+            "first_elapsed_s": null
+          }
+        }
+      }
+    ]
+  },
+  "published_primary_witnesses": {
+    "index": "experiments/m6/confirmation-results/primary/results.json",
+    "index_sha256": "16eb8439d8c4f26d967d7556a0100857920942b15ca3d564dcd85dfc163726ea",
+    "trials": [
+      {
+        "directory": ".cowork/m6/confirmation/primary/021-confirm-head_on-operational-02-attempt-0",
+        "run_id": "79436e7b6601406b89ca9bb6c56b9c0a",
+        "acquisition_revision": "9ac8e44c6858ea67bd1c5b8262394e7beb3247e4",
+        "repeat": 2,
+        "hashes": {
+          "run.json": "8640c97d94f8f3a205a10397189bb9d5ce82ff06a3147820ea5cbac63da9ed0d",
+          "actor.jsonl": "e9e7dc3162ee957865288b1080b85b2e1cd0cc81abc5adfe377594dcf5e94c02",
+          "episodes.csv": "1e15f27768d391e96da04767269a2785a6ee5d5b0d384ebf7f0f80e5c74d42c8",
+          "episodes.events.jsonl": "e8bef488b9e2966211a3c04a37b8d579d6d98a7212d35ccaa9c5c889a9d81c4b",
+          "replay.jsonl": "4f2afacd4924a872d474f1eda3e2fdfeb53d880c0aedcb5e08246a7ba634abb5",
+          "bag": {
+            "metadata.yaml": "8d43e62ff1ce37d56e306f865ef412d153f98f1f3d0a29c0e427465a980bbc00",
+            "bag_0.db3": "0f3130c56c6cc6e0ae59322e2136899cfab5f3c79c0a0e79c97e934eeae3409a"
+          }
+        },
+        "recorded": {
+          "outcome": "COLLISION",
+          "elapsed_s": 23.896,
+          "goal_error_m": 42.5024,
+          "travel_m": 7.3019,
+          "first_15m_s": null,
+          "nearest_actor_centres_m": 0.6524
+        },
+        "fixed_pose": {
+          "ticks": 463,
+          "baseline_matches_recorded_target": 460,
+          "changed_target_ticks": 94,
+          "changed_targets_by_mode": {
+            "ALIGN to YIELD": 9,
+            "CENTER to YIELD": 16,
+            "PASS to YIELD": 6,
+            "TRACK to PASS": 29,
+            "TRACK to YIELD": 21,
+            "YIELD to PASS": 11,
+            "YIELD to YIELD": 2
+          },
+          "delta_pre_shield_forward_target_integral_m": 0.2012,
+          "axial_pass_raw_checks": {
+            "two_legs_to_1p38m": 40
+          },
+          "far_astar_return_modes": {
+            "PASS": 2
+          },
+          "axial_yield": {
+            "ticks": 54,
+            "positive_forward_target_ticks": 0,
+            "first_elapsed_s": 21.172
+          }
+        }
+      },
+      {
+        "directory": ".cowork/m6/confirmation/primary/108-confirm-head_on-operational-13-attempt-0",
+        "run_id": "ff36b53b06024f2ca91c35154c3e84a0",
+        "acquisition_revision": "9ac8e44c6858ea67bd1c5b8262394e7beb3247e4",
+        "repeat": 13,
+        "hashes": {
+          "run.json": "4d43a3cd951a5e311d80e4d4f097afc829726c2fe837c48b690b6f90cfa1ab22",
+          "actor.jsonl": "82632be1755ec031a607fd93d92a249ea1e79b07fcc4cccf2bb9d1c8f95bc003",
+          "episodes.csv": "2324d04cc2efd87420873f65ce28f240507396ce84461a2e2d66163db6ae87ae",
+          "episodes.events.jsonl": "d1830abda586c63878e2e02dd0bc88bb797e8e987703432ef3e29a403dca0157",
+          "replay.jsonl": "4582e9be411f1edeb9319d06248b31322a396b593a71f0c1843dc3d96a5773aa",
+          "bag": {
+            "metadata.yaml": "1eba2dd7e940b576455431dd308cc2fd9ca77f018a0f0489401decdf27bb3096",
+            "bag_0.db3": "f5ce2eca61b6c6e726e692983cdf97cfdb30e162518178bb3061e66ef23e6d1a"
+          }
+        },
+        "recorded": {
+          "outcome": "ARRIVED",
+          "elapsed_s": 119.988,
+          "goal_error_m": 0.0716,
+          "travel_m": 49.7062,
+          "first_15m_s": 44.292,
+          "nearest_actor_centres_m": 0.7733
+        },
+        "fixed_pose": {
+          "ticks": 2385,
+          "baseline_matches_recorded_target": 2381,
+          "changed_target_ticks": 101,
+          "changed_targets_by_mode": {
+            "CENTER to PASS": 33,
+            "CENTER to YIELD": 8,
+            "TRACK to PASS": 38,
+            "YIELD to PASS": 22
+          },
+          "delta_pre_shield_forward_target_integral_m": 0.3299,
+          "axial_pass_raw_checks": {
+            "two_legs_to_1p38m": 93
+          },
+          "far_astar_return_modes": {},
+          "axial_yield": {
+            "ticks": 8,
+            "positive_forward_target_ticks": 0,
+            "first_elapsed_s": 22.94
+          }
+        }
+      }
+    ]
+  }
+}
