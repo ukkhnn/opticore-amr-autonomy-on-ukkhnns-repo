@@ -1,0 +1,297 @@
+{
+  "scope": "Replay through 45 seconds at recorded poses. Physical outcomes belong to the original runs. Both frozen controllers rebuild the full seed7 input from their effective routes before producing pre-shield targets. Recorded holds skip prediction and retain sensor updates. Each flank comparison ends at 45 seconds or recorded mission termination, whichever comes first.",
+  "baseline": {
+    "revision": "13b664abe26f61a1f412339dfd2d2bf8fa15d104",
+    "source_sha256": {
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/aisle_rejoin.py": "c9ad6ec20c1a2ef006d483da38d27fd03dd04a3f32f08aad02006c268931387e",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/scan_detour.py": "d9c9e83c148d4a79707521d2e21b2a4069e90cb5700538f8a4576013985096bd",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/visible_rejoin.py": "20244bb613df76646cb407df8ba217b61d92d5434148c780dcce1b80e32339bd",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/crossing_link.py": "b6f083e471ecf6ed6a3ba87beb2dda6bbdadc96fab8220012891be8de2f89d99",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/crossing_pass.py": "30aba5c70506de09fd92d571118e997841a9f899dc9bb5385a501645b17502b5",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/static_aisle_return.py": "8334707d7acba88a03fcd96df7cd3d66cfa5d672f43da3385745293564aca454",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/route_guidance.py": "446913aa07bb7f75975bd134b64f35395708e8874cd9c4b21345fcaaa8eb8454"
+    }
+  },
+  "candidate": {
+    "revision": "c5d84a535892b731dc94b96c6ac5e60db97ac54f",
+    "source_sha256": {
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/aisle_rejoin.py": "c9ad6ec20c1a2ef006d483da38d27fd03dd04a3f32f08aad02006c268931387e",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/scan_detour.py": "3089ab655fcb9b940182cc5ae04d1092c3f2646fe10f890e6f91e607e80f7e43",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/visible_rejoin.py": "20244bb613df76646cb407df8ba217b61d92d5434148c780dcce1b80e32339bd",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/crossing_link.py": "b6f083e471ecf6ed6a3ba87beb2dda6bbdadc96fab8220012891be8de2f89d99",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/crossing_pass.py": "30aba5c70506de09fd92d571118e997841a9f899dc9bb5385a501645b17502b5",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/static_aisle_return.py": "8334707d7acba88a03fcd96df7cd3d66cfa5d672f43da3385745293564aca454",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/route_guidance.py": "446913aa07bb7f75975bd134b64f35395708e8874cd9c4b21345fcaaa8eb8454"
+    }
+  },
+  "weights_sha256": "f71c048c5c6b41214ff760e415225f9407727fb76f0071d3b89c01e1d0dbd7b3",
+  "rows": [
+    {
+      "directory": ".cowork/m5/live-ASSutAtE/output/study/development/confirm-crossing-00",
+      "recorded_disposition": "TIMEOUT",
+      "goal_error_m": 4.8663,
+      "bag_sha256": {
+        "metadata.yaml": "cc6f1c13453586ea9dcf82aa52d41f7f7c21605e85fdf850a7ef9a660cf4c962",
+        "bag_0.db3": "f22147ef1aba9f8bdebe8321987ef13924001135c11cc6930d885c7246e1b01b"
+      },
+      "trace_sha256": "ff43c0e0baebc77a33e54a2216bbcc1bda3f784cdd344f46de6a20be5d403c36",
+      "run_sha256": "ec1f1b18536dc16817bc7beab9bdae640a80b2fce62597987645b2c4ed0aa705",
+      "counts": {
+        "no_prediction_or_command": 6,
+        "reconstructed_recorded_input_ticks": 886,
+        "frozen_baseline_input_matches_0p0002": 746,
+        "frozen_baseline_target_matches_0p0002": 747
+      },
+      "window_end_elapsed_s": 45.0,
+      "observed_steps": {
+        "ticks": 0,
+        "first_s": null,
+        "last_s": null,
+        "max_length_m": null,
+        "max_mps": null
+      },
+      "changed_guarded_targets": {}
+    },
+    {
+      "directory": ".cowork/m5/live-ASSutAtE/output/study/development/confirm-crossing-01",
+      "recorded_disposition": "TIMEOUT",
+      "goal_error_m": 6.9448,
+      "bag_sha256": {
+        "metadata.yaml": "b2e21b7115dbc1512029274f0ff0a664f90bded36fac61d24cad1172a082c328",
+        "bag_0.db3": "f255b4d5f08bc1eefd92f2f8739a66edbd084d837e4c43372b40c8025b55c8b1"
+      },
+      "trace_sha256": "87cef2020820a69694d70b0480bd851c80c93b14557b6eb0a3eaa729efec0dcd",
+      "run_sha256": "6fbf2d8a72d06e7f330cca2effbdbf7b7110737202ae4cabd865391399b909b3",
+      "counts": {
+        "reconstructed_recorded_input_ticks": 856,
+        "frozen_baseline_input_matches_0p0002": 799,
+        "frozen_baseline_target_matches_0p0002": 740,
+        "no_prediction_or_command": 19
+      },
+      "window_end_elapsed_s": 45.0,
+      "observed_steps": {
+        "ticks": 0,
+        "first_s": null,
+        "last_s": null,
+        "max_length_m": null,
+        "max_mps": null
+      },
+      "changed_guarded_targets": {}
+    },
+    {
+      "directory": ".cowork/m5/live-ASSutAtE/output/study/development/confirm-crossing-02",
+      "recorded_disposition": "BLOCKED_TIMEOUT",
+      "goal_error_m": 47.8981,
+      "bag_sha256": {
+        "metadata.yaml": "d10ef4c16a6c73be9c4e3711ab61f078d1b48ddb7e153bffc60c6402ae766d69",
+        "bag_0.db3": "72d7722f2482c7d63eb2296c7cc33512512de80dd38f26f9c358a493a5a7f05c"
+      },
+      "trace_sha256": "2478f15d5148c3db94e22223093a4095d01757a92b7d0218b19324657176adb3",
+      "run_sha256": "9abb75ff2d191a629ef18baac0fc03cf9be346bebaf03cd6e330f061aca9f81a",
+      "counts": {
+        "no_prediction_or_command": 6,
+        "reconstructed_recorded_input_ticks": 354,
+        "frozen_baseline_input_matches_0p0002": 9,
+        "frozen_baseline_target_matches_0p0002": 9
+      },
+      "window_end_elapsed_s": 18.544,
+      "observed_steps": {
+        "ticks": 294,
+        "first_s": 3.396,
+        "last_s": 18.544,
+        "max_length_m": 1.35,
+        "max_mps": 0.3
+      },
+      "changed_guarded_targets": {}
+    },
+    {
+      "directory": ".cowork/m5/live-ASSutAtE/output/study/development/confirm-crossing-03",
+      "recorded_disposition": "BLOCKED_TIMEOUT",
+      "goal_error_m": 45.6717,
+      "bag_sha256": {
+        "metadata.yaml": "89f9b1d9e933fa89158f58fb86b089bbe1a925df6f58fe832ccc8eeb8733f7ac",
+        "bag_0.db3": "5005cf7dc39b0ee56cf3bd9b20a457e3f1082b25ab3ec3ea79957f6e95eb2834"
+      },
+      "trace_sha256": "a4a7d0a27c2424e4cb38226e64861d424b5c01c8bc5317c38e769ec3266dacef",
+      "run_sha256": "9608aa683a50defb7427780fb931887da2757178807c572f826fe001ccf93767",
+      "counts": {
+        "no_prediction_or_command": 4,
+        "reconstructed_recorded_input_ticks": 475,
+        "frozen_baseline_input_matches_0p0002": 205,
+        "frozen_baseline_target_matches_0p0002": 203
+      },
+      "window_end_elapsed_s": 24.416,
+      "observed_steps": {
+        "ticks": 270,
+        "first_s": 10.664,
+        "last_s": 24.416,
+        "max_length_m": 1.35,
+        "max_mps": 0.3
+      },
+      "changed_guarded_targets": {}
+    },
+    {
+      "directory": ".cowork/m5/live-RXreumyS/output/study/development/confirm-crossing-00",
+      "recorded_disposition": "TIMEOUT",
+      "goal_error_m": 0.7748,
+      "bag_sha256": {
+        "metadata.yaml": "e286d3e764e635a200fa3f56e16292e33aad61652da2b17a3de2b2e182851680",
+        "bag_0.db3": "29d2f5acb3ba984ae3c012b8961c0b6bce2bc3936994c1e2ab9dd59d7393cb4c"
+      },
+      "trace_sha256": "fe6ae564b5a87669c3b8c3c0785b14a3a3eb113b40f73e23ae68f60f259b650c",
+      "run_sha256": "d795844e79a11c2400bb529626e18ebd9100dd5a07f6baf457272953198572ef",
+      "counts": {
+        "no_prediction_or_command": 6,
+        "reconstructed_recorded_input_ticks": 890,
+        "frozen_baseline_input_matches_0p0002": 889,
+        "frozen_baseline_target_matches_0p0002": 886
+      },
+      "window_end_elapsed_s": 45.0,
+      "observed_steps": {
+        "ticks": 0,
+        "first_s": null,
+        "last_s": null,
+        "max_length_m": null,
+        "max_mps": null
+      },
+      "changed_guarded_targets": {}
+    },
+    {
+      "directory": ".cowork/m5/live-RXreumyS/output/study/development/confirm-crossing-01",
+      "recorded_disposition": "BLOCKED_TIMEOUT",
+      "goal_error_m": 45.3428,
+      "bag_sha256": {
+        "metadata.yaml": "0c255684415b0111db9c71169475f5ae2c6de360cd6795fac78c24be437b8ae9",
+        "bag_0.db3": "9d9715eb9d6fd8fe52edda795f1043b2e1b9b9309818fc9163f18b45c66fe070"
+      },
+      "trace_sha256": "6816b17a450df89d6d0cd874742f7814e3d9447443c36371cf1727a62b61d697",
+      "run_sha256": "35db229be96342838edcab8381c91ab2a68d9eabdd292f80e44d62dd4298796a",
+      "counts": {
+        "no_prediction_or_command": 3,
+        "reconstructed_recorded_input_ticks": 499,
+        "frozen_baseline_input_matches_0p0002": 498,
+        "frozen_baseline_target_matches_0p0002": 497
+      },
+      "window_end_elapsed_s": 25.596,
+      "observed_steps": {
+        "ticks": 289,
+        "first_s": 10.936,
+        "last_s": 25.596,
+        "max_length_m": 1.0,
+        "max_mps": 0.3
+      },
+      "changed_guarded_targets": {
+        "DETOUR_BLOCKED_to_DETOUR_APPROACH": {
+          "ticks": 289,
+          "first_s": 10.936,
+          "last_s": 25.596,
+          "mean_mps": 0.3
+        }
+      }
+    },
+    {
+      "directory": ".cowork/m5/live-RXreumyS/output/study/development/confirm-crossing-02",
+      "recorded_disposition": "TIMEOUT",
+      "goal_error_m": 7.4039,
+      "bag_sha256": {
+        "metadata.yaml": "e7c305fd4ebdbcd015819fc38940ae5bbcef4e103049d8c433e5e020be4b315d",
+        "bag_0.db3": "491a829af4cb8c58fc5af65915a76bb289746fd1a50c954a5a246fc71f9940ac"
+      },
+      "trace_sha256": "84d022ad39bf1cd3b694d8bc52edb9c42397e19c12f2b96cc363b632e399ebc8",
+      "run_sha256": "4d4c39a719bfdb7588752b3b0cc7ec71796bd0348069f758f05ce5864a8fcb60",
+      "counts": {
+        "no_prediction_or_command": 6,
+        "reconstructed_recorded_input_ticks": 883,
+        "frozen_baseline_input_matches_0p0002": 881,
+        "frozen_baseline_target_matches_0p0002": 878
+      },
+      "window_end_elapsed_s": 45.0,
+      "observed_steps": {
+        "ticks": 0,
+        "first_s": null,
+        "last_s": null,
+        "max_length_m": null,
+        "max_mps": null
+      },
+      "changed_guarded_targets": {}
+    },
+    {
+      "directory": ".cowork/m5/live-RXreumyS/output/study/development/confirm-crossing-03",
+      "recorded_disposition": "BLOCKED_TIMEOUT",
+      "goal_error_m": 46.1997,
+      "bag_sha256": {
+        "metadata.yaml": "ce5836e7142c48a4e33c00775bb601f9ba1a604fc9e94596634c63201613cb79",
+        "bag_0.db3": "75e60d93ae8d6141903a990d18ffc65166f961e2e5f4519bccbbe6b8d7dbc9bb"
+      },
+      "trace_sha256": "d810f3070f1605bc0c8b16855537d2c6e2b668da662b73a6079b0211565606fc",
+      "run_sha256": "7d7ff3e9148dddd1105a80fc0528a67234d290b777ce27bd79d2270f9996d4f9",
+      "counts": {
+        "no_prediction_or_command": 5,
+        "reconstructed_recorded_input_ticks": 452,
+        "frozen_baseline_input_matches_0p0002": 331,
+        "frozen_baseline_target_matches_0p0002": 335
+      },
+      "window_end_elapsed_s": 23.08,
+      "observed_steps": {
+        "ticks": 0,
+        "first_s": null,
+        "last_s": null,
+        "max_length_m": null,
+        "max_mps": null
+      },
+      "changed_guarded_targets": {}
+    },
+    {
+      "directory": ".cowork/m5/live-2jAyzIUN/output/study/development/confirm-crossing-02",
+      "recorded_disposition": "TIMEOUT",
+      "goal_error_m": 2.6614,
+      "bag_sha256": {
+        "metadata.yaml": "0c3c771beaec33c9ef888d46fbf654a3577d7cf9690805a6fad15499a5692137",
+        "bag_0.db3": "3af971d0a7e40570f80caf1ad1df86ec299fef7054dbbccf108180d39ca36149"
+      },
+      "trace_sha256": "e71c9066c7df52def3530cf065403e88608dee8188db3e3f6f634b6b52612ce1",
+      "run_sha256": "1fcee850a8b17783eed9a65fb656cd20254fa3bad4e549486a260f7ef82b2524",
+      "counts": {
+        "no_prediction_or_command": 5,
+        "reconstructed_recorded_input_ticks": 884,
+        "frozen_baseline_input_matches_0p0002": 717,
+        "frozen_baseline_target_matches_0p0002": 707
+      },
+      "window_end_elapsed_s": 45.0,
+      "observed_steps": {
+        "ticks": 0,
+        "first_s": null,
+        "last_s": null,
+        "max_length_m": null,
+        "max_mps": null
+      },
+      "changed_guarded_targets": {}
+    },
+    {
+      "directory": ".cowork/m5/live-j5CNjldf/output/study/development/dev-forklift-crossing",
+      "recorded_disposition": "ARRIVED",
+      "goal_error_m": 0.074,
+      "bag_sha256": {
+        "metadata.yaml": "49d776d12f37b6824946ad7e19c292415894cbe8c1fd5bb327373e18adaa169c",
+        "bag_0.db3": "471d51098685613e2920567b0c3a1e866002192bc7da194c21ab92715ee2afe9"
+      },
+      "trace_sha256": "5a0ce81e3eba7b806fb9dbcaff6db5c21e3ec3382c9e7f2c6f464e86ff69bf44",
+      "run_sha256": "1e072609888a373e1b22e4d467994f3b1cbff7c1df348ebdde0545f14896b617",
+      "counts": {
+        "no_prediction_or_command": 6,
+        "reconstructed_recorded_input_ticks": 891,
+        "frozen_baseline_input_matches_0p0002": 698,
+        "frozen_baseline_target_matches_0p0002": 674
+      },
+      "window_end_elapsed_s": 45.0,
+      "observed_steps": {
+        "ticks": 0,
+        "first_s": null,
+        "last_s": null,
+        "max_length_m": null,
+        "max_mps": null
+      },
+      "changed_guarded_targets": {}
+    }
+  ]
+}

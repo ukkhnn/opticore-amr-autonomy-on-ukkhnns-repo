@@ -90,15 +90,24 @@ def compare(directory, row, versions, runtime, weights, *, inspect_flank=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--flank", action="store_true", help="replay the bounded approach to the static flank")
+    stage = parser.add_mutually_exclusive_group()
+    stage.add_argument("--flank", action="store_true", help="replay the bounded approach to the static flank")
+    stage.add_argument("--near-turn", action="store_true", help="replay the fully measured near-lidar departure")
     args = parser.parse_args()
-    revisions = ("7e43cc9", "13b664a") if args.flank else ("5ea98a0", "193afde")
+    if args.near_turn:
+        revisions = ("13b664a", "c5d84a5")
+    elif args.flank:
+        revisions = ("7e43cc9", "13b664a")
+    else:
+        revisions = ("5ea98a0", "193afde")
+    check_steps = args.flank or args.near_turn
     versions = [load_controller(rev, with_guidance=True) for rev in revisions]
     runtime = PolicyRuntime.load(BUNDLE)
     weights = sha256_file(BUNDLE / "weights.npz")
     groups = [("ASSutAtE", "confirm-crossing", {0, 1, 2, 3})]
-    if args.flank:
-        groups.extend([("RXreumyS", "confirm-crossing", {0, 1}), ("2jAyzIUN", "confirm-crossing", {2}),
+    if check_steps:
+        repeats = {0, 1, 2, 3} if args.near_turn else {0, 1}
+        groups.extend([("RXreumyS", "confirm-crossing", repeats), ("2jAyzIUN", "confirm-crossing", {2}),
                        ("j5CNjldf", "dev-forklift-crossing", {0})])
     sources = []
     for session, mission, repeats in groups:
@@ -112,9 +121,9 @@ def main():
                        "Both frozen controllers rebuild the full seed7 input from their effective routes before "
                        "producing pre-shield targets. Recorded holds skip prediction and retain sensor updates.",
               "baseline": versions[0][1], "candidate": versions[1][1], "weights_sha256": weights,
-              "rows": [compare(directory, row, versions, runtime, weights, inspect_flank=args.flank)
+              "rows": [compare(directory, row, versions, runtime, weights, inspect_flank=check_steps)
                        for directory, row in sources]}
-    if args.flank:
+    if check_steps:
         result["scope"] += " Each flank comparison ends at 45 seconds or recorded mission termination, whichever comes first."
     with args.out.open("x") as stream:
         stream.write(json.dumps(result, indent=2, allow_nan=False) + "\n")
