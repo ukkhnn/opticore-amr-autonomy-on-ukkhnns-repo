@@ -44,3 +44,14 @@ M6_DEV_MODE=motion-review bash scripts/m5/run_local.sh m6-development
 ## 독립 시험 자격 검증
 
 같은 커밋과 seed 7로 수행한 원래 학습·선정 임무는 **8/8회 무접촉 도착**이었다. 학습·선정 횡단은 각각 112.008초와 107.296초, 정면 교행은 113.928초와 112.132초에 도착했다. 여덟 임무의 실제 목표 오차는 7.21~8.21cm였다. 세션의 원본 보고서와 bag 해시를 대조해 보관했다. [8개 임무 원본 보고서](../../experiments/m6/replication-development.json)
+
+M5 운용 검증의 첫 준비 세션 `live-ZJwaGsIg`는 기본 M4 모델 디렉터리를 읽어 후보 해시 검사에서 종료됐다. 이때 발행한 목표는 0개였다. 같은 코드의 `live-5mejmGko`에서는 선정된 모델 디렉터리를 지정하고, 복사된 seed 7의 가중치·검산 입력·manifest가 개발 자격 보고서와 일치함을 확인했다. 같은 구성을 재현할 때 저장소 루트에서 다음 명령을 사용한다.
+
+```sh
+M5_IMAGE=sha256:80c1de731d0aa032aec28e2ab6d49a819326ae1a5aec6557f250c356f67f388b \
+M5_RUNS="$PWD/experiments/m6/models/return-bc-passing-v2" \
+M5_CANDIDATE_SET=experiments/m5/candidates/return-bc-passing-v2.json \
+M5_SEED=7 M5_FOLLOWUP_NAVIGATION=true bash scripts/m5/run_local.sh all
+```
+
+정정한 M5 세션은 기본 주행, 일시 차단, 연속 목표, 고장 복구, 50m 왕복 운송, 두 로봇 개별 제어, fleet 일시정지·재개의 **7/7조건을 통과**했다. native 종료값은 `complete 0`이었다. [운용 조건별 검산 보고서](../../experiments/m6/replication-operations.json)
