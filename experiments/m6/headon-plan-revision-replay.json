@@ -1,0 +1,207 @@
+{
+  "method": "Complete recorded episodes, replayed on their original filtered poses, scans, A* revisions and policy proposals. Both versions use the recorded policy geometry on every compared tick. Changed pre-shield velocity targets exceed 0.0002 on either component. For each change check both swept legs to 0.70 and 1.38 m on the 0.82 m wide footprint against the translated raw rays. Physical outcomes and reverse travel belong to the acquisition revision. Candidate travel, contact and arrival time are not simulated.",
+  "baseline": {
+    "revision": "5ea98a05932248010d056b4698e64ecb5de7e361",
+    "source_sha256": {
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/aisle_rejoin.py": "1a245e41fd7486fc6f5c220ac3b418ddc2f8018ff9ee65b828f04e76c40b2354",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/scan_detour.py": "6de994be333e6a34f23ef70744b772a40ea159ecc6460aa1ca176143348c9249",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/visible_rejoin.py": "66ed389cb406f144597b1651e69a7084ee9f93d6c85c3b0c59e50f02e67870c9",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/crossing_link.py": "6d514c67346c1b4ff5e744a0288bc19d10dfa4fc1e24a4c40aebbb0c6ba65aea",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/crossing_pass.py": "30aba5c70506de09fd92d571118e997841a9f899dc9bb5385a501645b17502b5",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/route_guidance.py": "0f33fe0a5064c5b15cdf10bd5fe99fd9bab058d5f6cbc73721387fcda8af663f"
+    }
+  },
+  "candidate": {
+    "revision": "d49e988669e71882b492056da21664fde812e017",
+    "source_sha256": {
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/aisle_rejoin.py": "1a245e41fd7486fc6f5c220ac3b418ddc2f8018ff9ee65b828f04e76c40b2354",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/scan_detour.py": "6de994be333e6a34f23ef70744b772a40ea159ecc6460aa1ca176143348c9249",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/visible_rejoin.py": "66ed389cb406f144597b1651e69a7084ee9f93d6c85c3b0c59e50f02e67870c9",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/crossing_link.py": "b6f083e471ecf6ed6a3ba87beb2dda6bbdadc96fab8220012891be8de2f89d99",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/crossing_pass.py": "30aba5c70506de09fd92d571118e997841a9f899dc9bb5385a501645b17502b5",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/route_guidance.py": "e7f6313bb903518b052f5dff3749a5b3570df6184251d819daf4e7e05ec79995"
+    }
+  },
+  "groups": {
+    "published": {
+      "index": "experiments/m6/confirmation-results/primary/results.json",
+      "sha256": "16eb8439d8c4f26d967d7556a0100857920942b15ca3d564dcd85dfc163726ea",
+      "trials": [
+        {
+          "source": ".cowork/m6/confirmation/primary/021-confirm-head_on-operational-02-attempt-0",
+          "run_id": "79436e7b6601406b89ca9bb6c56b9c0a",
+          "acquisition": "9ac8e44c6858ea67bd1c5b8262394e7beb3247e4",
+          "run_sha256": "8640c97d94f8f3a205a10397189bb9d5ce82ff06a3147820ea5cbac63da9ed0d",
+          "bag_sha256": {
+            "metadata.yaml": "8d43e62ff1ce37d56e306f865ef412d153f98f1f3d0a29c0e427465a980bbc00",
+            "bag_0.db3": "0f3130c56c6cc6e0ae59322e2136899cfab5f3c79c0a0e79c97e934eeae3409a"
+          },
+          "trace_sha256": "4f2afacd4924a872d474f1eda3e2fdfeb53d880c0aedcb5e08246a7ba634abb5",
+          "recorded_outcome": "COLLISION",
+          "recorded_elapsed_s": 23.896,
+          "recorded_goal_error_m": 42.5024,
+          "compared": 463,
+          "changed": 0,
+          "watch_on_same_revision_ticks": 0,
+          "changed_on_same_revision": 0,
+          "same_revision_max_abs_target_delta": 0.0
+        },
+        {
+          "source": ".cowork/m6/confirmation/primary/108-confirm-head_on-operational-13-attempt-0",
+          "run_id": "ff36b53b06024f2ca91c35154c3e84a0",
+          "acquisition": "9ac8e44c6858ea67bd1c5b8262394e7beb3247e4",
+          "run_sha256": "4d43a3cd951a5e311d80e4d4f097afc829726c2fe837c48b690b6f90cfa1ab22",
+          "bag_sha256": {
+            "metadata.yaml": "1eba2dd7e940b576455431dd308cc2fd9ca77f018a0f0489401decdf27bb3096",
+            "bag_0.db3": "f5ce2eca61b6c6e726e692983cdf97cfdb30e162518178bb3061e66ef23e6d1a"
+          },
+          "trace_sha256": "4582e9be411f1edeb9319d06248b31322a396b593a71f0c1843dc3d96a5773aa",
+          "recorded_outcome": "ARRIVED",
+          "recorded_elapsed_s": 119.988,
+          "recorded_goal_error_m": 0.0716,
+          "compared": 2385,
+          "changed": 0,
+          "watch_on_same_revision_ticks": 11,
+          "changed_on_same_revision": 0,
+          "same_revision_max_abs_target_delta": 0.0
+        }
+      ]
+    },
+    "visible_rejoin": {
+      "index": ".cowork/m5/live-ZjKLDhIO/output/study/development/report.json",
+      "sha256": "69341245fd26e51b873a7a9bac22273d0b82093f0a4cc7b3694b028fce4cc279",
+      "trials": [
+        {
+          "source": ".cowork/m5/live-ZjKLDhIO/output/study/development/confirm-head_on-00",
+          "run_id": "087b1a3f3ad64d72a76b7f9e8424deb6",
+          "acquisition": "5529e800ab4031836592c8fbe897f5d8633980f5",
+          "run_sha256": "0f1db76e3f0b5333a2393814577fc9ef3455e55c583c81b0efa074c2981d641f",
+          "bag_sha256": {
+            "metadata.yaml": "7ef54ac9ca4d23b82f8232cee41efd5b622620ce1b6e30ea18b58ffcf0a6400f",
+            "bag_0.db3": "ec7a4e354a526aa4d8b734f30937021fddf0da55cdf8e1941e3e602b188957e1"
+          },
+          "trace_sha256": "c20a56cd30fc00b98674adff8a0e2636c3fb1fda2ce5e2ff0ec799f16cc2edf0",
+          "recorded_outcome": "ARRIVED",
+          "recorded_elapsed_s": 115.792,
+          "recorded_goal_error_m": 0.077,
+          "compared": 2302,
+          "changed": 0,
+          "watch_on_same_revision_ticks": 20,
+          "changed_on_same_revision": 0,
+          "same_revision_max_abs_target_delta": 0.0
+        },
+        {
+          "source": ".cowork/m5/live-ZjKLDhIO/output/study/development/confirm-head_on-01",
+          "run_id": "e33d86e6a4454ffe98f664e757ba7532",
+          "acquisition": "5529e800ab4031836592c8fbe897f5d8633980f5",
+          "run_sha256": "9d7ecee264c7d54032c13034fa155ecea3a39e755b3e72a6900cddba0d28a55f",
+          "bag_sha256": {
+            "metadata.yaml": "a284546b6fdee3d3260421d9db604a48489f657b761ad10a2417cb5898bc0c6d",
+            "bag_0.db3": "3ff0c6c92228815f095ddc33824bfc5c93952f6c549238cadfcd3ef3503d60b7"
+          },
+          "trace_sha256": "0260c6b89dbcf0122269b4a952fb59f7b5c775435e0d32f180adee0de6687bb6",
+          "recorded_outcome": "ARRIVED",
+          "recorded_elapsed_s": 115.884,
+          "recorded_goal_error_m": 0.0695,
+          "compared": 2303,
+          "changed": 0,
+          "watch_on_same_revision_ticks": 2,
+          "changed_on_same_revision": 0,
+          "same_revision_max_abs_target_delta": 0.0
+        },
+        {
+          "source": ".cowork/m5/live-ZjKLDhIO/output/study/development/confirm-head_on-02",
+          "run_id": "ab11e152dbab4e85a13a9684fb7b4cda",
+          "acquisition": "5529e800ab4031836592c8fbe897f5d8633980f5",
+          "run_sha256": "2a9a1d77d31c4ef3ef0409666dd11ab1b9bf91c292c47641773dc19e57dfe08a",
+          "bag_sha256": {
+            "metadata.yaml": "157c371a5f8a1e92eb88d609869b4baba75d88a4920683c065ae45c843d6a5c2",
+            "bag_0.db3": "e2eb725a2abfb3ca818688b09f39cc4c5426ef71921c328cf8893bafafba0e6c"
+          },
+          "trace_sha256": "74c59cb1e13591c20e82ac8d9d2ee6a00d8c0c8356dabaed48ddf5f1c89570a8",
+          "recorded_outcome": "ARRIVED",
+          "recorded_elapsed_s": 116.308,
+          "recorded_goal_error_m": 0.0733,
+          "compared": 2298,
+          "changed": 0,
+          "watch_on_same_revision_ticks": 8,
+          "changed_on_same_revision": 0,
+          "same_revision_max_abs_target_delta": 0.0
+        },
+        {
+          "source": ".cowork/m5/live-ZjKLDhIO/output/study/development/confirm-head_on-03",
+          "run_id": "0abbb2f1fff44cfd9e97d2a0b8431bc5",
+          "acquisition": "5529e800ab4031836592c8fbe897f5d8633980f5",
+          "run_sha256": "5d3da4d0a857c2eedc7ab898c2b8c2a3b1365e41f581f07103380133e185b1c5",
+          "bag_sha256": {
+            "metadata.yaml": "9b0d16a5ad880a1197b3440378886ef92e0cc0867b60369361391768e547b6a5",
+            "bag_0.db3": "3f1dd4ae29a9f229387a23d94dd8174a1644b478ef0829610f89b88189ec5522"
+          },
+          "trace_sha256": "19dfce26e0a10a200a23eac10b215893688602d91db82f8fa34d962bb2fc7bd9",
+          "recorded_outcome": "TIMEOUT",
+          "recorded_elapsed_s": 120.0,
+          "recorded_goal_error_m": 8.6391,
+          "compared": 2363,
+          "changed": 29,
+          "watch_on_same_revision_ticks": 9,
+          "changed_on_same_revision": 0,
+          "same_revision_max_abs_target_delta": 0.0,
+          "changed_passage": {
+            "first_watch_s": 25.124,
+            "first_last_s": [
+              25.62,
+              26.972
+            ],
+            "watched_to_reopened_revisions": [
+              [
+                11,
+                12
+              ]
+            ],
+            "modes": {
+              "YIELD to PASS": 15,
+              "ALIGN to PASS": 14
+            },
+            "two_leg_checks": 29,
+            "min_depth_beyond_swept_edge_m": 0.6925,
+            "min_return_to_segment_m": 0.7318,
+            "max_scan_age_s": 0.152
+          },
+          "recorded_reverse_window": {
+            "elapsed_s": [
+              25.62,
+              37.3
+            ],
+            "travel_m": 2.866,
+            "travel_opposing_goal_axis_m": 2.64
+          }
+        }
+      ]
+    },
+    "prior_corridor_hold": {
+      "index": ".cowork/m5/live-aCvuNfmb/output/study/development/report.json",
+      "sha256": "a4ef71a6ea3279738dc9f11ea2ef06e457c9c1fd50014200eb584f588c7628fd",
+      "trials": [
+        {
+          "source": ".cowork/m5/live-aCvuNfmb/output/study/development/confirm-head_on-02",
+          "run_id": "ad0c0a1944634814a2a2f4a040de2bfd",
+          "acquisition": "6626d1ddbcf228cc20264ff540c945e0d7fae7e4",
+          "run_sha256": "8ee84596a92dc4ecdcbd036264cd8bf4cd9d40b76e95ab478c8f0f75dab59f14",
+          "bag_sha256": {
+            "metadata.yaml": "f694515753b593beb76b386d22af80e4b5ffc8b7606ec315315848f5c3a302d4",
+            "bag_0.db3": "841f0cf7e56f0b380a174a81c8ce847c2e4cfe13c20bb3bd34996671a60ef22e"
+          },
+          "trace_sha256": "70b9ce1e804631f080d7f1e89e7f560268790846243cec1dd85216b6e3f2c88a",
+          "recorded_outcome": "TIMEOUT",
+          "recorded_elapsed_s": 120.0,
+          "recorded_goal_error_m": 1.3134,
+          "compared": 2368,
+          "changed": 0,
+          "watch_on_same_revision_ticks": 0,
+          "changed_on_same_revision": 0,
+          "same_revision_max_abs_target_delta": 0.0
+        }
+      ]
+    }
+  }
+}
