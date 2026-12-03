@@ -4,6 +4,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
+from amr_learned_planner.core.crossing_link import crossing_link
 from amr_learned_planner.core.crossing_pass import CrossingPass
 from amr_learned_planner.core.scan_detour import ScanDetour, observed_passage
 from amr_learned_planner.core.visible_rejoin import VisibleRejoin, observed_approach
@@ -544,7 +545,13 @@ class RouteGuidance:
             motion, aim = self.rejoin.target(now, scan_stamp, robot, path, state, points, coverage,
                                              self.oncoming.tracker.tracks, self.crossing)
             if motion != "REJOIN":
-                motion = "WAIT"
+                link = crossing_link(self.crossing, now, scan_stamp, robot, path, state, points, coverage,
+                                     self.oncoming.tracker.tracks)
+                if link:
+                    self.rejoin.active, self.rejoin.policy_path = True, link
+                    motion, aim = "REJOIN", link[1]
+                else:
+                    motion = "WAIT"
         elif (self.rejoin is not None and not wide and not was_active and not self.retained
               and motion is None and self.oncoming.track_id is None and now >= self.wait_until):
             motion, aim = self.rejoin.target(now, scan_stamp, robot, path, state, points, coverage,

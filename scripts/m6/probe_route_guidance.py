@@ -131,6 +131,7 @@ def main():
               "beam_depth_horizon_m": RouteGuidance.scan_range, "global_route_revisions": 1,
               "angular_cap_rad_s": .60, "source_sha256": hashlib.sha256(GUIDANCE.read_bytes()).hexdigest(),
               "visible_rejoin_sha256": hashlib.sha256(GUIDANCE.with_name("visible_rejoin.py").read_bytes()).hexdigest(),
+              "crossing_link_sha256": hashlib.sha256(GUIDANCE.with_name("crossing_link.py").read_bytes()).hexdigest(),
               "crossing_pass_sha256": hashlib.sha256(GUIDANCE.with_name("crossing_pass.py").read_bytes()).hexdigest(),
               "detour_sha256": hashlib.sha256(GUIDANCE.with_name("scan_detour.py").read_bytes()).hexdigest(),
               "aisle_rejoin_sha256": hashlib.sha256(GUIDANCE.with_name("aisle_rejoin.py").read_bytes()).hexdigest(),

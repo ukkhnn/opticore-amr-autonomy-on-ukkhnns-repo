@@ -4,6 +4,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
+from amr_learned_planner.core.crossing_link import register_crossing_route
 from amr_learned_planner.core.scan_detour import observed_passage
 from amr_lite.planning.path_utils import sample_ahead
 
@@ -61,6 +62,7 @@ class CrossingPass:
     entry_length: float
     started: float
     goal: np.ndarray
+    registered: np.ndarray | None = None
 
     @classmethod
     def acquire(cls, tracks, stamp, robot, path, state, heading, points, coverage):
@@ -91,7 +93,8 @@ class CrossingPass:
                                   and abs(side + across * encounter) <= 1.15)
             connector = visible_downstream_crossing(robot, path, state, points, coverage, relative, velocity)
             if connector is not None:
-                return cls(track.track_id, pos, *connector, stamp, np.asarray(path[-1]))
+                return cls(track.track_id, pos, *connector, stamp, np.asarray(path[-1]),
+                           register_crossing_route(path, state))
             if not straight_encounter:
                 continue
             # The entire registered four-metre A* prefix must stay in the
@@ -112,7 +115,7 @@ class CrossingPass:
             if forward[-1] < 3.8 or np.any(np.diff(forward) < -.02) or np.any(np.abs(section @ normal) > .18):
                 continue
             return cls(track.track_id, pos, axis, -math.copysign(1., across),
-                       max(1.5, ahead - .55), stamp, np.asarray(path[-1]))
+                       max(1.5, ahead - .55), stamp, np.asarray(path[-1]), register_crossing_route(path, state))
         return None
 
     def target(self, tracks, now, stamp, robot, path, state, points, coverage):
