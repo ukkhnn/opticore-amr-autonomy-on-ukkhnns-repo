@@ -1,0 +1,595 @@
+{
+  "scope": "Frozen controller replay at recorded poses and velocities through 45 seconds. Physical timing and disposition belong to the original runs. X coordinates are map metres. The new vehicle motion, shield and arrival time are not simulated.",
+  "baseline": {
+    "revision": "456db02693f2064adbda1abdfd24b23d2280c523",
+    "source_sha256": {
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/aisle_rejoin.py": "1a245e41fd7486fc6f5c220ac3b418ddc2f8018ff9ee65b828f04e76c40b2354",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/scan_detour.py": "6de994be333e6a34f23ef70744b772a40ea159ecc6460aa1ca176143348c9249",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/crossing_pass.py": "c6421f00b03b27188421205d72c1f1a69ba7e528011d2df04c7178f0062983e9",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/route_guidance.py": "f6b53bbfb62aabc22462ab5082710110b229bbef093e55261efe9137d83b39b0"
+    }
+  },
+  "candidate": {
+    "revision": "5529e800ab4031836592c8fbe897f5d8633980f5",
+    "source_sha256": {
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/aisle_rejoin.py": "1a245e41fd7486fc6f5c220ac3b418ddc2f8018ff9ee65b828f04e76c40b2354",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/scan_detour.py": "6de994be333e6a34f23ef70744b772a40ea159ecc6460aa1ca176143348c9249",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/crossing_pass.py": "bfcdb6c6255f42c5549be45044d106176242ac3e71f02e796829d2dab315bc0a",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/visible_rejoin.py": "2f39d5eb7a6f8b9325add24f6bad7f2569e0eed2bc7735aa085775b0d3883698",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/route_guidance.py": "98ab77930c449be2011cfeeb4100834a2d72306b4e57777f36e0413f04a9d8f1"
+    }
+  },
+  "groups": {
+    "published_arrivals": [
+      {
+        "source": ".cowork/m6/confirmation/primary/010-confirm-crossing-operational-01-attempt-0",
+        "run_id": "b16d3230b2554df1acde1f9931e521e1",
+        "bag_sha256": {
+          "metadata.yaml": "a35295514e8d1cd1a11556dbcc8b28807b47fcfb39862c167ebac716042070df",
+          "bag_0.db3": "fcd470a38a78678aa3feea822b449b3d50b83d1f972b0254964fd328df74148e"
+        },
+        "trace_sha256": "0c6cbaebdafb0f3e6b713436a3ee97d7553674e8f3029d4d5dacf94806cb0d52",
+        "recorded_disposition": "ARRIVED",
+        "recorded_goal_error_m": 0.0732,
+        "physical_x11_to_x13": {
+          "elapsed_at_x11_s": 21.739,
+          "elapsed_at_x13_s": 26.963,
+          "duration_s": 5.223,
+          "y_at_x11_m": 13.009,
+          "y_at_x13_m": 13.375,
+          "travel_m": 2.034
+        },
+        "first_crossing_track": null,
+        "fixed_pose_counts": {
+          "compared_ticks": 886,
+          "changed_pre_shield_target_ticks": 150,
+          "crossing_target_ticks": 0,
+          "measured_target_matches_baseline": 218,
+          "rejoin_ticks": 119,
+          "rejoin_positive_target_ticks": 119,
+          "recorded_yield_to_rejoin_ticks": 0,
+          "active_crossing_rejoin_ticks": 0
+        }
+      },
+      {
+        "source": ".cowork/m6/confirmation/primary/058-confirm-crossing-operational-07-attempt-0",
+        "run_id": "2145e1795d5b4faeb4895b1bfe11a62e",
+        "bag_sha256": {
+          "metadata.yaml": "93cb6d763c08796a2b973d9d62a1b47f2185a9f378f0f3ed2f50c0d9d9f84fe0",
+          "bag_0.db3": "2b20e5a0acea7574c16354c90b125c8b009422db1e946b5888041bf980c08593"
+        },
+        "trace_sha256": "0ead3826919e5a58b9db092c3dff2049660a2151b785fb517bfbd7b0a5c96700",
+        "recorded_disposition": "ARRIVED",
+        "recorded_goal_error_m": 0.0712,
+        "physical_x11_to_x13": {
+          "elapsed_at_x11_s": 20.307,
+          "elapsed_at_x13_s": 27.374,
+          "duration_s": 7.066,
+          "y_at_x11_m": 12.627,
+          "y_at_x13_m": 12.978,
+          "travel_m": 2.032
+        },
+        "first_crossing_track": {
+          "elapsed_s": 20.236,
+          "track_map_xy_m": [
+            13.627,
+            15.422
+          ],
+          "track_velocity_map_mps": [
+            -0.003,
+            -0.653
+          ],
+          "passing_side": "left",
+          "scan_history_s": 1.6,
+          "path_revision": 14,
+          "recorded_v_mps_w_radps": [
+            0.44982562959194183,
+            0.017894083634018898
+          ],
+          "candidate_v_mps_w_radps": [
+            0.4313,
+            0.5139
+          ]
+        },
+        "fixed_pose_counts": {
+          "compared_ticks": 887,
+          "changed_pre_shield_target_ticks": 174,
+          "crossing_target_ticks": 65,
+          "measured_target_matches_baseline": 223,
+          "rejoin_ticks": 126,
+          "rejoin_positive_target_ticks": 126,
+          "recorded_yield_to_rejoin_ticks": 0,
+          "active_crossing_rejoin_ticks": 0,
+          "crossing_wait_ticks": 168,
+          "crossing_alignment_ticks": 0
+        }
+      },
+      {
+        "source": ".cowork/m6/confirmation/primary/291-confirm-crossing-operational-36-attempt-0",
+        "run_id": "6dfe314f97b245f3a8239725ecb31029",
+        "bag_sha256": {
+          "metadata.yaml": "c1d12f7852de6112cec88cc0fcfadb6cf8798b82bf8c859a784500b658719762",
+          "bag_0.db3": "8e98296f4a3dbd20a116c07bf6978c72e9ed7934d58844c62492e7c115726495"
+        },
+        "trace_sha256": "56966c43d2c8bada4738cc51196b42b0834f19b84a4b2b8d647852ce061333c1",
+        "recorded_disposition": "ARRIVED",
+        "recorded_goal_error_m": 0.0785,
+        "physical_x11_to_x13": {
+          "elapsed_at_x11_s": 20.515,
+          "elapsed_at_x13_s": 27.146,
+          "duration_s": 6.631,
+          "y_at_x11_m": 12.931,
+          "y_at_x13_m": 13.294,
+          "travel_m": 2.033
+        },
+        "first_crossing_track": {
+          "elapsed_s": 19.868,
+          "track_map_xy_m": [
+            13.606,
+            15.628
+          ],
+          "track_velocity_map_mps": [
+            -0.055,
+            -0.633
+          ],
+          "passing_side": "left",
+          "scan_history_s": 1.5,
+          "path_revision": 17,
+          "recorded_v_mps_w_radps": [
+            0.4497538357973099,
+            -0.09784727543592453
+          ],
+          "candidate_v_mps_w_radps": [
+            0.4435,
+            0.2875
+          ]
+        },
+        "fixed_pose_counts": {
+          "compared_ticks": 890,
+          "changed_pre_shield_target_ticks": 50,
+          "crossing_target_ticks": 95,
+          "measured_target_matches_baseline": 221,
+          "rejoin_ticks": 35,
+          "rejoin_positive_target_ticks": 35,
+          "recorded_yield_to_rejoin_ticks": 1,
+          "active_crossing_rejoin_ticks": 0,
+          "crossing_wait_ticks": 126,
+          "crossing_alignment_ticks": 0
+        }
+      }
+    ],
+    "baseline_review": [
+      {
+        "source": ".cowork/m5/live-qqRzxJON/output/study/development/confirm-crossing-00",
+        "run_id": "86ee8581126a43fdaff18535b9c911ad",
+        "bag_sha256": {
+          "metadata.yaml": "34db7e02b9956c6b3273c7bd597d19548807c36c994c31efb73f16c70a99854d",
+          "bag_0.db3": "db1a7356fcd53c354e303c69a6c6829ae5c53488ee7a36758d9f81792fe9223b"
+        },
+        "trace_sha256": "35c3cc0f55552a73d74ec918b36a79b2dde48f1392a5d6ea30e7e888bebce551",
+        "recorded_disposition": "TIMEOUT",
+        "recorded_goal_error_m": 3.0627,
+        "physical_x11_to_x13": {
+          "elapsed_at_x11_s": 34.655,
+          "elapsed_at_x13_s": 39.98,
+          "duration_s": 5.325,
+          "y_at_x11_m": 12.779,
+          "y_at_x13_m": 14.043,
+          "travel_m": 2.382
+        },
+        "first_crossing_track": null,
+        "fixed_pose_counts": {
+          "compared_ticks": 882,
+          "changed_pre_shield_target_ticks": 311,
+          "crossing_target_ticks": 0,
+          "measured_target_matches_baseline": 874,
+          "rejoin_ticks": 375,
+          "rejoin_positive_target_ticks": 358,
+          "recorded_yield_to_rejoin_ticks": 0,
+          "active_crossing_rejoin_ticks": 0
+        }
+      },
+      {
+        "source": ".cowork/m5/live-qqRzxJON/output/study/development/confirm-crossing-01",
+        "run_id": "3cd59c3429b2410fba674bc1f65bcab7",
+        "bag_sha256": {
+          "metadata.yaml": "933a2959495dacd5411e028738cf87700e3745948b8c3c35df6c6f15821cc894",
+          "bag_0.db3": "e2630110de0747b4756d73f558e95342b252c543545dbb783e6b335704a0d1ef"
+        },
+        "trace_sha256": "2fec4be596d5183d7e7646c7240dea4f5df4eb49362291cece0d588d0db664b5",
+        "recorded_disposition": "BLOCKED_TIMEOUT",
+        "recorded_goal_error_m": 44.5983,
+        "physical_x11_to_x13": null,
+        "first_crossing_track": null,
+        "fixed_pose_counts": {
+          "compared_ticks": 569,
+          "changed_pre_shield_target_ticks": 2,
+          "crossing_target_ticks": 0,
+          "measured_target_matches_baseline": 49,
+          "rejoin_ticks": 2,
+          "rejoin_positive_target_ticks": 2,
+          "recorded_yield_to_rejoin_ticks": 0,
+          "active_crossing_rejoin_ticks": 0
+        }
+      },
+      {
+        "source": ".cowork/m5/live-qqRzxJON/output/study/development/confirm-crossing-02",
+        "run_id": "d9e70b80c9204ce39df6b6fc34b24a06",
+        "bag_sha256": {
+          "metadata.yaml": "d62f0f78de468f557187277fef4879727fac47d178b26222174a664d5015c729",
+          "bag_0.db3": "18fad6d188c56f64901513e8940a472fb19046b48739fa80e827d226427c1afa"
+        },
+        "trace_sha256": "9cead24407f0a01be0cd7f0beb1d11e45f1e1b7a18ddd57954d02ae6a3aa6b8c",
+        "recorded_disposition": "BLOCKED_TIMEOUT",
+        "recorded_goal_error_m": 44.9152,
+        "physical_x11_to_x13": null,
+        "first_crossing_track": null,
+        "fixed_pose_counts": {
+          "compared_ticks": 545,
+          "changed_pre_shield_target_ticks": 116,
+          "crossing_target_ticks": 0,
+          "measured_target_matches_baseline": 224,
+          "rejoin_ticks": 102,
+          "rejoin_positive_target_ticks": 102,
+          "recorded_yield_to_rejoin_ticks": 2,
+          "active_crossing_rejoin_ticks": 0
+        }
+      },
+      {
+        "source": ".cowork/m5/live-qqRzxJON/output/study/development/confirm-crossing-03",
+        "run_id": "b08eaed79781496eaf3f1169bfb50df4",
+        "bag_sha256": {
+          "metadata.yaml": "dd33fbee485cf1f1e778ce751baff83cf2c2ae895387e12a826a7376d7dadae5",
+          "bag_0.db3": "0f9fbcf9d4dac8d67193a6c125c49e45644e3ace87a32ecf76a6bb07f9457b38"
+        },
+        "trace_sha256": "c1ade843f523827b6f7cbfbfeb548be850bd3b70b50ab8e3c36028627b71ac23",
+        "recorded_disposition": "TIMEOUT",
+        "recorded_goal_error_m": 2.7221,
+        "physical_x11_to_x13": {
+          "elapsed_at_x11_s": 33.012,
+          "elapsed_at_x13_s": 38.919,
+          "duration_s": 5.907,
+          "y_at_x11_m": 13.474,
+          "y_at_x13_m": 15.197,
+          "travel_m": 2.65
+        },
+        "first_crossing_track": null,
+        "fixed_pose_counts": {
+          "compared_ticks": 880,
+          "changed_pre_shield_target_ticks": 353,
+          "crossing_target_ticks": 0,
+          "measured_target_matches_baseline": 776,
+          "rejoin_ticks": 330,
+          "rejoin_positive_target_ticks": 330,
+          "recorded_yield_to_rejoin_ticks": 0,
+          "active_crossing_rejoin_ticks": 0
+        }
+      }
+    ],
+    "integrated_timeout": [
+      {
+        "source": ".cowork/m5/live-uwObjbiN/output/study/development/confirm-crossing-00",
+        "run_id": "d4d1a45427a944e98e3c062c448da441",
+        "bag_sha256": {
+          "metadata.yaml": "b044011d4fdf51bebe24ad6fff94223b58ed2e0aa1fd913b0b09ea6d56dfe310",
+          "bag_0.db3": "aea6b9064f2559546585692848ea169ce51b371453a7d307b1dab0cfd00b189b"
+        },
+        "trace_sha256": "952cbbd92ceb342e05d76907a21389b9d2cd3475d027bd9bd1ccf2a5e8cd3b6f",
+        "recorded_disposition": "TIMEOUT",
+        "recorded_goal_error_m": 1.0112,
+        "physical_x11_to_x13": {
+          "elapsed_at_x11_s": 21.092,
+          "elapsed_at_x13_s": 32.527,
+          "duration_s": 11.435,
+          "y_at_x11_m": 11.651,
+          "y_at_x13_m": 9.923,
+          "travel_m": 3.59
+        },
+        "first_crossing_track": null,
+        "fixed_pose_counts": {
+          "compared_ticks": 890,
+          "changed_pre_shield_target_ticks": 0,
+          "crossing_target_ticks": 0,
+          "measured_target_matches_baseline": 98
+        }
+      }
+    ],
+    "shifted_development": [
+      {
+        "source": ".cowork/m5/live-j5CNjldf/output/study/development/dev-forklift-crossing",
+        "run_id": "2907b41f7bc24c518cd523e77cc9804c",
+        "bag_sha256": {
+          "metadata.yaml": "49d776d12f37b6824946ad7e19c292415894cbe8c1fd5bb327373e18adaa169c",
+          "bag_0.db3": "471d51098685613e2920567b0c3a1e866002192bc7da194c21ab92715ee2afe9"
+        },
+        "trace_sha256": "5a0ce81e3eba7b806fb9dbcaff6db5c21e3ec3382c9e7f2c6f464e86ff69bf44",
+        "recorded_disposition": "ARRIVED",
+        "recorded_goal_error_m": 0.074,
+        "physical_x11_to_x13": {
+          "elapsed_at_x11_s": 26.225,
+          "elapsed_at_x13_s": 35.437,
+          "duration_s": 9.211,
+          "y_at_x11_m": 12.954,
+          "y_at_x13_m": 15.121,
+          "travel_m": 3.301
+        },
+        "first_crossing_track": null,
+        "fixed_pose_counts": {
+          "compared_ticks": 891,
+          "changed_pre_shield_target_ticks": 202,
+          "crossing_target_ticks": 0,
+          "measured_target_matches_baseline": 890,
+          "rejoin_ticks": 192,
+          "rejoin_positive_target_ticks": 192,
+          "recorded_yield_to_rejoin_ticks": 0,
+          "active_crossing_rejoin_ticks": 0
+        }
+      }
+    ],
+    "curved_approaches": [
+      {
+        "source": ".cowork/m5/live-aCvuNfmb/output/study/development/confirm-crossing-00",
+        "run_id": "4aeb5e9834394762be4beeed45d72356",
+        "bag_sha256": {
+          "metadata.yaml": "c0c8bf5c745e28b453c19b5e30573c795479b07bfdeca0a6520f10cd0bf07d7e",
+          "bag_0.db3": "7cbd18a962cfdbe8f3d8cc0b1df5862dedb163d7827a08c81963dfe05cc1cd2f"
+        },
+        "trace_sha256": "9721b04ea4426ebf3f2e5ff3f269c3ee0742ef59e7cb046c57cc8830bdb7f6a2",
+        "recorded_disposition": "TIMEOUT",
+        "recorded_goal_error_m": 2.3452,
+        "physical_x11_to_x13": {
+          "elapsed_at_x11_s": 23.963,
+          "elapsed_at_x13_s": 33.904,
+          "duration_s": 9.941,
+          "y_at_x11_m": 11.387,
+          "y_at_x13_m": 9.758,
+          "travel_m": 3.335
+        },
+        "first_crossing_track": {
+          "elapsed_s": 19.868,
+          "track_map_xy_m": [
+            13.637,
+            15.634
+          ],
+          "track_velocity_map_mps": [
+            -0.019,
+            -0.617
+          ],
+          "passing_side": "left",
+          "scan_history_s": 1.6,
+          "path_revision": 12,
+          "recorded_v_mps_w_radps": [
+            0.3374244421720505,
+            -0.5649999976158142
+          ],
+          "candidate_v_mps_w_radps": [
+            0.4064,
+            0.565
+          ]
+        },
+        "fixed_pose_counts": {
+          "compared_ticks": 887,
+          "changed_pre_shield_target_ticks": 167,
+          "crossing_target_ticks": 45,
+          "measured_target_matches_baseline": 512,
+          "rejoin_ticks": 172,
+          "rejoin_positive_target_ticks": 155,
+          "recorded_yield_to_rejoin_ticks": 0,
+          "active_crossing_rejoin_ticks": 0,
+          "crossing_wait_ticks": 52,
+          "crossing_alignment_ticks": 88
+        }
+      },
+      {
+        "source": ".cowork/m5/live-aCvuNfmb/output/study/development/confirm-crossing-01",
+        "run_id": "760ff5f69b4c4e929bdc229e4bb58e74",
+        "bag_sha256": {
+          "metadata.yaml": "0d25a6cff0336fcc2985a05b72ae9092b742f2592338bda9b94c838788e598c3",
+          "bag_0.db3": "bc96d7aa5314147fa6ad7a582fb4633db3e1c878757bc743a977f69bb5ecb088"
+        },
+        "trace_sha256": "88668af07aaf30bf4cf64fa316fd1518d87cdd9791aa9798c89e142841f45890",
+        "recorded_disposition": "TIMEOUT",
+        "recorded_goal_error_m": 2.2353,
+        "physical_x11_to_x13": {
+          "elapsed_at_x11_s": 27.365,
+          "elapsed_at_x13_s": 35.293,
+          "duration_s": 7.928,
+          "y_at_x11_m": 11.992,
+          "y_at_x13_m": 9.898,
+          "travel_m": 3.064
+        },
+        "first_crossing_track": {
+          "elapsed_s": 20.208,
+          "track_map_xy_m": [
+            13.619,
+            15.422
+          ],
+          "track_velocity_map_mps": [
+            -0.031,
+            -0.678
+          ],
+          "passing_side": "left",
+          "scan_history_s": 1.5,
+          "path_revision": 13,
+          "recorded_v_mps_w_radps": [
+            0.22076985239982605,
+            0.5649999976158142
+          ],
+          "candidate_v_mps_w_radps": [
+            0.4428,
+            -0.3699
+          ]
+        },
+        "fixed_pose_counts": {
+          "compared_ticks": 871,
+          "changed_pre_shield_target_ticks": 182,
+          "crossing_target_ticks": 65,
+          "measured_target_matches_baseline": 470,
+          "rejoin_ticks": 182,
+          "rejoin_positive_target_ticks": 182,
+          "recorded_yield_to_rejoin_ticks": 0,
+          "active_crossing_rejoin_ticks": 0,
+          "crossing_wait_ticks": 101,
+          "crossing_alignment_ticks": 72
+        }
+      },
+      {
+        "source": ".cowork/m5/live-aCvuNfmb/output/study/development/confirm-crossing-02",
+        "run_id": "2250a2f9a6cb478c970866cbdbd185ae",
+        "bag_sha256": {
+          "metadata.yaml": "a0a67ed5193de3e2a0e6a07bbee0a9c7b4491ec5727023f138eb4d5c924b1853",
+          "bag_0.db3": "e2e06c34cf64ddca8ac799e748d554b675f6863d3091ca4e29448c2af4e460f2"
+        },
+        "trace_sha256": "71c4e15feb3f7adb474da8d4d1d91fc1bb222620276f1546d47ca771bc8dd098",
+        "recorded_disposition": "TIMEOUT",
+        "recorded_goal_error_m": 4.6741,
+        "physical_x11_to_x13": {
+          "elapsed_at_x11_s": 28.225,
+          "elapsed_at_x13_s": 40.048,
+          "duration_s": 11.823,
+          "y_at_x11_m": 13.206,
+          "y_at_x13_m": 9.86,
+          "travel_m": 4.299
+        },
+        "first_crossing_track": null,
+        "fixed_pose_counts": {
+          "compared_ticks": 884,
+          "changed_pre_shield_target_ticks": 294,
+          "crossing_target_ticks": 0,
+          "measured_target_matches_baseline": 883,
+          "rejoin_ticks": 230,
+          "rejoin_positive_target_ticks": 212,
+          "recorded_yield_to_rejoin_ticks": 0,
+          "active_crossing_rejoin_ticks": 0
+        }
+      },
+      {
+        "source": ".cowork/m5/live-aCvuNfmb/output/study/development/confirm-crossing-03",
+        "run_id": "e3ac16a60cfa44199b080f789a0b04db",
+        "bag_sha256": {
+          "metadata.yaml": "dfbb64148893ba6b24b5ab05c8483a808b9dfe7980e7a0fc66ba11d83c4e3ce5",
+          "bag_0.db3": "3c027d0a6251c19f2675167bf2f81e4fd295cd32f92c689db36e5dc3f5082322"
+        },
+        "trace_sha256": "1d493d6fb244d061547f2b006ae3eb26d6fe515ebc6f63d8b74d67fa490b5061",
+        "recorded_disposition": "BLOCKED_TIMEOUT",
+        "recorded_goal_error_m": 46.7392,
+        "physical_x11_to_x13": null,
+        "first_crossing_track": null,
+        "fixed_pose_counts": {
+          "compared_ticks": 400,
+          "changed_pre_shield_target_ticks": 0,
+          "crossing_target_ticks": 0,
+          "measured_target_matches_baseline": 8
+        }
+      }
+    ],
+    "crossing_handoffs": [
+      {
+        "source": ".cowork/m5/live-2jAyzIUN/output/study/development/confirm-crossing-00",
+        "run_id": "9cea2740b0ac48e386aa0ec491ed5c3f",
+        "bag_sha256": {
+          "metadata.yaml": "3c145f4be273262606b75417d49bff402c25b2eb9c9cf932a592c7322252c59c",
+          "bag_0.db3": "2549dbda2ef700dc0f5a452e089e0a56d701a146ca14582c1d218a18c1f71211"
+        },
+        "trace_sha256": "ed0d2a233e574937e686f64aef83fe3e84931fa7c628d7e3b3e1f14b3bcc720d",
+        "recorded_disposition": "TIMEOUT",
+        "recorded_goal_error_m": 5.4119,
+        "physical_x11_to_x13": {
+          "elapsed_at_x11_s": 35.878,
+          "elapsed_at_x13_s": 43.52,
+          "duration_s": 7.642,
+          "y_at_x11_m": 13.772,
+          "y_at_x13_m": 16.49,
+          "travel_m": 3.427
+        },
+        "first_crossing_track": {
+          "elapsed_s": 19.768,
+          "track_map_xy_m": [
+            13.623,
+            15.693
+          ],
+          "track_velocity_map_mps": [
+            -0.021,
+            -0.626
+          ],
+          "passing_side": "left",
+          "scan_history_s": 1.5,
+          "path_revision": 11,
+          "recorded_v_mps_w_radps": [
+            0.4371492639183998,
+            -0.4201614707708359
+          ],
+          "candidate_v_mps_w_radps": [
+            0.4371,
+            -0.4202
+          ]
+        },
+        "fixed_pose_counts": {
+          "compared_ticks": 887,
+          "changed_pre_shield_target_ticks": 347,
+          "crossing_target_ticks": 92,
+          "measured_target_matches_baseline": 672,
+          "rejoin_ticks": 346,
+          "rejoin_positive_target_ticks": 322,
+          "recorded_yield_to_rejoin_ticks": 143,
+          "active_crossing_rejoin_ticks": 143,
+          "crossing_wait_ticks": 0,
+          "crossing_alignment_ticks": 0
+        }
+      },
+      {
+        "source": ".cowork/m5/live-2jAyzIUN/output/study/development/confirm-crossing-01",
+        "run_id": "0d218eb4e5e943c18b657f4ac4328c92",
+        "bag_sha256": {
+          "metadata.yaml": "e3718ddf84da442a690eaae84d3e6e9c7c4ec752a19c5e4764fb4f43d23d8b23",
+          "bag_0.db3": "fd87a0f72e00acd03343aabab49c79be0db85b20cb46bfc7fec6b4a568571ff0"
+        },
+        "trace_sha256": "b8d76705c92a7c4ff363cb213bd25a3247782ca2e508a46df5173e67dc4b094e",
+        "recorded_disposition": "TIMEOUT",
+        "recorded_goal_error_m": 5.9658,
+        "physical_x11_to_x13": {
+          "elapsed_at_x11_s": 23.842,
+          "elapsed_at_x13_s": 42.978,
+          "duration_s": 19.136,
+          "y_at_x11_m": 12.292,
+          "y_at_x13_m": 10.165,
+          "travel_m": 3.449
+        },
+        "first_crossing_track": {
+          "elapsed_s": 19.916,
+          "track_map_xy_m": [
+            13.645,
+            15.619
+          ],
+          "track_velocity_map_mps": [
+            0.0,
+            -0.609
+          ],
+          "passing_side": "left",
+          "scan_history_s": 1.5,
+          "path_revision": 11,
+          "recorded_v_mps_w_radps": [
+            0.446172371506691,
+            0.2129906415939331
+          ],
+          "candidate_v_mps_w_radps": [
+            0.4462,
+            0.213
+          ]
+        },
+        "fixed_pose_counts": {
+          "compared_ticks": 888,
+          "changed_pre_shield_target_ticks": 149,
+          "crossing_target_ticks": 119,
+          "measured_target_matches_baseline": 885,
+          "rejoin_ticks": 172,
+          "rejoin_positive_target_ticks": 165,
+          "recorded_yield_to_rejoin_ticks": 0,
+          "active_crossing_rejoin_ticks": 0,
+          "crossing_wait_ticks": 119,
+          "crossing_alignment_ticks": 0
+        }
+      }
+    ]
+  }
+}

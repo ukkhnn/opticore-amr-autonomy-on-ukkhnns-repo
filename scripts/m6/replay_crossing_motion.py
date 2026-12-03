@@ -37,7 +37,7 @@ def physical_interval(directory, run, store):
             "travel_m": round(float(np.linalg.norm(np.diff(section[:, 1:], axis=0), axis=1).sum()), 3)}
 
 
-def replay(directory, row, versions, store, *, count_alignment=False):
+def replay(directory, row, versions, store, *, count_alignment=False, count_rejoin=False):
     run = json.loads((directory / "run.json").read_text())
     if (run["run_id"] != row["run_id"] or sha256_file(directory / "run.json") != row["run_sha256"]
             or any(sha256_file(directory / "bag" / f) != digest for f, digest in row["bag_sha256"].items())):
@@ -55,6 +55,15 @@ def replay(directory, row, versions, store, *, count_alignment=False):
         counts["compared_ticks"] += 1
         counts["changed_pre_shield_target_ticks"] += int(np.max(np.abs(np.subtract(before, after))) > .0002)
         counts["crossing_target_ticks"] += int(new.mode == "CROSS")
+        if count_rejoin:
+            counts["measured_target_matches_baseline"] += int(np.max(np.abs(np.subtract(f.measured_target, before))) <= .0002)
+            if new.mode == "REJOIN":
+                counts["rejoin_ticks"] += 1
+                counts["rejoin_positive_target_ticks"] += int(after[0] > .03)
+                counts["recorded_yield_to_rejoin_ticks"] += int(f.recorded_mode == "YIELD")
+                counts["active_crossing_rejoin_ticks"] += int(new.crossing is not None)
+                if after[0] > min(.45, max(0., f.actor_target[0])) + .0002:
+                    raise ValueError("rejoin exceeded its velocity authority")
         if new.crossing is None:
             continue
         counts["crossing_wait_ticks"] += int(new.mode == "YIELD")
@@ -79,10 +88,15 @@ def replay(directory, row, versions, store, *, count_alignment=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", required=True, type=Path)
-    parser.add_argument("--curved-approaches", action="store_true",
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--curved-approaches", action="store_true",
                         help="compare the measured A* connector with its straight-aisle predecessor")
+    mode.add_argument("--rejoin", action="store_true",
+                      help="isolate the measured shortcut against its immediate Git parent")
     args = parser.parse_args()
     revisions = ("6626d1d", "6f2b2c7") if args.curved_approaches else ("ded2c93", "6626d1d")
+    if args.rejoin:
+        revisions = "456db02", "5529e80"
     versions = [load_controller(rev, with_guidance=True) for rev in revisions]
     store = get_typestore(Stores.ROS2_HUMBLE)
     groups = {"published_arrivals": (PRIMARY, PUBLISHED, "rows", "confirm-crossing", {1, 7, 36})}
@@ -92,9 +106,13 @@ def main():
             ("j5CNjldf", "shifted_development", "dev-forklift-crossing", {0})):
         directory = ROOT / f".cowork/m5/live-{session}/output/study/development"
         groups[group] = directory, directory/"report.json", "trials", mission, repeats
-    if args.curved_approaches:
+    if args.curved_approaches or args.rejoin:
         directory = ROOT / ".cowork/m5/live-aCvuNfmb/output/study/development"
-        groups["curved_approaches"] = directory, directory / "report.json", "trials", "confirm-crossing", {0, 1}
+        repeats = set(range(4)) if args.rejoin else {0, 1}
+        groups["curved_approaches"] = directory, directory / "report.json", "trials", "confirm-crossing", repeats
+    if args.rejoin:
+        directory = ROOT / ".cowork/m5/live-2jAyzIUN/output/study/development"
+        groups["crossing_handoffs"] = directory, directory / "report.json", "trials", "confirm-crossing", {0, 1}
     report = {"scope": "Frozen controller replay at recorded poses and velocities through 45 seconds. "
                        "Physical timing and disposition belong to the original runs. X coordinates are map metres. "
                        "The new vehicle motion, shield and arrival time are not simulated.",
@@ -106,7 +124,7 @@ def main():
             raise ValueError(f"incomplete development group {name}")
         report["groups"][name] = [
             replay(directory / r.get("directory", r["mission"]), r, [v[0] for v in versions], store,
-                   count_alignment=args.curved_approaches) for r in rows]
+                   count_alignment=args.curved_approaches or args.rejoin, count_rejoin=args.rejoin) for r in rows]
     with args.out.open("x") as stream:
         stream.write(json.dumps(report, indent=2, allow_nan=False) + "\n")
 
