@@ -1,0 +1,689 @@
+{
+  "scope": "Native Gazebo development runs. The straight comparison repeats the same published mission. The oblique approaches use separate development geometry and runtime.",
+  "method": "Interpolate ground-truth progress along the recorded start\u2013goal axis. Report elapsed time at the first crossing of each station. Between 5 and 15 m use travelled distance and each ground-truth sample interval's speed magnitude: stopped below 0.03 m/s, slow from 0.03 to below 0.30 m/s. Integrate recorded health and final arbiter states until their next timestamps. Nearest actor distance pairs observed Gazebo centres at actor timestamps. Count active Gazebo contact samples and the maximum cumulative counter.",
+  "first_stations_m": [
+    5,
+    8,
+    15,
+    30
+  ],
+  "straight_baseline": {
+    "directory": ".cowork/m5/live-qqRzxJON/output/study/development",
+    "report_sha256": "c7f673841870e5d10ec890ec944367fc02fc117709a89254197e7d800711f8a2",
+    "acquisition_revision": "aa013d6154d7ff80c4ab22106e8b9be86353529e",
+    "geometry": {
+      "confirm-head_on": {
+        "start": [
+          51.5,
+          -13.0
+        ],
+        "goal": [
+          2.5,
+          -13.0
+        ],
+        "actor": {
+          "size": [
+            0.5,
+            0.5,
+            1.3
+          ],
+          "knots": [
+            [
+              0,
+              27.5,
+              -13.0
+            ],
+            [
+              2,
+              27.5,
+              -13.0
+            ],
+            [
+              25,
+              45.5,
+              -13.0
+            ]
+          ]
+        }
+      }
+    },
+    "trials": [
+      {
+        "mission": "confirm-head_on",
+        "repeat": 0,
+        "directory": "confirm-head_on-00",
+        "run_id": "01141a733e1a4447b98e0a3122771d91",
+        "raw_sha256": {
+          "run.json": "292f33cdeae2f2ac4ec27142d51317e761bef89bc788a7395d8eb1413176365d",
+          "episodes.csv": "00b3ef8fff2794503bc1686660085355f814c6bcf6ae536d33a35bbffd1aabe8",
+          "actor.jsonl": "70d0c02f88ccd78937ec47bc059c6d38c95e011ec0a57729fd75cc653fef95d1",
+          "episodes.events.jsonl": "34a29dadfe5bd288478faadfe71f95e9461b918f608246ed5b64a56c8c149b09",
+          "bag": {
+            "metadata.yaml": "411f14952a1cea9139d9242e9995c0851c2b8eff07aa40aa2b91f0ea3f3913c5",
+            "bag_0.db3": "1b7803bcc303cc5d829daf4192e6c82bbfa5de3442f83733eeb4c261d1cba351"
+          }
+        },
+        "termination": "TIMEOUT",
+        "elapsed_s": 120.0,
+        "goal_error_m": 0.91,
+        "nearest_actor_centres_m": 0.908,
+        "contact_samples": 2318,
+        "active_contacts": 0,
+        "max_contact_events": 0,
+        "first_station_elapsed_s": [
+          15.468,
+          30.491,
+          46.406,
+          79.76
+        ],
+        "from_5m": {
+          "end": "15m",
+          "duration_s": 30.938,
+          "physical_travel_m": 10.722,
+          "physical_stopped_s": 2.0,
+          "physical_slow_moving_s": 6.5,
+          "final_forward_command_below_0p03_s": 4.696,
+          "arbiter_state_s": {
+            "LEARNED": 30.09,
+            "WAIT_REPLAN": 0.848
+          },
+          "navigation_mode_s": {
+            "ALIGN": 3.672,
+            "PASS": 5.364,
+            "TRACK": 19.994,
+            "YIELD": 1.908
+          },
+          "shield_mode_s": {
+            "CLAMP": 1.7,
+            "PASS": 28.538,
+            "STOP": 0.7
+          },
+          "faults_s": {}
+        }
+      },
+      {
+        "mission": "confirm-head_on",
+        "repeat": 1,
+        "directory": "confirm-head_on-01",
+        "run_id": "a57ee7254cba4cd18e584fd63799ddee",
+        "raw_sha256": {
+          "run.json": "64982ee8b3f663ae53e4e221360612d3a845e7cf7a316abf6911e84edaf8ef1c",
+          "episodes.csv": "8775934f84653547c4a6714a801a418b3357e2458b2943b4fbf57297d6fdd485",
+          "actor.jsonl": "e1fb0e18f8f78588157535d1c79c31093d9a8cabecd010c2250f3606472e3958",
+          "episodes.events.jsonl": "3897e11f43a523207e748518ca68f3b60b3412616a6c74725387a3170785e936",
+          "bag": {
+            "metadata.yaml": "02c01df97ec438f1744fa2e8b8fee69e535720e5dc30c4efd72f503f0067c9ed",
+            "bag_0.db3": "26bb19a5f64ac83ae6ad83acd98adfe1d5c6d4d81b33114947e8334ac3a57875"
+          }
+        },
+        "termination": "TIMEOUT",
+        "elapsed_s": 120.0,
+        "goal_error_m": 2.1749,
+        "nearest_actor_centres_m": 0.7848,
+        "contact_samples": 2313,
+        "active_contacts": 0,
+        "max_contact_events": 0,
+        "first_station_elapsed_s": [
+          15.916,
+          33.483,
+          49.069,
+          82.429
+        ],
+        "from_5m": {
+          "end": "15m",
+          "duration_s": 33.154,
+          "physical_travel_m": 10.685,
+          "physical_stopped_s": 3.78,
+          "physical_slow_moving_s": 7.04,
+          "final_forward_command_below_0p03_s": 8.456,
+          "arbiter_state_s": {
+            "LEARNED": 32.554,
+            "WAIT_REPLAN": 0.6
+          },
+          "navigation_mode_s": {
+            "ALIGN": 6.528,
+            "CENTER": 0.448,
+            "PASS": 2.84,
+            "TRACK": 21.062,
+            "YIELD": 2.276
+          },
+          "shield_mode_s": {
+            "CLAMP": 1.2,
+            "PASS": 29.878,
+            "STOP": 2.076
+          },
+          "faults_s": {}
+        }
+      },
+      {
+        "mission": "confirm-head_on",
+        "repeat": 2,
+        "directory": "confirm-head_on-02",
+        "run_id": "c47ce59d50ec4d3fb67e6a54316c8f8b",
+        "raw_sha256": {
+          "run.json": "a945b364d5136b21faa413257a676bba5aa6f50e60566e7c4533b82c6c3861ef",
+          "episodes.csv": "fdd0de1492eb9578b4776fc02af1c62c31dff32ebad9e3358bf172450c34483f",
+          "actor.jsonl": "15b262a3299fe1285cd7334c19b86fc066701275c7087de08e85b08ff94d4291",
+          "episodes.events.jsonl": "957f258a48182a523615dfdfc5cc491013b4721a3d1d2e8e13f5a9cf0d7ba98c",
+          "bag": {
+            "metadata.yaml": "30f2cc651da277ca67f2dd7a21386c414c8acf8ddfbad08d5acefbb3c025b2b8",
+            "bag_0.db3": "b7dd1b63007c7fc22125495af35c413586e93747ec961172c9350be6d62529a2"
+          }
+        },
+        "termination": "TIMEOUT",
+        "elapsed_s": 120.0,
+        "goal_error_m": 0.1346,
+        "nearest_actor_centres_m": 0.8657,
+        "contact_samples": 2317,
+        "active_contacts": 0,
+        "max_contact_events": 0,
+        "first_station_elapsed_s": [
+          15.623,
+          25.983,
+          44.613,
+          77.991
+        ],
+        "from_5m": {
+          "end": "15m",
+          "duration_s": 28.99,
+          "physical_travel_m": 10.61,
+          "physical_stopped_s": 0.1,
+          "physical_slow_moving_s": 7.72,
+          "final_forward_command_below_0p03_s": 0.1,
+          "arbiter_state_s": {
+            "LEARNED": 28.99
+          },
+          "navigation_mode_s": {
+            "CENTER": 3.116,
+            "PASS": 8.728,
+            "TRACK": 16.342,
+            "YIELD": 0.804
+          },
+          "shield_mode_s": {
+            "CLAMP": 2.844,
+            "PASS": 25.942,
+            "STOP": 0.204
+          },
+          "faults_s": {}
+        }
+      },
+      {
+        "mission": "confirm-head_on",
+        "repeat": 3,
+        "directory": "confirm-head_on-03",
+        "run_id": "1e4c7b69e5d44f8483a8a2220ece9f95",
+        "raw_sha256": {
+          "run.json": "3bb8938460d190bbe33ef3e4a176e3b45ce2596d50acc91b51e5439ce3c6eaca",
+          "episodes.csv": "66fb3c53c92b69b377481359830c902e82be09e3bcee3650322a35dbbcd0c337",
+          "actor.jsonl": "af72681292ab649d1e98a4d7b6d80316969e74b3cc21a191496b8ce345af5531",
+          "episodes.events.jsonl": "49cf7cd03c24b0d29d29b8b9437e5bdeb57c36d6bc9cc4c090d4d8da3d3a66b0",
+          "bag": {
+            "metadata.yaml": "7d05a09382364c1caa5222c5cff5f1f4279b0b0cbb1fc6ab249a2f0500a8d345",
+            "bag_0.db3": "fddb0e891cd024f8e39aaa7d84ecaeefa0698a30bb224fade40a490109208898"
+          }
+        },
+        "termination": "TIMEOUT",
+        "elapsed_s": 120.0,
+        "goal_error_m": 1.1607,
+        "nearest_actor_centres_m": 0.8204,
+        "contact_samples": 2311,
+        "active_contacts": 0,
+        "max_contact_events": 0,
+        "first_station_elapsed_s": [
+          15.504,
+          29.596,
+          46.728,
+          80.119
+        ],
+        "from_5m": {
+          "end": "15m",
+          "duration_s": 31.224,
+          "physical_travel_m": 10.77,
+          "physical_stopped_s": 2.4,
+          "physical_slow_moving_s": 6.28,
+          "final_forward_command_below_0p03_s": 3.904,
+          "arbiter_state_s": {
+            "LEARNED": 30.272,
+            "WAIT_REPLAN": 0.952
+          },
+          "navigation_mode_s": {
+            "ALIGN": 2.232,
+            "CENTER": 8.308,
+            "PASS": 6.56,
+            "TRACK": 13.588,
+            "YIELD": 0.536
+          },
+          "shield_mode_s": {
+            "CLAMP": 0.804,
+            "PASS": 27.22,
+            "STOP": 3.2
+          },
+          "faults_s": {}
+        }
+      }
+    ]
+  },
+  "straight_candidate": {
+    "directory": ".cowork/m5/live-aCvuNfmb/output/study/development",
+    "report_sha256": "a4ef71a6ea3279738dc9f11ea2ef06e457c9c1fd50014200eb584f588c7628fd",
+    "acquisition_revision": "6626d1ddbcf228cc20264ff540c945e0d7fae7e4",
+    "geometry": {
+      "confirm-head_on": {
+        "start": [
+          51.5,
+          -13.0
+        ],
+        "goal": [
+          2.5,
+          -13.0
+        ],
+        "actor": {
+          "size": [
+            0.5,
+            0.5,
+            1.3
+          ],
+          "knots": [
+            [
+              0,
+              27.5,
+              -13.0
+            ],
+            [
+              2,
+              27.5,
+              -13.0
+            ],
+            [
+              25,
+              45.5,
+              -13.0
+            ]
+          ]
+        }
+      }
+    },
+    "trials": [
+      {
+        "mission": "confirm-head_on",
+        "repeat": 0,
+        "directory": "confirm-head_on-00",
+        "run_id": "1d3b40f3040347eb8ce0ee46dc922299",
+        "raw_sha256": {
+          "run.json": "c3dc59b4f952c32639dc4fbcf9413483d96883c91ff7143eb6a916868b7e3296",
+          "episodes.csv": "a1999357970284f9a522cd0fb358a1a5e39161edc10e381a67a6f9dc48ddaac4",
+          "actor.jsonl": "2253fb25f0302162f9811d06944dcb8a4ca1561fa0bf04ad5ebbea581e88f3e6",
+          "episodes.events.jsonl": "13663a2f7990efacf125d8d100157a7e3f09b082a32dc909cd03ed02e2a58695",
+          "bag": {
+            "metadata.yaml": "c653505bfad667e6fed9bb9ec1f90a9760f1f19374ca6541eed05bd85a52b9b9",
+            "bag_0.db3": "fefa48991db231a9c46cd3b2f51be983268b9c8741cad08f17428d33a0ded7b7"
+          }
+        },
+        "termination": "ARRIVED",
+        "elapsed_s": 117.372,
+        "goal_error_m": 0.0755,
+        "nearest_actor_centres_m": 0.9527,
+        "contact_samples": 2259,
+        "active_contacts": 0,
+        "max_contact_events": 0,
+        "first_station_elapsed_s": [
+          15.484,
+          23.446,
+          41.769,
+          75.119
+        ],
+        "from_5m": {
+          "end": "15m",
+          "duration_s": 26.284,
+          "physical_travel_m": 10.709,
+          "physical_stopped_s": 0.0,
+          "physical_slow_moving_s": 2.5,
+          "final_forward_command_below_0p03_s": 0.0,
+          "arbiter_state_s": {
+            "LEARNED": 26.284
+          },
+          "navigation_mode_s": {
+            "CENTER": 1.376,
+            "PASS": 12.652,
+            "TRACK": 12.256
+          },
+          "shield_mode_s": {
+            "CLAMP": 2.48,
+            "PASS": 23.804
+          },
+          "faults_s": {}
+        }
+      },
+      {
+        "mission": "confirm-head_on",
+        "repeat": 1,
+        "directory": "confirm-head_on-01",
+        "run_id": "53bb0f3e80154d739260ecbdb3d3ae84",
+        "raw_sha256": {
+          "run.json": "90f83da18c1db7daba5b2759c976b3ea97fd0703581f653dfeb57b2e39406908",
+          "episodes.csv": "8d2a04f253fd28b0b87a85736f21796f342581ad4d20f2fd5fc72f490b4b00f7",
+          "actor.jsonl": "aa2e18bcc644e5119848574fea4bf2854c9e16af38f1b9f8fd9cef47f476503d",
+          "episodes.events.jsonl": "b21d3941d8c29eeded48d9120af4c1f59a71a592e02fc7fd22c7e7c5139ae817",
+          "bag": {
+            "metadata.yaml": "9ad812dcd78192ad9ccd281db95d8dde903b226c5b04737599a17035883f7c4f",
+            "bag_0.db3": "e59711e5a6d8a0e12decfa548eed954ddef02bf95377d747b70cc20242f126a6"
+          }
+        },
+        "termination": "ARRIVED",
+        "elapsed_s": 117.032,
+        "goal_error_m": 0.074,
+        "nearest_actor_centres_m": 1.0165,
+        "contact_samples": 2252,
+        "active_contacts": 0,
+        "max_contact_events": 0,
+        "first_station_elapsed_s": [
+          15.489,
+          23.292,
+          41.337,
+          74.715
+        ],
+        "from_5m": {
+          "end": "15m",
+          "duration_s": 25.848,
+          "physical_travel_m": 10.533,
+          "physical_stopped_s": 0.0,
+          "physical_slow_moving_s": 2.78,
+          "final_forward_command_below_0p03_s": 0.0,
+          "arbiter_state_s": {
+            "LEARNED": 25.848
+          },
+          "navigation_mode_s": {
+            "CENTER": 2.768,
+            "PASS": 11.148,
+            "TRACK": 11.932
+          },
+          "shield_mode_s": {
+            "CLAMP": 1.776,
+            "PASS": 24.072
+          },
+          "faults_s": {}
+        }
+      },
+      {
+        "mission": "confirm-head_on",
+        "repeat": 2,
+        "directory": "confirm-head_on-02",
+        "run_id": "ad0c0a1944634814a2a2f4a040de2bfd",
+        "raw_sha256": {
+          "run.json": "8ee84596a92dc4ecdcbd036264cd8bf4cd9d40b76e95ab478c8f0f75dab59f14",
+          "episodes.csv": "abe874304bb30f3f61433c240ad7173d2c6ca125ebcee6c547ad15b5a96443bc",
+          "actor.jsonl": "0a0b6cff25acb71f1054c604f584cb39097363e5dfdd87fe05561c0b781f02f8",
+          "episodes.events.jsonl": "a1309b1a611c36e5c0a36d8ef36006f63930c27704baa45b6448de117f1905f6",
+          "bag": {
+            "metadata.yaml": "f694515753b593beb76b386d22af80e4b5ffc8b7606ec315315848f5c3a302d4",
+            "bag_0.db3": "841f0cf7e56f0b380a174a81c8ce847c2e4cfe13c20bb3bd34996671a60ef22e"
+          }
+        },
+        "termination": "TIMEOUT",
+        "elapsed_s": 120.0,
+        "goal_error_m": 1.3134,
+        "nearest_actor_centres_m": 1.0269,
+        "contact_samples": 2314,
+        "active_contacts": 0,
+        "max_contact_events": 0,
+        "first_station_elapsed_s": [
+          15.624,
+          24.89,
+          47.069,
+          80.445
+        ],
+        "from_5m": {
+          "end": "15m",
+          "duration_s": 31.446,
+          "physical_travel_m": 10.874,
+          "physical_stopped_s": 1.04,
+          "physical_slow_moving_s": 8.16,
+          "final_forward_command_below_0p03_s": 2.452,
+          "arbiter_state_s": {
+            "LEARNED": 30.694,
+            "WAIT_PATH": 0.752
+          },
+          "navigation_mode_s": {
+            "CENTER": 3.952,
+            "PASS": 13.188,
+            "TRACK": 12.498,
+            "YIELD": 1.808
+          },
+          "shield_mode_s": {
+            "CLAMP": 1.452,
+            "PASS": 29.246,
+            "unreported": 0.748
+          },
+          "faults_s": {
+            "OUTSIDE_DEVELOPMENT_CORRIDOR": 0.748
+          }
+        }
+      },
+      {
+        "mission": "confirm-head_on",
+        "repeat": 3,
+        "directory": "confirm-head_on-03",
+        "run_id": "3d08c6da289941b195b8493fc4140fc8",
+        "raw_sha256": {
+          "run.json": "2d4596245af167ed79996bbad2c0c0d3cf60f1477b487ea05bb2d6d53f94bcb2",
+          "episodes.csv": "d8b657046f0cb7f6b057dc368c2faf06fbcab3eec37a2417cbb5b04ebbd37aca",
+          "actor.jsonl": "e90bf6fb9804ebfa07b856951a85e7c6332c1b6fd34ba4442d65920c9d6a1366",
+          "episodes.events.jsonl": "8d4e9cb7a1fa0439383dc5cfaad94184a53a0d76f5f47de03dd6648675738d89",
+          "bag": {
+            "metadata.yaml": "99767ce73923c0398801bd54a14e54b0ec6be0efc9ace8f65b451e439f22092d",
+            "bag_0.db3": "0b434070cab8ee98893e3af60f0888e0fa3d227f288e8f7299a46d0b4dbbaf72"
+          }
+        },
+        "termination": "ARRIVED",
+        "elapsed_s": 117.32,
+        "goal_error_m": 0.078,
+        "nearest_actor_centres_m": 1.023,
+        "contact_samples": 2258,
+        "active_contacts": 0,
+        "max_contact_events": 0,
+        "first_station_elapsed_s": [
+          15.563,
+          23.28,
+          41.754,
+          75.152
+        ],
+        "from_5m": {
+          "end": "15m",
+          "duration_s": 26.191,
+          "physical_travel_m": 10.535,
+          "physical_stopped_s": 0.0,
+          "physical_slow_moving_s": 2.94,
+          "final_forward_command_below_0p03_s": 0.0,
+          "arbiter_state_s": {
+            "LEARNED": 26.191
+          },
+          "navigation_mode_s": {
+            "CENTER": 0.18,
+            "PASS": 11.208,
+            "TRACK": 14.803
+          },
+          "shield_mode_s": {
+            "CLAMP": 1.6,
+            "PASS": 24.591
+          },
+          "faults_s": {}
+        }
+      }
+    ]
+  },
+  "oblique_development": {
+    "directory": ".cowork/m5/live-j5CNjldf/output/study/development",
+    "report_sha256": "e2b9ce885e358d1ace77392a340101e1ffb32f3064cba9354242c7ed4f397e0c",
+    "acquisition_revision": "ded2c93fed4651f9d28aa2e11318ce0283878338",
+    "geometry": {
+      "dev-oncoming-north": {
+        "start": [
+          51.5,
+          -13.0
+        ],
+        "goal": [
+          14.5,
+          -13.0
+        ],
+        "actor": {
+          "size": [
+            0.5,
+            0.5,
+            1.3
+          ],
+          "knots": [
+            [
+              0,
+              31,
+              -11.5
+            ],
+            [
+              2,
+              31,
+              -11.5
+            ],
+            [
+              26,
+              46.65,
+              -13.98
+            ]
+          ]
+        }
+      },
+      "dev-oncoming-south": {
+        "start": [
+          51.5,
+          -13.0
+        ],
+        "goal": [
+          14.5,
+          -13.0
+        ],
+        "actor": {
+          "size": [
+            0.5,
+            0.5,
+            1.3
+          ],
+          "knots": [
+            [
+              0,
+              31,
+              -14.5
+            ],
+            [
+              2,
+              31,
+              -14.5
+            ],
+            [
+              26,
+              46.65,
+              -12.02
+            ]
+          ]
+        }
+      }
+    },
+    "trials": [
+      {
+        "mission": "dev-oncoming-north",
+        "repeat": 0,
+        "directory": "dev-oncoming-north",
+        "run_id": "d9204480f0f44a9d8302364a88ad4f61",
+        "raw_sha256": {
+          "run.json": "551fcd6a288ab47cdbd7a5183f6ed60b4b320be6afc1ccbebbedc9696496dcf5",
+          "episodes.csv": "5a3deb3c0a6e0510f4099761d273460c6514ef1eb314c131c1ff1c90fc7c14aa",
+          "actor.jsonl": "0ac1a258137543e185de3d9da0be85769e9fda07cf027d0ad646b3efc0927f59",
+          "episodes.events.jsonl": "112dde54f535b0c5a8a7b990e780f4f1fafafa87bc4518b039163be283558b7d",
+          "bag": {
+            "metadata.yaml": "a1de11c72e931b67b134ab9dcbf2ad2adac517ead4d21a13d6eb4f5de0cc80f7",
+            "bag_0.db3": "71c9483ff2f97d53fc336e99358dd1b033df65df8120015c89e16452b5070ab9"
+          }
+        },
+        "termination": "ARRIVED",
+        "elapsed_s": 92.88,
+        "goal_error_m": 0.068,
+        "nearest_actor_centres_m": 1.2863,
+        "contact_samples": 1788,
+        "active_contacts": 0,
+        "max_contact_events": 0,
+        "first_station_elapsed_s": [
+          15.982,
+          23.709,
+          39.465,
+          77.352
+        ],
+        "from_5m": {
+          "end": "15m",
+          "duration_s": 23.482,
+          "physical_travel_m": 10.335,
+          "physical_stopped_s": 0.0,
+          "physical_slow_moving_s": 0.506,
+          "final_forward_command_below_0p03_s": 0.0,
+          "arbiter_state_s": {
+            "LEARNED": 23.482
+          },
+          "navigation_mode_s": {
+            "PASS": 7.098,
+            "TRACK": 16.385
+          },
+          "shield_mode_s": {
+            "PASS": 23.482
+          },
+          "faults_s": {}
+        }
+      },
+      {
+        "mission": "dev-oncoming-south",
+        "repeat": 0,
+        "directory": "dev-oncoming-south",
+        "run_id": "9b3e5363f6b4416abcf8db40d3cc4baa",
+        "raw_sha256": {
+          "run.json": "83207a4755207477a369ef43e4d06cde5e60c83a896fa880bd45451ff72beda2",
+          "episodes.csv": "d47bb5c1ca717aa69ec374b70a84c95de373adf183c42ea72397b758ec5b41de",
+          "actor.jsonl": "0c5e59408affdfab5acfbf56885a6c53e00731fef0e457be0978b1a684cd9498",
+          "episodes.events.jsonl": "99690ab5f651404089eb94c6163b1b2bbf6c4d3103df911df6119fbacc8df927",
+          "bag": {
+            "metadata.yaml": "4f58354c3d7bbc4c43a5dec2db588504ebd83964e75731513d082b94a54ac61f",
+            "bag_0.db3": "2737e156350a32d55e83d8e580fd63bd65c2f3093b3fcd3f06929bdbbe533692"
+          }
+        },
+        "termination": "ARRIVED",
+        "elapsed_s": 90.448,
+        "goal_error_m": 0.0687,
+        "nearest_actor_centres_m": 1.5887,
+        "contact_samples": 1741,
+        "active_contacts": 0,
+        "max_contact_events": 0,
+        "first_station_elapsed_s": [
+          15.786,
+          22.93,
+          41.449,
+          74.866
+        ],
+        "from_5m": {
+          "end": "15m",
+          "duration_s": 25.663,
+          "physical_travel_m": 10.469,
+          "physical_stopped_s": 0.0,
+          "physical_slow_moving_s": 3.12,
+          "final_forward_command_below_0p03_s": 0.0,
+          "arbiter_state_s": {
+            "LEARNED": 25.663
+          },
+          "navigation_mode_s": {
+            "CENTER": 1.448,
+            "PASS": 10.914,
+            "TRACK": 13.301
+          },
+          "shield_mode_s": {
+            "CLAMP": 0.4,
+            "PASS": 25.263
+          },
+          "faults_s": {}
+        }
+      }
+    ]
+  }
+}
