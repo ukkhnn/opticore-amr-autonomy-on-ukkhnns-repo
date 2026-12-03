@@ -107,3 +107,34 @@ def test_passing_aisle_requires_the_full_original_polyline_and_bounds_its_author
     across = RobotState(1., .8, math.pi/2.)
     assert aisle.target(2., across, ROUTE, path_state(ROUTE, across, .65), cloud, VIEW, 0., .4)[0] == 'YIELD'
     assert aisle.target(12.1, robot, ROUTE, path_state(ROUTE, robot, .65), cloud, VIEW, 0., 1.)[0] == 'RELEASE'
+
+
+def test_new_scans_maintain_a_passing_track_while_commands_are_held():
+    guide = RouteGuidance()
+    robot = RobotState(0., 0., 0., .42, 0.)
+    for i in range(12):
+        stamp = .1 * i
+        tick(guide, stamp, returns(7. - .8*stamp, 0.))
+    track = guide.oncoming.track_id
+    assert track is not None and guide.oncoming.aisle is not None
+    # Route selection receives valid LiDAR while the outer gate inhibits commands.
+    for i in range(12, 21):
+        stamp = .1 * i
+        guide.select_corridor(stamp, robot, ROUTE, None, returns(7. - .8*stamp, 0.), VIEW[:2],
+                              scan_stamp=stamp)
+    assert guide.oncoming.track_id == track and guide.oncoming.stamp == 2.
+    assert guide.oncoming.tracker.tracks[0].last_seen == 2.
+    guide.select_corridor(3., robot, ROUTE, None, returns(4., 0.), VIEW[:2], scan_stamp=2.1)
+    assert guide.oncoming.stamp == 2.
+
+
+def test_axial_handoff_needs_a_full_visible_leg_behind_the_robot():
+    from amr_learned_planner.core.route_guidance import PassingAisle
+
+    robot = RobotState(1., .88, 0.)
+    state = path_state(ROUTE, robot, .65)
+    aisle = PassingAisle(np.zeros(2), np.array([1., 0.]), .88, 0., np.asarray(ROUTE[-1]), True)
+    cloud = np.empty((0, 2))
+    assert aisle.target(1., robot, ROUTE, state, cloud, VIEW, 0., -.8)[0] == 'PASS'
+    assert aisle.target(1.2, robot, ROUTE, state, cloud, VIEW, math.pi, -2.1)[0] == 'PASS'
+    assert aisle.target(1.3, robot, ROUTE, state, cloud, VIEW, 0., -2.1)[0] == 'RELEASE'

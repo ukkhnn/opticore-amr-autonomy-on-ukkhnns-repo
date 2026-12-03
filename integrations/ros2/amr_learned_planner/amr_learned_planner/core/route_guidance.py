@@ -89,8 +89,12 @@ class PassingAisle:
             self.intervened = True
         if along < -.65 and self.cleared is None:
             self.cleared = stamp
+        # The global planner may briefly point forward and then turn back while
+        # the moving return is still at our flank. A clear handoff puts one
+        # entire observed 1.38 m leg behind the 0.65 m rear clearance point.
+        handoff = along < -.65 - 1.38 and alignment > .85
         if (stamp - self.acquired > 12. or self.cleared is not None
-                and (not self.intervened or alignment > .85 or stamp - self.cleared > 2.5)):
+                and (not self.intervened or handoff or stamp - self.cleared > 3.2)):
             return "RELEASE", None
         if not self.intervened:
             return None, None
@@ -274,12 +278,17 @@ class RouteGuidance:
         projected = (offset[:, 0] * delta[0] + offset[:, 1] * delta[1]) / length
         return bool(np.max(np.abs(across)) <= .12 and np.min(np.diff(projected)) >= -.01)
 
-    def select_corridor(self, now, robot, current, previous, points, coverage):
+    def select_corridor(self, now, robot, current, previous, points, coverage, *, scan_stamp=None):
         """Wait out a sensed blockage on an earlier A* corridor when a replan backtracks.
 
         Both routes match the active goal. The current path still supplies the
         arbiter's replan acknowledgment. Only the local reference is retained.
         """
+        # Keep sensing the already identified approach across a command hold.
+        # The finite A* corridor and normal command checks still run independently.
+        if (self.oncoming.aisle is not None and self.oncoming.track_id is not None
+                and scan_stamp is not None and -1.e-9 <= now - scan_stamp <= .5):
+            self.oncoming.observe(scan_stamp, robot, points)
         self.retained = False
         self.spanning_distance = None
         if not previous:
