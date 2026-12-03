@@ -19,6 +19,34 @@ def relative_geometry(robot, points, reference, tangent):
     return c * points[:, 0] + s * points[:, 1], cross_error - s * points[:, 0] + c * points[:, 1]
 
 
+def route_gap(points, vertices):
+    legs = np.diff(vertices, axis=0)
+    relative = points[:, None, :] - vertices[:-1]
+    fraction = np.clip(np.sum(relative * legs, axis=2) / np.maximum(np.sum(legs**2, axis=1), 1e-12), 0., 1.)
+    return np.min(np.linalg.norm(relative - fraction[:, :, None] * legs, axis=2))
+
+
+def resampled_side_face(group, cloud, earlier, vertices):
+    """Check whether sparse returns moved along an extended face clear of the actual route."""
+    center = group.mean(axis=0)
+    _, spread, axes = np.linalg.svd(group - center, full_matrices=False)
+    if spread[0] < .12 or spread[1] > .25 * spread[0]:
+        return False
+    tangent, normal = axes
+    if abs((earlier - center) @ normal) > .08:
+        return False
+    delta = cloud - center
+    along = np.sort(delta[np.abs(delta @ normal) <= .08] @ tangent)
+    left = np.searchsorted(along, -.80, side="right") - 1
+    right = np.searchsorted(along, .80)
+    if left < 0 or right == len(along) or np.max(np.diff(along[left:right + 1])) > .50:
+        return False
+    # The 5 cm interpolation bound and 8 cm face thickness leave at least
+    # the original 52 cm clearance everywhere on this measured 1.6 m edge.
+    edge = center + np.linspace(-.80, .80, 17)[:, None] * tangent
+    return route_gap(edge, vertices) > .52 + .05 + .08
+
+
 @dataclass
 class MovingPass:
     origin: np.ndarray
@@ -390,10 +418,12 @@ class RouteGuidance:
         self.retained = True
         return previous
 
-    def sparse_surface_on_route(self, now, robot, path, state, points, front):
+    def sparse_surface_on_route(self, now, robot, path, state, points, front, cloud=None):
         """Check a poorly resolved distant surface against the actual remaining A* legs."""
         c, s = math.cos(robot.theta), math.sin(robot.theta)
-        world = points @ np.array([[c, s], [-s, c]]) + [robot.x, robot.y]
+        to_world = np.array([[c, s], [-s, c]])
+        position = np.array([robot.x, robot.y])
+        world = points @ to_world + position
         center = world.mean(axis=0)
         previous = self.sparse_surface
         if previous is None or now - previous[1] > .5 or np.linalg.norm(center - previous[2]) > .5:
@@ -401,14 +431,14 @@ class RouteGuidance:
         else:
             first, _, _, initial = previous
         self.sparse_surface = first, now, center, initial
-        # Moving returns still get the original early passing response.
-        if np.linalg.norm(center - initial) > .24:
-            return True
         vertices = np.asarray([state.projection, *path[state.segment_index + 1:]])
-        legs = np.diff(vertices, axis=0)
-        relative = world[:, None, :] - vertices[:-1]
-        fraction = np.clip(np.sum(relative * legs, axis=2) / np.maximum(np.sum(legs**2, axis=1), 1e-12), 0., 1.)
-        gap = np.min(np.linalg.norm(relative - fraction[:, :, None] * legs, axis=2))
+        # A sparse sample can slide along a long oblique shelf as the scanner
+        # moves. Keep the moving-object response unless the live scan places
+        # this entire extended face outside the current A* footprint.
+        gap = route_gap(world, vertices)
+        if np.linalg.norm(center - initial) > .24:
+            return (front <= 3.4 or gap <= .52 or cloud is None or not resampled_side_face(
+                world, cloud @ to_world + position, initial, vertices))
         if gap > .52:
             self.sparse_surface = now, now, center, initial
             return False
@@ -484,7 +514,7 @@ class RouteGuidance:
 
         if sparse is not None and (nearest is None or sparse[0] < nearest[0]):
             front, low, high, group = sparse
-            if self.sparse_surface_on_route(now, robot, path, state, points[group], front):
+            if self.sparse_surface_on_route(now, robot, path, state, points[group], front, points):
                 nearest = front, low, high, group
 
         if nearest is not None:
