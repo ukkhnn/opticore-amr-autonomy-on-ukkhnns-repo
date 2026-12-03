@@ -24,6 +24,15 @@ def track_clearance(tracks, stamp, pos, direction, distance):
     return True
 
 
+def observed_approach(points, coverage, local, tracks, stamp, pos, direction, length):
+    """Check the straight leg, curved departure and moving tracks through the driving horizon."""
+    if not track_clearance(tracks, stamp, pos, direction, length):
+        return False
+    half_turn = .5 * math.atan2(local[1], local[0])
+    initial = .8 * np.array([math.cos(half_turn), math.sin(half_turn)])
+    return observed_passage(points, coverage, local) and observed_passage(points, coverage, initial, local)
+
+
 @dataclass
 class VisibleRejoin:
     origin: np.ndarray
@@ -82,12 +91,11 @@ class VisibleRejoin:
             if bend < .36 or (crossing is None and (end - anchor) @ direction < .70):
                 continue
             bearing = math.atan2(local[1], local[0])
-            if abs(bearing) > .95 or not track_clearance(tracks, stamp, pos, direction, length):
+            if abs(bearing) > .95:
                 continue
             # Verify both the direct chord and the initial curved approach at
             # the vehicle heading, including the raw rays through their swept edges.
-            initial = .8 * np.array([math.cos(bearing * .5), math.sin(bearing * .5)])
-            if observed_passage(points, coverage, local) and observed_passage(points, coverage, initial, local):
+            if observed_approach(points, coverage, local, tracks, stamp, pos, direction, length):
                 self.active = True
                 # The model observes exactly the certified first leg and the
                 # actual live A* tail beyond its interpolated end.

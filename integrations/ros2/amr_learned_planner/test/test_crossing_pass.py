@@ -116,3 +116,30 @@ def test_stationary_alignment_requires_clear_rear_turning_and_braking_footprint(
     depths[10] = .50
     assert crossing.target(guide.oncoming, stamp, stamp, robot, ROUTE, state, actor,
                            (*VIEW[:3], depths))[0] == 'WAIT'
+
+
+@pytest.mark.parametrize("sign", [-1., 1.])
+def test_prediction_sees_only_the_verified_crossing_leg_and_checks_a_second_track(sign):
+    from amr_lite.planning.scan_shield import ScanTrack
+
+    guide = acquire(sign)
+    robot = RobotState(0., 0., 0., .4, 0.)
+    stamp = guide.oncoming.stamp
+    state = path_state(ROUTE, robot, .65)
+    args = stamp, robot, ROUTE, state, ROUTE[-1], cloud(2.8, sign * 3.28)
+    plan = guide.prepare(*args, coverage=VIEW, scan_stamp=stamp)
+    assert guide.mode == "CROSS"
+    start, aim = plan.policy_path
+    assert start == (robot.x, robot.y) and aim[0] == 1.25 and aim[1] * sign > 0.
+    assert path_state(plan.policy_path, robot, .65).local_goal[1] * sign > 0.
+    assert guide.command(plan, (0., 0.))[0] == 0.
+
+    # A second obstacle is crossing this specific leg after the original
+    # two-second track check, before the vehicle could reach the local target.
+    direction = np.asarray(aim) / np.linalg.norm(aim)
+    intersection = .45 * 2.5 * direction
+    guide.oncoming.history[100] = [(stamp, intersection + [0., 2.5])]
+    guide.oncoming.tracker.tracks.append(ScanTrack(
+        100, intersection[0], intersection[1] + 2.5, 0., -1., .2, 20, stamp))
+    assert guide.prepare(*args, coverage=VIEW, scan_stamp=stamp) == (0., 0.)
+    assert guide.mode == "YIELD"

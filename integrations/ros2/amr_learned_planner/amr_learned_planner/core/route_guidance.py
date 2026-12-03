@@ -6,7 +6,7 @@ import numpy as np
 
 from amr_learned_planner.core.crossing_pass import CrossingPass
 from amr_learned_planner.core.scan_detour import ScanDetour, observed_passage
-from amr_learned_planner.core.visible_rejoin import VisibleRejoin
+from amr_learned_planner.core.visible_rejoin import VisibleRejoin, observed_approach
 from amr_lite.planning.path_utils import path_state, remaining_path_distance, sample_ahead
 from amr_lite.planning.scan_shield import ScanObstacleTracker
 
@@ -560,13 +560,27 @@ class RouteGuidance:
         if motion in ("YIELD", "WAIT"):
             self.mode = "YIELD"
             return 0., 0.
+        policy_path = None
         if motion == "REJOIN":
+            policy_path = self.rejoin.policy_path
             self.moving_pass = None
             self.offset = 0.
             offset = 0.
             heading = math.atan2(aim[1] - robot.y, aim[0] - robot.x)
             along, cross = relative_geometry(robot, points, (robot.x, robot.y), heading)
         elif motion == "CROSS":
+            # This is a finite measured exit from the crossing. The next scan
+            # must certify a new leg before the actor can continue past it.
+            pos = np.array([robot.x, robot.y])
+            delta = aim - pos
+            length = np.linalg.norm(delta)
+            c, s = math.cos(robot.theta), math.sin(robot.theta)
+            local = np.array([[c, s], [-s, c]]) @ delta
+            if length < .65 or not observed_approach(points, coverage, local, self.oncoming.tracker.tracks,
+                                                     scan_stamp, pos, delta / length, length):
+                self.mode = "YIELD"
+                return 0., 0.
+            policy_path = [tuple(pos), tuple(aim)]
             self.moving_pass = None
             self.offset = 0.
             offset = self.crossing.side
@@ -628,7 +642,6 @@ class RouteGuidance:
             self.mode = "ALIGN"
             self.turn_error = abs(error)
             return 0.0, math.copysign(.6, error)
-        policy_path = self.rejoin.policy_path if motion == "REJOIN" else None
         return SteeringPlan(now, error, destination, points, along, cross, offset, passing, wide, motion, policy_path)
 
     def command(self, plan, proposal):
