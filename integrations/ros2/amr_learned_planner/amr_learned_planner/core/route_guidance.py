@@ -6,6 +6,7 @@ import numpy as np
 
 from amr_learned_planner.core.scan_detour import ScanDetour, observed_passage
 from amr_lite.planning.path_utils import path_state, remaining_path_distance, sample_ahead
+from amr_lite.planning.scan_shield import ScanObstacleTracker
 
 
 def relative_geometry(robot, points, reference, tangent):
@@ -29,26 +30,120 @@ class MovingPass:
         progress = (np.asarray([robot.x, robot.y]) - self.origin) @ self.axis
         return self.origin + self.axis * (progress + distance) + normal * self.offset
 
-
     def visible_aim(self, robot, path, state, points, coverage):
-        pos = np.asarray([robot.x, robot.y])
-        if coverage is None or math.dist(pos, state.projection) > 1.:
-            return None
-        # The live A* must still lead into this aisle beyond the escape chord.
-        normal = np.array([-self.axis[1], self.axis[0]])
-        for horizon in (3., 5., 7.):
-            downstream = np.asarray(sample_ahead(path, state.segment_index, state.projection, horizon))
-            if (downstream - pos) @ self.axis >= 2.1 and abs((downstream - self.origin) @ normal) <= 1.:
-                break
-        else:
-            return None
-        c, s = math.cos(robot.theta), math.sin(robot.theta)
-        base = np.array([[c, s], [-s, c]])
-        aim = self.aim(robot, .65)
-        escape = self.aim(robot, 2.1)
-        if observed_passage(points, coverage, base @ (aim - pos), base @ (escape - pos)):
-            return aim
+        return visible_passing_aim(self.origin, self.axis, self.offset, .65, robot, path, state, points, coverage)
+
+
+def visible_passing_aim(origin, axis, offset, lead, robot, path, state, points, coverage):
+    pos = np.asarray([robot.x, robot.y])
+    if coverage is None or math.dist(pos, state.projection) > 1.:
         return None
+    # The live A* must still lead into this aisle beyond the escape chord.
+    normal = np.array([-axis[1], axis[0]])
+    for horizon in (3., 5., 7.):
+        downstream = np.asarray(sample_ahead(path, state.segment_index, state.projection, horizon))
+        if (downstream - pos) @ axis >= 2.1 and abs((downstream - origin) @ normal) <= 1.:
+            break
+    else:
+        return None
+    c, s = math.cos(robot.theta), math.sin(robot.theta)
+    base = np.array([[c, s], [-s, c]])
+    lane = pos + normal * (offset - (pos - origin) @ normal)
+    aim = lane + lead * axis
+    escape = lane + 2.1 * axis
+    if observed_passage(points, coverage, base @ (aim - pos), base @ (escape - pos)):
+        return aim
+    return None
+
+
+class OncomingPass:
+    """Choose the departing side of a compact, diagonally approaching LiDAR track."""
+
+    def __init__(self):
+        self.tracker = ScanObstacleTracker()
+        self.stamp = -math.inf
+        self.history = {}
+        self.track_id = None
+        self.origin = self.axis = None
+        self.offset = 0.
+
+    def observe(self, stamp, robot, points):
+        if stamp == self.stamp:
+            return
+        if stamp < self.stamp or stamp - self.stamp > .5:
+            self.tracker.reset()
+            self.history.clear()
+            self.track_id = None
+        self.stamp = stamp
+        tracks = self.tracker.update(points, (robot.x, robot.y, robot.theta), stamp)
+        history = {}
+        for track in tracks:
+            samples = [(t, p) for t, p in self.history.get(track.track_id, ()) if stamp - t <= 1.6]
+            if track.last_seen == stamp:
+                samples.append((stamp, (track.x, track.y)))
+            history[track.track_id] = samples
+        self.history = history
+
+    def acquire(self, robot, state, heading, destination):
+        axis = np.array([math.cos(heading), math.sin(heading)])
+        normal = np.array([-axis[1], axis[0]])
+        position = np.array([robot.x, robot.y])
+        for track in self.tracker.tracks:
+            samples = self.history[track.track_id]
+            if (track.last_seen != self.stamp or not .12 <= track.radius <= .55 or len(samples) < 6
+                    or self.stamp - samples[0][0] < .9):
+                continue
+            center = np.array([track.x, track.y])
+            along = (center - position) @ axis
+            cross = (center - state.projection) @ normal
+            if not 3.2 < along <= min(7.8, destination - .35) or abs(cross) > 1.8:
+                continue
+            # Independent acquisitions span a substantial part of the approach.
+            # A single change in the face seen by the scanner is a noisy lateral velocity.
+            times = np.array([t for t, _ in samples])
+            times -= times.mean()
+            velocity = times @ np.asarray([p for _, p in samples]) / (times @ times)
+            closing = -velocity @ axis
+            lateral = velocity @ normal
+            if not .25 < closing <= 1.65 or not .065 <= abs(lateral) <= .50 * closing:
+                continue
+            if abs(lateral) * min(8., along / (closing + .45)) < .32:
+                continue
+            encounter = along / (closing + max(.15, robot.v * math.cos(robot.theta - heading)))
+            predicted = cross + lateral * encounter
+            if encounter > 8. or abs(predicted) > 1.:
+                continue
+            # At a centre-line crossing, stay on the side the object is leaving.
+            if abs(lateral) > .07 and abs(predicted) < .40:
+                sign = -math.copysign(1., lateral)
+            elif abs(predicted) > .20:
+                sign = -math.copysign(1., predicted)
+            else:
+                sign = 1. if (position - state.projection) @ normal > .10 else -1.
+            self.origin, self.axis = np.asarray(state.projection), axis
+            self.offset = .92 * sign
+            self.track_id = track.track_id
+            return
+
+    def target(self, now, stamp, robot, path, state, points, coverage, heading, destination):
+        if stamp is None or coverage is None or len(coverage) != 4 or not -1.e-9 <= now - stamp <= .5:
+            return ("YIELD", None) if self.track_id is not None else (None, None)
+        self.observe(stamp, robot, points)
+        if self.track_id is None:
+            self.acquire(robot, state, heading, destination)
+        if self.track_id is None:
+            return None, None
+        track = next((t for t in self.tracker.tracks if t.track_id == self.track_id), None)
+        if track is None or now - track.last_seen > .45:
+            self.track_id = None
+            return "YIELD", None
+        along = np.array([track.x - robot.x, track.y - robot.y]) @ self.axis
+        if along < -.70:
+            self.track_id = None
+            return None, None
+        lead = max(.65, min(1.05, .23 * along))
+        aim = visible_passing_aim(self.origin, self.axis, self.offset, lead, robot, path, state, points, coverage)
+        return ("PASS", aim) if aim is not None else ("YIELD", None)
 
 
 class RouteGuidance:
@@ -63,6 +158,7 @@ class RouteGuidance:
         self.detour = ScanDetour()
         self.offset = 0.0
         self.moving_pass = None
+        self.oncoming = OncomingPass()
         self.last_obstacle = -math.inf
         self.sparse_surface = None
         self.turn_sign = 0
@@ -280,7 +376,7 @@ class RouteGuidance:
             return 0.0
         return max(-.26, min(.26, (left - right) * .5))
 
-    def target(self, now, robot, path, state, goal, points, proposal, *, coverage=None):
+    def target(self, now, robot, path, state, goal, points, proposal, *, coverage=None, scan_stamp=None):
         self.turn_error = None
         destination = math.dist((robot.x, robot.y), goal)
         lead = sample_ahead(path, state.segment_index, state.projection, 1.35)
@@ -304,7 +400,20 @@ class RouteGuidance:
         if wide and self.detour.blocked:
             self.mode = "DETOUR_BLOCKED"
             return 0.0, 0.0
-        offset = 0.0 if wide else self.passing_offset(now, along, cross, destination, robot, path, state, points, heading, coverage)
+        motion, aim = (None, None) if wide else self.oncoming.target(
+            now, scan_stamp, robot, path, state, points, coverage, heading, destination)
+        if motion == "YIELD":
+            self.mode = "YIELD"
+            return 0., 0.
+        if motion == "PASS":
+            self.moving_pass = None
+            self.offset = 0.
+            heading = math.atan2(self.oncoming.axis[1], self.oncoming.axis[0])
+            along, cross = relative_geometry(robot, points, self.oncoming.origin, heading)
+            offset = self.oncoming.offset
+        else:
+            offset = 0.0 if wide else self.passing_offset(
+                now, along, cross, destination, robot, path, state, points, heading, coverage)
         if tracked is not None and self.moving_pass is None and now < self.wait_until:
             self.mode = "YIELD"
             return 0., 0.
@@ -324,7 +433,7 @@ class RouteGuidance:
         if destination <= 1.0:
             aim = goal
             self.mode = "DOCK"
-        elif locked:
+        elif locked or motion == "PASS":
             self.mode = "PASS"
         elif offset:
             # Look ahead on the shifted route. During lane entry a nearer point

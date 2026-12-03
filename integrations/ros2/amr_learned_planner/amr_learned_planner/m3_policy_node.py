@@ -447,10 +447,10 @@ class M3PolicyNode(Node):
                 supported = self.io.actuate(action, robot, inference_ms=inference_ms) if self.guidance else command
                 if (self.guidance and not supported.fault and self.navigation_scan is not None
                         and self.navigation_scan[0] == observation.stamps[-1]):
-                    _, captured, points = self.navigation_scan
+                    scan_stamp, captured, points = self.navigation_scan
                     current = transform_points(points, captured, (robot.x, robot.y, robot.theta))
                     v, w = self.guidance.target(now, robot, path, observation.path, goal, current, command.target,
-                                                coverage=self.guidance_coverage)
+                                                coverage=self.guidance_coverage, scan_stamp=scan_stamp)
                     inference_ms = self.route_compute_ms + 1000.0 * (time.perf_counter() - started)
                     supported = self.io.actuate((v / .75 - 1.0, w / 1.5), robot, inference_ms=inference_ms)
                 fault, limited, shield = self.support_command(observation, supported, robot, now)
