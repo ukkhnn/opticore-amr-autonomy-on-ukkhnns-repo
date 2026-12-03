@@ -427,7 +427,7 @@ class M3PolicyNode(Node):
         path, goal = route if route else ([], None)
         observation = self.io.observe(now, odom_stamp, robot, path)
         action = command = None
-        inference_ms = actor_ms = 0.0
+        actor_ms = 0.0
         if observation.tensor is not None and observation.fault is None:
             if self.reached or math.dist((robot.x, robot.y), goal) <= self.goal_tolerance_m:
                 self.reached = True
@@ -435,33 +435,51 @@ class M3PolicyNode(Node):
             elif observation.path is not None and self.outside_corridor(robot, observation.path):
                 self.publish(now, "STOPPED", "OUTSIDE_DEVELOPMENT_CORRIDOR", observation)
             else:
-                started = time.perf_counter()
-                try:
-                    if self.params.get("diagnostic_inference_delay_ms", 0.0) > 0:
-                        time.sleep(self.params["diagnostic_inference_delay_ms"] / 1000.0)
-                    action = self.runtime.predict(observation.tensor)
-                except (ValueError, RuntimeError, FloatingPointError):
-                    action = np.full(2, np.nan, dtype=np.float32)
-                actor_ms = 1000.0 * (time.perf_counter() - started)
-                command = self.io.actuate(action, robot, inference_ms=actor_ms)
-                inference_ms = self.route_compute_ms + actor_ms
-                supported = self.io.actuate(action, robot, inference_ms=inference_ms) if self.guidance else command
-                if (self.guidance and not supported.fault and self.navigation_scan is not None
+                started = actor_started = time.perf_counter()
+                plan = None
+                if (self.guidance and self.navigation_scan is not None
                         and self.navigation_scan[0] == observation.stamps[-1]):
                     scan_stamp, captured, points = self.navigation_scan
                     current = transform_points(points, captured, (robot.x, robot.y, robot.theta))
-                    v, w = self.guidance.target(now, robot, path, observation.path, goal, current, command.target,
-                                                coverage=self.guidance_coverage, scan_stamp=scan_stamp)
-                    inference_ms = self.route_compute_ms + 1000.0 * (time.perf_counter() - started)
-                    supported = self.io.actuate((v / .75 - 1.0, w / 1.5), robot, inference_ms=inference_ms)
-                fault, limited, shield = self.support_command(observation, supported, robot, now)
-                self.publish(now, "STOPPED" if fault else "NORMAL", fault, observation,
-                             action, supported.target, limited, inference_ms, shield)
+                    plan = self.guidance.prepare(now, robot, path, observation.path, goal, current,
+                                                 coverage=self.guidance_coverage, scan_stamp=scan_stamp)
+                    policy_path = getattr(plan, "policy_path", None)
+                    if policy_path is not None:
+                        path = policy_path
+                        observation = self.io.observe(now, odom_stamp, robot, path)
+                    actor_started = time.perf_counter()
+                if observation.tensor is None or observation.fault:
+                    self.publish(now, "STOPPED", observation.fault or "OBSERVATION_UNAVAILABLE", observation)
+                else:
+                    action, command, actor_ms = self.predict_and_publish(
+                        now, robot, observation, plan, started, actor_started)
         else:
             self.publish(now, "STOPPED", observation.fault or "OBSERVATION_UNAVAILABLE", observation)
         if self.trace:
             self.trace.tick(now, odom_stamp, robot, path, observation, action, command, inference_ms=actor_ms,
                             goal_id=self.goal[2] if self.goal else "", path_revision=self.path_revision)
+
+    def predict_and_publish(self, now, robot, observation, plan, started, actor_started):
+        try:
+            if self.params.get("diagnostic_inference_delay_ms", 0.0) > 0:
+                time.sleep(self.params["diagnostic_inference_delay_ms"] / 1000.0)
+            action = self.runtime.predict(observation.tensor)
+        except (ValueError, RuntimeError, FloatingPointError):
+            action = np.full(2, np.nan, dtype=np.float32)
+        actor_finished = time.perf_counter()
+        actor_ms = 1000.0 * (actor_finished - actor_started)
+        command = self.io.actuate(action, robot, inference_ms=actor_ms)
+        inference_ms = (self.route_compute_ms + 1000.0 * (actor_finished - started)
+                        if self.guidance else actor_ms)
+        supported = self.io.actuate(action, robot, inference_ms=inference_ms) if self.guidance else command
+        if plan is not None and not supported.fault:
+            v, w = self.guidance.command(plan, command.target)
+            inference_ms = self.route_compute_ms + 1000.0 * (time.perf_counter() - started)
+            supported = self.io.actuate((v / .75 - 1.0, w / 1.5), robot, inference_ms=inference_ms)
+        fault, limited, shield = self.support_command(observation, supported, robot, now)
+        self.publish(now, "STOPPED" if fault else "NORMAL", fault, observation,
+                     action, supported.target, limited, inference_ms, shield)
+        return action, command, actor_ms
 
     def destroy_node(self):
         if self.trace_file:

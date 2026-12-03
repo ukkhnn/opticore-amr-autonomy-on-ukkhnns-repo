@@ -239,6 +239,22 @@ class OncomingPass:
         return ("PASS", aim) if aim is not None else ("YIELD", None)
 
 
+@dataclass(frozen=True)
+class SteeringPlan:
+    """Geometry for the current tick, before the learned actor proposes a velocity."""
+    now: float
+    error: float
+    destination: float
+    points: np.ndarray
+    along: np.ndarray
+    cross: np.ndarray
+    offset: float
+    passing: bool
+    wide: bool
+    motion: str | None
+    policy_path: list | None
+
+
 class RouteGuidance:
     """Route-relative passing with hysteresis; consumes only estimated pose, A* path and LiDAR."""
 
@@ -477,6 +493,10 @@ class RouteGuidance:
         return max(-.26, min(.26, (left - right) * .5))
 
     def target(self, now, robot, path, state, goal, points, proposal, *, coverage=None, scan_stamp=None):
+        plan = self.prepare(now, robot, path, state, goal, points, coverage=coverage, scan_stamp=scan_stamp)
+        return self.command(plan, proposal)
+
+    def prepare(self, now, robot, path, state, goal, points, *, coverage=None, scan_stamp=None):
         self.turn_error = None
         destination = math.dist((robot.x, robot.y), goal)
         lead = sample_ahead(path, state.segment_index, state.projection, 1.35)
@@ -608,6 +628,14 @@ class RouteGuidance:
             self.mode = "ALIGN"
             self.turn_error = abs(error)
             return 0.0, math.copysign(.6, error)
+        policy_path = self.rejoin.policy_path if motion == "REJOIN" else None
+        return SteeringPlan(now, error, destination, points, along, cross, offset, passing, wide, motion, policy_path)
+
+    def command(self, plan, proposal):
+        # A protective stop or a bounded alignment already has a fixed command.
+        if not isinstance(plan, SteeringPlan):
+            return plan
+        error, destination, points = plan.error, plan.destination, plan.points
         yaw = max(-.6, min(.6, 1.9 * error))
         # Preserve the policy's proposed angular correction inside a bounded
         # tracking band. Shrink the band at the dock and during lateral transfer.
@@ -625,10 +653,10 @@ class RouteGuidance:
         # the wider turning envelope as the robot turns into a new direction.
         turn = abs(error) + .50 * abs(w)
         envelope = .43 if turn > .35 else .24 * math.cos(turn) + .30 * math.sin(turn) + .075
-        if not passing and abs(error) < .7:
-            corridor = (along > 0) & (np.abs(cross - offset) < envelope)
+        if not plan.passing and abs(error) < .7:
+            corridor = (plan.along > 0) & (np.abs(plan.cross - plan.offset) < envelope)
             if np.count_nonzero(corridor) >= 3:
-                gap = float(along[corridor].min())
+                gap = float(plan.along[corridor].min())
                 if gap < min(destination - .15, 1.5):
                     max_speed = min(max_speed, math.sqrt(1.2 * max(0, gap - .70)))
                     self.mode = "YIELD"
@@ -636,9 +664,9 @@ class RouteGuidance:
         # down or stop. The wider model envelope is needed only to exit an
         # oncoming obstacle's lane with a positively cleared escape path.
         v = min(max_speed, max(0.0, proposal[0]))
-        if passing and motion != "CROSS":
+        if plan.passing and plan.motion != "CROSS":
             v = min(max_speed, max(v, .435))
-        if wide:
+        if plan.wide:
             # The immediate swept segment was verified in select(). A slow
             # positive command is sufficient for an actor facing the old wall.
             v = min(max_speed, max(v, .20))
@@ -650,7 +678,7 @@ class RouteGuidance:
             # actor stop several metres early. Approach slowly while monitoring
             # both the measured gap and the original forward sector.
             v = min(max_speed, max(v, min(.20, .45 * (self.spanning_distance - .80))))
-        if now < self.wait_until:
+        if plan.now < self.wait_until:
             self.mode = "YIELD"
             v = 0.0
         # Watch the immediate drive direction as well as the route centre.

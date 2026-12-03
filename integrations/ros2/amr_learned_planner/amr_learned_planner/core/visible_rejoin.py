@@ -31,8 +31,10 @@ class VisibleRejoin:
     observed: float
     minimum_progress: float = .4
     active: bool = False
+    policy_path: list | None = None
 
     def target(self, now, stamp, robot, path, state, points, coverage, tracks, crossing=None):
+        self.policy_path = None
         pos = np.array([robot.x, robot.y])
         # Restrict this local handoff to one observed aisle section after
         # clearing the physical face. Docking remains under its normal control.
@@ -87,6 +89,10 @@ class VisibleRejoin:
             initial = .8 * np.array([math.cos(bearing * .5), math.sin(bearing * .5)])
             if observed_passage(points, coverage, local) and observed_passage(points, coverage, initial, local):
                 self.active = True
+                # The model observes exactly the certified first leg and the
+                # actual live A* tail beyond its interpolated end.
+                next_vertex = state.segment_index + int(np.searchsorted(arc, distance, side="right"))
+                self.policy_path = [tuple(pos), tuple(anchor), *path[next_vertex:]]
                 return "REJOIN", anchor
         if self.active:
             lead = np.asarray(sample_ahead(path, state.segment_index, state.projection, 1.35)) - pos

@@ -89,3 +89,96 @@ def test_crossing_handoff_can_follow_a_long_astar_bend_only_on_the_observed_trai
     hidden = (*VIEW[:3], np.full(720, 3.))
     assert rejoin.target(*args, hidden, [track], crossing)[0] != 'REJOIN'
     assert rejoin.target(*args, VIEW, [], crossing)[0] == 'WAIT'
+
+
+def policy_node(view=VIEW):
+    import fake_ros
+    if not fake_ros.install():
+        pytest.skip("requires fake clock")
+    from amr_learned_planner.core.route_guidance import RouteGuidance
+    from amr_learned_planner.m3_policy_node import M3PolicyNode
+    from amr_lite.learning.stamped_io import StampedPolicyIO
+
+    path = route(1.)
+    node = M3PolicyNode.__new__(M3PolicyNode)
+    node.clock_time = lambda: 2.
+    node.consume_scans = lambda now: None
+    node.odom_history = [(2., ROBOT)]
+    node.hold = node.reached = False
+    node.goal = (1., path[-1], "target")
+    node.goal_tolerance_m = .10
+    node.path_revision = 4
+    node.route_compute_ms = .5
+    node.params = {"operational": True}
+    node.speed_cap, node.yaw_cap = .45, .60
+    node.guidance = RouteGuidance()
+    node.guidance.rejoin = VisibleRejoin(np.array([-1., 0.]), np.array([1., 0.]), 1.)
+
+    def active_route(now):
+        node.guidance_coverage = view
+        return path, path[-1]
+
+    node.active_route = active_route
+    node.io = StampedPolicyIO()
+    for t in (1.7, 1.8, 1.9, 2.):
+        node.io.ingest_bins('amr1', 'lidar', t, np.linspace(.5, 4., 72) + (t - 1.7))
+    node.navigation_scan = node.shield_scan = 2., (0., 0., 0.), np.empty((0, 2))
+    node.tracker = SimpleNamespace(relative_tracks=lambda *args: [])
+    node.shield = SimpleNamespace(settings={"track_min_speed": .1}, apply=lambda *args:
+                                  SimpleNamespace(mode="STOP", v=0., w=0.))
+    inputs, reports, traces = [], [], []
+    def predict(vector):
+        inputs.append(vector.copy())
+        return np.array([0., 0.], dtype=np.float32)
+
+    node.runtime = SimpleNamespace(predict=predict)
+    node.publish = lambda *args: reports.append(args)
+    node.trace = SimpleNamespace(tick=lambda *args, **kwargs: traces.append((args, kwargs)))
+    return node, path, inputs, reports, traces
+
+
+@pytest.mark.parametrize("visible", (True, False))
+def test_policy_and_replay_use_one_currently_visible_route_with_the_original_scan_history(visible):
+    node, path, inputs, reports, traces = policy_node(VIEW if visible else (*VIEW[:3], np.full(720, .60)))
+    nominal = node.io.observe(2., 2., ROBOT, path)
+    node.control()
+    assert len(inputs) == len(reports) == len(traces) == 1
+    trace, _ = traces[0]
+    effective, observation = trace[3:5]
+    assert effective[-1] == path[-1] and observation.stamps == nominal.stamps
+    np.testing.assert_array_equal(inputs[0], observation.tensor)
+    np.testing.assert_array_equal(inputs[0][:288], nominal.tensor[:288])
+    np.testing.assert_array_equal(inputs[0][-5:-3], nominal.tensor[-5:-3])
+    if visible:
+        assert node.guidance.mode == "REJOIN"
+        assert effective[:1] == [(ROBOT.x, ROBOT.y)] and 4. < effective[1][0] < 6.
+        assert effective[1][1] == 1.1 and effective[2:] == path[-2:]
+        assert observation.path.local_goal == pytest.approx(path_state(effective[:2], ROBOT, .65).local_goal)
+        assert not np.array_equal(inputs[0][-8:], nominal.tensor[-8:])
+    else:
+        assert node.guidance.mode != "REJOIN" and effective == path
+        np.testing.assert_array_equal(inputs[0], nominal.tensor)
+    assert reports[0][5][0] > 0. and reports[0][6] == (0., 0.) and reports[0][8].mode == "STOP"
+
+
+def test_cost_of_rejoin_observation_is_inside_the_command_deadline(monkeypatch):
+    node, _, inputs, reports, traces = policy_node()
+    from amr_learned_planner import m3_policy_node
+    times = iter([10., 10.025, 10.027])
+    monkeypatch.setattr(m3_policy_node.time, "perf_counter", lambda: next(times))
+    node.control()
+    assert len(inputs) == 1 and reports[0][2] == "INFERENCE_DEADLINE"
+    assert reports[0][6] == (0., 0.) and reports[0][7] == pytest.approx(27.5)
+    assert traces[0][1]["inference_ms"] == pytest.approx(2.)
+
+
+def test_invalid_rejoin_observation_stops_before_prediction():
+    from amr_lite.learning.stamped_io import ObservationSample
+
+    node, path, inputs, reports, traces = policy_node()
+    observe = node.io.observe
+    node.io.observe = lambda now, stamp, robot, selected: (
+        observe(now, stamp, robot, path) if selected == path else ObservationSample(None, (), "PATH_UNAVAILABLE"))
+    node.control()
+    assert len(inputs) == 0 and reports[0][1:3] == ("STOPPED", "PATH_UNAVAILABLE")
+    assert traces[0][0][5:7] == (None, None)

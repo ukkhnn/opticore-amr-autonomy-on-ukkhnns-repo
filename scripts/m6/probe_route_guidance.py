@@ -86,15 +86,25 @@ def run_guided_episode(runtime, env, guidance, seed, observe_step=None):
                                           allow_entry=not guidance.retained, path_revision=1,
                                           scan_stamp=env.io.navigation_stamp)
             sample = env.io.observe(env.clock, env.clock, env.robot, path)
-            proposal = env.io.actuate(runtime.predict(sample.tensor), env.robot)
-            if proposal.fault:
-                raise RuntimeError(proposal.fault)
             # Represent the actual acquisition and control stamps at ROS nanosecond precision.
             scan_timing = {"scan_stamp": round(env.io.navigation_stamp, 9)} if stamped else {}
             now = round(env.clock, 9)
             previous = env.robot
-            v, w = guidance.target(now, previous, path, sample.path, env.goal, points, proposal.target,
-                                   coverage=coverage, **scan_timing)
+            plan = None
+            if hasattr(guidance, "prepare"):
+                plan = guidance.prepare(now, previous, path, sample.path, env.goal, points, coverage=coverage,
+                                        **scan_timing)
+                policy_path = getattr(plan, "policy_path", None)
+                if policy_path is not None:
+                    sample = env.io.observe(env.clock, env.clock, previous, policy_path)
+            proposal = env.io.actuate(runtime.predict(sample.tensor), previous)
+            if proposal.fault:
+                raise RuntimeError(proposal.fault)
+            if plan is not None:
+                v, w = guidance.command(plan, proposal.target)
+            else:
+                v, w = guidance.target(now, previous, path, sample.path, env.goal, points, proposal.target,
+                                       coverage=coverage, **scan_timing)
             modes[guidance.mode] += 1
             obs, _, done, timeout, info = env.step(normalize_command(v, w, 1.5, 1.5))
             if observe_step is not None:
