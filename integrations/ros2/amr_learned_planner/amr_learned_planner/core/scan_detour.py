@@ -182,11 +182,48 @@ class ScanDetour:
         depth = relative @ (base @ self.axis)
         side = relative @ (base @ self.normal)
         band = (np.abs(depth) <= .45) & (np.abs(side) < 1.0)
-        if not all(np.count_nonzero(band & mask) >= 3 for mask in (
-                np.abs(side) < .22, side > .38, side < -.38)):
-            return None
+        spanning = all(np.count_nonzero(band & mask) >= 3 for mask in (
+            np.abs(side) < .22, side > .38, side < -.38))
+        if not spanning:
+            # A parallel replan can still run into the same measured face
+            # near its tip. Verify that the *centreline* crosses its solid
+            # interior in both scans, and that the previous flank is visible.
+            across = (face - self.origin) @ self.normal
+            if (measured_band is None or self.flank_gate is None or len(coverage) != 4
+                    or not measured_band[0] + .12 <= across <= measured_band[1] - .12
+                    or np.count_nonzero(band & (np.abs(side) < .12)) < 3):
+                return None
+            pos = np.array([robot.x, robot.y])
+            progress = (pos - self.origin) @ self.axis
+            flank = self.origin + self.normal * self.offset
+            entry = flank + self.axis * max(self.front - .85, progress + .65)
+            exit = flank + self.axis * max(self.front + .65, progress + 1.65)
+            if not observed_passage(points, coverage, base @ (entry - pos), base @ (exit - pos)):
+                return None
         self.aisle_anchor, self.aisle_approach = anchor, approach
         return suffix
+
+    def visible_global_exit(self, robot, path, points, coverage):
+        """Release a local detour once the new A* actually traverses the clear side."""
+        pos = np.array([robot.x, robot.y])
+        # Within scan range the existing terminal connector checks the actual
+        # dock. This handoff serves a route that continues beyond the sensor.
+        if (self.return_from is None or len(coverage) != 4 or math.dist(pos, path[-1]) <= 7.9
+                or (pos - self.origin) @ self.axis < self.front + .45):
+            return False
+        state = path_state(path, robot, 1.35)
+        if math.dist(pos, state.projection) > .35:
+            return False
+        far = np.asarray(sample_ahead(path, state.segment_index, state.projection, 3.0))
+        if (far - pos) @ self.axis < 1.35 or (far - self.origin) @ self.axis < self.front + 1.5:
+            return False
+        c, s = math.cos(robot.theta), math.sin(robot.theta)
+        base = np.array([[c, s], [-s, c]])
+        near = base @ (np.asarray(state.local_goal) - pos)
+        # Check the pursuit target, the next stretch of the live path, and
+        # its actual finite polyline for a curve back through the obstacle.
+        return (observed_passage(points, coverage, near, base @ (far - pos))
+                and not obstruction_ahead(path, state, robot, points))
 
     def join_visible_route(self, robot, path, goal, points, coverage):
         """Connect the measured flank to a forward point of the latest actual A*."""
@@ -256,6 +293,12 @@ class ScanDetour:
                         and path_revision >= self.aisle_revision and scan_stamp is not None
                         and (self.last_anchor_scan is None or scan_stamp > self.last_anchor_scan)
                         and 0 <= now - scan_stamp <= .50)
+        if (self.origin is not None and scan_stamp is not None and 0 <= now - scan_stamp <= .50
+                and (self.last_anchor_scan is None or scan_stamp >= self.last_anchor_scan)
+                and (self.aisle_revision is None or path_revision is not None and path_revision >= self.aisle_revision)
+                and math.dist(path[-1], goal) <= .12 and self.visible_global_exit(robot, path, points, coverage)):
+            self.reset()
+            return path
         if self.live_passage:
             live = (path_revision is not None and path_revision >= self.aisle_revision
                     and scan_stamp is not None and scan_stamp >= self.last_anchor_scan and 0 <= now - scan_stamp <= .50)

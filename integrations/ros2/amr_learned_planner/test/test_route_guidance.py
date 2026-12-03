@@ -517,3 +517,50 @@ def test_approaching_same_cluster_keeps_its_physical_side_after_replan():
         tick(guide, .7, changed, cloud)
         assert tick(guide, .8, route, next_cloud, next_view) == (0., 0.)
         assert guide.mode == "YIELD" and guide.moving_pass is None
+
+
+def test_measured_return_to_a_long_aisle_rejects_occlusion_blind_beams_and_backtracking():
+    angles = np.linspace(-math.pi, math.pi, 720)
+    observed = np.ones(len(angles), dtype=bool)
+    depths = np.full(len(angles), 8.)
+    coverage = angles, observed, np.array([.25, 0.]), depths
+    for heading in (.45, 2.7):
+        forward = np.array([math.cos(heading), math.sin(heading)])
+        normal = np.array([-forward[1], forward[0]])
+        start = np.array([2.5, -4.1])
+        robot_xy = start + 4.3 * forward - 1.3 * normal
+        robot = RobotState(*robot_xy, heading)
+        detour = RouteGuidance().detour
+        detour.origin, detour.axis, detour.normal = start, forward, normal
+        detour.front, detour.return_from = 3.2, tuple(robot_xy - .6 * forward)
+        # A* approaches on the open flank, then continues to a distant goal.
+        route = [tuple(robot_xy - forward), tuple(robot_xy + 7. * forward), tuple(robot_xy + 23. * forward)]
+        cloud = np.array([[.5, .67], [1.1, .8], [2., .95]])
+        assert detour.visible_global_exit(robot, route, cloud, coverage)
+        assert not detour.visible_global_exit(robot, route[::-1], cloud, coverage)
+        assert not detour.visible_global_exit(robot, route, np.vstack((cloud, [4., .22])), coverage)
+        assert not detour.visible_global_exit(robot, route, cloud, (angles, ~observed, coverage[2], depths))
+        partial = depths.copy()
+        partial[np.argmin(abs(angles))] = 1.6
+        assert not detour.visible_global_exit(robot, route, cloud, (angles, observed, coverage[2], partial))
+        detour.return_from = None
+        assert not detour.visible_global_exit(robot, route, cloud, coverage)
+
+
+def test_parallel_replan_through_the_tip_requires_the_registered_face_and_visible_flank():
+    robot = RobotState(1., .1, 0.)
+    angles = np.linspace(-math.pi, math.pi, 720)
+    coverage = angles, np.ones(len(angles), dtype=bool), np.array([.25, 0.]), np.full(len(angles), 8.)
+    for sign in (-1, 1):
+        d = RouteGuidance().detour
+        d.origin, d.axis, d.normal = np.zeros(2), np.array([1., 0.]), np.array([0., 1.])
+        d.front, d.start_cross, d.offset = 3.6, 0., sign * -1.7
+        d.fixed_anchor = np.array([8.5, 0.])
+        d.face_span = tuple(sorted(sign * np.array([-.78, 2.15])))
+        path = [(0., 0.), (3.6, -.52 * sign), (8.5, -.52 * sign), (24., 0.)]
+        cloud = np.column_stack((np.full(100, 2.6), sign * np.linspace(-.78, 2.15, 100) - robot.y))
+        d.flank_gate = (2.75, d.offset)
+        assert d.observed_replacement(robot, path, path[-1], cloud, coverage)
+        # The new aisle grazes the registered face but the escape lane itself closes.
+        assert d.observed_replacement(robot, path, path[-1], np.vstack((cloud, [.9, sign * -.87])), coverage) is None
+        assert d.observed_replacement(robot, path, path[-1], cloud, coverage[:2]) is None
