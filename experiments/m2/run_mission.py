@@ -88,17 +88,23 @@ def parameter_response(node, service, name, request):
     """Query the live node directly and bound discovery and response in wall time."""
     import rclpy
 
-    client = node.create_client(service, name)
-    try:
-        if not client.wait_for_service(timeout_sec=10):
-            raise RuntimeError(f"parameter service unavailable: {name}")
-        future = client.call_async(request)
-        rclpy.spin_until_future_complete(node, future, timeout_sec=10)
-        if not future.done():
-            raise RuntimeError(f"parameter service response timeout: {name}")
-        return future.result()
-    finally:
-        node.destroy_client(client)
+    # The read-only parameter services can be discovered before DDS has matched
+    # their response channel. Reconnect once, before the mission publishes any goal.
+    for attempt in range(2):
+        client = node.create_client(service, name)
+        try:
+            if not client.wait_for_service(timeout_sec=10):
+                raise RuntimeError(f"parameter service unavailable: {name}")
+            future = client.call_async(request)
+            rclpy.spin_until_future_complete(node, future, timeout_sec=10)
+            if future.done():
+                return future.result()
+            future.cancel()
+            if attempt == 0:
+                node.get_logger().warning(f"retrying parameter read before dispatch: {name}")
+        finally:
+            node.destroy_client(client)
+    raise RuntimeError(f"parameter service response timeout: {name}")
 
 
 def capture_params(node, out, planner, extra_nodes=()):

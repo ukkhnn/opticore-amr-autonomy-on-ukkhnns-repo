@@ -7,11 +7,26 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
 
-from run_mission import drain_terminal_ground_truth, ownership_error, verify_actor_position
+from run_mission import drain_terminal_ground_truth, ownership_error, parameter_response, verify_actor_position
 from scene import Actor
 
 
 class DriverTest(unittest.TestCase):
+    def test_parameter_read_reconnects_before_dispatch_and_limits_attempts(self):
+        node = Mock()
+        first, second = Mock(), Mock()
+        first.call_async.return_value.done.return_value = False
+        node.create_client.side_effect = [first, second]
+        with patch.dict(sys.modules, {"rclpy": Mock()}):
+            self.assertIs(parameter_response(node, object, "list_parameters", ()),
+                          second.call_async.return_value.result.return_value)
+            first.call_async.return_value.cancel.assert_called_once()
+            self.assertEqual(node.destroy_client.call_count, 2)
+            node.create_client.side_effect = [first, first]
+            with self.assertRaisesRegex(RuntimeError, "response timeout"):
+                parameter_response(node, object, "list_parameters", ())
+            self.assertEqual(node.destroy_client.call_count, 4)
+
     def test_drains_two_new_poses_after_terminal_row_observed(self):
         spin = Mock(side_effect=[35.000, 35.010, 35.012, 35.016, 35.035])
         # A pose after collision but before we noticed it and duplicate callbacks do not count.
