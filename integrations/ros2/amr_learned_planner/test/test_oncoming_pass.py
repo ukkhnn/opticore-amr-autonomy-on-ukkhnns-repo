@@ -66,3 +66,44 @@ def test_reused_or_discontinuous_scan_cannot_establish_velocity():
     tick(guide, 1., returns(6.5, .41))
     assert guide.oncoming.track_id is None
     assert [len(history) for history in guide.oncoming.history.values()] == [1]
+
+
+def test_straight_passing_lane_survives_a_temporary_backtracking_astar():
+    guide = RouteGuidance()
+    # A centred obstacle moves axially. The existing controller picks its side.
+    for i in range(12):
+        t = i * .1
+        tick(guide, t, returns(7.1 - .8*t, 0.))
+    aisle = guide.oncoming.aisle
+    assert aisle is not None and not aisle.intervened
+    sign = np.sign(aisle.offset)
+    robot = RobotState(1., .72*sign, 0., .42, 0.)
+    shifted = [(robot.x, robot.y), (.1, robot.y), (0., 3.), (8., 3.), ROUTE[-1]]
+    cloud = returns(5., -robot.y)
+    v, _ = tick(guide, 1.2, cloud, route=shifted, pose=robot)
+    assert aisle.intervened and v > 0 and guide.mode == 'PASS'
+    # The revised A* points backward, yet the finite, observed forward chord is clear.
+    blocked = np.vstack((returns(.8, 0.), cloud))
+    assert tick(guide, 1.3, blocked, route=shifted, pose=robot) == (0., 0.)
+    hidden = (ANGLES, VIEW[1], VIEW[2], np.full(720, .55))
+    assert tick(guide, 1.4, cloud, route=shifted, pose=robot, view=hidden) == (0., 0.)
+    assert tick(guide, 1.5, cloud, route=[*shifted[:-1], (-15., 0.)], pose=robot) == (0., 0.)
+
+
+def test_passing_aisle_requires_the_full_original_polyline_and_bounds_its_authority():
+    from amr_learned_planner.core.route_guidance import PassingAisle
+
+    robot = RobotState(0., 0., 0.)
+    axis = np.array([1., 0.])
+    kink = [(0., 0.), (2., 0.), (2.6, 0.), (3., .3), (3.4, 0.), (7., 0.)]
+    assert PassingAisle.from_route(kink, path_state(kink, robot, .65), axis, .86, 0.) is None
+    aisle = PassingAisle.from_route(ROUTE, path_state(ROUTE, robot, .65), axis, .86, 0.)
+    aisle.intervened = True
+    cloud = np.empty((0, 2))
+    for x, y in ((.8, 1.1), (5.4, .8)):
+        pose = RobotState(x, y, 0.)
+        mode, _ = aisle.target(1., pose, ROUTE, path_state(ROUTE, pose, .65), cloud, VIEW, 0., 1.)
+        assert mode == 'YIELD'
+    across = RobotState(1., .8, math.pi/2.)
+    assert aisle.target(2., across, ROUTE, path_state(ROUTE, across, .65), cloud, VIEW, 0., .4)[0] == 'YIELD'
+    assert aisle.target(12.1, robot, ROUTE, path_state(ROUTE, robot, .65), cloud, VIEW, 0., 1.)[0] == 'RELEASE'

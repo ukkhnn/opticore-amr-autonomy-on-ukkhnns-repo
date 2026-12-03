@@ -56,8 +56,78 @@ def visible_passing_aim(origin, axis, offset, lead, robot, path, state, points, 
     return None
 
 
+@dataclass
+class PassingAisle:
+    """The finite six metres of the accepted A* used to enter a straight passing lane."""
+    origin: np.ndarray
+    axis: np.ndarray
+    offset: float
+    acquired: float
+    goal: np.ndarray
+    intervened: bool = False
+    cleared: float | None = None
+
+    @classmethod
+    def from_route(cls, path, state, axis, offset, stamp):
+        normal = np.array([-axis[1], axis[0]])
+        route = np.asarray([state.projection, *path[state.segment_index + 1:]])
+        arc = np.r_[0., np.cumsum(np.linalg.norm(np.diff(route, axis=0), axis=1))]
+        end = sample_ahead(path, state.segment_index, state.projection, 6.)
+        local = np.vstack((route[arc < 6.], end)) - state.projection
+        forward = local @ axis
+        if forward[-1] < 5.8 or np.any(np.diff(forward) < -.02) or np.any(np.abs(local @ normal) > .15):
+            return None
+        return cls(np.asarray(state.projection), axis, math.copysign(.88, offset), stamp, np.asarray(path[-1]))
+
+    def target(self, stamp, robot, path, state, points, coverage, heading, along):
+        normal = np.array([-self.axis[1], self.axis[0]])
+        position = np.array([robot.x, robot.y])
+        local = position - self.origin
+        alignment = self.axis @ np.array([math.cos(heading), math.sin(heading)])
+        if abs((state.projection - self.origin) @ normal) > .25 or alignment < .85:
+            self.intervened = True
+        if along < -.65 and self.cleared is None:
+            self.cleared = stamp
+        if (stamp - self.acquired > 12. or self.cleared is not None
+                and (not self.intervened or alignment > .85 or stamp - self.cleared > 2.5)):
+            return "RELEASE", None
+        if not self.intervened:
+            return None, None
+
+        # A new map-frame goal resets guidance in the caller. Also reject a
+        # materially diverging destination across localization updates in odom.
+        distance_to_goal = np.linalg.norm(np.asarray(path[-1]) - position)
+        if np.linalg.norm(np.asarray(path[-1]) - self.goal) > .4 + .07 * distance_to_goal:
+            return "RELEASE_STOP", None
+        along_route, cross = local @ self.axis, local @ normal
+        if not 0. <= along_route < 6. or abs(cross) > 1. or math.dist(position, state.projection) > 1.:
+            return "YIELD", None
+        # The revised A* may initially backtrack around the moving return.
+        # The old A* supplies only this finite local reference. Each command
+        # requires fresh, unobstructed raw beams through its complete footprint.
+        lane = normal * (self.offset - cross)
+        c, s = math.cos(robot.theta), math.sin(robot.theta)
+        base = np.array([[c, s], [-s, c]])
+        aim = lane + .70 * self.axis
+        # With the approaching object alongside, a near-stationary pivot sweeps
+        # a different footprint. Wait for the track to clear before realigning.
+        forward_aim = base @ aim
+        if forward_aim[0] < abs(forward_aim[1]):
+            return "YIELD", None
+        if (along_route + 1.38 <= 6.
+                and observed_passage(points, coverage, forward_aim, base @ (lane + 1.38 * self.axis))):
+            return "PASS", position + aim
+        # Alongside the object its flank can occlude the far corners. Only an
+        # already aligned vehicle can follow the separately observed short leg.
+        short = lane + self.axis
+        if (along_route + 1. <= 6. and abs(self.offset - cross) < .24
+                and observed_passage(points, coverage, base @ short)):
+            return "PASS", position + short
+        return "YIELD", None
+
+
 class OncomingPass:
-    """Choose the departing side of a compact, diagonally approaching LiDAR track."""
+    """Preserve an observed axial passing lane or choose the departing side of an oblique track."""
 
     def __init__(self):
         self.tracker = ScanObstacleTracker()
@@ -65,6 +135,7 @@ class OncomingPass:
         self.history = {}
         self.track_id = None
         self.origin = self.axis = None
+        self.aisle = None
         self.offset = 0.
 
     def observe(self, stamp, robot, points):
@@ -84,7 +155,7 @@ class OncomingPass:
             history[track.track_id] = samples
         self.history = history
 
-    def acquire(self, robot, state, heading, destination):
+    def acquire(self, robot, path, state, heading, destination, incumbent):
         axis = np.array([math.cos(heading), math.sin(heading)])
         normal = np.array([-axis[1], axis[0]])
         position = np.array([robot.x, robot.y])
@@ -105,7 +176,16 @@ class OncomingPass:
             velocity = times @ np.asarray([p for _, p in samples]) / (times @ times)
             closing = -velocity @ axis
             lateral = velocity @ normal
-            if not .25 < closing <= 1.65 or not .065 <= abs(lateral) <= .50 * closing:
+            if not .25 < closing <= 1.65:
+                continue
+            if abs(lateral) < .065 and abs(cross) < .35 and incumbent:
+                aisle = PassingAisle.from_route(path, state, axis, incumbent, self.stamp)
+                if aisle is not None:
+                    self.aisle = aisle
+                    self.origin, self.axis, self.offset = aisle.origin, aisle.axis, aisle.offset
+                    self.track_id = track.track_id
+                    return
+            if not .065 <= abs(lateral) <= .50 * closing:
                 continue
             if abs(lateral) * min(8., along / (closing + .45)) < .32:
                 continue
@@ -121,16 +201,17 @@ class OncomingPass:
             else:
                 sign = 1. if (position - state.projection) @ normal > .10 else -1.
             self.origin, self.axis = np.asarray(state.projection), axis
+            self.aisle = None
             self.offset = .92 * sign
             self.track_id = track.track_id
             return
 
-    def target(self, now, stamp, robot, path, state, points, coverage, heading, destination):
+    def target(self, now, stamp, robot, path, state, points, coverage, heading, destination, incumbent):
         if stamp is None or coverage is None or len(coverage) != 4 or not -1.e-9 <= now - stamp <= .5:
             return ("YIELD", None) if self.track_id is not None else (None, None)
         self.observe(stamp, robot, points)
         if self.track_id is None:
-            self.acquire(robot, state, heading, destination)
+            self.acquire(robot, path, state, heading, destination, incumbent)
         if self.track_id is None:
             return None, None
         track = next((t for t in self.tracker.tracks if t.track_id == self.track_id), None)
@@ -138,6 +219,12 @@ class OncomingPass:
             self.track_id = None
             return "YIELD", None
         along = np.array([track.x - robot.x, track.y - robot.y]) @ self.axis
+        if self.aisle is not None:
+            mode, aim = self.aisle.target(stamp, robot, path, state, points, coverage, heading, along)
+            if mode in ("RELEASE", "RELEASE_STOP"):
+                self.track_id = None
+                return ("YIELD", None) if mode == "RELEASE_STOP" else (None, None)
+            return mode, aim
         if along < -.70:
             self.track_id = None
             return None, None
@@ -401,7 +488,7 @@ class RouteGuidance:
             self.mode = "DETOUR_BLOCKED"
             return 0.0, 0.0
         motion, aim = (None, None) if wide else self.oncoming.target(
-            now, scan_stamp, robot, path, state, points, coverage, heading, destination)
+            now, scan_stamp, robot, path, state, points, coverage, heading, destination, self.offset)
         if motion == "YIELD":
             self.mode = "YIELD"
             return 0., 0.
