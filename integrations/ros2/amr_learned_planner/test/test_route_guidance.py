@@ -561,6 +561,10 @@ def test_parallel_replan_through_the_tip_requires_the_registered_face_and_visibl
         cloud = np.column_stack((np.full(100, 2.6), sign * np.linspace(-.78, 2.15, 100) - robot.y))
         d.flank_gate = (2.75, d.offset)
         assert d.observed_replacement(robot, path, path[-1], cloud, coverage)
+        wheel_overlap = [(0., 0.), (3.6, -.91 * sign), (8.5, -.91 * sign), (24., 0.)]
+        assert d.observed_replacement(robot, wheel_overlap, path[-1], cloud, coverage)
+        outside_wheels = [(0., 0.), (3.6, -1.08 * sign), (8.5, -1.08 * sign), (24., 0.)]
+        assert d.observed_replacement(robot, outside_wheels, path[-1], cloud, coverage) is None
         # The new aisle grazes the registered face but the escape lane itself closes.
         assert d.observed_replacement(robot, path, path[-1], np.vstack((cloud, [.9, sign * -.87])), coverage) is None
         assert d.observed_replacement(robot, path, path[-1], cloud, coverage[:2]) is None

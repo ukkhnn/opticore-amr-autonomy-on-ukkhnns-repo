@@ -186,12 +186,13 @@ class ScanDetour:
             np.abs(side) < .22, side > .38, side < -.38))
         if not spanning:
             # A parallel replan can still run into the same measured face
-            # near its tip. Verify that the *centreline* crosses its solid
-            # interior in both scans, and that the previous flank is visible.
+            # near its tip. The outer wheels are 0.24 m from the centreline.
+            # Require overlap with the same observed face in both scans,
+            # multiple returns inside the wheel envelope, and a visible flank.
             across = (face - self.origin) @ self.normal
             if (measured_band is None or self.flank_gate is None or len(coverage) != 4
-                    or not measured_band[0] + .12 <= across <= measured_band[1] - .12
-                    or np.count_nonzero(band & (np.abs(side) < .12)) < 3):
+                    or not measured_band[0] - .24 < across < measured_band[1] + .24
+                    or np.count_nonzero(band & (np.abs(side) < .24)) < 3):
                 return None
             pos = np.array([robot.x, robot.y])
             progress = (pos - self.origin) @ self.axis
