@@ -4,6 +4,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
+from amr_learned_planner.core.crossing_pass import CrossingPass
 from amr_learned_planner.core.scan_detour import ScanDetour, observed_passage
 from amr_lite.planning.path_utils import path_state, remaining_path_distance, sample_ahead
 from amr_lite.planning.scan_shield import ScanObstacleTracker
@@ -246,6 +247,7 @@ class RouteGuidance:
         self.offset = 0.0
         self.moving_pass = None
         self.oncoming = OncomingPass()
+        self.crossing = None
         self.last_obstacle = -math.inf
         self.sparse_surface = None
         self.turn_sign = 0
@@ -489,10 +491,25 @@ class RouteGuidance:
             return 0.0, 0.0
         motion, aim = (None, None) if wide else self.oncoming.target(
             now, scan_stamp, robot, path, state, points, coverage, heading, destination, self.offset)
-        if motion == "YIELD":
+        if wide or self.oncoming.track_id is not None:
+            self.crossing = None
+        elif self.crossing is None and scan_stamp is not None and self.oncoming.stamp == scan_stamp:
+            self.crossing = CrossingPass.acquire(self.oncoming, scan_stamp, robot, path, state, heading)
+        if self.crossing is not None:
+            motion, aim = self.crossing.target(self.oncoming, now, scan_stamp, robot, path, state, points, coverage)
+            if motion in ("RELEASE", "LOST"):
+                self.crossing = None
+                motion = "YIELD" if motion == "LOST" else None
+        if motion in ("YIELD", "WAIT"):
             self.mode = "YIELD"
             return 0., 0.
-        if motion == "PASS":
+        if motion == "CROSS":
+            self.moving_pass = None
+            self.offset = 0.
+            offset = self.crossing.side
+            heading = math.atan2(self.crossing.axis[1], self.crossing.axis[0])
+            along, cross = relative_geometry(robot, points, self.crossing.origin, heading)
+        elif motion == "PASS":
             self.moving_pass = None
             self.offset = 0.
             heading = math.atan2(self.oncoming.axis[1], self.oncoming.axis[0])
@@ -520,6 +537,8 @@ class RouteGuidance:
         if destination <= 1.0:
             aim = goal
             self.mode = "DOCK"
+        elif motion == "CROSS":
+            self.mode = "CROSS"
         elif locked or motion == "PASS":
             self.mode = "PASS"
         elif offset:
@@ -574,7 +593,7 @@ class RouteGuidance:
         # down or stop. The wider model envelope is needed only to exit an
         # oncoming obstacle's lane with a positively cleared escape path.
         v = min(max_speed, max(0.0, proposal[0]))
-        if passing:
+        if passing and motion != "CROSS":
             v = min(max_speed, max(v, .435))
         if wide:
             # The immediate swept segment was verified in select(). A slow

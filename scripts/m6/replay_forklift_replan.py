@@ -42,7 +42,13 @@ def frozen_modules(revision, *, with_guidance=False):
     revision = subprocess.check_output(["git", "rev-parse", revision + "^{commit}"], cwd=ROOT, text=True).strip()
     modules, sources = {}, {}
     with TemporaryDirectory() as temporary:
-        names = ("aisle_rejoin", "scan_detour", "route_guidance") if with_guidance else ("aisle_rejoin", "scan_detour")
+        names = ["aisle_rejoin", "scan_detour"]
+        if with_guidance:
+            files = subprocess.check_output(["git", "ls-tree", "--name-only", revision, f"{CORE}/crossing_pass.py"],
+                                            cwd=ROOT, text=True)
+            if files.strip():
+                names.append("crossing_pass")
+            names.append("route_guidance")
         for name in names:
             path = CORE + "/" + name + ".py"
             data = subprocess.check_output(["git", "show", f"{revision}:{path}"], cwd=ROOT)
