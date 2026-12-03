@@ -6,6 +6,7 @@ import numpy as np
 
 from amr_learned_planner.core.crossing_pass import CrossingPass
 from amr_learned_planner.core.scan_detour import ScanDetour, observed_passage
+from amr_learned_planner.core.visible_rejoin import VisibleRejoin
 from amr_lite.planning.path_utils import path_state, remaining_path_distance, sample_ahead
 from amr_lite.planning.scan_shield import ScanObstacleTracker
 
@@ -252,6 +253,7 @@ class RouteGuidance:
         self.moving_pass = None
         self.oncoming = OncomingPass()
         self.crossing = None
+        self.rejoin = None
         self.last_obstacle = -math.inf
         self.sparse_surface = None
         self.turn_sign = 0
@@ -481,6 +483,9 @@ class RouteGuidance:
         dx, dy = lead[0] - state.projection[0], lead[1] - state.projection[1]
         heading = math.atan2(dy, dx) if math.hypot(dx, dy) > .02 else robot.theta + state.heading_error
         wide = self.detour.origin is not None
+        if wide:
+            self.rejoin = VisibleRejoin(self.detour.origin + self.detour.axis * self.detour.front,
+                                        self.detour.axis, now)
         if wide and self.moving_pass is not None:
             self.moving_pass = None
             self.offset = 0.
@@ -510,6 +515,22 @@ class RouteGuidance:
             if motion in ("RELEASE", "LOST"):
                 self.crossing = None
                 motion = "YIELD" if motion == "LOST" else None
+        if motion == "REPLAN":
+            # Only an actually observed A* chord passing behind this same
+            # crossing object can transfer command away from its holding state.
+            if self.rejoin is None:
+                self.rejoin = VisibleRejoin(self.crossing.origin, self.crossing.axis, self.crossing.started,
+                                            minimum_progress=-.25)
+            motion, aim = self.rejoin.target(now, scan_stamp, robot, path, state, points, coverage,
+                                             self.oncoming.tracker.tracks, self.crossing)
+            if motion != "REJOIN":
+                motion = "WAIT"
+        elif (self.rejoin is not None and not wide and not was_active and not self.retained
+              and motion is None and self.oncoming.track_id is None and now >= self.wait_until):
+            motion, aim = self.rejoin.target(now, scan_stamp, robot, path, state, points, coverage,
+                                             self.oncoming.tracker.tracks)
+        elif self.rejoin is not None:
+            self.rejoin.active = False
         if motion == "TURN":
             self.mode = "ALIGN"
             angle = math.atan2(aim[1] - robot.y, aim[0] - robot.x)
@@ -519,7 +540,13 @@ class RouteGuidance:
         if motion in ("YIELD", "WAIT"):
             self.mode = "YIELD"
             return 0., 0.
-        if motion == "CROSS":
+        if motion == "REJOIN":
+            self.moving_pass = None
+            self.offset = 0.
+            offset = 0.
+            heading = math.atan2(aim[1] - robot.y, aim[0] - robot.x)
+            along, cross = relative_geometry(robot, points, (robot.x, robot.y), heading)
+        elif motion == "CROSS":
             self.moving_pass = None
             self.offset = 0.
             offset = self.crossing.side
@@ -538,7 +565,7 @@ class RouteGuidance:
             self.mode = "YIELD"
             return 0., 0.
         passing = bool(offset)
-        if not wide and not passing and now >= self.wait_until and self.spanning_distance is None:
+        if not wide and not passing and motion != "REJOIN" and now >= self.wait_until and self.spanning_distance is None:
             offset = self.center_in_lane(along, cross)
         tracked = self.moving_pass
         locked = passing and tracked is not None and tracked.active
@@ -553,8 +580,8 @@ class RouteGuidance:
         if destination <= 1.0:
             aim = goal
             self.mode = "DOCK"
-        elif motion == "CROSS":
-            self.mode = "CROSS"
+        elif motion in ("CROSS", "REJOIN"):
+            self.mode = motion
         elif locked or motion == "PASS":
             self.mode = "PASS"
         elif offset:

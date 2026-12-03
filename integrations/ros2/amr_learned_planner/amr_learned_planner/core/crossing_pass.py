@@ -138,7 +138,7 @@ class CrossingPass:
         downstream = np.asarray(sample_ahead(path, state.segment_index, state.projection, 4.5))
         if ((downstream - position) @ self.axis < 2.0
                 or abs((downstream - self.origin) @ normal) > 1.8):
-            return "WAIT", None
+            return "REPLAN", None
         c, s = math.cos(robot.theta), math.sin(robot.theta)
         base = np.array([[c, s], [-s, c]])
         if relative @ self.axis < -.8:

@@ -44,10 +44,11 @@ def frozen_modules(revision, *, with_guidance=False):
     with TemporaryDirectory() as temporary:
         names = ["aisle_rejoin", "scan_detour"]
         if with_guidance:
-            files = subprocess.check_output(["git", "ls-tree", "--name-only", revision, f"{CORE}/crossing_pass.py"],
-                                            cwd=ROOT, text=True)
-            if files.strip():
-                names.append("crossing_pass")
+            optional = ("crossing_pass", "visible_rejoin")
+            paths = [f"{CORE}/{name}.py" for name in optional]
+            files = subprocess.check_output(["git", "ls-tree", "--name-only", revision, "--", *paths],
+                                            cwd=ROOT, text=True).splitlines()
+            names.extend(name for name, path in zip(optional, paths) if path in files)
             names.append("route_guidance")
         for name in names:
             path = CORE + "/" + name + ".py"
