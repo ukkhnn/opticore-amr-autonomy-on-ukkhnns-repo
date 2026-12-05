@@ -1,0 +1,6913 @@
+{
+  "scope": "M6 preregistered warehouse replication",
+  "evidence": {
+    "autonomy_revision": "d321e35cfe688c14fe0ca222fb8312afc56161b4",
+    "preregistered_revision": "1d055828ccc45d9d6984e35300d97793844a29df",
+    "docker_image_id": "sha256:80c1de731d0aa032aec28e2ab6d49a819326ae1a5aec6557f250c356f67f388b",
+    "upstream": "e8c9197ac2801c2770c83a7ee696b2b992d473b8",
+    "seed": 7,
+    "hashes": {
+      "bundle.json": "af9ff8dc913d7a8b3cece4e3dd07e7c2f517bc7f139d5bb5421100926c4fffb4",
+      "weights.npz": "f71c048c5c6b41214ff760e415225f9407727fb76f0071d3b89c01e1d0dbd7b3",
+      "golden.npz": "4352a86d76879d71eb752874d2afcc7f573dc2aed45f4325d424b51eb9034146"
+    },
+    "model_source": {
+      "path": "experiments/m6/return-selection.json",
+      "sha256": "1da30d938bcf1172f039f60efd93658f0cf9e50c7dcc772bb75e1f5912f0e256",
+      "pool_sha256": "98a45c2cd62d944ca69b6f3c29f5b445ce5382dfd8ceb4c03bc88ec181c9129a",
+      "selected_seed": 7,
+      "training_source": {
+        "path": "scripts/m5/train_passing_actor.py",
+        "sha256": "1215e478f47be254c66c0cb3598ff9f1910048eb10427679724e65c87c4a7095"
+      }
+    },
+    "protocol_sha256": "f234c9291bd003d66281d15d10168a537f8bc919406b267f2def9ac31653faee",
+    "mission_manifest_sha256": "2a580e0360a54e980670ee53f96fdfcb31af50194c17ef55e0cf535c11d2c72f",
+    "schedule_sha256": {
+      "primary": "0bfb5a387eb07599e157eef83857c4346bb5346dd0ecdbc79c255eb262b069a3",
+      "reference": "39d0a1c2d2031f4d41eab8474ccf3c09108096e4688d9fb9deaa51bd1746e1a3"
+    },
+    "candidate_launch": [
+      "command:=operational",
+      "followup_navigation:=true"
+    ],
+    "persistent_actor": true,
+    "development_gate": {
+      "path": "experiments/m6/replication-development.json",
+      "sha256": "7e1406c01e018aaa12154bfba2f40ee787e5e6c374fc12ba8db184a29f633e08",
+      "autonomy_revision": "ef60e452914c9c544f2d668f09aea57644397abe"
+    },
+    "operations_report": {
+      "path": "experiments/m6/replication-operations.json",
+      "sha256": "4d2aeab65de229a1818952d160b82f5c653da76935e3f906e036f0b1f84616df",
+      "autonomy_revision": "ef60e452914c9c544f2d668f09aea57644397abe"
+    }
+  },
+  "primary": {
+    "schedule_slots": 512,
+    "counts": {
+      "attempts": 513,
+      "goal_intents": 512,
+      "slots_both_goal_sources": 512,
+      "slots_with_goal": 512,
+      "measured_rows_rescored": 512,
+      "pre_dispatch_retries": 1
+    },
+    "native_assessment_reproduced": true,
+    "native_sha256": {
+      "plan.json": "f06c9521a3c3dc8107bf54c4793923073fbfa38499b14becc540bd163e7d4f14",
+      "results.json": "fa31a99b37e1d7b6e7e7105418b956811448df393a17dba7747d8651e9569789",
+      "assessment.json": "122613af1e00d2918966ff1b10582b8038c3cb6f2c9dd221be879fd877d17ecb"
+    },
+    "raw_counts_by_mission": {
+      "replicate-static": {
+        "operational": {
+          "success": 112
+        },
+        "b1": {
+          "arrival_outside_radius": 112
+        }
+      },
+      "replicate-head_on": {
+        "operational": {
+          "timeout": 24,
+          "collision": 24
+        },
+        "b1": {
+          "collision": 47,
+          "timeout": 1
+        }
+      },
+      "replicate-blockage": {
+        "operational": {
+          "success": 12,
+          "timeout": 36
+        },
+        "b1": {
+          "arrival_outside_radius": 10,
+          "timeout": 38
+        }
+      },
+      "replicate-crossing": {
+        "b1": {
+          "timeout": 36,
+          "arrival_outside_radius": 12
+        },
+        "operational": {
+          "timeout": 38,
+          "success": 10
+        }
+      }
+    },
+    "goal_receipts": [
+      {
+        "directory": "000-replicate-static-operational-42-attempt-0",
+        "run_id": "0d2689adcc9c465f88002cf9ff07c079",
+        "bag_goal_ids": [
+          "map:2.856000000"
+        ],
+        "recorder_goal_ids": [
+          "map:2.856000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "001-replicate-static-b1-42-attempt-0",
+        "run_id": "b5f5f85654a24b4bb05aa1270cc4e222",
+        "bag_goal_ids": [
+          "map:15.576000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.576000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "002-replicate-head_on-operational-43-attempt-0",
+        "run_id": "83ff1d1bf624486b9e673fbcf7667a97",
+        "bag_goal_ids": [
+          "map:17.496000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.496000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "003-replicate-head_on-b1-43-attempt-0",
+        "run_id": "61e133c0799f4706b322df3fec3f2416",
+        "bag_goal_ids": [
+          "map:17.968000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.968000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "004-replicate-static-operational-107-attempt-0",
+        "run_id": "816b5a49c5d743efa9c6bf39ad3f5d86",
+        "bag_goal_ids": [
+          "map:15.540000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.540000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "005-replicate-static-b1-107-attempt-0",
+        "run_id": "6d4913ee3bf042ee943769e734c77ef0",
+        "bag_goal_ids": [
+          "map:15.916000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.916000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "006-replicate-static-operational-61-attempt-0",
+        "run_id": "68fdadb9e4e94de5a412682d52da329b",
+        "bag_goal_ids": [
+          "map:15.240000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.240000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "007-replicate-static-b1-61-attempt-0",
+        "run_id": "cf1e89dde1aa4d1eb5ca7858b7ea83a6",
+        "bag_goal_ids": [
+          "map:17.304000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.304000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "008-replicate-head_on-b1-00-attempt-0",
+        "run_id": "4e8b16f811f64b4d83ef7117817fcfff",
+        "bag_goal_ids": [
+          "map:18.144000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.144000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "009-replicate-head_on-operational-00-attempt-0",
+        "run_id": "a75004d4fb4c498b82b5064304c52042",
+        "bag_goal_ids": [
+          "map:17.128000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.128000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "010-replicate-static-b1-40-attempt-0",
+        "run_id": "fea0f8f351fd4f54941ace1d3ac90a0f",
+        "bag_goal_ids": [
+          "map:16.084000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.084000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "011-replicate-static-operational-40-attempt-0",
+        "run_id": "c6ae579f2ee548c1863d43f9861ad587",
+        "bag_goal_ids": [
+          "map:16.032000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.032000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "012-replicate-static-b1-38-attempt-0",
+        "run_id": "6a35f061d64345f2ae8286d1d22fc72e",
+        "bag_goal_ids": [
+          "map:17.332000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.332000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "013-replicate-static-operational-38-attempt-0",
+        "run_id": "1fabba8289e84f27b60c94d110aea8ae",
+        "bag_goal_ids": [
+          "map:15.920000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.920000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "014-replicate-static-operational-100-attempt-0",
+        "run_id": "939eaacc122546d3af46e5a05764965a",
+        "bag_goal_ids": [
+          "map:17.356000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.356000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "015-replicate-static-b1-100-attempt-0",
+        "run_id": "4dabad96764240a3818b520bfe620107",
+        "bag_goal_ids": [
+          "map:15.644000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.644000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "016-replicate-blockage-operational-12-attempt-0",
+        "run_id": "7d1a1c40efd7411285fcd7bddcc171a0",
+        "bag_goal_ids": [
+          "map:17.072000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.072000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "017-replicate-blockage-b1-12-attempt-0",
+        "run_id": "5e8d234b4f8647509d077cfe40b0aa88",
+        "bag_goal_ids": [
+          "map:16.872000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.872000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "018-replicate-head_on-b1-10-attempt-0",
+        "run_id": "19195a9df57e481889ba49a07de5d8e3",
+        "bag_goal_ids": [
+          "map:17.752000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.752000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "019-replicate-head_on-operational-10-attempt-0",
+        "run_id": "0e883dd204d849f1bdd9ad1454e974c7",
+        "bag_goal_ids": [
+          "map:17.696000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.696000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "020-replicate-blockage-operational-28-attempt-0",
+        "run_id": "65c1ce593f454acbad02ac2e65e719df",
+        "bag_goal_ids": [
+          "map:18.680000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.680000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "021-replicate-blockage-b1-28-attempt-0",
+        "run_id": "33442ba1290b4f70af57994314e8da4a",
+        "bag_goal_ids": [
+          "map:17.380000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.380000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "022-replicate-blockage-b1-24-attempt-0",
+        "run_id": "e032618745b749bca8ce1e2b1b71a4b1",
+        "bag_goal_ids": [
+          "map:16.604000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.604000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "023-replicate-blockage-operational-24-attempt-0",
+        "run_id": "52e19a443f764213a789d0f06240f206",
+        "bag_goal_ids": [
+          "map:18.732000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.732000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "024-replicate-static-operational-29-attempt-0",
+        "run_id": "e9478c76afc249a890899036b46552a7",
+        "bag_goal_ids": [
+          "map:15.068000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.068000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "025-replicate-static-b1-29-attempt-0",
+        "run_id": "e4daa3987c0f40b1b0c2586ec7b40d76",
+        "bag_goal_ids": [
+          "map:15.588000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.588000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "026-replicate-head_on-b1-27-attempt-0",
+        "run_id": "18a59a92e8124296af637a3c4c251263",
+        "bag_goal_ids": [
+          "map:17.784000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.784000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "027-replicate-head_on-operational-27-attempt-0",
+        "run_id": "0d6acf3366e344abbdec3bc67173c221",
+        "bag_goal_ids": [
+          "map:19.512000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.512000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "028-replicate-static-b1-53-attempt-0",
+        "run_id": "c7120d594f2449649d0f46e57f02ad8d",
+        "bag_goal_ids": [
+          "map:15.056000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.056000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "029-replicate-static-operational-53-attempt-0",
+        "run_id": "8b827be73c534d039a5e3bdea3b24f00",
+        "bag_goal_ids": [
+          "map:15.936000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.936000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "030-replicate-static-b1-56-attempt-0",
+        "run_id": "b48a2e81178d4122914db2377ba6a2de",
+        "bag_goal_ids": [
+          "map:15.836000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.836000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "031-replicate-static-operational-56-attempt-0",
+        "run_id": "369a9c56fc724940bbbe48ba503f2e6d",
+        "bag_goal_ids": [
+          "map:17.300000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.300000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "032-replicate-static-b1-46-attempt-0",
+        "run_id": "9e2999791c194532987411f12a4c6856",
+        "bag_goal_ids": [
+          "map:16.088000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.088000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "033-replicate-static-operational-46-attempt-0",
+        "run_id": "12ad496119174ea0bed67070c24d890d",
+        "bag_goal_ids": [
+          "map:15.956000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.956000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "034-replicate-blockage-b1-09-attempt-0",
+        "run_id": "02084f94837c4924bf139373ec8fa8bb",
+        "bag_goal_ids": [
+          "map:16.260000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.260000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "035-replicate-blockage-operational-09-attempt-0",
+        "run_id": "4cb2f3107cf649cb9d5deaa9a47925fd",
+        "bag_goal_ids": [
+          "map:18.692000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.692000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "036-replicate-static-b1-86-attempt-0",
+        "run_id": "6666bdc8881e4297a31d6a6e0f14fdd1",
+        "bag_goal_ids": [
+          "map:15.800000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.800000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "037-replicate-static-operational-86-attempt-0",
+        "run_id": "6d798b5ba9784c6ba2bdb5b442edf682",
+        "bag_goal_ids": [
+          "map:15.740000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.740000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "038-replicate-static-operational-13-attempt-0",
+        "run_id": "5087632573a7447bbd4841b03434e9f9",
+        "bag_goal_ids": [
+          "map:15.616000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.616000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "039-replicate-static-b1-13-attempt-0",
+        "run_id": "a1a0a6d2012c46bda63582bcd8749f12",
+        "bag_goal_ids": [
+          "map:15.168000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.168000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "040-replicate-static-b1-79-attempt-0",
+        "run_id": "56c39bb9c65e482fbbf0dd4b85652eed",
+        "bag_goal_ids": [
+          "map:15.856000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.856000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "041-replicate-static-operational-79-attempt-0",
+        "run_id": "2dcf2b4fa6624034b5c30396210f4e55",
+        "bag_goal_ids": [
+          "map:17.356000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.356000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "042-replicate-blockage-operational-23-attempt-0",
+        "run_id": "9a4ade1c70784e01bf8d1fea9742541d",
+        "bag_goal_ids": [
+          "map:16.848000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.848000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "043-replicate-blockage-b1-23-attempt-0",
+        "run_id": "dd89c6d16b1b43e6b8047aeb1754f1cb",
+        "bag_goal_ids": [
+          "map:17.028000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.028000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "044-replicate-blockage-b1-44-attempt-0",
+        "run_id": "689e06715fd440a4b0f96f82abc21479",
+        "bag_goal_ids": [
+          "map:18.648000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.648000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "045-replicate-blockage-operational-44-attempt-0",
+        "run_id": "f5ab0768d8fd4484865d58b606e87153",
+        "bag_goal_ids": [
+          "map:16.892000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.892000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "046-replicate-crossing-b1-07-attempt-0",
+        "run_id": "b1445cd410054ee39bcb9eb81a074f0d",
+        "bag_goal_ids": [
+          "map:16.288000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.288000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "047-replicate-crossing-operational-07-attempt-0",
+        "run_id": "f0667320eaa84806b7c1d80d0b2d516f",
+        "bag_goal_ids": [
+          "map:15.236000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.236000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "048-replicate-head_on-operational-35-attempt-0",
+        "run_id": "51fac496329d4105aee8ca9f20e42063",
+        "bag_goal_ids": [
+          "map:18.060000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.060000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "049-replicate-head_on-b1-35-attempt-0",
+        "run_id": "929e39b65f6d465882742a30f13b8677",
+        "bag_goal_ids": [
+          "map:19.636000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.636000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "050-replicate-static-operational-68-attempt-0",
+        "run_id": "1db9ba8edc8c4661a8224d137f61d7e3",
+        "bag_goal_ids": [
+          "map:14.640000000"
+        ],
+        "recorder_goal_ids": [
+          "map:14.640000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "051-replicate-static-b1-68-attempt-0",
+        "run_id": "fd5bb946b9dc45a2ab4fceb859a66739",
+        "bag_goal_ids": [
+          "map:15.796000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.796000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "052-replicate-crossing-operational-00-attempt-0",
+        "run_id": "14859e8860254a74a726f97e205cfdc3",
+        "bag_goal_ids": [
+          "map:16.208000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.208000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "053-replicate-crossing-b1-00-attempt-0",
+        "run_id": "3305f2d1940e477e9ae2a6604d21e5f5",
+        "bag_goal_ids": [
+          "map:17.732000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.732000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "054-replicate-static-operational-70-attempt-0",
+        "run_id": "ec0225b344b645c4ae0fce09813a3f16",
+        "bag_goal_ids": [
+          "map:15.824000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.824000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "055-replicate-static-b1-70-attempt-0",
+        "run_id": "e5d80b61e82a41d4aa11bee09a3a96f4",
+        "bag_goal_ids": [
+          "map:17.312000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.312000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "056-replicate-static-operational-33-attempt-0",
+        "run_id": "d227372021904900b0baafaeb74fef3c",
+        "bag_goal_ids": [
+          "map:17.252000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.252000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "057-replicate-static-b1-33-attempt-0",
+        "run_id": "2d8aa7a91da44866b56490d5ee2e1c60",
+        "bag_goal_ids": [
+          "map:15.688000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.688000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "058-replicate-static-b1-60-attempt-0",
+        "run_id": "5be154b5724e461faedf24a1e58540f3",
+        "bag_goal_ids": [
+          "map:16.208000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.208000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "059-replicate-static-operational-60-attempt-0",
+        "run_id": "b364092910244aa1af18c42eb73c2c45",
+        "bag_goal_ids": [
+          "map:16.076000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.076000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "060-replicate-static-b1-82-attempt-0",
+        "run_id": "b42bdf0e319840b2abd86db3d5f191a3",
+        "bag_goal_ids": [
+          "map:17.384000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.384000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "061-replicate-static-operational-82-attempt-0",
+        "run_id": "ebbb081c0ae54d268defe938b619f490",
+        "bag_goal_ids": [
+          "map:16.120000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.120000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "062-replicate-head_on-b1-09-attempt-0",
+        "run_id": "397b07d63e6e458a87f30d274f98b835",
+        "bag_goal_ids": [
+          "map:17.704000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.704000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "063-replicate-head_on-operational-09-attempt-0",
+        "run_id": "1ccc152030ae44e7b59d0468db43f0c5",
+        "bag_goal_ids": [
+          "map:17.748000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.748000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "064-replicate-blockage-b1-29-attempt-0",
+        "run_id": "392a89d2ad124f58945b27b58215949a",
+        "bag_goal_ids": [
+          "map:16.344000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.344000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "065-replicate-blockage-operational-29-attempt-0",
+        "run_id": "f6530534dab94508b1dcaa61223e46e9",
+        "bag_goal_ids": [
+          "map:16.388000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.388000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "066-replicate-crossing-operational-39-attempt-0",
+        "run_id": "705d8d06561e4e6e813d44c56150e4a7",
+        "bag_goal_ids": [
+          "map:16.236000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.236000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "067-replicate-crossing-b1-39-attempt-0",
+        "run_id": "6c722c26c50349e7a70e8e14cb8ee50c",
+        "bag_goal_ids": [
+          "map:15.972000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.972000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "068-replicate-head_on-b1-46-attempt-0",
+        "run_id": "5cc1ade0a94d4582afe88f66d91f886e",
+        "bag_goal_ids": [
+          "map:17.108000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.108000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "069-replicate-head_on-operational-46-attempt-0",
+        "run_id": "34889b6d1f274d52a4326f0878c04d74",
+        "bag_goal_ids": [
+          "map:17.920000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.920000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "070-replicate-head_on-b1-36-attempt-0",
+        "run_id": "401aded7e4134ea7afee40bb8227bd9a",
+        "bag_goal_ids": [
+          "map:17.140000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.140000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "071-replicate-head_on-operational-36-attempt-0",
+        "run_id": "d19d20c263944d568f1fa1e154d287b6",
+        "bag_goal_ids": [
+          "map:17.228000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.228000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "072-replicate-static-b1-31-attempt-0",
+        "run_id": "e35b9a2b690c4d7481b9975422611890",
+        "bag_goal_ids": [
+          "map:14.824000000"
+        ],
+        "recorder_goal_ids": [
+          "map:14.824000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "073-replicate-static-operational-31-attempt-0",
+        "run_id": "7b2e453bfdfc43238f84bd0d6fa32787",
+        "bag_goal_ids": [
+          "map:14.948000000"
+        ],
+        "recorder_goal_ids": [
+          "map:14.948000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "074-replicate-static-b1-73-attempt-0",
+        "run_id": "501e08696a6e47da8165433ba73b6679",
+        "bag_goal_ids": [
+          "map:15.440000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.440000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "075-replicate-static-operational-73-attempt-0",
+        "run_id": "b578f28683674f24b4a2bc30f609c19a",
+        "bag_goal_ids": [
+          "map:15.696000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.696000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "076-replicate-blockage-b1-45-attempt-0",
+        "run_id": "bc477a8ef4ac4ae282b1709c9a4a5720",
+        "bag_goal_ids": [
+          "map:17.188000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.188000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "077-replicate-blockage-operational-45-attempt-0",
+        "run_id": "6b62ca5ce2dd4d16a2967ccf3daf0dd7",
+        "bag_goal_ids": [
+          "map:18.716000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.716000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "078-replicate-crossing-b1-22-attempt-0",
+        "run_id": "ecd38e6ae9df455fa9b9214a880ef6ef",
+        "bag_goal_ids": [
+          "map:17.536000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.536000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "079-replicate-crossing-operational-22-attempt-0",
+        "run_id": "aee8f327f61e447aa580f87f2110693c",
+        "bag_goal_ids": [
+          "map:16.304000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.304000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "080-replicate-head_on-b1-01-attempt-0",
+        "run_id": "cae91924fe4443aabae7cb33ee0fe820",
+        "bag_goal_ids": [
+          "map:19.296000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.296000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "081-replicate-head_on-operational-01-attempt-0",
+        "run_id": "33391dbe19eb4ab991a63cdffe24639d",
+        "bag_goal_ids": [
+          "map:19.424000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.424000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "082-replicate-static-b1-52-attempt-0",
+        "run_id": "0f790bba8f50491b92f81758932902d7",
+        "bag_goal_ids": [
+          "map:17.300000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.300000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "083-replicate-static-operational-52-attempt-0",
+        "run_id": "2c6b43e4809c4e0da3b2d2f7ed0bd7bc",
+        "bag_goal_ids": [
+          "map:17.300000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.300000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "084-replicate-crossing-b1-25-attempt-0",
+        "run_id": "734bb9a26ccc4ced9bd8be44d703c7cc",
+        "bag_goal_ids": [
+          "map:17.788000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.788000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "085-replicate-crossing-operational-25-attempt-0",
+        "run_id": "e037b09a9f704eacac75e856fb5b78e5",
+        "bag_goal_ids": [
+          "map:16.204000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.204000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "086-replicate-static-b1-12-attempt-0",
+        "run_id": "83060ba96c84458e8d5a6a8209c566eb",
+        "bag_goal_ids": [
+          "map:17.404000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.404000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "087-replicate-static-operational-12-attempt-0",
+        "run_id": "59d9fd8d82574549bfe76b6f614aaa1d",
+        "bag_goal_ids": [
+          "map:15.948000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.948000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "088-replicate-static-operational-21-attempt-0",
+        "run_id": "7dc765829c49432b831907f65cbdf746",
+        "bag_goal_ids": [
+          "map:16.104000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.104000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "089-replicate-static-b1-21-attempt-0",
+        "run_id": "cb97988d6d7d4aaea92876cb1c666f9f",
+        "bag_goal_ids": [
+          "map:15.836000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.836000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "090-replicate-crossing-operational-36-attempt-0",
+        "run_id": "f909009ea9aa4b61b908804355bef069",
+        "bag_goal_ids": [
+          "map:16.196000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.196000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "091-replicate-crossing-b1-36-attempt-0",
+        "run_id": "77ad0918e67f4d618462c865331d3473",
+        "bag_goal_ids": [
+          "map:17.584000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.584000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "092-replicate-static-operational-66-attempt-0",
+        "run_id": "23fc0fac96e040acaa85adf87d29f40d",
+        "bag_goal_ids": [
+          "map:16.104000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.104000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "093-replicate-static-b1-66-attempt-0",
+        "run_id": "eaa9608c3b06437099c4953b09cea801",
+        "bag_goal_ids": [
+          "map:14.852000000"
+        ],
+        "recorder_goal_ids": [
+          "map:14.852000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "094-replicate-static-operational-106-attempt-0",
+        "run_id": "d11f3306ed0d4c3daf5f992ce335da4a",
+        "bag_goal_ids": [
+          "map:16.120000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.120000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "095-replicate-static-b1-106-attempt-0",
+        "run_id": "5f11bba62ab3454592433c16addedbb1",
+        "bag_goal_ids": [
+          "map:17.236000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.236000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "096-replicate-blockage-operational-46-attempt-0",
+        "run_id": "9f8bb3cb00864e41b003105d8a0cc499",
+        "bag_goal_ids": [
+          "map:16.488000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.488000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "097-replicate-blockage-b1-46-attempt-0",
+        "run_id": "097dcfa505ae4553a9846b8c2278daea",
+        "bag_goal_ids": [
+          "map:16.380000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.380000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "098-replicate-head_on-b1-47-attempt-0",
+        "run_id": "12f2b9fef30247f2a247553b47594ced",
+        "bag_goal_ids": [
+          "map:17.784000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.784000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "099-replicate-head_on-operational-47-attempt-0",
+        "run_id": "4645d5ccae344ce3a7a7f73dfde145b8",
+        "bag_goal_ids": [
+          "map:17.696000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.696000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "100-replicate-static-operational-94-attempt-0",
+        "run_id": "55bd63512a184766a72c2c0cdd76c1d4",
+        "bag_goal_ids": [
+          "map:16.352000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.352000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "101-replicate-static-b1-94-attempt-0",
+        "run_id": "a2d8775a1bcb46f4bc822eed0391c956",
+        "bag_goal_ids": [
+          "map:16.116000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.116000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "102-replicate-blockage-b1-21-attempt-0",
+        "run_id": "e9f3fcbc74ff44a9b818a69b41056ec5",
+        "bag_goal_ids": [
+          "map:18.612000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.612000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "103-replicate-blockage-operational-21-attempt-0",
+        "run_id": "ab2b3ab1011341bab21cc5a0ca30edf7",
+        "bag_goal_ids": [
+          "map:16.428000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.428000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "104-replicate-crossing-b1-08-attempt-0",
+        "run_id": "d24b77d9eebf436cb3d904cc5f279400",
+        "bag_goal_ids": [
+          "map:15.940000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.940000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "105-replicate-crossing-operational-08-attempt-0",
+        "run_id": "af37c50f64c64b1e904b088a8a4fbd08",
+        "bag_goal_ids": [
+          "map:15.872000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.872000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "106-replicate-static-b1-54-attempt-0",
+        "run_id": "57633d7bbf2142bf9a0345e7b3c55895",
+        "bag_goal_ids": [
+          "map:16.072000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.072000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "107-replicate-static-operational-54-attempt-0",
+        "run_id": "7b490610a06d41a8a827379bcc0fda82",
+        "bag_goal_ids": [
+          "map:15.988000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.988000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "108-replicate-static-b1-02-attempt-0",
+        "run_id": "e702dc17a0aa4b1f8ace7edb2052859f",
+        "bag_goal_ids": [
+          "map:15.368000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.368000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "109-replicate-static-operational-02-attempt-0",
+        "run_id": "d38528197b24427cb9d795776a3ea92e",
+        "bag_goal_ids": [
+          "map:17.300000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.300000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "110-replicate-static-b1-105-attempt-0",
+        "run_id": "ae5da748340e4d68a9d0a9a89f6416b0",
+        "bag_goal_ids": [
+          "map:15.560000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.560000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "111-replicate-static-operational-105-attempt-0",
+        "run_id": "5e5d6a366bbc41478d464e4d14fc3ac3",
+        "bag_goal_ids": [
+          "map:15.748000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.748000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "112-replicate-head_on-operational-39-attempt-0",
+        "run_id": "0906bda633b04823b088a0615182b978",
+        "bag_goal_ids": [
+          "map:19.524000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.524000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "113-replicate-head_on-b1-39-attempt-0",
+        "run_id": "3dd09298493642818865d9f8b43ed328",
+        "bag_goal_ids": [
+          "map:19.404000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.404000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "114-replicate-head_on-b1-08-attempt-0",
+        "run_id": "328a71cf5f7647728529f1b683a5d66d",
+        "bag_goal_ids": [
+          "map:17.692000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.692000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "115-replicate-head_on-operational-08-attempt-0",
+        "run_id": "0ee077e2ae3146fa98b3b7b5256d93e8",
+        "bag_goal_ids": [
+          "map:17.236000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.236000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "116-replicate-crossing-b1-02-attempt-0",
+        "run_id": "8dff4ce7fdcc4ed88a0e397a6031c725",
+        "bag_goal_ids": [
+          "map:16.120000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.120000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "117-replicate-crossing-operational-02-attempt-0",
+        "run_id": "f728275f82bd4fba815d5106a437010a",
+        "bag_goal_ids": [
+          "map:16.400000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.400000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "118-replicate-blockage-b1-30-attempt-0",
+        "run_id": "bb701d325fc9412ebb5bc1a10c6015fc",
+        "bag_goal_ids": [
+          "map:16.960000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.960000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "119-replicate-blockage-operational-30-attempt-0",
+        "run_id": "40873f0a560b4e8baeae7ca5a36bf790",
+        "bag_goal_ids": [
+          "map:17.324000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.324000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "120-replicate-static-b1-23-attempt-0",
+        "run_id": "19d915a2896c4c45b735894f7492ad8b",
+        "bag_goal_ids": [
+          "map:16.032000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.032000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "121-replicate-static-operational-23-attempt-0",
+        "run_id": "2ab9bc4401bb40b28b850d372caad92a",
+        "bag_goal_ids": [
+          "map:15.776000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.776000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "122-replicate-static-b1-20-attempt-0",
+        "run_id": "895eaff67c59471a9ef882e768a1f16e",
+        "bag_goal_ids": [
+          "map:15.624000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.624000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "123-replicate-static-operational-20-attempt-0",
+        "run_id": "33a7903868e948929bb3d2479d94e0fd",
+        "bag_goal_ids": [
+          "map:15.732000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.732000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "124-replicate-head_on-b1-16-attempt-0",
+        "run_id": "3d93d349221242ba8de377336a7c024a",
+        "bag_goal_ids": [
+          "map:17.788000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.788000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "125-replicate-head_on-operational-16-attempt-0",
+        "run_id": "de2e6ef053be499985585b627519e01a",
+        "bag_goal_ids": [
+          "map:19.604000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.604000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "126-replicate-crossing-b1-33-attempt-0",
+        "run_id": "170374864695402e9114ac551b3300f1",
+        "bag_goal_ids": [
+          "map:15.952000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.952000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "127-replicate-crossing-operational-33-attempt-0",
+        "run_id": "f2b7bf78cd4a413abca1eaf287196b31",
+        "bag_goal_ids": [
+          "map:17.608000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.608000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "128-replicate-head_on-operational-42-attempt-0",
+        "run_id": "a450ed922c764363acb863bfab7370fe",
+        "bag_goal_ids": [
+          "map:18.224000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.224000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "129-replicate-head_on-b1-42-attempt-0",
+        "run_id": "0ae7e36d40cd440682645cd31b4391e0",
+        "bag_goal_ids": [
+          "map:18.144000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.144000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "130-replicate-head_on-b1-05-attempt-0",
+        "run_id": "31735cc1f4ae4155958870f2f864bb15",
+        "bag_goal_ids": [
+          "map:17.064000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.064000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "131-replicate-head_on-operational-05-attempt-0",
+        "run_id": "6252ffcf2b5445c09dcb2ee6d084a99e",
+        "bag_goal_ids": [
+          "map:19.484000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.484000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "132-replicate-static-b1-98-attempt-0",
+        "run_id": "6ab8044cc4e344eaa26736aec8ff63dc",
+        "bag_goal_ids": [
+          "map:17.352000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.352000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "133-replicate-static-operational-98-attempt-0",
+        "run_id": "6c415229dc6944edacd77c1a966cb60d",
+        "bag_goal_ids": [
+          "map:15.376000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.376000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "134-replicate-crossing-b1-43-attempt-0",
+        "run_id": "76118a1e86b2458db5517b786c353e29",
+        "bag_goal_ids": [
+          "map:17.620000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.620000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "135-replicate-crossing-operational-43-attempt-0",
+        "run_id": "2140045ef4614785a32127f7099e24be",
+        "bag_goal_ids": [
+          "map:17.600000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.600000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "136-replicate-static-operational-97-attempt-0",
+        "run_id": "abc05548b1444d928a7699fb1e8f9601",
+        "bag_goal_ids": [
+          "map:15.300000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.300000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "137-replicate-static-b1-97-attempt-0",
+        "run_id": "2c1b222b1bfd4444a5251786bd8b9b74",
+        "bag_goal_ids": [
+          "map:17.116000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.116000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "138-replicate-crossing-b1-32-attempt-0",
+        "run_id": "757b3c0e8da64791b382207921e215b5",
+        "bag_goal_ids": [
+          "map:16.112000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.112000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "139-replicate-crossing-operational-32-attempt-0",
+        "run_id": "f85b4fbfe8b345e9b65e9ec290b61cc3",
+        "bag_goal_ids": [
+          "map:15.912000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.912000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "140-replicate-blockage-operational-39-attempt-0",
+        "run_id": "766076d7245c484480aef65965b19008",
+        "bag_goal_ids": [
+          "map:17.388000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.388000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "141-replicate-blockage-b1-39-attempt-0",
+        "run_id": "6c13eaedccd442b189c9d1d624c80d6e",
+        "bag_goal_ids": [
+          "map:16.360000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.360000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "142-replicate-static-b1-51-attempt-0",
+        "run_id": "6e5009fc74014bd1bfe49c1495a45f16",
+        "bag_goal_ids": [
+          "map:15.720000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.720000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "143-replicate-static-operational-51-attempt-0",
+        "run_id": "6dbbca6253514ceeb086267b587f2b24",
+        "bag_goal_ids": [
+          "map:15.956000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.956000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "144-replicate-static-b1-90-attempt-0",
+        "run_id": "a001eb05bab84edd8f25ab37b47b648c",
+        "bag_goal_ids": [
+          "map:17.500000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.500000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "145-replicate-static-operational-90-attempt-0",
+        "run_id": "69e1b27ed3344c7ea1b05bf9329b8425",
+        "bag_goal_ids": [
+          "map:15.816000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.816000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "146-replicate-head_on-b1-19-attempt-0",
+        "run_id": "9addcf2038904efb916b3823e15d86c6",
+        "bag_goal_ids": [
+          "map:17.720000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.720000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "147-replicate-head_on-operational-19-attempt-0",
+        "run_id": "59d1415e483a416a8e83284fdc43fecf",
+        "bag_goal_ids": [
+          "map:18.112000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.112000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "148-replicate-crossing-b1-37-attempt-0",
+        "run_id": "78848fd466af409ea1e57f09c0d77e7b",
+        "bag_goal_ids": [
+          "map:17.388000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.388000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "149-replicate-crossing-operational-37-attempt-0",
+        "run_id": "fc278c3b164543f9bbff86795b45a502",
+        "bag_goal_ids": [
+          "map:17.596000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.596000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "150-replicate-crossing-operational-34-attempt-0",
+        "run_id": "1f8d693a4b6f42a7a9e5cd7d82d557e2",
+        "bag_goal_ids": [
+          "map:16.072000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.072000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "151-replicate-crossing-b1-34-attempt-0",
+        "run_id": "5155dbea89b647a694ccfc3538a9930b",
+        "bag_goal_ids": [
+          "map:17.688000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.688000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "152-replicate-head_on-operational-37-attempt-0",
+        "run_id": "a52f1ba0e34b431b9fb9349b25821f5c",
+        "bag_goal_ids": [
+          "map:19.456000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.456000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "153-replicate-head_on-b1-37-attempt-0",
+        "run_id": "f8bc9582a687490d893c8f8e44fe95c0",
+        "bag_goal_ids": [
+          "map:19.492000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.492000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "154-replicate-static-operational-101-attempt-0",
+        "run_id": "a972a5bd9b7c44b8ba9942e4261905da",
+        "bag_goal_ids": [
+          "map:15.344000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.344000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "155-replicate-static-b1-101-attempt-0",
+        "run_id": "7b9533fa69fa4aa887dc7544e7677a12",
+        "bag_goal_ids": [
+          "map:15.828000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.828000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "156-replicate-static-operational-25-attempt-0",
+        "run_id": "c988747b993a4e059b82babfa0912825",
+        "bag_goal_ids": [
+          "map:17.496000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.496000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "157-replicate-static-b1-25-attempt-0",
+        "run_id": "829004201da6460da75dab33fd57eda4",
+        "bag_goal_ids": [
+          "map:17.440000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.440000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "158-replicate-static-b1-58-attempt-0",
+        "run_id": "cdc360ea777f4083b9961d29a21cea51",
+        "bag_goal_ids": [
+          "map:17.068000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.068000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "159-replicate-static-operational-58-attempt-0",
+        "run_id": "4edfbb7db1a94c69ba0c23dcaf8deeb3",
+        "bag_goal_ids": [
+          "map:17.480000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.480000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "160-replicate-blockage-operational-34-attempt-0",
+        "run_id": "b7de73f66d1240a484271fedec60f658",
+        "bag_goal_ids": [
+          "map:16.920000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.920000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "161-replicate-blockage-b1-34-attempt-0",
+        "run_id": "b70a5aee47d544ada7ef833776a88152",
+        "bag_goal_ids": [
+          "map:16.340000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.340000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "162-replicate-static-operational-55-attempt-0",
+        "run_id": "5d38c1c85ecd4c04890c06e1fe74954c",
+        "bag_goal_ids": [
+          "map:16.180000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.180000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "163-replicate-static-b1-55-attempt-0",
+        "run_id": "b5dd5eaf57364cc0a27337147a885869",
+        "bag_goal_ids": [
+          "map:14.976000000"
+        ],
+        "recorder_goal_ids": [
+          "map:14.976000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "164-replicate-head_on-b1-41-attempt-0",
+        "run_id": "266d121ae3644f54862eb59935d1a109",
+        "bag_goal_ids": [
+          "map:17.816000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.816000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "165-replicate-head_on-operational-41-attempt-0",
+        "run_id": "f75ffb99dbe64bc2a6a54f5096d83565",
+        "bag_goal_ids": [
+          "map:18.052000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.052000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "166-replicate-blockage-b1-42-attempt-0",
+        "run_id": "2809368195fc40c2882f195f43716195",
+        "bag_goal_ids": [
+          "map:17.424000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.424000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "167-replicate-blockage-operational-42-attempt-0",
+        "run_id": "4bab653faf2d4b0cba376cac69ffdc57",
+        "bag_goal_ids": [
+          "map:17.336000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.336000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "168-replicate-crossing-operational-31-attempt-0",
+        "run_id": "70cf1be6f58f4ba1adae4a1903a75187",
+        "bag_goal_ids": [
+          "map:16.444000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.444000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "169-replicate-crossing-b1-31-attempt-0",
+        "run_id": "e2a60313d0b64a2693ddaa7b4e74f6df",
+        "bag_goal_ids": [
+          "map:16.028000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.028000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "170-replicate-blockage-operational-10-attempt-0",
+        "run_id": "d47ddc21744c4e5fa440eb01f61225d7",
+        "bag_goal_ids": [
+          "map:17.048000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.048000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "171-replicate-blockage-b1-10-attempt-0",
+        "run_id": "003d6622613443a785963bec619ed92e",
+        "bag_goal_ids": [
+          "map:16.940000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.940000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "172-replicate-static-operational-71-attempt-0",
+        "run_id": "7db88a7bb860449289135379c835ca7a",
+        "bag_goal_ids": [
+          "map:15.720000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.720000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "173-replicate-static-b1-71-attempt-0",
+        "run_id": "7526008cae734e939cfbaffd854c5d55",
+        "bag_goal_ids": [
+          "map:15.752000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.752000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "174-replicate-blockage-operational-40-attempt-0",
+        "run_id": "886a354a72c7411b99695ef3fa6e9c7b",
+        "bag_goal_ids": [
+          "map:17.040000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.040000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "175-replicate-blockage-b1-40-attempt-0",
+        "run_id": "bf8c87461b1f4c8c87127aa72385de93",
+        "bag_goal_ids": [
+          "map:16.884000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.884000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "176-replicate-blockage-operational-25-attempt-0",
+        "run_id": "5ec223fb3dd341e2abad58064ba14eea",
+        "bag_goal_ids": [
+          "map:16.912000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.912000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "177-replicate-blockage-b1-25-attempt-0",
+        "run_id": "a592a5405f474fc4abf88129b69dfcde",
+        "bag_goal_ids": [
+          "map:16.324000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.324000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "178-replicate-blockage-b1-36-attempt-0",
+        "run_id": "9928e0803dc34983bb67f93b25570f14",
+        "bag_goal_ids": [
+          "map:17.144000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.144000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "179-replicate-blockage-operational-36-attempt-0",
+        "run_id": "a7bf86fca75449919a096ea67411b75b",
+        "bag_goal_ids": [
+          "map:17.204000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.204000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "180-replicate-blockage-b1-22-attempt-0",
+        "run_id": "b05323d080ac4c74982ad9c6f1019c1f",
+        "bag_goal_ids": [
+          "map:16.904000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.904000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "181-replicate-blockage-operational-22-attempt-0",
+        "run_id": "58f56d6c48d540c7b888db8899b7d8da",
+        "bag_goal_ids": [
+          "map:17.116000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.116000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "182-replicate-blockage-operational-43-attempt-0",
+        "run_id": "f5a1e64e88fa4747941a4ffd2419016c",
+        "bag_goal_ids": [
+          "map:17.412000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.412000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "183-replicate-blockage-b1-43-attempt-0",
+        "run_id": "506489a2b792445e9ced8161bc8810a3",
+        "bag_goal_ids": [
+          "map:17.020000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.020000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "184-replicate-crossing-b1-41-attempt-0",
+        "run_id": "6504ab95f9df4a4ab61bb85133bb42f1",
+        "bag_goal_ids": [
+          "map:16.284000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.284000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "185-replicate-crossing-operational-41-attempt-0",
+        "run_id": "c15012c974f3442a87afdb19546b9ca6",
+        "bag_goal_ids": [
+          "map:15.744000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.744000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "186-replicate-static-operational-78-attempt-0",
+        "run_id": "20f1171287454378b82b1bbbe0f4f21e",
+        "bag_goal_ids": [
+          "map:17.484000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.484000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "187-replicate-static-b1-78-attempt-0",
+        "run_id": "ef86335fc0cd437a96bee73d3b7674bf",
+        "bag_goal_ids": [
+          "map:15.184000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.184000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "188-replicate-blockage-b1-17-attempt-0",
+        "run_id": "89d6451df72a41c2aae34cef992bab2c",
+        "bag_goal_ids": [
+          "map:18.576000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.576000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "189-replicate-blockage-operational-17-attempt-0",
+        "run_id": "1279b1e625ec456cb47c1a3d390e0cc3",
+        "bag_goal_ids": [
+          "map:16.956000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.956000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "190-replicate-head_on-b1-25-attempt-0",
+        "run_id": "3ca47f90ec134e7f84c7a8c31bbfb8d8",
+        "bag_goal_ids": [
+          "map:17.628000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.628000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "191-replicate-head_on-operational-25-attempt-0",
+        "run_id": "493d67c305a948c8909d31cfb988c781",
+        "bag_goal_ids": [
+          "map:18.084000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.084000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "192-replicate-static-b1-84-attempt-0",
+        "run_id": "64b83e6e58884f819a4629a8cb47d095",
+        "bag_goal_ids": [
+          "map:16.196000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.196000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "193-replicate-static-operational-84-attempt-0",
+        "run_id": "ffff0650a31a4fc4ad86f884d3e16cf2",
+        "bag_goal_ids": [
+          "map:14.856000000"
+        ],
+        "recorder_goal_ids": [
+          "map:14.856000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "194-replicate-crossing-operational-17-attempt-0",
+        "run_id": "38b39140cf9d4b3db2c7c7acefbbc4fe",
+        "bag_goal_ids": [
+          "map:15.276000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.276000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "195-replicate-crossing-b1-17-attempt-0",
+        "run_id": "20c5e73b452e411aa759313111049d12",
+        "bag_goal_ids": [
+          "map:15.564000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.564000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "196-replicate-blockage-operational-37-attempt-0",
+        "run_id": "f3f0829768d3415cbda4b30f4d50314c",
+        "bag_goal_ids": [
+          "map:17.440000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.440000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "197-replicate-blockage-b1-37-attempt-0",
+        "run_id": "129c70db64f64170827d94cd1fdeaa2a",
+        "bag_goal_ids": [
+          "map:17.308000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.308000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "198-replicate-static-b1-16-attempt-0",
+        "run_id": "c09312e0958f483c9aa252ed0b07801c",
+        "bag_goal_ids": [
+          "map:16.120000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.120000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "199-replicate-static-operational-16-attempt-0",
+        "run_id": "798d0054fb644adb8ffc3cea4c404192",
+        "bag_goal_ids": [
+          "map:17.308000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.308000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "200-replicate-head_on-operational-29-attempt-0",
+        "run_id": "987ff0d2f0974dfaac423fc548b6290f",
+        "bag_goal_ids": [
+          "map:17.972000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.972000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "201-replicate-head_on-b1-29-attempt-0",
+        "run_id": "44d74cdd022841dabe09061378b85b71",
+        "bag_goal_ids": [
+          "map:17.956000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.956000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "202-replicate-crossing-operational-19-attempt-0",
+        "run_id": "402aa4078c5d48b3bbdd041a96fd388e",
+        "bag_goal_ids": [
+          "map:17.436000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.436000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "203-replicate-crossing-b1-19-attempt-0",
+        "run_id": "37f3b2056ee747cf928879e5f7d56fe0",
+        "bag_goal_ids": [
+          "map:16.052000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.052000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "204-replicate-head_on-operational-22-attempt-0",
+        "run_id": "c3d561bc0e234f3ba1b6fa274fd63f78",
+        "bag_goal_ids": [
+          "map:18.072000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.072000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "205-replicate-head_on-b1-22-attempt-0",
+        "run_id": "448790a33e3f47a8bb057a0b69e211e4",
+        "bag_goal_ids": [
+          "map:17.992000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.992000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "206-replicate-static-operational-26-attempt-0",
+        "run_id": "db1a7a68696647a78e557b700d0cc2ff",
+        "bag_goal_ids": [
+          "map:15.496000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.496000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "207-replicate-static-b1-26-attempt-0",
+        "run_id": "c0bd15469cc341a7a6d0f39d5c657f75",
+        "bag_goal_ids": [
+          "map:17.124000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.124000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "208-replicate-head_on-b1-38-attempt-0",
+        "run_id": "f15d01c56add4050bfd142406a4fb896",
+        "bag_goal_ids": [
+          "map:17.816000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.816000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "209-replicate-head_on-operational-38-attempt-0",
+        "run_id": "b2523dd3653947cf876f243dcc52df19",
+        "bag_goal_ids": [
+          "map:19.492000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.492000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "210-replicate-static-operational-07-attempt-0",
+        "run_id": "754811ce6f3741159d277f828e44ec0c",
+        "bag_goal_ids": [
+          "map:16.120000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.120000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "211-replicate-static-b1-07-attempt-0",
+        "run_id": "191717c3b50548738d61e70a551ba033",
+        "bag_goal_ids": [
+          "map:15.820000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.820000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "212-replicate-static-b1-99-attempt-0",
+        "run_id": "ffc148a5a8bd42d2813918dfd4899af2",
+        "bag_goal_ids": [
+          "map:17.508000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.508000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "213-replicate-static-operational-99-attempt-0",
+        "run_id": "1334208fc819484894f14246bdb746a7",
+        "bag_goal_ids": [
+          "map:15.892000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.892000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "214-replicate-crossing-b1-04-attempt-0",
+        "run_id": "ac976ed696dd4273a91f90354c0cd6e9",
+        "bag_goal_ids": [
+          "map:17.520000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.520000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "215-replicate-crossing-operational-04-attempt-0",
+        "run_id": "f0674c5a3435425a8d58c81816bee151",
+        "bag_goal_ids": [
+          "map:15.696000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.696000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "216-replicate-static-operational-69-attempt-0",
+        "run_id": "fbd0c99e0e81497394c90f8642bafbf1",
+        "bag_goal_ids": [
+          "map:17.104000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.104000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "217-replicate-static-b1-69-attempt-0",
+        "run_id": "9d3c6bfe6d3b44459971ec485d4a5dbb",
+        "bag_goal_ids": [
+          "map:16.060000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.060000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "218-replicate-head_on-operational-30-attempt-0",
+        "run_id": "03ed26b345f24b9e9e461334833645b6",
+        "bag_goal_ids": [
+          "map:18.048000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.048000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "219-replicate-head_on-b1-30-attempt-0",
+        "run_id": "ffff3826f0704dfa9ad809cc4e372c50",
+        "bag_goal_ids": [
+          "map:16.848000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.848000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "220-replicate-head_on-operational-40-attempt-0",
+        "run_id": "b54925782cf2418495e77a8d0fdc7f29",
+        "bag_goal_ids": [
+          "map:18.156000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.156000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "221-replicate-head_on-b1-40-attempt-0",
+        "run_id": "5bc471173779494ea0404912e10de036",
+        "bag_goal_ids": [
+          "map:19.516000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.516000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "222-replicate-static-b1-77-attempt-0",
+        "run_id": "938e56fdbbdb4aec91aee0a0a2e6f341",
+        "bag_goal_ids": [
+          "map:15.812000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.812000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "223-replicate-static-operational-77-attempt-0",
+        "run_id": "6f28e552acba4c80a91d5b7f24ef3e60",
+        "bag_goal_ids": [
+          "map:15.180000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.180000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "224-replicate-crossing-operational-16-attempt-0",
+        "run_id": "9f58eb28eab84d52b9afe7075fabf970",
+        "bag_goal_ids": [
+          "map:16.176000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.176000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "225-replicate-crossing-b1-16-attempt-0",
+        "run_id": "8d8f52d770ea4f1e8dc1417e786f6c7d",
+        "bag_goal_ids": [
+          "map:17.640000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.640000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "226-replicate-head_on-operational-23-attempt-0",
+        "run_id": "a7535896df3047b3b04f0b4d72d3e889",
+        "bag_goal_ids": [
+          "map:18.148000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.148000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "227-replicate-head_on-b1-23-attempt-0",
+        "run_id": "a2a081097381400d958649e53e8e7778",
+        "bag_goal_ids": [
+          "map:18.060000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.060000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "228-replicate-crossing-operational-14-attempt-0",
+        "run_id": "d8c14b0880c443248f8d8cd207fa82ae",
+        "bag_goal_ids": [
+          "map:15.788000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.788000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "229-replicate-crossing-b1-14-attempt-0",
+        "run_id": "740da2350aba4d1a8e6b0fb01ae3c2fc",
+        "bag_goal_ids": [
+          "map:16.416000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.416000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "230-replicate-static-operational-45-attempt-0",
+        "run_id": "f704fa2bdfd8455eb541e782fb30e852",
+        "bag_goal_ids": [
+          "map:16.064000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.064000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "231-replicate-static-b1-45-attempt-0",
+        "run_id": "b4e8c4d12e214c5882d97695fa22a736",
+        "bag_goal_ids": [
+          "map:15.916000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.916000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "232-replicate-crossing-b1-38-attempt-0",
+        "run_id": "1970698199584ef1839a4af64f3d980b",
+        "bag_goal_ids": [
+          "map:15.380000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.380000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "233-replicate-crossing-operational-38-attempt-0",
+        "run_id": "df488d144c2c43dc9a91b2784d3da39f",
+        "bag_goal_ids": [
+          "map:17.440000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.440000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "234-replicate-static-b1-63-attempt-0",
+        "run_id": "60bee35c223a49fea669ae58cdaf7f61",
+        "bag_goal_ids": [
+          "map:15.540000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.540000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "235-replicate-static-operational-63-attempt-0",
+        "run_id": "b1aa7873272a4ebd9a2a1f1975a550db",
+        "bag_goal_ids": [
+          "map:15.800000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.800000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "236-replicate-head_on-operational-02-attempt-0",
+        "run_id": "e75915d1b5ac4100ac471b815672d5d1",
+        "bag_goal_ids": [
+          "map:19.484000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.484000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "237-replicate-head_on-b1-02-attempt-0",
+        "run_id": "87afaa09cd6842b9a330dd0423207ee8",
+        "bag_goal_ids": [
+          "map:19.340000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.340000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "238-replicate-static-operational-89-attempt-0",
+        "run_id": "08071252410c4e8fbbd42a5df70241af",
+        "bag_goal_ids": [
+          "map:16.000000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.000000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "239-replicate-static-b1-89-attempt-0",
+        "run_id": "846c9e02452048c1b6bd48fa2642777f",
+        "bag_goal_ids": [
+          "map:15.688000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.688000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "240-replicate-static-operational-76-attempt-0",
+        "run_id": "15cf1ee704e64bb1a3f2485d910d8cd3",
+        "bag_goal_ids": [
+          "map:16.004000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.004000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "241-replicate-static-b1-76-attempt-0",
+        "run_id": "6869a6e3b8a94993818ffa8d80d14ffb",
+        "bag_goal_ids": [
+          "map:17.064000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.064000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "242-replicate-static-operational-59-attempt-0",
+        "run_id": "67d8aef349f543519d0f4b8c22d5e0f7",
+        "bag_goal_ids": [
+          "map:16.216000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.216000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "243-replicate-static-b1-59-attempt-0",
+        "run_id": "3f6ee03632444392bfd8d80991cdb5ad",
+        "bag_goal_ids": [
+          "map:15.984000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.984000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "244-replicate-static-b1-08-attempt-0",
+        "run_id": "268c5ab0a4954b9398a52b64fa6b435d",
+        "bag_goal_ids": [
+          "map:16.068000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.068000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "245-replicate-static-operational-08-attempt-0",
+        "run_id": "fb9e0c1de49c4821a9d544b2846d6503",
+        "bag_goal_ids": [
+          "map:15.660000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.660000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "246-replicate-static-b1-19-attempt-0",
+        "run_id": "bf09acccc5ea414ea21397985988c4c8",
+        "bag_goal_ids": [
+          "map:17.484000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.484000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "247-replicate-static-operational-19-attempt-0",
+        "run_id": "f6209e1534e249598714939d1dc86a1d",
+        "bag_goal_ids": [
+          "map:15.956000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.956000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "248-replicate-blockage-operational-02-attempt-0",
+        "run_id": "a6bac0e95318452681169136277ab240",
+        "bag_goal_ids": [
+          "map:17.016000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.016000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "249-replicate-blockage-b1-02-attempt-0",
+        "run_id": "a74cd99bca434a188f8dd0f60362e835",
+        "bag_goal_ids": [
+          "map:18.680000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.680000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "250-replicate-head_on-b1-11-attempt-0",
+        "run_id": "ab43e145fda64e3eb5164be0ff9bed9c",
+        "bag_goal_ids": [
+          "map:19.500000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.500000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "251-replicate-head_on-operational-11-attempt-0",
+        "run_id": "2dafa4491e0c43a081cd9601cd0d161c",
+        "bag_goal_ids": [
+          "map:18.324000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.324000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "252-replicate-static-operational-03-attempt-0",
+        "run_id": "80ecd076061b4778b05b669bf6a5fba0",
+        "bag_goal_ids": [
+          "map:17.216000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.216000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "253-replicate-static-b1-03-attempt-0",
+        "run_id": "4b83c2217b0b4350b54d9b417cf75c4e",
+        "bag_goal_ids": [
+          "map:15.944000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.944000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "254-replicate-crossing-b1-27-attempt-0",
+        "run_id": "bd5db7406f594be291f4b60fb92f8d41",
+        "bag_goal_ids": [
+          "map:16.136000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.136000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "255-replicate-crossing-operational-27-attempt-0",
+        "run_id": "61c407fb2d8e468bb54f99f139e4b989",
+        "bag_goal_ids": [
+          "map:15.484000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.484000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "256-replicate-static-operational-62-attempt-0",
+        "run_id": "97c2297f04a14325b5c2d326d0fe2f84",
+        "bag_goal_ids": [
+          "map:15.108000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.108000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "257-replicate-static-b1-62-attempt-0",
+        "run_id": "c2e641add6d3422a85c6e4d94d4b6797",
+        "bag_goal_ids": [
+          "map:15.652000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.652000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "258-replicate-blockage-operational-03-attempt-0",
+        "run_id": "f0b0a26a873540aa960f53149e144f43",
+        "bag_goal_ids": [
+          "map:17.076000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.076000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "259-replicate-blockage-b1-03-attempt-0",
+        "run_id": "585d8bcb21d64720bc5db5027666282b",
+        "bag_goal_ids": [
+          "map:16.016000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.016000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "260-replicate-blockage-operational-20-attempt-0",
+        "run_id": "c4579600671b4adeaae52bb2613af033",
+        "bag_goal_ids": [
+          "map:16.940000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.940000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "261-replicate-blockage-b1-20-attempt-0",
+        "run_id": "cb3c81d3507e41ae94c43bf1e507ffbd",
+        "bag_goal_ids": [
+          "map:16.396000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.396000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "262-replicate-blockage-b1-05-attempt-0",
+        "run_id": "ac9647d363eb43158fb5434101cdb92e",
+        "bag_goal_ids": [
+          "map:17.124000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.124000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "263-replicate-blockage-operational-05-attempt-0",
+        "run_id": "36a0e6819c3f4609936a3ecda311388f",
+        "bag_goal_ids": [
+          "map:17.048000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.048000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "264-replicate-static-b1-103-attempt-0",
+        "run_id": "ff04970d2aee42b4b520d5758ec48768",
+        "bag_goal_ids": [
+          "map:15.172000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.172000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "265-replicate-static-operational-103-attempt-0",
+        "run_id": "422503f369744acb95f8ab927fb1d441",
+        "bag_goal_ids": [
+          "map:15.608000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.608000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "266-replicate-static-b1-35-attempt-0",
+        "run_id": "10549236478a41b183d4bbbcb0e5fa61",
+        "bag_goal_ids": [
+          "map:17.484000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.484000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "267-replicate-static-operational-35-attempt-0",
+        "run_id": "5a71ace6f6da40dc9f50b54703ebd067",
+        "bag_goal_ids": [
+          "map:15.752000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.752000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "268-replicate-blockage-b1-13-attempt-0",
+        "run_id": "7aa5e5514c7b475aa1f5a58e830bd627",
+        "bag_goal_ids": [
+          "map:16.928000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.928000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "269-replicate-blockage-operational-13-attempt-0",
+        "run_id": "e2e2cf97165349b682ce6b8e2c7bef6e",
+        "bag_goal_ids": [
+          "map:16.440000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.440000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "270-replicate-crossing-operational-20-attempt-0",
+        "run_id": "312b1ca066a945a4af74b8680d654386",
+        "bag_goal_ids": [
+          "map:15.424000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.424000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "271-replicate-crossing-b1-20-attempt-0",
+        "run_id": "a32bccc17ce446e790662d1b7c5f8723",
+        "bag_goal_ids": [
+          "map:16.340000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.340000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "272-replicate-head_on-operational-06-attempt-0",
+        "run_id": "acae5bae01ca47d384efed23dfc3b9a1",
+        "bag_goal_ids": [
+          "map:19.456000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.456000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "273-replicate-head_on-b1-06-attempt-0",
+        "run_id": "2cbd5b8d1a9645c58c4d1770b0fc04bb",
+        "bag_goal_ids": [
+          "map:17.144000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.144000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "274-replicate-static-b1-88-attempt-0",
+        "run_id": "123d0998111a4e9ea1e26070b7312b37",
+        "bag_goal_ids": [
+          "map:15.712000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.712000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "275-replicate-static-operational-88-attempt-0",
+        "run_id": "10af3136557247f5ad12d76fad195f06",
+        "bag_goal_ids": [
+          "map:14.776000000"
+        ],
+        "recorder_goal_ids": [
+          "map:14.776000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "276-replicate-static-b1-50-attempt-0",
+        "run_id": "963796caa69741798e5dd10cbb8b199c",
+        "bag_goal_ids": [
+          "map:17.184000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.184000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "277-replicate-static-operational-50-attempt-0",
+        "run_id": "b42aa5614b2d4a38935f7edf89700456",
+        "bag_goal_ids": [
+          "map:14.808000000"
+        ],
+        "recorder_goal_ids": [
+          "map:14.808000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "278-replicate-static-operational-43-attempt-0",
+        "run_id": "f4f03abfa1cc49bea0d80e4b5dd1b75f",
+        "bag_goal_ids": [
+          "map:15.852000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.852000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "279-replicate-static-b1-43-attempt-0",
+        "run_id": "af99741fd5bf40cc9391b403d0d3d693",
+        "bag_goal_ids": [
+          "map:15.232000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.232000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "280-replicate-static-b1-74-attempt-0",
+        "run_id": "482b5b4374ae4391b4f18ff2ddf1ab4b",
+        "bag_goal_ids": [
+          "map:16.172000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.172000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "281-replicate-static-operational-74-attempt-0",
+        "run_id": "05681e65bf8941c081db8e4f4fe227c6",
+        "bag_goal_ids": [
+          "map:16.128000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.128000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "282-replicate-static-b1-09-attempt-0",
+        "run_id": "0ea6a0cd2d7d46e19654ba38ca532ac4",
+        "bag_goal_ids": [
+          "map:17.300000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.300000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "283-replicate-static-operational-09-attempt-0",
+        "run_id": "82f8e7eca8544d55b665e0cce09b40aa",
+        "bag_goal_ids": [
+          "map:16.124000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.124000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "284-replicate-crossing-b1-40-attempt-0",
+        "run_id": "cf94576e5384408e8935ed61b619d9c7",
+        "bag_goal_ids": [
+          "map:15.808000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.808000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "285-replicate-crossing-operational-40-attempt-0",
+        "run_id": "c96c1fef1aba4261a8d4308267c4a116",
+        "bag_goal_ids": [
+          "map:17.292000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.292000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "286-replicate-head_on-operational-34-attempt-0",
+        "run_id": "9c7eb242212d457e952512dd2a435362",
+        "bag_goal_ids": [
+          "map:17.204000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.204000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "287-replicate-head_on-b1-34-attempt-0",
+        "run_id": "6558d86427d3446b8af2984190594165",
+        "bag_goal_ids": [
+          "map:19.320000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.320000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "288-replicate-crossing-operational-15-attempt-0",
+        "run_id": "0672ab15267646129e46827b52b897a0",
+        "bag_goal_ids": [
+          "map:16.328000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.328000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "289-replicate-crossing-b1-15-attempt-0",
+        "run_id": "19e201c5145749b89ff70596bf515766",
+        "bag_goal_ids": [
+          "map:15.504000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.504000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "290-replicate-static-b1-27-attempt-0",
+        "run_id": "e50a1a7317b84bdfa92fa39239c40493",
+        "bag_goal_ids": [
+          "map:15.344000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.344000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "291-replicate-static-operational-27-attempt-0",
+        "run_id": "9fc7d2c6a2c345efbc84c83e770687c6",
+        "bag_goal_ids": [
+          "map:15.008000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.008000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "292-replicate-static-b1-91-attempt-0",
+        "run_id": "d4add47780f14eaa9c1b86e187cc7cc9",
+        "bag_goal_ids": [
+          "map:15.412000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.412000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "293-replicate-static-operational-91-attempt-0",
+        "run_id": "9b83cd6bdf2a488fba274a0a4f1ded9c",
+        "bag_goal_ids": [
+          "map:15.800000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.800000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "294-replicate-static-operational-57-attempt-0",
+        "run_id": "ff15f968d74646e39cf16a67ed046abb",
+        "bag_goal_ids": [
+          "map:17.356000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.356000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "295-replicate-static-b1-57-attempt-0",
+        "run_id": "8030729b7b55413c96bd7305f2ef3871",
+        "bag_goal_ids": [
+          "map:15.812000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.812000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "296-replicate-blockage-b1-01-attempt-0",
+        "run_id": "6fe51ff7349c4e9e9219b9d7a3de5bd1",
+        "bag_goal_ids": [
+          "map:17.284000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.284000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "297-replicate-blockage-operational-01-attempt-0",
+        "run_id": "d43bbd0e07d74a7285658134378e8c4e",
+        "bag_goal_ids": [
+          "map:17.068000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.068000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "298-replicate-crossing-operational-09-attempt-0",
+        "run_id": "90d994fedb9b4a2ab36ddb6cf9df606c",
+        "bag_goal_ids": [
+          "map:16.292000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.292000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "299-replicate-crossing-b1-09-attempt-0",
+        "run_id": "4b62cf3f8d3849c2bd424ef3e3eda30f",
+        "bag_goal_ids": [
+          "map:16.008000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.008000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "300-replicate-static-operational-22-attempt-0",
+        "run_id": "b4f1344af50c4a67b8c737e3f09918d1",
+        "bag_goal_ids": [
+          "map:15.572000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.572000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "301-replicate-static-b1-22-attempt-0",
+        "run_id": "2650648cc1374c178259b2db891e58d9",
+        "bag_goal_ids": [
+          "map:15.880000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.880000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "302-replicate-static-b1-15-attempt-0",
+        "run_id": "bfcb17abd21e4db38378965caacdd75b",
+        "bag_goal_ids": [
+          "map:17.240000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.240000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "303-replicate-static-operational-15-attempt-0",
+        "run_id": "2263c4c40ace420eb29eaf703a1b7751",
+        "bag_goal_ids": [
+          "map:17.312000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.312000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "304-replicate-static-b1-05-attempt-0",
+        "run_id": "735a14a1b272481ea937af5256f570e9",
+        "bag_goal_ids": [
+          "map:15.744000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.744000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "305-replicate-static-operational-05-attempt-0",
+        "run_id": "a0eb78dfcac1405fb1c67f819bcd397d",
+        "bag_goal_ids": [
+          "map:15.404000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.404000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "306-replicate-static-b1-49-attempt-0",
+        "run_id": "03ca43c5071a4ff7991b8c3217955345",
+        "bag_goal_ids": [
+          "map:15.296000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.296000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "307-replicate-static-operational-49-attempt-0",
+        "run_id": "6988120e21b14e4ba17e3b84380fdc4f",
+        "bag_goal_ids": [
+          "map:17.172000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.172000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "308-replicate-crossing-operational-45-attempt-0",
+        "run_id": "c36df1c00d594a9c9f4786c358f76618",
+        "bag_goal_ids": [
+          "map:17.868000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.868000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "309-replicate-crossing-b1-45-attempt-0",
+        "run_id": "1aae5d5fa13f4721951ccf9d9515c479",
+        "bag_goal_ids": [
+          "map:17.624000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.624000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "310-replicate-static-b1-110-attempt-0",
+        "run_id": "9513e34d68a84d05ad2d28c931b3c4d4",
+        "bag_goal_ids": [
+          "map:15.452000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.452000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "311-replicate-static-operational-110-attempt-0",
+        "run_id": "127ab278451a4a1ea98d3a6df161e562",
+        "bag_goal_ids": [
+          "map:17.476000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.476000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "312-replicate-static-b1-64-attempt-0",
+        "run_id": "d3433dc6186544e59bf7c4652f709618",
+        "bag_goal_ids": [
+          "map:15.056000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.056000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "313-replicate-static-operational-64-attempt-0",
+        "run_id": "8f1c9c6a74754a45b16371240e11bc6c",
+        "bag_goal_ids": [
+          "map:15.240000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.240000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "314-replicate-blockage-operational-16-attempt-0",
+        "run_id": "267a159094584195888bd64019fddd4e",
+        "bag_goal_ids": [
+          "map:16.328000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.328000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "315-replicate-blockage-b1-16-attempt-0",
+        "run_id": "1c63920cd79e42ec8f35a3cd0500d070",
+        "bag_goal_ids": [
+          "map:18.680000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.680000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "316-replicate-static-operational-00-attempt-0",
+        "run_id": "ab26a67fb1774272a3505b8f036cb5bf",
+        "bag_goal_ids": [
+          "map:15.616000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.616000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "317-replicate-static-b1-00-attempt-0",
+        "run_id": "2697ba59833d43feb6fc1212526b0199",
+        "bag_goal_ids": [
+          "map:15.652000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.652000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "318-replicate-crossing-operational-26-attempt-0",
+        "run_id": "43e1803e4e354ed1910705d9ec6314dc",
+        "bag_goal_ids": [
+          "map:15.868000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.868000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "319-replicate-crossing-b1-26-attempt-0",
+        "run_id": "257fed54930c4f00a815fd02113474da",
+        "bag_goal_ids": [
+          "map:15.528000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.528000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "320-replicate-static-operational-81-attempt-0",
+        "run_id": "04815b527a394c05907246022e688b1f",
+        "bag_goal_ids": [
+          "map:16.004000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.004000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "321-replicate-static-b1-81-attempt-1",
+        "run_id": "6afe2e0b25ed461cb0b1b5c6266786f2",
+        "bag_goal_ids": [
+          "map:16.216000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.216000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "322-replicate-static-b1-01-attempt-0",
+        "run_id": "5e30d0d608504767a0b2d85b432b1647",
+        "bag_goal_ids": [
+          "map:15.288000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.288000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "323-replicate-static-operational-01-attempt-0",
+        "run_id": "f3cdebb9926a4992b085e6f8b3ce90d5",
+        "bag_goal_ids": [
+          "map:16.288000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.288000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "324-replicate-static-b1-47-attempt-0",
+        "run_id": "68b65d4b43314f0698dcc6b29c722ba7",
+        "bag_goal_ids": [
+          "map:15.996000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.996000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "325-replicate-static-operational-47-attempt-0",
+        "run_id": "093d844b9a9d47e6b2ec8debd62b2035",
+        "bag_goal_ids": [
+          "map:17.188000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.188000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "326-replicate-static-operational-67-attempt-0",
+        "run_id": "8c9e7e97e9894cb5a2d6391c3f692b3c",
+        "bag_goal_ids": [
+          "map:15.804000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.804000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "327-replicate-static-b1-67-attempt-0",
+        "run_id": "0ad9f2ec0dab42e8956dd3f23e3ab4a9",
+        "bag_goal_ids": [
+          "map:15.192000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.192000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "328-replicate-crossing-operational-11-attempt-0",
+        "run_id": "46646867360046c58302ea8f2920e023",
+        "bag_goal_ids": [
+          "map:17.528000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.528000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "329-replicate-crossing-b1-11-attempt-0",
+        "run_id": "91735c108d35424d9663009ae0de69b0",
+        "bag_goal_ids": [
+          "map:15.336000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.336000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "330-replicate-static-b1-37-attempt-0",
+        "run_id": "202a86cf67a34c1193d850d06b45516f",
+        "bag_goal_ids": [
+          "map:15.432000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.432000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "331-replicate-static-operational-37-attempt-0",
+        "run_id": "f5060d3851fc4cce93b7049dea3a7402",
+        "bag_goal_ids": [
+          "map:15.600000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.600000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "332-replicate-blockage-operational-00-attempt-0",
+        "run_id": "1fc49b0651ea40039989f04d8cd96a16",
+        "bag_goal_ids": [
+          "map:17.104000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.104000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "333-replicate-blockage-b1-00-attempt-0",
+        "run_id": "00c923c6a9a7471ea7711b9d32410964",
+        "bag_goal_ids": [
+          "map:18.676000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.676000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "334-replicate-static-b1-80-attempt-0",
+        "run_id": "6aa20babdb8f43be9e774e7e62c4943d",
+        "bag_goal_ids": [
+          "map:16.128000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.128000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "335-replicate-static-operational-80-attempt-0",
+        "run_id": "579f59e210a242d081488d03fa2f3d31",
+        "bag_goal_ids": [
+          "map:17.404000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.404000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "336-replicate-crossing-b1-28-attempt-0",
+        "run_id": "f67fc52d495649818e874f7b0314b50d",
+        "bag_goal_ids": [
+          "map:15.096000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.096000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "337-replicate-crossing-operational-28-attempt-0",
+        "run_id": "34357a85d53848b2a49ea2a1b44b0b4e",
+        "bag_goal_ids": [
+          "map:15.924000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.924000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "338-replicate-static-operational-111-attempt-0",
+        "run_id": "b17af6e327904ce1ab2bf9c841da04f1",
+        "bag_goal_ids": [
+          "map:15.324000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.324000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "339-replicate-static-b1-111-attempt-0",
+        "run_id": "48173637255e456dbbd8920c4c376e6e",
+        "bag_goal_ids": [
+          "map:15.580000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.580000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "340-replicate-head_on-b1-32-attempt-0",
+        "run_id": "c4622aadd87d406eae94b6f15e33a9b9",
+        "bag_goal_ids": [
+          "map:19.396000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.396000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "341-replicate-head_on-operational-32-attempt-0",
+        "run_id": "e68c6471397148ad949c5713a4ae7b94",
+        "bag_goal_ids": [
+          "map:18.196000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.196000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "342-replicate-static-operational-48-attempt-0",
+        "run_id": "fbd1badf368a4b939f946045088d50ed",
+        "bag_goal_ids": [
+          "map:15.928000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.928000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "343-replicate-static-b1-48-attempt-0",
+        "run_id": "95cf7626a90c4514845a228ae44872ab",
+        "bag_goal_ids": [
+          "map:15.000000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.000000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "344-replicate-crossing-b1-23-attempt-0",
+        "run_id": "55019f8f6e1d4c63be38563cb5c17b49",
+        "bag_goal_ids": [
+          "map:16.436000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.436000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "345-replicate-crossing-operational-23-attempt-0",
+        "run_id": "a7f5983c03554abd91a1ad4e1b4d3d29",
+        "bag_goal_ids": [
+          "map:15.304000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.304000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "346-replicate-static-b1-72-attempt-0",
+        "run_id": "f2ee5164c2bd4c97ad380fea9dee1ab9",
+        "bag_goal_ids": [
+          "map:17.164000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.164000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "347-replicate-static-operational-72-attempt-0",
+        "run_id": "1c3f1156f5db41e29230c965071f0225",
+        "bag_goal_ids": [
+          "map:15.784000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.784000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "348-replicate-static-operational-06-attempt-0",
+        "run_id": "25ceb2a8c1ce43d49bcc6f637e1dbb5f",
+        "bag_goal_ids": [
+          "map:17.156000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.156000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "349-replicate-static-b1-06-attempt-0",
+        "run_id": "2e767b42a5814c5793b9221159b703d8",
+        "bag_goal_ids": [
+          "map:17.408000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.408000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "350-replicate-crossing-operational-21-attempt-0",
+        "run_id": "4f52f29d643741c1b4c6015f607c55b3",
+        "bag_goal_ids": [
+          "map:16.100000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.100000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "351-replicate-crossing-b1-21-attempt-0",
+        "run_id": "2062e8e63f8e46ec8381bd150db5e213",
+        "bag_goal_ids": [
+          "map:15.500000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.500000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "352-replicate-head_on-b1-15-attempt-0",
+        "run_id": "32abe1d811bc461ba26d536958b83f35",
+        "bag_goal_ids": [
+          "map:17.772000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.772000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "353-replicate-head_on-operational-15-attempt-0",
+        "run_id": "ccbf126aa81746f7b007d1d4b54cb590",
+        "bag_goal_ids": [
+          "map:18.160000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.160000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "354-replicate-crossing-b1-10-attempt-0",
+        "run_id": "3072bd8f13d040b38e48a89bb3e5f1e1",
+        "bag_goal_ids": [
+          "map:15.836000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.836000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "355-replicate-crossing-operational-10-attempt-0",
+        "run_id": "6b62399f37f24927ae6ea0a6cf01d4f4",
+        "bag_goal_ids": [
+          "map:15.844000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.844000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "356-replicate-static-b1-11-attempt-0",
+        "run_id": "8ea8fcec39a646f6afaff5e24ab4a2be",
+        "bag_goal_ids": [
+          "map:15.908000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.908000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "357-replicate-static-operational-11-attempt-0",
+        "run_id": "68d31f96b21c4584a7234e1091a60b96",
+        "bag_goal_ids": [
+          "map:15.700000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.700000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "358-replicate-head_on-operational-31-attempt-0",
+        "run_id": "0f7fa7f419c84ab180b41d8846b2c915",
+        "bag_goal_ids": [
+          "map:17.524000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.524000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "359-replicate-head_on-b1-31-attempt-0",
+        "run_id": "b31d2312da364b52bdc8096cbe402dd0",
+        "bag_goal_ids": [
+          "map:19.376000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.376000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "360-replicate-static-b1-39-attempt-0",
+        "run_id": "cfedd590b91141eda8af7e8dc682a756",
+        "bag_goal_ids": [
+          "map:15.628000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.628000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "361-replicate-static-operational-39-attempt-0",
+        "run_id": "d762298b7c21473e9ac3c00dccdc0f42",
+        "bag_goal_ids": [
+          "map:16.008000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.008000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "362-replicate-blockage-operational-04-attempt-0",
+        "run_id": "39d172c2a62048529c7d78f36db5c531",
+        "bag_goal_ids": [
+          "map:16.892000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.892000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "363-replicate-blockage-b1-04-attempt-0",
+        "run_id": "bee9baaf234e419389d3cd37243aa569",
+        "bag_goal_ids": [
+          "map:18.628000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.628000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "364-replicate-blockage-operational-07-attempt-0",
+        "run_id": "e8dfca34ed044cc7aef967b736bd0f9b",
+        "bag_goal_ids": [
+          "map:18.824000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.824000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "365-replicate-blockage-b1-07-attempt-0",
+        "run_id": "9a046f59848b4a7ca5cc87287277e7cc",
+        "bag_goal_ids": [
+          "map:18.720000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.720000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "366-replicate-head_on-operational-24-attempt-0",
+        "run_id": "896d69c2060a4b39ad63030b959b3936",
+        "bag_goal_ids": [
+          "map:19.496000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.496000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "367-replicate-head_on-b1-24-attempt-0",
+        "run_id": "451228ce2cce40dfbeb8eaec6df94061",
+        "bag_goal_ids": [
+          "map:17.764000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.764000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "368-replicate-blockage-b1-27-attempt-0",
+        "run_id": "098d4009e104447b809b5ff5e44d6c02",
+        "bag_goal_ids": [
+          "map:16.344000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.344000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "369-replicate-blockage-operational-27-attempt-0",
+        "run_id": "ed823ee457a641f2ac3df5f57c08bcb1",
+        "bag_goal_ids": [
+          "map:18.724000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.724000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "370-replicate-crossing-operational-06-attempt-0",
+        "run_id": "904e61a02ae94aaea0ee36a5febb9938",
+        "bag_goal_ids": [
+          "map:17.624000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.624000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "371-replicate-crossing-b1-06-attempt-0",
+        "run_id": "47e541d663764528bfc41a97ba12cd90",
+        "bag_goal_ids": [
+          "map:15.424000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.424000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "372-replicate-head_on-operational-14-attempt-0",
+        "run_id": "8750234276c84247bb2c844766804932",
+        "bag_goal_ids": [
+          "map:19.304000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.304000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "373-replicate-head_on-b1-14-attempt-0",
+        "run_id": "454ec553da6a42d9ab635865c86aa1b7",
+        "bag_goal_ids": [
+          "map:18.148000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.148000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "374-replicate-head_on-operational-45-attempt-0",
+        "run_id": "6c456254da83482c991906132462aac2",
+        "bag_goal_ids": [
+          "map:18.064000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.064000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "375-replicate-head_on-b1-45-attempt-0",
+        "run_id": "ffe4bd6109db4956b9ccdd2e1c0d8ee7",
+        "bag_goal_ids": [
+          "map:17.684000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.684000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "376-replicate-static-b1-10-attempt-0",
+        "run_id": "061b22b5984e44388a2456ed0ea88f86",
+        "bag_goal_ids": [
+          "map:15.984000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.984000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "377-replicate-static-operational-10-attempt-0",
+        "run_id": "e2b44156783f4b2d8ce4877e49bea5fa",
+        "bag_goal_ids": [
+          "map:15.808000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.808000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "378-replicate-blockage-b1-47-attempt-0",
+        "run_id": "eb7501f131684054a3f4f3d747f0c0ee",
+        "bag_goal_ids": [
+          "map:16.944000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.944000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "379-replicate-blockage-operational-47-attempt-0",
+        "run_id": "be028ac49f0042d58add109d2567bf02",
+        "bag_goal_ids": [
+          "map:17.296000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.296000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "380-replicate-blockage-operational-32-attempt-0",
+        "run_id": "3824aee75f9143e0a2ab876986e26e79",
+        "bag_goal_ids": [
+          "map:18.716000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.716000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "381-replicate-blockage-b1-32-attempt-0",
+        "run_id": "a20e507dfae3496fa6e0f5c39ffeb3ad",
+        "bag_goal_ids": [
+          "map:16.784000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.784000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "382-replicate-static-operational-24-attempt-0",
+        "run_id": "900a3b95a80f4b7c9daefad604f8d5fb",
+        "bag_goal_ids": [
+          "map:17.368000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.368000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "383-replicate-static-b1-24-attempt-0",
+        "run_id": "a31f9532450e4532b51aed97b31e736e",
+        "bag_goal_ids": [
+          "map:16.108000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.108000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "384-replicate-crossing-b1-44-attempt-0",
+        "run_id": "21b879ad1a2f4f57bdfb6b077c7b983d",
+        "bag_goal_ids": [
+          "map:17.536000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.536000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "385-replicate-crossing-operational-44-attempt-0",
+        "run_id": "6f89958d81cd4e769aa417f03f7c7124",
+        "bag_goal_ids": [
+          "map:15.604000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.604000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "386-replicate-blockage-b1-38-attempt-0",
+        "run_id": "c572acaba4ac424895a23f8b80fa79af",
+        "bag_goal_ids": [
+          "map:16.940000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.940000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "387-replicate-blockage-operational-38-attempt-0",
+        "run_id": "b3ebebd7da5d41088153bfd552ce2ad8",
+        "bag_goal_ids": [
+          "map:16.532000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.532000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "388-replicate-head_on-operational-21-attempt-0",
+        "run_id": "3c2930941c2d420497e4d500f003c271",
+        "bag_goal_ids": [
+          "map:17.760000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.760000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "389-replicate-head_on-b1-21-attempt-0",
+        "run_id": "686ae66b64d64f6099fd4b5859c77386",
+        "bag_goal_ids": [
+          "map:16.672000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.672000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "390-replicate-static-operational-75-attempt-0",
+        "run_id": "0d42232c80c74cc686f716419eb6e232",
+        "bag_goal_ids": [
+          "map:17.472000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.472000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "391-replicate-static-b1-75-attempt-0",
+        "run_id": "7edb826d6787420ea6f43bc59c70f617",
+        "bag_goal_ids": [
+          "map:15.904000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.904000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "392-replicate-blockage-b1-11-attempt-0",
+        "run_id": "385024188cf2485ca7cac0dce77a3a29",
+        "bag_goal_ids": [
+          "map:18.436000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.436000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "393-replicate-blockage-operational-11-attempt-0",
+        "run_id": "d3d0f2f6c92546d78d412f4fc9448c7d",
+        "bag_goal_ids": [
+          "map:18.564000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.564000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "394-replicate-head_on-operational-26-attempt-0",
+        "run_id": "3e1711f80b9349dc86ac7f1a732a55cc",
+        "bag_goal_ids": [
+          "map:17.772000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.772000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "395-replicate-head_on-b1-26-attempt-0",
+        "run_id": "6b65c85d252944768b6a440387e3f6f1",
+        "bag_goal_ids": [
+          "map:16.944000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.944000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "396-replicate-blockage-operational-33-attempt-0",
+        "run_id": "6271785b6f4c450db2c99441b118c1e9",
+        "bag_goal_ids": [
+          "map:18.520000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.520000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "397-replicate-blockage-b1-33-attempt-0",
+        "run_id": "209f60105534487785b04a5f018d5cb9",
+        "bag_goal_ids": [
+          "map:18.804000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.804000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "398-replicate-crossing-b1-29-attempt-0",
+        "run_id": "179dde73457c460ea3a95ddc2ba1d4be",
+        "bag_goal_ids": [
+          "map:16.332000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.332000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "399-replicate-crossing-operational-29-attempt-0",
+        "run_id": "9b2a47bb7fb94551bcdc34217aa4a6e5",
+        "bag_goal_ids": [
+          "map:15.464000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.464000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "400-replicate-static-operational-87-attempt-0",
+        "run_id": "035ff0b3b1b04c0eb711623a9882ad8c",
+        "bag_goal_ids": [
+          "map:16.048000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.048000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "401-replicate-static-b1-87-attempt-0",
+        "run_id": "f942a6d45c5e4a488c3c2f7d4331771b",
+        "bag_goal_ids": [
+          "map:17.104000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.104000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "402-replicate-static-operational-32-attempt-0",
+        "run_id": "04d6162f0f904f198c9148752d2a82e9",
+        "bag_goal_ids": [
+          "map:15.684000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.684000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "403-replicate-static-b1-32-attempt-0",
+        "run_id": "1e921cb3693647569c320042b7fccc42",
+        "bag_goal_ids": [
+          "map:17.288000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.288000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "404-replicate-static-operational-04-attempt-0",
+        "run_id": "705bfe358afe4d9aaeb3baae6f68ad8d",
+        "bag_goal_ids": [
+          "map:15.344000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.344000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "405-replicate-static-b1-04-attempt-0",
+        "run_id": "829cbd325b9d4ec287d9bcfe1120a69a",
+        "bag_goal_ids": [
+          "map:15.484000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.484000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "406-replicate-head_on-operational-03-attempt-0",
+        "run_id": "91e2a58548334f07aba6706ef8596f05",
+        "bag_goal_ids": [
+          "map:17.768000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.768000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "407-replicate-head_on-b1-03-attempt-0",
+        "run_id": "d8406831bafc4a80bbca1a6be8d1adfb",
+        "bag_goal_ids": [
+          "map:18.056000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.056000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "408-replicate-static-operational-102-attempt-0",
+        "run_id": "1a4f8b9698ea435bb61ccc4528ebd35f",
+        "bag_goal_ids": [
+          "map:17.312000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.312000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "409-replicate-static-b1-102-attempt-0",
+        "run_id": "f49f222a449d4bad858e7c968e30722e",
+        "bag_goal_ids": [
+          "map:14.936000000"
+        ],
+        "recorder_goal_ids": [
+          "map:14.936000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "410-replicate-static-b1-65-attempt-0",
+        "run_id": "11db4ea23f904fbcb70c2a4d0740fcaf",
+        "bag_goal_ids": [
+          "map:17.492000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.492000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "411-replicate-static-operational-65-attempt-0",
+        "run_id": "9c25d928adb94fc7932c5d169e0b3aca",
+        "bag_goal_ids": [
+          "map:15.800000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.800000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "412-replicate-head_on-operational-12-attempt-0",
+        "run_id": "266f782212634571910810b9b635f1f2",
+        "bag_goal_ids": [
+          "map:17.936000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.936000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "413-replicate-head_on-b1-12-attempt-0",
+        "run_id": "83a9cb979cd643f3a1d47bd79c15939d",
+        "bag_goal_ids": [
+          "map:19.716000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.716000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "414-replicate-head_on-b1-20-attempt-0",
+        "run_id": "9bb57436101c491aa711c6dde3c1bc39",
+        "bag_goal_ids": [
+          "map:19.376000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.376000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "415-replicate-head_on-operational-20-attempt-0",
+        "run_id": "7eac9e3c01314c8bb28b2dd157aca1f8",
+        "bag_goal_ids": [
+          "map:17.756000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.756000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "416-replicate-head_on-b1-13-attempt-0",
+        "run_id": "2659c8c5d3cd4bd8ad0e54f8cdfac8ec",
+        "bag_goal_ids": [
+          "map:19.472000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.472000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "417-replicate-head_on-operational-13-attempt-0",
+        "run_id": "c33be324ccdb47e29749d25a22a1176e",
+        "bag_goal_ids": [
+          "map:18.200000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.200000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "418-replicate-crossing-operational-46-attempt-0",
+        "run_id": "7b6a02da6a5f4c12847080c90b985df6",
+        "bag_goal_ids": [
+          "map:17.604000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.604000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "419-replicate-crossing-b1-46-attempt-0",
+        "run_id": "ab5aabd312e445d091a84beda1360416",
+        "bag_goal_ids": [
+          "map:17.476000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.476000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "420-replicate-head_on-operational-44-attempt-0",
+        "run_id": "46c718d6d48f4fa6a7f00dfd9cb0a96d",
+        "bag_goal_ids": [
+          "map:19.540000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.540000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "421-replicate-head_on-b1-44-attempt-0",
+        "run_id": "5e854dbc93fe443fb48c7884c05cafc2",
+        "bag_goal_ids": [
+          "map:17.688000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.688000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "422-replicate-blockage-operational-14-attempt-0",
+        "run_id": "e820ea1042d644b0a3f4305b45e49124",
+        "bag_goal_ids": [
+          "map:17.244000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.244000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "423-replicate-blockage-b1-14-attempt-0",
+        "run_id": "820e232ab3b348fea28db67d7c68546b",
+        "bag_goal_ids": [
+          "map:18.640000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.640000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "424-replicate-blockage-operational-18-attempt-0",
+        "run_id": "83adcd2b46044a1c8d7803e7f90d6839",
+        "bag_goal_ids": [
+          "map:17.244000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.244000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "425-replicate-blockage-b1-18-attempt-0",
+        "run_id": "aaaafed9c04142648ce17edf6497800f",
+        "bag_goal_ids": [
+          "map:16.856000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.856000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "426-replicate-static-b1-104-attempt-0",
+        "run_id": "155266b0666f44a99a62bb21025a3010",
+        "bag_goal_ids": [
+          "map:15.264000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.264000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "427-replicate-static-operational-104-attempt-0",
+        "run_id": "6641050b74cb4fc1b1f7b6d7c3c3157f",
+        "bag_goal_ids": [
+          "map:15.200000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.200000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "428-replicate-blockage-operational-08-attempt-0",
+        "run_id": "9969aee9dbf54c6a8c250651a1040d4c",
+        "bag_goal_ids": [
+          "map:16.056000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.056000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "429-replicate-blockage-b1-08-attempt-0",
+        "run_id": "858d2c73a9524f20966145e4d0311381",
+        "bag_goal_ids": [
+          "map:18.524000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.524000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "430-replicate-crossing-operational-47-attempt-0",
+        "run_id": "6b3bb989edc34a318dd8c7460b8b008d",
+        "bag_goal_ids": [
+          "map:17.720000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.720000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "431-replicate-crossing-b1-47-attempt-0",
+        "run_id": "4429910f342d440196bb1ecfa03414e3",
+        "bag_goal_ids": [
+          "map:16.104000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.104000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "432-replicate-crossing-b1-12-attempt-0",
+        "run_id": "74f633aceedf4dd28e0e67233ad30c31",
+        "bag_goal_ids": [
+          "map:16.056000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.056000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "433-replicate-crossing-operational-12-attempt-0",
+        "run_id": "bee34d38ce044824b10b3fe383172d99",
+        "bag_goal_ids": [
+          "map:15.244000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.244000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "434-replicate-static-operational-108-attempt-0",
+        "run_id": "dee2a6dd520d431f8e9bcce0a41397bc",
+        "bag_goal_ids": [
+          "map:15.820000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.820000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "435-replicate-static-b1-108-attempt-0",
+        "run_id": "e4a2b75a4b3a4b90a23e91cac24c9267",
+        "bag_goal_ids": [
+          "map:16.768000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.768000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "436-replicate-static-operational-92-attempt-0",
+        "run_id": "39860a7f2e4e4df7b970a37842fe83de",
+        "bag_goal_ids": [
+          "map:14.592000000"
+        ],
+        "recorder_goal_ids": [
+          "map:14.592000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "437-replicate-static-b1-92-attempt-0",
+        "run_id": "992a9bcfdfcf454b84c031e69470eaba",
+        "bag_goal_ids": [
+          "map:14.584000000"
+        ],
+        "recorder_goal_ids": [
+          "map:14.584000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "438-replicate-crossing-b1-42-attempt-0",
+        "run_id": "4befa82af21042a3adab615c4e358983",
+        "bag_goal_ids": [
+          "map:14.800000000"
+        ],
+        "recorder_goal_ids": [
+          "map:14.800000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "439-replicate-crossing-operational-42-attempt-0",
+        "run_id": "f13184ccd4904f70a9d8f0e19083d26d",
+        "bag_goal_ids": [
+          "map:15.688000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.688000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "440-replicate-static-operational-17-attempt-0",
+        "run_id": "3124d9d15d1a481b8b06959ffd20444a",
+        "bag_goal_ids": [
+          "map:15.204000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.204000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "441-replicate-static-b1-17-attempt-0",
+        "run_id": "bb89184d7dba40dfa44982d2e8c60865",
+        "bag_goal_ids": [
+          "map:15.544000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.544000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "442-replicate-blockage-operational-26-attempt-0",
+        "run_id": "0f4f4c1aa72a42b08f6cb0a2d580284a",
+        "bag_goal_ids": [
+          "map:16.864000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.864000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "443-replicate-blockage-b1-26-attempt-0",
+        "run_id": "d266f100c5304ba4b3c86e85724f27b9",
+        "bag_goal_ids": [
+          "map:18.376000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.376000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "444-replicate-static-operational-83-attempt-0",
+        "run_id": "1fd771e6410f42cfb08456ceb0726bb9",
+        "bag_goal_ids": [
+          "map:15.324000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.324000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "445-replicate-static-b1-83-attempt-0",
+        "run_id": "ad08dd7b6e5e49f59bcff5d4fc80bf7e",
+        "bag_goal_ids": [
+          "map:15.824000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.824000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "446-replicate-crossing-operational-18-attempt-0",
+        "run_id": "b6eb20a8620446399dfc6d5d1b79c2b8",
+        "bag_goal_ids": [
+          "map:15.464000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.464000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "447-replicate-crossing-b1-18-attempt-0",
+        "run_id": "e42ed23b57ee46ad9d7d378a59413148",
+        "bag_goal_ids": [
+          "map:15.416000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.416000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "448-replicate-blockage-b1-35-attempt-0",
+        "run_id": "7e1495c4d8734d6cb4084c013ad167db",
+        "bag_goal_ids": [
+          "map:16.348000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.348000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "449-replicate-blockage-operational-35-attempt-0",
+        "run_id": "cc546094bff740568de4634c130c1150",
+        "bag_goal_ids": [
+          "map:15.928000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.928000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "450-replicate-head_on-operational-18-attempt-0",
+        "run_id": "ec3de37432e742d4b0022bdde5619ee2",
+        "bag_goal_ids": [
+          "map:16.852000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.852000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "451-replicate-head_on-b1-18-attempt-0",
+        "run_id": "72a52a083ebe40f898166d24fd88ac5b",
+        "bag_goal_ids": [
+          "map:16.756000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.756000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "452-replicate-crossing-operational-30-attempt-0",
+        "run_id": "c07ffd674dc24bb68148f94141126b65",
+        "bag_goal_ids": [
+          "map:14.776000000"
+        ],
+        "recorder_goal_ids": [
+          "map:14.776000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "453-replicate-crossing-b1-30-attempt-0",
+        "run_id": "d0d24a8a13224a3e84f7f99681847276",
+        "bag_goal_ids": [
+          "map:17.196000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.196000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "454-replicate-static-operational-18-attempt-0",
+        "run_id": "b54c018f7a47414ba22947fc1bc0ba04",
+        "bag_goal_ids": [
+          "map:16.772000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.772000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "455-replicate-static-b1-18-attempt-0",
+        "run_id": "fdb5b255e4024d2abcff1ec36f587ef2",
+        "bag_goal_ids": [
+          "map:14.916000000"
+        ],
+        "recorder_goal_ids": [
+          "map:14.916000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "456-replicate-head_on-b1-33-attempt-0",
+        "run_id": "48477574336b4b009701a770ccd48037",
+        "bag_goal_ids": [
+          "map:19.124000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.124000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "457-replicate-head_on-operational-33-attempt-0",
+        "run_id": "842810dc2471467b97dc4cefb116e3c7",
+        "bag_goal_ids": [
+          "map:18.844000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.844000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "458-replicate-static-operational-30-attempt-0",
+        "run_id": "979e891c3e4648d08de252a64486271b",
+        "bag_goal_ids": [
+          "map:15.376000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.376000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "459-replicate-static-b1-30-attempt-0",
+        "run_id": "7450b79d085a44dd83442a2630f7a944",
+        "bag_goal_ids": [
+          "map:16.880000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.880000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "460-replicate-static-b1-14-attempt-0",
+        "run_id": "bca392170fb744c390fd1ec59b15c3a8",
+        "bag_goal_ids": [
+          "map:15.564000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.564000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "461-replicate-static-operational-14-attempt-0",
+        "run_id": "bae7c7d2cb0b4bd4805f8a2afa956586",
+        "bag_goal_ids": [
+          "map:17.036000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.036000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "462-replicate-static-operational-28-attempt-0",
+        "run_id": "bf7e4f04aeaf4a829b390989753cfa31",
+        "bag_goal_ids": [
+          "map:16.672000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.672000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "463-replicate-static-b1-28-attempt-0",
+        "run_id": "8e03da38990641678ed535ba38724608",
+        "bag_goal_ids": [
+          "map:14.776000000"
+        ],
+        "recorder_goal_ids": [
+          "map:14.776000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "464-replicate-blockage-b1-31-attempt-0",
+        "run_id": "b2c9a3d24d564978b3a0f476a2d90d8e",
+        "bag_goal_ids": [
+          "map:18.400000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.400000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "465-replicate-blockage-operational-31-attempt-0",
+        "run_id": "0d23f303ec9149cf88d81860d1dced84",
+        "bag_goal_ids": [
+          "map:16.340000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.340000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "466-replicate-static-operational-34-attempt-0",
+        "run_id": "a28693d775434778965b51877692c892",
+        "bag_goal_ids": [
+          "map:15.600000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.600000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "467-replicate-static-b1-34-attempt-0",
+        "run_id": "742a5bac4fab4980a54192a492ddeaf7",
+        "bag_goal_ids": [
+          "map:17.368000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.368000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "468-replicate-head_on-b1-04-attempt-0",
+        "run_id": "5b626819fdd24fd1a7a07b5708259499",
+        "bag_goal_ids": [
+          "map:19.368000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.368000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "469-replicate-head_on-operational-04-attempt-0",
+        "run_id": "9ea2af69ddb5436f845c482fec70e6b3",
+        "bag_goal_ids": [
+          "map:19.264000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.264000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "470-replicate-head_on-b1-07-attempt-0",
+        "run_id": "f2786225e7e84a5ab3026316cacb34c7",
+        "bag_goal_ids": [
+          "map:17.932000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.932000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "471-replicate-head_on-operational-07-attempt-0",
+        "run_id": "4e9da6b143d3492cbbdbdc1cab0eb293",
+        "bag_goal_ids": [
+          "map:17.756000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.756000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "472-replicate-static-operational-95-attempt-0",
+        "run_id": "130a53ee68d7401f862b8c79b93310d2",
+        "bag_goal_ids": [
+          "map:15.612000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.612000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "473-replicate-static-b1-95-attempt-0",
+        "run_id": "5afcd75fd9a146ada383dbd1e8b1e8e1",
+        "bag_goal_ids": [
+          "map:15.756000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.756000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "474-replicate-head_on-operational-17-attempt-0",
+        "run_id": "5283c1d65d8944bc8a62544a0b23b9bd",
+        "bag_goal_ids": [
+          "map:17.644000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.644000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "475-replicate-head_on-b1-17-attempt-0",
+        "run_id": "d20877354c2a4ec888b08689d652c00e",
+        "bag_goal_ids": [
+          "map:19.340000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.340000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "476-replicate-crossing-operational-35-attempt-0",
+        "run_id": "f9e0d473d89a4720ae1816414621317f",
+        "bag_goal_ids": [
+          "map:17.308000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.308000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "477-replicate-crossing-b1-35-attempt-0",
+        "run_id": "0c6a6076b208457ba3b06cff97145e92",
+        "bag_goal_ids": [
+          "map:17.364000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.364000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "478-replicate-static-operational-93-attempt-0",
+        "run_id": "1602fe1f065b492fae75195b93ac6521",
+        "bag_goal_ids": [
+          "map:15.896000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.896000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "479-replicate-static-b1-93-attempt-0",
+        "run_id": "4fe608446cf24f1cbef00345b5e26e08",
+        "bag_goal_ids": [
+          "map:15.400000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.400000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "480-replicate-blockage-b1-41-attempt-0",
+        "run_id": "e35fc3a0b7ed4890bcd2b3fdd3f3a44b",
+        "bag_goal_ids": [
+          "map:16.920000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.920000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "481-replicate-blockage-operational-41-attempt-0",
+        "run_id": "61e63413c0df447baed385fd3fe47e71",
+        "bag_goal_ids": [
+          "map:16.132000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.132000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "482-replicate-crossing-operational-03-attempt-0",
+        "run_id": "773b77e9f18a4f6b8c27d11d05120bcb",
+        "bag_goal_ids": [
+          "map:15.788000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.788000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "483-replicate-crossing-b1-03-attempt-0",
+        "run_id": "55a2afd631bd4674a79001da0a6dfc96",
+        "bag_goal_ids": [
+          "map:17.672000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.672000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "484-replicate-static-b1-109-attempt-0",
+        "run_id": "a637cc2d2dbd4680a861775b142ec85f",
+        "bag_goal_ids": [
+          "map:17.288000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.288000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "485-replicate-static-operational-109-attempt-0",
+        "run_id": "c7c0bc7e659a414d80f05b6f68b25c0e",
+        "bag_goal_ids": [
+          "map:16.128000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.128000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "486-replicate-crossing-operational-05-attempt-0",
+        "run_id": "4168242bc16e4d74b49613eee4f4c2dd",
+        "bag_goal_ids": [
+          "map:17.752000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.752000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "487-replicate-crossing-b1-05-attempt-0",
+        "run_id": "19e2ce04ef9c4813b1c51c15fffcd7cd",
+        "bag_goal_ids": [
+          "map:15.744000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.744000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "488-replicate-head_on-b1-28-attempt-0",
+        "run_id": "a851c1496ee844b18b8d294f1fd1492c",
+        "bag_goal_ids": [
+          "map:17.152000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.152000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "489-replicate-head_on-operational-28-attempt-0",
+        "run_id": "d99cd8551cd247e0af2c971df63dd2b5",
+        "bag_goal_ids": [
+          "map:19.532000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.532000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "490-replicate-crossing-b1-01-attempt-0",
+        "run_id": "be5611c5a9004d33aad297ee58b30730",
+        "bag_goal_ids": [
+          "map:16.412000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.412000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "491-replicate-crossing-operational-01-attempt-0",
+        "run_id": "297dbb51174d46b3815247bbc9670cda",
+        "bag_goal_ids": [
+          "map:17.656000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.656000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "492-replicate-static-b1-96-attempt-0",
+        "run_id": "86a1f2c79ef646218003469ca67ebe3c",
+        "bag_goal_ids": [
+          "map:15.828000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.828000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "493-replicate-static-operational-96-attempt-0",
+        "run_id": "615d938fc94d49d5a83983602dbb6684",
+        "bag_goal_ids": [
+          "map:15.968000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.968000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "494-replicate-static-b1-41-attempt-0",
+        "run_id": "45eb7e0f5da24da3ba92cfd1acd76875",
+        "bag_goal_ids": [
+          "map:17.204000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.204000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "495-replicate-static-operational-41-attempt-0",
+        "run_id": "cb4d9b1bde794c9fb56e2a9d2aed6ea7",
+        "bag_goal_ids": [
+          "map:16.044000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.044000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "496-replicate-crossing-b1-24-attempt-0",
+        "run_id": "6bcaba9ce2a947ac96fa82d175d7dfea",
+        "bag_goal_ids": [
+          "map:17.568000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.568000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "497-replicate-crossing-operational-24-attempt-0",
+        "run_id": "2c95f6f101dd4120a2345aaf2a5bb034",
+        "bag_goal_ids": [
+          "map:16.524000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.524000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "498-replicate-static-operational-44-attempt-0",
+        "run_id": "970e2d174d024477908497e9c00389e6",
+        "bag_goal_ids": [
+          "map:15.400000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.400000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "499-replicate-static-b1-44-attempt-0",
+        "run_id": "ce575f5bee754a5b8a67b897eb1cdf7d",
+        "bag_goal_ids": [
+          "map:15.456000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.456000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "500-replicate-blockage-b1-15-attempt-0",
+        "run_id": "dc0d61bb00f64954a5f841356e40475c",
+        "bag_goal_ids": [
+          "map:17.256000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.256000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "501-replicate-blockage-operational-15-attempt-0",
+        "run_id": "a9fc7180f457476981248743e8bf41a4",
+        "bag_goal_ids": [
+          "map:18.500000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.500000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "502-replicate-blockage-b1-19-attempt-0",
+        "run_id": "fd4798091c804d149d5a6312f1d52ab6",
+        "bag_goal_ids": [
+          "map:17.344000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.344000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "503-replicate-blockage-operational-19-attempt-0",
+        "run_id": "95827918c71442438bf03007a77121f8",
+        "bag_goal_ids": [
+          "map:17.076000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.076000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "504-replicate-blockage-b1-06-attempt-0",
+        "run_id": "2f57ddf508d447568e2ee2a080968e1f",
+        "bag_goal_ids": [
+          "map:16.896000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.896000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "505-replicate-blockage-operational-06-attempt-0",
+        "run_id": "358100b08f4c402e9ce0bec26ab345e5",
+        "bag_goal_ids": [
+          "map:16.380000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.380000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "506-replicate-crossing-b1-13-attempt-0",
+        "run_id": "080135738dc54fd29621c75e24f917cd",
+        "bag_goal_ids": [
+          "map:16.436000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.436000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "507-replicate-crossing-operational-13-attempt-0",
+        "run_id": "199bd209d7e34992a43b9ede5e2297af",
+        "bag_goal_ids": [
+          "map:17.444000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.444000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "508-replicate-static-operational-36-attempt-0",
+        "run_id": "f3d67ffba3f9418d98eecd686fabd816",
+        "bag_goal_ids": [
+          "map:24.432000000"
+        ],
+        "recorder_goal_ids": [
+          "map:24.432000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "509-replicate-static-b1-36-attempt-0",
+        "run_id": "2f7b2898b5b74917be6314a86e6cc237",
+        "bag_goal_ids": [
+          "map:17.424000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.424000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "510-replicate-static-operational-85-attempt-0",
+        "run_id": "8e4fd2e0ef854e39b1487ef4815fbafc",
+        "bag_goal_ids": [
+          "map:15.080000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.080000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "511-replicate-static-b1-85-attempt-0",
+        "run_id": "e048a43429e04e2fa375fe25cfb5b44b",
+        "bag_goal_ids": [
+          "map:17.492000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.492000000"
+        ],
+        "warnings": []
+      }
+    ],
+    "exceptions": [
+      {
+        "directory": "321-replicate-static-b1-81-attempt-0",
+        "run_id": "648d93e58d07471f913059233766a38c",
+        "error": "RuntimeError: startup deadline: \"map\" passed to lookupTransform argument target_frame does not exist. ",
+        "status": "invalid",
+        "goal_stamp": null,
+        "goal": {
+          "bag_goal_ids": [],
+          "recorder_goal_ids": [],
+          "warnings": []
+        },
+        "native_outcome": "pre_dispatch_failure",
+        "native_detail": null,
+        "raw_sha256": {
+          "run.json": "0799730a9f78d991c4c3bddb0fa55e9807b736ce4b71397bf674dd712d04cb2f",
+          "episodes.events.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "launch.log": "963ca6cae7cd355cc6ed4eaaebad17f2d56182f1d6eaf3d19f1d2f74fb363342",
+          "bag/bag_0.db3": "4e0e99cc70b8f4e129fa57fba52e8803ec9baa6444c73425ecb9442c860e0562",
+          "bag/metadata.yaml": "6e5eb534b2a0b0aed8c0bc65ddeb2ba31effab7cfd497134522d29221316574a",
+          "321-replicate-static-b1-81-attempt-0.started": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "321-replicate-static-b1-81-attempt-0.log": "eb6d640babd349639d2391f06e123fcd6654e05de531864be3f9ec558d091e44"
+        }
+      }
+    ],
+    "additional_integrity_findings": [],
+    "pairs_with_both_goals_confirmed": 256,
+    "pairs_both_measured": 256,
+    "operational": {
+      "measured": 256,
+      "fallback_count": 0,
+      "fallback_time_s": 0.0,
+      "trials_with_fallback": 0,
+      "max_inference_ms": 16.891709004994482,
+      "deadline_misses": 0
+    },
+    "metrics": {
+      "dynamic_completion": {
+        "worst_best": [
+          0.1527777777777778,
+          0.1527777777777778
+        ],
+        "discordant_by_mission": [
+          {
+            "candidate_only": 10,
+            "b1_only": 0,
+            "known_pairs": 48
+          },
+          {
+            "candidate_only": 0,
+            "b1_only": 0,
+            "known_pairs": 48
+          },
+          {
+            "candidate_only": 12,
+            "b1_only": 0,
+            "known_pairs": 48
+          }
+        ],
+        "paired_estimate": 0.1527777777777778,
+        "interval_95": [
+          -0.0452825638086519,
+          0.3173803097350189
+        ],
+        "bootstrap_95": [
+          0.09722222222222222,
+          0.20833333333333334
+        ],
+        "finite_sample_95": [
+          -0.0452825638086519,
+          0.3173803097350189
+        ]
+      },
+      "all_contacts": {
+        "worst_best": [
+          -0.11979166666666667,
+          -0.11979166666666667
+        ],
+        "discordant_by_mission": [
+          {
+            "candidate_only": 0,
+            "b1_only": 0,
+            "known_pairs": 112
+          },
+          {
+            "candidate_only": 0,
+            "b1_only": 0,
+            "known_pairs": 48
+          },
+          {
+            "candidate_only": 0,
+            "b1_only": 23,
+            "known_pairs": 48
+          },
+          {
+            "candidate_only": 0,
+            "b1_only": 0,
+            "known_pairs": 48
+          }
+        ],
+        "paired_estimate": -0.11979166666666667,
+        "interval_95": [
+          -0.23906790006788337,
+          0.02662412070441948
+        ],
+        "bootstrap_95": [
+          -0.15625,
+          -0.08333333333333333
+        ],
+        "finite_sample_95": [
+          -0.23906790006788337,
+          0.02662412070441948
+        ]
+      },
+      "static_completion": {
+        "worst_best": [
+          1.0,
+          1.0
+        ],
+        "discordant_by_mission": [
+          {
+            "candidate_only": 112,
+            "b1_only": 0,
+            "known_pairs": 112
+          }
+        ],
+        "paired_estimate": 1.0,
+        "interval_95": [
+          0.9232605382723245,
+          1.0
+        ],
+        "bootstrap_95": [
+          1.0,
+          1.0
+        ],
+        "finite_sample_95": [
+          0.9232605382723245,
+          1.0
+        ]
+      },
+      "static_timeout": {
+        "worst_best": [
+          0.0,
+          0.0
+        ],
+        "discordant_by_mission": [
+          {
+            "candidate_only": 0,
+            "b1_only": 0,
+            "known_pairs": 112
+          }
+        ],
+        "paired_estimate": 0.0,
+        "interval_95": [
+          -0.03836973086383777,
+          0.03836973086383777
+        ],
+        "bootstrap_95": [
+          0.0,
+          0.0
+        ],
+        "finite_sample_95": [
+          -0.03836973086383777,
+          0.03836973086383777
+        ]
+      }
+    },
+    "arrival_radius_sensitivity": {
+      "physical_radius_m": 0.4,
+      "dynamic_completion": {
+        "worst_best": [
+          0.041666666666666664,
+          0.041666666666666664
+        ],
+        "discordant_by_mission": [
+          {
+            "candidate_only": 8,
+            "b1_only": 8,
+            "known_pairs": 48
+          },
+          {
+            "candidate_only": 0,
+            "b1_only": 0,
+            "known_pairs": 48
+          },
+          {
+            "candidate_only": 10,
+            "b1_only": 4,
+            "known_pairs": 48
+          }
+        ],
+        "paired_estimate": 0.041666666666666664,
+        "interval_95": [
+          -0.18921439962942052,
+          0.2629698618388618
+        ],
+        "bootstrap_95": [
+          -0.02777777777777778,
+          0.11805555555555554
+        ],
+        "finite_sample_95": [
+          -0.18921439962942052,
+          0.2629698618388618
+        ]
+      },
+      "static_completion": {
+        "worst_best": [
+          0.03571428571428571,
+          0.03571428571428571
+        ],
+        "discordant_by_mission": [
+          {
+            "candidate_only": 4,
+            "b1_only": 0,
+            "known_pairs": 112
+          }
+        ],
+        "paired_estimate": 0.03571428571428571,
+        "interval_95": [
+          -0.03043587945670888,
+          0.09747771902460059
+        ],
+        "bootstrap_95": [
+          0.008928571428571428,
+          0.07142857142857142
+        ],
+        "finite_sample_95": [
+          -0.03043587945670888,
+          0.09747771902460059
+        ]
+      }
+    },
+    "paired_success_times": [],
+    "native_decision": "insufficient",
+    "session": {
+      "session": "live-lBYW6scc",
+      "started_unix": 1796273800.0,
+      "session_started_unix": 1796273800.0,
+      "budget_hours": 20,
+      "exit_status": "complete 0",
+      "calibration_sha256": "3d0b5cdc7d415a009543c8b23636fd78747c75cdeff35fc705e9a08765f38ece",
+      "session_log_sha256": "1b00b6fa9f74dbdd7853c6ee8383dadea6eca517d9162d7dfcb61145ef007844"
+    }
+  },
+  "reference": {
+    "schedule_slots": 80,
+    "counts": {
+      "attempts": 80,
+      "goal_intents": 80,
+      "slots_both_goal_sources": 80,
+      "slots_with_goal": 80,
+      "measured_rows_rescored": 80
+    },
+    "native_assessment_reproduced": true,
+    "native_sha256": {
+      "plan.json": "22ee058dc50a8521d6283e32399b6d477b134829a0fe53f089d5827faec06e78",
+      "results.json": "1ed8f0e09ecf348aee9dfe179e5b2f4d7a40f30db19461dc6f37469b59703958",
+      "assessment.json": "a33ee7b997b3fa6effeb03b60a778e602c065b31ac9217d4e984ae3742ba225f"
+    },
+    "raw_counts_by_mission": {
+      "replicate-head_on": {
+        "b0": {
+          "collision": 20
+        }
+      },
+      "replicate-blockage": {
+        "b0": {
+          "arrival_outside_radius": 7,
+          "timeout": 13
+        }
+      },
+      "replicate-crossing": {
+        "b0": {
+          "timeout": 15,
+          "arrival_outside_radius": 5
+        }
+      },
+      "replicate-static": {
+        "b0": {
+          "arrival_outside_radius": 20
+        }
+      }
+    },
+    "goal_receipts": [
+      {
+        "directory": "000-replicate-head_on-b0-18-attempt-0",
+        "run_id": "7c90eb302b8741009c1ce7268eae62c2",
+        "bag_goal_ids": [
+          "map:0.540000000"
+        ],
+        "recorder_goal_ids": [
+          "map:0.540000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "001-replicate-blockage-b0-04-attempt-0",
+        "run_id": "f0fe0af09fd84766be0dc45d906b29bb",
+        "bag_goal_ids": [
+          "map:18.396000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.396000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "002-replicate-blockage-b0-07-attempt-0",
+        "run_id": "e134954f6fbd4ed1b3bce5fdbdaffc39",
+        "bag_goal_ids": [
+          "map:16.804000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.804000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "003-replicate-crossing-b0-14-attempt-0",
+        "run_id": "8716a300493943bbaeeedc03f3efbc48",
+        "bag_goal_ids": [
+          "map:15.872000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.872000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "004-replicate-static-b0-08-attempt-0",
+        "run_id": "9f36b8549eee47c0b645739e6317126c",
+        "bag_goal_ids": [
+          "map:17.276000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.276000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "005-replicate-blockage-b0-08-attempt-0",
+        "run_id": "6c7f167d3862443e8663966b6b1084d7",
+        "bag_goal_ids": [
+          "map:16.284000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.284000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "006-replicate-static-b0-11-attempt-0",
+        "run_id": "4b2bb20b701a47fcb9c4bb827ccc4291",
+        "bag_goal_ids": [
+          "map:17.184000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.184000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "007-replicate-static-b0-01-attempt-0",
+        "run_id": "dca094b4bd434a4db3a04e79b71aa78e",
+        "bag_goal_ids": [
+          "map:15.720000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.720000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "008-replicate-crossing-b0-16-attempt-0",
+        "run_id": "a20a633dd91e4d149518da235101860f",
+        "bag_goal_ids": [
+          "map:16.148000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.148000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "009-replicate-blockage-b0-02-attempt-0",
+        "run_id": "a3c1246734ce45068a33cac614af76c2",
+        "bag_goal_ids": [
+          "map:17.048000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.048000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "010-replicate-static-b0-13-attempt-0",
+        "run_id": "6c6408c0948248d6b68e4adbc198fe86",
+        "bag_goal_ids": [
+          "map:15.832000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.832000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "011-replicate-static-b0-19-attempt-0",
+        "run_id": "74d0ae2c220c4135b76b03cfe98ea310",
+        "bag_goal_ids": [
+          "map:17.412000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.412000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "012-replicate-blockage-b0-16-attempt-0",
+        "run_id": "f32936b2a8614e35ae5afe1bdb8d26df",
+        "bag_goal_ids": [
+          "map:16.388000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.388000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "013-replicate-head_on-b0-15-attempt-0",
+        "run_id": "ef3e4d60401642089b1c361e39715a90",
+        "bag_goal_ids": [
+          "map:18.148000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.148000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "014-replicate-blockage-b0-05-attempt-0",
+        "run_id": "20c642fbea504d669343dd454945dc0a",
+        "bag_goal_ids": [
+          "map:18.608000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.608000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "015-replicate-head_on-b0-02-attempt-0",
+        "run_id": "59e561648b204e91b678a8ea37371f0d",
+        "bag_goal_ids": [
+          "map:17.848000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.848000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "016-replicate-crossing-b0-08-attempt-0",
+        "run_id": "84f36ac738db4e21b1a92546b4475b8c",
+        "bag_goal_ids": [
+          "map:15.040000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.040000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "017-replicate-crossing-b0-07-attempt-0",
+        "run_id": "69ca6126fba547739f8bbee1a36bb32b",
+        "bag_goal_ids": [
+          "map:15.300000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.300000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "018-replicate-head_on-b0-00-attempt-0",
+        "run_id": "6fc186581f3846a5b110fc51d19715c2",
+        "bag_goal_ids": [
+          "map:17.752000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.752000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "019-replicate-blockage-b0-13-attempt-0",
+        "run_id": "5d610641fbf4483e9533924e34b91a9a",
+        "bag_goal_ids": [
+          "map:17.272000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.272000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "020-replicate-head_on-b0-17-attempt-0",
+        "run_id": "d098847b77644897ab4dbf412ba0f5cd",
+        "bag_goal_ids": [
+          "map:18.036000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.036000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "021-replicate-blockage-b0-12-attempt-0",
+        "run_id": "d9aa57ab5322414694b54cc27e5d2a5d",
+        "bag_goal_ids": [
+          "map:16.876000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.876000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "022-replicate-head_on-b0-06-attempt-0",
+        "run_id": "53a2c29348514b7c9fa7945e068f3e99",
+        "bag_goal_ids": [
+          "map:19.432000000"
+        ],
+        "recorder_goal_ids": [
+          "map:19.432000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "023-replicate-crossing-b0-05-attempt-0",
+        "run_id": "14d26eb5d0de4805920d0d4b4c212e81",
+        "bag_goal_ids": [
+          "map:17.580000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.580000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "024-replicate-blockage-b0-09-attempt-0",
+        "run_id": "1e0aee1f6b1249319420d1d9a3a23922",
+        "bag_goal_ids": [
+          "map:16.928000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.928000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "025-replicate-static-b0-07-attempt-0",
+        "run_id": "1afc2d8a9bdf4991ae75e9cf3d39cf25",
+        "bag_goal_ids": [
+          "map:15.092000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.092000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "026-replicate-crossing-b0-11-attempt-0",
+        "run_id": "39fd28942a02440a81ba335e7e9bb81a",
+        "bag_goal_ids": [
+          "map:15.220000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.220000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "027-replicate-head_on-b0-16-attempt-0",
+        "run_id": "343c2b80466f4389887c4b05277e217c",
+        "bag_goal_ids": [
+          "map:18.120000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.120000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "028-replicate-crossing-b0-10-attempt-0",
+        "run_id": "d792bd9b726640969bbd0939c2f0c7ba",
+        "bag_goal_ids": [
+          "map:16.460000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.460000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "029-replicate-static-b0-02-attempt-0",
+        "run_id": "7d56c38b056547d3af466d192cdab7a0",
+        "bag_goal_ids": [
+          "map:15.932000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.932000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "030-replicate-blockage-b0-15-attempt-0",
+        "run_id": "0191276421d044018f993f2e99d3ad1b",
+        "bag_goal_ids": [
+          "map:17.228000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.228000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "031-replicate-crossing-b0-01-attempt-0",
+        "run_id": "d83d3236cabd4cb7b9e7bb8f11ff3c52",
+        "bag_goal_ids": [
+          "map:17.464000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.464000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "032-replicate-static-b0-09-attempt-0",
+        "run_id": "a8c312cf5d1e4893ab05f577744204f8",
+        "bag_goal_ids": [
+          "map:15.820000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.820000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "033-replicate-blockage-b0-01-attempt-0",
+        "run_id": "f72d6567834a488584cefdebbb52f153",
+        "bag_goal_ids": [
+          "map:16.916000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.916000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "034-replicate-static-b0-16-attempt-0",
+        "run_id": "b2c1de6856d446f2992b3c24f43d4f9f",
+        "bag_goal_ids": [
+          "map:15.716000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.716000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "035-replicate-head_on-b0-03-attempt-0",
+        "run_id": "36be835c527d456a8d9b8f78ddc684a3",
+        "bag_goal_ids": [
+          "map:17.776000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.776000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "036-replicate-head_on-b0-08-attempt-0",
+        "run_id": "d754f176a73d4f6f874d03d9198b8f28",
+        "bag_goal_ids": [
+          "map:17.788000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.788000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "037-replicate-blockage-b0-11-attempt-0",
+        "run_id": "37f598b6ac484bacbe1dcaf5f20e83fc",
+        "bag_goal_ids": [
+          "map:16.328000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.328000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "038-replicate-crossing-b0-04-attempt-0",
+        "run_id": "15255b91832d40a3aa5fe939fa1cff5e",
+        "bag_goal_ids": [
+          "map:16.076000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.076000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "039-replicate-static-b0-18-attempt-0",
+        "run_id": "aa0230b9a32d44a2bb26b7a23c7f6158",
+        "bag_goal_ids": [
+          "map:14.800000000"
+        ],
+        "recorder_goal_ids": [
+          "map:14.800000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "040-replicate-crossing-b0-00-attempt-0",
+        "run_id": "392a4486aba34fc494ea02623831bc19",
+        "bag_goal_ids": [
+          "map:17.680000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.680000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "041-replicate-crossing-b0-02-attempt-0",
+        "run_id": "f7a7d2f72def45f3b084d32c8e6505c6",
+        "bag_goal_ids": [
+          "map:16.400000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.400000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "042-replicate-blockage-b0-18-attempt-0",
+        "run_id": "58d0a91d128241e7b0c76043d87014f1",
+        "bag_goal_ids": [
+          "map:17.428000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.428000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "043-replicate-crossing-b0-03-attempt-0",
+        "run_id": "154e1b972bee4a3fbd2447c8a0e5ee29",
+        "bag_goal_ids": [
+          "map:15.976000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.976000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "044-replicate-head_on-b0-09-attempt-0",
+        "run_id": "3b53437a4aad4d3c80a5d09753664f40",
+        "bag_goal_ids": [
+          "map:17.068000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.068000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "045-replicate-crossing-b0-13-attempt-0",
+        "run_id": "9cbbd6803b4b467f99970d039100a465",
+        "bag_goal_ids": [
+          "map:17.572000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.572000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "046-replicate-blockage-b0-17-attempt-0",
+        "run_id": "1b78b7da38934881aea7187885107030",
+        "bag_goal_ids": [
+          "map:17.012000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.012000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "047-replicate-head_on-b0-11-attempt-0",
+        "run_id": "ac2b3ef04a774361a410c0e3021c3feb",
+        "bag_goal_ids": [
+          "map:18.080000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.080000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "048-replicate-blockage-b0-19-attempt-0",
+        "run_id": "6e57e6f94b194d389a8c676be7aeb738",
+        "bag_goal_ids": [
+          "map:16.900000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.900000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "049-replicate-blockage-b0-03-attempt-0",
+        "run_id": "d81cf9390a26413da6a00974b7131be7",
+        "bag_goal_ids": [
+          "map:18.652000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.652000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "050-replicate-head_on-b0-12-attempt-0",
+        "run_id": "879f2348744942c6947cc62d449844da",
+        "bag_goal_ids": [
+          "map:18.004000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.004000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "051-replicate-head_on-b0-10-attempt-0",
+        "run_id": "c2654c146eaf4fd398cecc368e02b4f7",
+        "bag_goal_ids": [
+          "map:17.652000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.652000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "052-replicate-crossing-b0-19-attempt-0",
+        "run_id": "a26d4ce46ee14a7593a870563719d32d",
+        "bag_goal_ids": [
+          "map:15.940000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.940000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "053-replicate-static-b0-06-attempt-0",
+        "run_id": "701151878e6b48078bacd9a1f63d4a29",
+        "bag_goal_ids": [
+          "map:16.016000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.016000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "054-replicate-static-b0-14-attempt-0",
+        "run_id": "0af164ffa2004a8eacec4a928d35b4ab",
+        "bag_goal_ids": [
+          "map:16.000000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.000000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "055-replicate-blockage-b0-14-attempt-0",
+        "run_id": "0f1902ebc590461fb2460517a3c15bd8",
+        "bag_goal_ids": [
+          "map:18.680000000"
+        ],
+        "recorder_goal_ids": [
+          "map:18.680000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "056-replicate-crossing-b0-18-attempt-0",
+        "run_id": "dd6f29bb8c874ea687e11a2372bb653e",
+        "bag_goal_ids": [
+          "map:14.828000000"
+        ],
+        "recorder_goal_ids": [
+          "map:14.828000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "057-replicate-blockage-b0-00-attempt-0",
+        "run_id": "88a0ee388dde4ce891932ac9b25659a8",
+        "bag_goal_ids": [
+          "map:16.592000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.592000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "058-replicate-static-b0-03-attempt-0",
+        "run_id": "3b2a7640b496453db7f2e92f7f753016",
+        "bag_goal_ids": [
+          "map:15.376000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.376000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "059-replicate-static-b0-00-attempt-0",
+        "run_id": "c8d42188a7bd418fb8cd7a03a31ea2de",
+        "bag_goal_ids": [
+          "map:16.576000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.576000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "060-replicate-head_on-b0-07-attempt-0",
+        "run_id": "f0334dc47fad4bbc8de95b05d540e2ee",
+        "bag_goal_ids": [
+          "map:17.636000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.636000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "061-replicate-head_on-b0-04-attempt-0",
+        "run_id": "332f5919b228463f878721270917970f",
+        "bag_goal_ids": [
+          "map:17.464000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.464000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "062-replicate-crossing-b0-12-attempt-0",
+        "run_id": "6ab1811f94f04842b39d6f77689e0d35",
+        "bag_goal_ids": [
+          "map:15.348000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.348000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "063-replicate-static-b0-04-attempt-0",
+        "run_id": "a4113ff0086e4941b4f36d0c409a7379",
+        "bag_goal_ids": [
+          "map:17.096000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.096000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "064-replicate-static-b0-12-attempt-0",
+        "run_id": "7c93ec8311804513abd0c9bbb344d5d3",
+        "bag_goal_ids": [
+          "map:15.500000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.500000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "065-replicate-head_on-b0-01-attempt-0",
+        "run_id": "e19e25a270584ec7a5f9733c7fa065c4",
+        "bag_goal_ids": [
+          "map:17.840000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.840000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "066-replicate-blockage-b0-06-attempt-0",
+        "run_id": "8b55ef6b20d746f6bfe532cedd0e61ee",
+        "bag_goal_ids": [
+          "map:16.328000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.328000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "067-replicate-static-b0-15-attempt-0",
+        "run_id": "e2c2ca2fcbf44eb19f2d7c9edf594e8d",
+        "bag_goal_ids": [
+          "map:15.304000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.304000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "068-replicate-crossing-b0-09-attempt-0",
+        "run_id": "67799fb91d4e489880ffd6a7bca1de45",
+        "bag_goal_ids": [
+          "map:15.152000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.152000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "069-replicate-crossing-b0-06-attempt-0",
+        "run_id": "693775c2dc5f47c484ce43842c8e1f6a",
+        "bag_goal_ids": [
+          "map:17.168000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.168000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "070-replicate-static-b0-05-attempt-0",
+        "run_id": "8e9771e757ca413b89543be125414559",
+        "bag_goal_ids": [
+          "map:15.568000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.568000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "071-replicate-crossing-b0-17-attempt-0",
+        "run_id": "20634a554b0248399fc0fc2445ac13b3",
+        "bag_goal_ids": [
+          "map:24.280000000"
+        ],
+        "recorder_goal_ids": [
+          "map:24.280000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "072-replicate-head_on-b0-05-attempt-0",
+        "run_id": "668731fbcbd140adae3d6a02fd9f0484",
+        "bag_goal_ids": [
+          "map:16.724000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.724000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "073-replicate-head_on-b0-19-attempt-0",
+        "run_id": "51da20bfd0ce474c97fd02187e45e844",
+        "bag_goal_ids": [
+          "map:17.596000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.596000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "074-replicate-head_on-b0-14-attempt-0",
+        "run_id": "cc1119910ff5443c827523cf8d002d30",
+        "bag_goal_ids": [
+          "map:16.968000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.968000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "075-replicate-crossing-b0-15-attempt-0",
+        "run_id": "ed368b244bb043879052254776d64bdd",
+        "bag_goal_ids": [
+          "map:14.544000000"
+        ],
+        "recorder_goal_ids": [
+          "map:14.544000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "076-replicate-static-b0-10-attempt-0",
+        "run_id": "a9dec79e1b754966bdc2f127523565d4",
+        "bag_goal_ids": [
+          "map:15.476000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.476000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "077-replicate-blockage-b0-10-attempt-0",
+        "run_id": "e80e68b6539f4283bb4441c8d1fbe95d",
+        "bag_goal_ids": [
+          "map:16.996000000"
+        ],
+        "recorder_goal_ids": [
+          "map:16.996000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "078-replicate-static-b0-17-attempt-0",
+        "run_id": "20caa2401a654f9ab50410d8866608de",
+        "bag_goal_ids": [
+          "map:15.404000000"
+        ],
+        "recorder_goal_ids": [
+          "map:15.404000000"
+        ],
+        "warnings": []
+      },
+      {
+        "directory": "079-replicate-head_on-b0-13-attempt-0",
+        "run_id": "286cd561337742379a78dc998854393f",
+        "bag_goal_ids": [
+          "map:17.492000000"
+        ],
+        "recorder_goal_ids": [
+          "map:17.492000000"
+        ],
+        "warnings": []
+      }
+    ],
+    "exceptions": [],
+    "additional_integrity_findings": [],
+    "session": {
+      "session": "live-8KYHbkpH",
+      "started_unix": 1796329110.0,
+      "session_started_unix": 1796329110.0,
+      "budget_hours": 3.5,
+      "exit_status": "complete 0",
+      "calibration_sha256": "ee98d25e11ac2216ec2857a932d841229a8503830e2d95000d2761b7c6fcb672",
+      "session_log_sha256": "568eb8c2344272bdeab4da25204598f2f96afeabac0295d43166e37e5ecaa8d2"
+    }
+  }
+}

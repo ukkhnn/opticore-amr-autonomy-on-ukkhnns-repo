@@ -1,0 +1,220 @@
+{
+  "mode": "primary",
+  "counts": {
+    "operational": {
+      "success": 134,
+      "timeout": 98,
+      "collision": 24
+    },
+    "b1": {
+      "arrival_outside_radius": 134,
+      "collision": 47,
+      "timeout": 75
+    }
+  },
+  "integrity_errors": [],
+  "missions_in_order": [
+    "replicate-static",
+    "replicate-crossing",
+    "replicate-head_on",
+    "replicate-blockage"
+  ],
+  "metrics": {
+    "dynamic_completion": {
+      "worst_best": [
+        0.1527777777777778,
+        0.1527777777777778
+      ],
+      "discordant_by_mission": [
+        {
+          "candidate_only": 10,
+          "b1_only": 0,
+          "known_pairs": 48
+        },
+        {
+          "candidate_only": 0,
+          "b1_only": 0,
+          "known_pairs": 48
+        },
+        {
+          "candidate_only": 12,
+          "b1_only": 0,
+          "known_pairs": 48
+        }
+      ],
+      "paired_estimate": 0.1527777777777778,
+      "interval_95": [
+        -0.0452825638086519,
+        0.3173803097350189
+      ],
+      "bootstrap_95": [
+        0.09722222222222222,
+        0.20833333333333334
+      ],
+      "finite_sample_95": [
+        -0.0452825638086519,
+        0.3173803097350189
+      ]
+    },
+    "all_contacts": {
+      "worst_best": [
+        -0.11979166666666667,
+        -0.11979166666666667
+      ],
+      "discordant_by_mission": [
+        {
+          "candidate_only": 0,
+          "b1_only": 0,
+          "known_pairs": 112
+        },
+        {
+          "candidate_only": 0,
+          "b1_only": 0,
+          "known_pairs": 48
+        },
+        {
+          "candidate_only": 0,
+          "b1_only": 23,
+          "known_pairs": 48
+        },
+        {
+          "candidate_only": 0,
+          "b1_only": 0,
+          "known_pairs": 48
+        }
+      ],
+      "paired_estimate": -0.11979166666666667,
+      "interval_95": [
+        -0.23906790006788337,
+        0.02662412070441948
+      ],
+      "bootstrap_95": [
+        -0.15625,
+        -0.08333333333333333
+      ],
+      "finite_sample_95": [
+        -0.23906790006788337,
+        0.02662412070441948
+      ]
+    },
+    "static_completion": {
+      "worst_best": [
+        1.0,
+        1.0
+      ],
+      "discordant_by_mission": [
+        {
+          "candidate_only": 112,
+          "b1_only": 0,
+          "known_pairs": 112
+        }
+      ],
+      "paired_estimate": 1.0,
+      "interval_95": [
+        0.9232605382723245,
+        1.0
+      ],
+      "bootstrap_95": [
+        1.0,
+        1.0
+      ],
+      "finite_sample_95": [
+        0.9232605382723245,
+        1.0
+      ]
+    },
+    "static_timeout": {
+      "worst_best": [
+        0.0,
+        0.0
+      ],
+      "discordant_by_mission": [
+        {
+          "candidate_only": 0,
+          "b1_only": 0,
+          "known_pairs": 112
+        }
+      ],
+      "paired_estimate": 0.0,
+      "interval_95": [
+        -0.03836973086383777,
+        0.03836973086383777
+      ],
+      "bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "finite_sample_95": [
+        -0.03836973086383777,
+        0.03836973086383777
+      ]
+    }
+  },
+  "arrival_radius_sensitivity": {
+    "physical_radius_m": 0.4,
+    "dynamic_completion": {
+      "worst_best": [
+        0.041666666666666664,
+        0.041666666666666664
+      ],
+      "discordant_by_mission": [
+        {
+          "candidate_only": 8,
+          "b1_only": 8,
+          "known_pairs": 48
+        },
+        {
+          "candidate_only": 0,
+          "b1_only": 0,
+          "known_pairs": 48
+        },
+        {
+          "candidate_only": 10,
+          "b1_only": 4,
+          "known_pairs": 48
+        }
+      ],
+      "paired_estimate": 0.041666666666666664,
+      "interval_95": [
+        -0.18921439962942052,
+        0.2629698618388618
+      ],
+      "bootstrap_95": [
+        -0.02777777777777778,
+        0.11805555555555554
+      ],
+      "finite_sample_95": [
+        -0.18921439962942052,
+        0.2629698618388618
+      ]
+    },
+    "static_completion": {
+      "worst_best": [
+        0.03571428571428571,
+        0.03571428571428571
+      ],
+      "discordant_by_mission": [
+        {
+          "candidate_only": 4,
+          "b1_only": 0,
+          "known_pairs": 112
+        }
+      ],
+      "paired_estimate": 0.03571428571428571,
+      "interval_95": [
+        -0.03043587945670888,
+        0.09747771902460059
+      ],
+      "bootstrap_95": [
+        0.008928571428571428,
+        0.07142857142857142
+      ],
+      "finite_sample_95": [
+        -0.03043587945670888,
+        0.09747771902460059
+      ]
+    }
+  },
+  "paired_success_times": [],
+  "decision": "insufficient"
+}

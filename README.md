@@ -87,6 +87,7 @@ cd ../.. && python -m pytest -q integrations/ros2/amr_learned_planner/test  # RO
 
 ## 현재 상태
 
+- **M6 세 번째 독립 평가 완료(2026-12-04).** 새 창고 경로에서 후보와 B1의 256쌍과 B0 참조 80회를 모두 재채점했다. 후보는 횡단 10/48회, 정면 교행 0/48회 도착했고 정면에서 24회 접촉했다. 사전등록한 네 성능 기준 중 정적 완료율만 충족해 B1을 유지한다. [채택 판단](docs/m6/decision.md) · [경로별 결과와 원본 검산](experiments/m6/replication-results/README.md)
 - **M1 완료.** 5개 학습 seed와 4,160개 test episode에서 custom Stable PPO best는
   Shield OFF 성공률 85.4%(95% CI 84.0–86.5%)로 Rule baseline 86.2%보다 우월하다는
   증거가 없었다.
