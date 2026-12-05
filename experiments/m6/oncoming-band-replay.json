@@ -1,0 +1,599 @@
+{
+  "baseline": "604be73d9f195cd827c9db429c4da5a5429c6651",
+  "candidate": "689d234228f4149276d3b4c783b11247c5c6b145",
+  "method": "From mission start through 30 s or native termination, replay both controllers on the same acquisition-stamped pose, A*, raw LiDAR and recorded learned proposal. Compare pre-shield targets at absolute tolerance 0.0002. Native outcomes describe the original recordings.",
+  "fields": {
+    "tracks": "Rows give elapsed seconds, scan track ID, signed route-relative offset in metres (positive left) and centre error in metres against the nearest recorded actor sample at track observation time using the public map TF. Absent tracks_689 equals tracks_604.",
+    "first_last_change": "Elapsed seconds, native mode, 604 mode and 689 mode.",
+    "selected_index_sha256": "Canonical JSON of the acquisition header and selected ordered rows, sorted keys, compact separators, excluding verdict."
+  },
+  "manifest_sha256": {
+    "experiments/m6/replication/missions.json": "2a580e0360a54e980670ee53f96fdfcb31af50194c17ef55e0cf535c11d2c72f",
+    "experiments/m6/headon-passage-development-missions.json": "46c4477f30cd47c5cbfa29426b01c4707ea47a84b8b0fdcd296cc68f463236c2"
+  },
+  "all": {
+    "runs": 24,
+    "compared_ticks": 13118,
+    "changed_ticks": 154
+  },
+  "first_23_runs": {
+    "runs": 23,
+    "compared_ticks": 12529,
+    "changed_ticks": 154
+  },
+  "arrivals_in_first_23_runs": {
+    "runs": 11,
+    "compared_ticks": 6507,
+    "changed_ticks": 0
+  },
+  "additional_arrival": {
+    "runs": 1,
+    "compared_ticks": 589,
+    "changed_ticks": 0
+  },
+  "all_arrivals": {
+    "runs": 12,
+    "compared_ticks": 7096,
+    "changed_ticks": 0
+  },
+  "sessions": [
+    {
+      "index": ".cowork/m5/live-OjRTgO8O/output/study/development/report.json",
+      "acquisition": "72d0e045f8ad604f52f99aab67f4d381b57ed28c",
+      "selected_index_sha256": "44695ac83947fa35d5ac0255a62dee13de04d718114621c2de2bae04d8d0d80e",
+      "trials": [
+        {
+          "directory": "replicate-head_on-00",
+          "run_id": "a506703a83a84b17adb38df95896e47b",
+          "native": "TIMEOUT",
+          "run_sha256": "9efc4d2e5fe3606a50535183cf0197674a89aa754564e5556866df14726490e7",
+          "bag_sha256": {
+            "metadata.yaml": "87edee139adb27e2b4c1ffa797e3a2d56158cfd37237cfa3c64028f34e741074",
+            "bag_0.db3": "a9ef05c228e5b34c4895b27989dfb0b8a6752248b779057918578041d4f03f4c"
+          },
+          "trace_sha256": "97aa9fa6e379899f8335f8a34c6f31928a32a48f92dce4777c52676a8b0451a7",
+          "compared_ticks": 524,
+          "changed_ticks": 0,
+          "tracks_604": [
+            [
+              14.552,
+              11,
+              -0.88,
+              0.2192
+            ]
+          ]
+        },
+        {
+          "directory": "dev-passage-east-00",
+          "run_id": "4a221c4f35ed4ecdab3dec2499609d25",
+          "native": "ARRIVED",
+          "run_sha256": "749b795fff5deab781df3e58e640d9799a04e6a5d08c23896904edd8b315f3f9",
+          "bag_sha256": {
+            "metadata.yaml": "c217f37329137e22988d1532c01c6b4dd41bb0b2504c048e03740515f000bc4b",
+            "bag_0.db3": "7359e9b6f21a2f129ee66ccc8247b25e7abe23d4029bab400fc5f30780f81d05"
+          },
+          "trace_sha256": "d7d2f9de884f1763dc3122b1aae2da9ce7d0943ec78e4b7fb6bced7814ffdf4e",
+          "compared_ticks": 592,
+          "changed_ticks": 0,
+          "tracks_604": [
+            [
+              13.372,
+              20,
+              -0.92,
+              0.2024
+            ]
+          ]
+        },
+        {
+          "directory": "dev-passage-west-00",
+          "run_id": "2fa99f820dc844b28dc0a0ca3e3607dc",
+          "native": "ARRIVED",
+          "run_sha256": "2c7917e7c4d0d134c56f56bc2c995e436de8b20c46233512d9f37a362672b37f",
+          "bag_sha256": {
+            "metadata.yaml": "b096d8eca810e9c7e9827d89e2bfc776543a5d77c14ccf8e2ac04169f9b75a89",
+            "bag_0.db3": "0e3e97810145576497c25cb26809a9d0c0641ada4cb7aca0d26b22aa367a3ed5"
+          },
+          "trace_sha256": "d4063b139b297b41d8e1a6b6a21165f5cffb3742e381d1e3023d78098246f85c",
+          "compared_ticks": 590,
+          "changed_ticks": 0,
+          "tracks_604": [
+            [
+              14.892,
+              15,
+              0.88,
+              0.2479
+            ]
+          ]
+        },
+        {
+          "directory": "replicate-head_on-01",
+          "run_id": "a7a3484c23f54287a5c3be056e05306f",
+          "native": "TIMEOUT",
+          "run_sha256": "205a1c0967807b67143a4cb3eb8a89b3f140f860a5c8219b53cd949931f76153",
+          "bag_sha256": {
+            "metadata.yaml": "cd1cd2de04fc20dee77e95c7b243ab665b755504d4a2d3e01e7dea39de375ef5",
+            "bag_0.db3": "3baedfa77269f8144e4db7259d1a8e8710032b073b89a71de218dba67d39b7b5"
+          },
+          "trace_sha256": "7c827d7d4e3c021ead70b25252f04a86361ed82dacd4c218398170fafe0baccb",
+          "compared_ticks": 588,
+          "changed_ticks": 0,
+          "tracks_604": [
+            [
+              14.896,
+              15,
+              -0.88,
+              0.2545
+            ]
+          ]
+        },
+        {
+          "directory": "dev-passage-east-01",
+          "run_id": "1cdc0b9ae80b4786bb9a900dbdd51217",
+          "native": "ARRIVED",
+          "run_sha256": "60c6bb814fe99322556f5acbe8a517dd0af64a25362c6aeb91c1614106281d0d",
+          "bag_sha256": {
+            "metadata.yaml": "4ca31400a6465bf33809522727691f4739918418c7f90741aad3f9d79fbca72e",
+            "bag_0.db3": "9dc81103649c06d058265dd5f2a54dee6222a07fbae24e31c929e83d7a83d6a8"
+          },
+          "trace_sha256": "77cac909d90380761f0eb66b497e8e76754839662fa205d8014ae1df668c928e",
+          "compared_ticks": 592,
+          "changed_ticks": 0,
+          "tracks_604": []
+        },
+        {
+          "directory": "dev-passage-west-01",
+          "run_id": "5e5f6e9a8ce74d899de4139a6f5b15aa",
+          "native": "ARRIVED",
+          "run_sha256": "55926bbd32f07dbb073c83ca6365d192513b494f0e0cc0403d4742427842b54a",
+          "bag_sha256": {
+            "metadata.yaml": "0a7cd2725334154b701fcdb71f3df8b51e54594b146fc6eca6e85d01461cde96",
+            "bag_0.db3": "e75ea590fb9e45d75ca435f0130bc3b7105b2f4bf44ed0f950977643ff996bcc"
+          },
+          "trace_sha256": "49a85b7cdeee234765a98a9dd63d0699312cb18de09e6135bf38064c3c090c7f",
+          "compared_ticks": 593,
+          "changed_ticks": 0,
+          "tracks_604": [
+            [
+              14.86,
+              16,
+              0.88,
+              0.2489
+            ]
+          ]
+        },
+        {
+          "directory": "replicate-head_on-02",
+          "run_id": "64e72cd58d2d4cc29691c1a3cae37b68",
+          "native": "COLLISION",
+          "run_sha256": "0558e88a014f6fd3f8d7b62de605b05a806413f13b86ba83bb77760a6f780223",
+          "bag_sha256": {
+            "metadata.yaml": "c648af810b881f558da9e0da3883143b13666d40f9e3ec4bd1ae81b1c4c0a0fc",
+            "bag_0.db3": "fd5b703248fd9738bac16044df7f1c731b1c00bdc92200b4923796214f1b6eb0"
+          },
+          "trace_sha256": "a666c6fac18969c816966266b982715bc48ff72c1c43d92f25839efed1ae7dae",
+          "compared_ticks": 449,
+          "changed_ticks": 0,
+          "tracks_604": [
+            [
+              15.016,
+              14,
+              -0.5671,
+              0.1647
+            ]
+          ]
+        },
+        {
+          "directory": "dev-passage-east-02",
+          "run_id": "d933cede84024ddd9a1d65f64963aedf",
+          "native": "ARRIVED",
+          "run_sha256": "f7a3dc1a4b72a9f8fd68da17e46b4735edc8ef8f4de30bdaede146afdcefb5de",
+          "bag_sha256": {
+            "metadata.yaml": "428d08538eb7502e8ac2021f4798a90c2916085c2a8ce979c0a0d195d2e4711e",
+            "bag_0.db3": "322653124c93cb9c0fb25e761a46d238be47abcea399c9429c8c6c1bb14aa0f2"
+          },
+          "trace_sha256": "a83efb5ca6b59fa6e7686da18735d54920b907d74556963e9a2cf2f4bdc7fe77",
+          "compared_ticks": 593,
+          "changed_ticks": 0,
+          "tracks_604": []
+        },
+        {
+          "directory": "dev-passage-west-02",
+          "run_id": "e33908794ef849fa80133c4c47a339e0",
+          "native": "COLLISION",
+          "run_sha256": "ef0762f5d04c94ebe606b2fc636746faaf52dd0d2c23f22a962336cebaa3d1e4",
+          "bag_sha256": {
+            "metadata.yaml": "4a34c3e1f02cf7d6d79a0dbe9b28e4e5f156f693a90da9da15cd86070e0833f1",
+            "bag_0.db3": "dfd46b8d73fe0e06d77182bb9405fcb8564ead252c2d10eaeb724cdd3e25902c"
+          },
+          "trace_sha256": "8d238f560e41343071fab9887c70c7c75afda70021228614606d945e716434a5",
+          "compared_ticks": 428,
+          "changed_ticks": 0,
+          "tracks_604": [
+            [
+              15.552,
+              15,
+              0.88,
+              0.1978
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "index": ".cowork/m5/live-Mu1OdnFP/output/study/development/report.json",
+      "acquisition": "9cbdb4ead8482ce11610509e7cb085d17da2bfd2",
+      "selected_index_sha256": "2a886aa448228f6fdba03ccb99639d1e5139949ab2620c6a8fcd96888f728b80",
+      "trials": [
+        {
+          "directory": "replicate-head_on-00",
+          "run_id": "7e2a18c4d561497ab093d84883874d61",
+          "native": "BLOCKED_TIMEOUT",
+          "run_sha256": "b0e033b0abd54a4853ac6e97f09409c9c445a0f752b2bac23f112cc5bd0a2468",
+          "bag_sha256": {
+            "metadata.yaml": "48dce3586de01118e1cf5f18fddac3badaabe8725bca6072b47ec3ea67f62e46",
+            "bag_0.db3": "76c18969c9a7082368a77b2f6b0976ff7cbc2b7c1358566347672faa6210763a"
+          },
+          "trace_sha256": "2d1b4e18fc765257133ba2ae0d7c7af02bf5b3e6410712c8569866d0d33ad516",
+          "compared_ticks": 588,
+          "changed_ticks": 21,
+          "tracks_604": [
+            [
+              14.916,
+              14,
+              -0.5086,
+              0.1628
+            ]
+          ],
+          "first_last_change": [
+            [
+              20.416,
+              "PASS",
+              "PASS",
+              "YIELD"
+            ],
+            [
+              21.464,
+              "PASS",
+              "PASS",
+              "YIELD"
+            ]
+          ],
+          "mode_changes": {
+            "PASS to YIELD": 21
+          },
+          "band_hold": {
+            "changed_ticks": 21,
+            "first_last_elapsed_s": [
+              20.416,
+              21.464
+            ]
+          }
+        },
+        {
+          "directory": "dev-passage-east-00",
+          "run_id": "8be120c33f9b4695ad6e8a489cefa63e",
+          "native": "ARRIVED",
+          "run_sha256": "ecff89a767eabc991e83dd7911c6dc48443cea0d759d1c2d17d72a78d19ce4cc",
+          "bag_sha256": {
+            "metadata.yaml": "3ed43e2b0dcaae9ebc65d3b9ad7853382ace66d78fc684cdfdb853fa2e706260",
+            "bag_0.db3": "31d3603b572b9f2670ff6740b9579595e0b56c9d97e6bf8cee456a8cf75a6cc1"
+          },
+          "trace_sha256": "58a1dbcb7ebbf8251ea7470f49700d8a379cea61222a995cdd0fb8567cefd9f5",
+          "compared_ticks": 592,
+          "changed_ticks": 0,
+          "tracks_604": []
+        },
+        {
+          "directory": "dev-passage-west-00",
+          "run_id": "36b2033b3c8a4677bd6553804ef2f120",
+          "native": "ARRIVED",
+          "run_sha256": "b9935182b74cf5c0c50d99bbae8b5dcf6cbc458628a0d640d6b1b1564a89a8cf",
+          "bag_sha256": {
+            "metadata.yaml": "d45d9a1d4f987730818a07af34278c690f59cbb97bf8b01bcbaec0395494b5b7",
+            "bag_0.db3": "9ea0ec71d54d8b5dd904262bbf7e8599092b13d351a72400f170fe7743f9d955"
+          },
+          "trace_sha256": "e542d8d20db5c22acfa8cc03a1537002861cf71862471825f88c433bafa4c750",
+          "compared_ticks": 591,
+          "changed_ticks": 0,
+          "tracks_604": [
+            [
+              14.724,
+              15,
+              0.88,
+              0.2459
+            ]
+          ]
+        },
+        {
+          "directory": "replicate-head_on-01",
+          "run_id": "d7c0baf728624bd188764d50503dca30",
+          "native": "ARRIVED",
+          "run_sha256": "4ae5adc4663f144e63b07e76c405a9fe69a9e31b2077a9bc147452f00da46c34",
+          "bag_sha256": {
+            "metadata.yaml": "49a51b405631d3c4130a11aa3dbcedc74466c1a164111378e3d6ae219299f8fc",
+            "bag_0.db3": "16540e6dde5f20a40850295444ff77d84ac9a0549d4f164b4078cbb4dbb8b28e"
+          },
+          "trace_sha256": "7ba7b9ed5d65d3646bd39c27371f0cf180b1ba8a2f3371148f0537a994b6ebb6",
+          "compared_ticks": 587,
+          "changed_ticks": 0,
+          "tracks_604": []
+        },
+        {
+          "directory": "dev-passage-east-01",
+          "run_id": "54a98cae0ef3476fa6c13a41fe6b3d66",
+          "native": "ARRIVED",
+          "run_sha256": "057706568fbe5f5d125cc35bdb15734e83b0685bf0f4f96cadeb40594205a6ce",
+          "bag_sha256": {
+            "metadata.yaml": "e31db2b49495e3eb75060f139e745463856765a4929179623be1a62096de68a4",
+            "bag_0.db3": "d791301f9254f50901ba20a0f6991a7a7ec4401729a40e7ceec069a79cccfcb5"
+          },
+          "trace_sha256": "6aa0a1a195196d3d72bfa416aaf5c22c8585b8eda7811aa5ed019bebac34a854",
+          "compared_ticks": 593,
+          "changed_ticks": 0,
+          "tracks_604": [
+            [
+              13.692,
+              21,
+              -0.92,
+              0.2529
+            ]
+          ]
+        },
+        {
+          "directory": "dev-passage-west-01",
+          "run_id": "67a8f5d1878e458c85ddeccfa2dd6f8f",
+          "native": "COLLISION",
+          "run_sha256": "83b5fffcfb19c13e841b56dc2f79ab65c59f926e427fc057838dee191b18738e",
+          "bag_sha256": {
+            "metadata.yaml": "614f9b219ffef2fd904fa64a0b1563090e730be4a70727c7af951a504720bda0",
+            "bag_0.db3": "e5a679329a3c1120da352db3d2f22da567a9b2b31f2767bffe7700d47cac9d95"
+          },
+          "trace_sha256": "d12fe72cb8f7096a17dc89369653bf69de3915c01e9cea1218a97b1c8289d262",
+          "compared_ticks": 430,
+          "changed_ticks": 0,
+          "tracks_604": [
+            [
+              15.516,
+              18,
+              0.88,
+              0.2526
+            ]
+          ]
+        },
+        {
+          "directory": "replicate-head_on-02",
+          "run_id": "bab99e0315e54542b9fda2ced8880ba4",
+          "native": "TIMEOUT",
+          "run_sha256": "64d2004d62ec42dee0c44f068ac5aa7f096b33f0e00ac90d87ee45730fed1445",
+          "bag_sha256": {
+            "metadata.yaml": "75740b6ae6817a08353529510ab623aaefd7671b5b20bc1199ddd1848cab19d6",
+            "bag_0.db3": "ad694e709a61cc2419247debcd77d42db2a082268eee99e3734e39fce08e12b0"
+          },
+          "trace_sha256": "28d8f2418e5ca785f75084c5b7d9589c34b5a800080498c053f0b96b1e222549",
+          "compared_ticks": 585,
+          "changed_ticks": 14,
+          "tracks_604": [
+            [
+              14.88,
+              17,
+              -0.5097,
+              0.225
+            ]
+          ],
+          "first_last_change": [
+            [
+              19.868,
+              "PASS",
+              "PASS",
+              "YIELD"
+            ],
+            [
+              20.48,
+              "PASS",
+              "PASS",
+              "YIELD"
+            ]
+          ],
+          "mode_changes": {
+            "PASS to YIELD": 14
+          },
+          "band_hold": {
+            "changed_ticks": 14,
+            "first_last_elapsed_s": [
+              19.868,
+              20.48
+            ]
+          }
+        },
+        {
+          "directory": "dev-passage-east-02",
+          "run_id": "1de18cb2edb84e9391229cf59ef764b5",
+          "native": "ARRIVED",
+          "run_sha256": "a3c2524c6e33b158ed5d4c64fb30d1e4a579a4c341b96d1f12745c3811f1fe5b",
+          "bag_sha256": {
+            "metadata.yaml": "e4c2d348929637d38dfe9ea4c7f7661bd5937e01decce69bc373dbb4269992d3",
+            "bag_0.db3": "9e593d59fcdb97f5a4f3eb4056214a8dae78aaba4be963eb9ec32c6379e331ef"
+          },
+          "trace_sha256": "2f18ae564055739023c3ba7aea737dd312f6b985ca1921ff20c37d8c970973a6",
+          "compared_ticks": 591,
+          "changed_ticks": 0,
+          "tracks_604": []
+        },
+        {
+          "directory": "dev-passage-west-02",
+          "run_id": "39dde1e7e67847d39820710b6dfb7df4",
+          "native": "COLLISION",
+          "run_sha256": "421dbaf6912d499e953e4386f82380b414924985741867efa3419efe1420c6e1",
+          "bag_sha256": {
+            "metadata.yaml": "8434c4b45796ff82e6fb2a24eeaf52cbfde888ee545eb99fd5618d6e20688873",
+            "bag_0.db3": "884079bde5290574f44baab04c3baae6af436acbb7139f2c9535f65fd5ef235d"
+          },
+          "trace_sha256": "d791b7b708688310688f88bcd9704aaa698863d591541917db3e0258359f2324",
+          "compared_ticks": 432,
+          "changed_ticks": 0,
+          "tracks_604": [
+            [
+              14.792,
+              14,
+              -0.92,
+              0.2626
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "index": ".cowork/m5/live-GEleW2EH/output/study/development/report.json",
+      "acquisition": "eacc1b8319f0b3d8397831644f533a11147b5747",
+      "selected_index_sha256": "e55a3d1e25708642d3036ab7d38b861816d99da388586874ad33e9329e76e4f9",
+      "trials": [
+        {
+          "directory": "replicate-head_on-00",
+          "run_id": "75cb945f1e42453bb6a3255195e604ca",
+          "native": "TIMEOUT",
+          "run_sha256": "b273b5a1efd7f552a8fd897cb87d0a8c7173202154ce1f91146cbe67dc563cd6",
+          "bag_sha256": {
+            "metadata.yaml": "0bf2c5bacb23747ae03b93bfebc195cad00d91586e1a38cbbad030a53bdadf32",
+            "bag_0.db3": "0bc3e76edf8c47a17f948e13598efb413c6ce5386948456d30c391478162814d"
+          },
+          "trace_sha256": "e78ced74587dd5d589fbf4566728f9065e347626744eff50c492bc4428f03ca2",
+          "compared_ticks": 585,
+          "changed_ticks": 0,
+          "tracks_604": [
+            [
+              14.956,
+              15,
+              -0.88,
+              0.2683
+            ]
+          ]
+        },
+        {
+          "directory": "dev-passage-east-00",
+          "run_id": "ef62abd202694f7fb0671b56a6c59518",
+          "native": "COLLISION",
+          "run_sha256": "584335602fe619121e2e639b93b20381ee1f1ffd30d8b37604533d3150f072a9",
+          "bag_sha256": {
+            "metadata.yaml": "66f55e91e2df9e0fa6312c4294dc03364a996711e446833aa1d412d4a0f27c18",
+            "bag_0.db3": "e05131c94eb48d21a86c07e711be4f4f14356923e2dd65e4c6b4af3f8edfba1a"
+          },
+          "trace_sha256": "02c1e1b0b13dbb4931ea42ad223aa45f917f8cfb24826bd82bffcbc16c15e5d2",
+          "compared_ticks": 395,
+          "changed_ticks": 119,
+          "tracks_604": [
+            [
+              13.36,
+              17,
+              0.92,
+              0.2476
+            ]
+          ],
+          "tracks_689": [
+            [
+              13.46,
+              17,
+              -0.92,
+              0.2417
+            ]
+          ],
+          "first_last_change": [
+            [
+              13.36,
+              "PASS",
+              "PASS",
+              "PASS"
+            ],
+            [
+              19.26,
+              "YIELD",
+              "YIELD",
+              "YIELD"
+            ]
+          ],
+          "mode_changes": {
+            "PASS to PASS": 83,
+            "YIELD to PASS": 32,
+            "YIELD to YIELD": 4
+          }
+        },
+        {
+          "directory": "dev-passage-west-00",
+          "run_id": "d062bca460834744b3aea7506fcbfe2a",
+          "native": "COLLISION",
+          "run_sha256": "09868fee2dfe116ab3bf36f9bf059bc58462b39d9ac1368d4455b6ce6847d43b",
+          "bag_sha256": {
+            "metadata.yaml": "f02ae77afe2bdc5fc59a25c7fb0ad0e031956876a1a2ab44a8e4b6d9f8841df8",
+            "bag_0.db3": "4f0fed5e65e45e28a3e1678a6b85df11528113e07cd38adfe6acb79b54e88654"
+          },
+          "trace_sha256": "aabee059445255dc5f0ae1741a547fd488056c91c6b5e38cb557931aede7fd01",
+          "compared_ticks": 430,
+          "changed_ticks": 0,
+          "tracks_604": [
+            [
+              15.388,
+              15,
+              0.88,
+              0.2278
+            ]
+          ]
+        },
+        {
+          "directory": "replicate-head_on-01",
+          "run_id": "6bce29739c7c4784904514d969e24365",
+          "native": "BLOCKED_TIMEOUT",
+          "run_sha256": "ef6c93eb3f09f3c9dcf67b557f465c8ed9877ba76c55880df557277b0f0a104d",
+          "bag_sha256": {
+            "metadata.yaml": "c128e0825d1647b52b9473745aef2da7e37e146f44f2edfc7f1cca707a41d451",
+            "bag_0.db3": "3e0c35685742a070bf40c62ab2a9ae62dc9c86a8b3ee6f002985f9e874cdfe31"
+          },
+          "trace_sha256": "5e7a597e83389c9da3eed327fe672a98902c5a10bd0cbaaffff537869475fdf0",
+          "compared_ticks": 588,
+          "changed_ticks": 0,
+          "tracks_604": [
+            [
+              14.98,
+              16,
+              -0.537,
+              0.2591
+            ]
+          ]
+        },
+        {
+          "directory": "dev-passage-east-01",
+          "run_id": "c7695f9bed46462f9a6512f3534a7a58",
+          "native": "ARRIVED",
+          "run_sha256": "5e5a3a7c6c3055972ffcd0c27324664201406bef68744e0650f85264a52deee5",
+          "bag_sha256": {
+            "metadata.yaml": "8691a7fddd33a652db5d06bce0c8271a061baa1e49fa42a61353b505a71208f6",
+            "bag_0.db3": "8c05a9bd23f459409a14afb97daf6bbda115e7c7260e4283d36010a442eaabf6"
+          },
+          "trace_sha256": "e2f9a7a4797b4437db0d0f8fa721cb605e62c0b4282c18f602efae400b9c396c",
+          "compared_ticks": 593,
+          "changed_ticks": 0,
+          "tracks_604": []
+        },
+        {
+          "directory": "dev-passage-west-01",
+          "run_id": "9c5898ca5ccc4379ac0cb97fe0f92489",
+          "native": "ARRIVED",
+          "run_sha256": "9c10ff1d5e71896460d1a8e1c61621a4e64027d0be38b48c77289067157122cf",
+          "bag_sha256": {
+            "metadata.yaml": "050de3997093bf7f00467d17ca2c8ee572e01745b2646c85d62ef12a9c6935b3",
+            "bag_0.db3": "2830782c7f8ee0d5f0965e36f5f1590e73214e157caad911a0bcc946a65ac22a"
+          },
+          "trace_sha256": "69fc051a813d0d5df62a8e7c35d13a81e8cb5f38f0c54916f4fd440ae1045258",
+          "compared_ticks": 589,
+          "changed_ticks": 0,
+          "tracks_604": [
+            [
+              16.364,
+              18,
+              0.92,
+              0.233
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
