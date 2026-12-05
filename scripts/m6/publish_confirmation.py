@@ -257,10 +257,16 @@ def markdown(report, phases):
     if any(report[phase]["additional_integrity_findings"] for phase in phases):
         verdict = "추가 무결성 발견 사항을 확인할 때까지 채택을 보류한다."
     title = "# 독립 Gazebo 재현 시험" if "operations_report" in report.get("evidence", {}) else "# 후속 독립 Gazebo 확인 시험"
+    multiroute = "operational_adoption" in report
+    if multiroute:
+        title = "# 여덟 경로 독립 Gazebo 시험"
+        verdict = ("등록한 창고 경로에서 학습 구성을 채택한다." if
+                   report["operational_adoption"]["decision"] == "adopt_on_registered_warehouse" else
+                   "기본 운용에 기존 B1을 유지한다.")
+    scope_note = "B0는 같은 여덟 경로의 별도 참조 측정이다." if multiroute else "B0는 같은 네 경로의 별도 참조 측정이다."
     lines = [title, "", f"**{verdict}** 평가기의 원본 판정은 `{decision}`이다.",
              "", f"주 비교 {main['pairs_with_both_goals_confirmed']}/{pairs}쌍에서 양쪽 목표 수신이 확인됐다. "
-             f"양쪽 결과가 모두 유효한 쌍은 {main['pairs_both_measured']}/{pairs}쌍이다. "
-             "B0는 같은 네 경로의 별도 참조 측정이다.", "",
+             f"양쪽 결과가 모두 유효한 쌍은 {main['pairs_both_measured']}/{pairs}쌍이다. {scope_note}", "",
              "| 단계 | 최초 빌드 시작 KST | 계획 시행 | 목표 수신 | 원본 재채점 시행 | 발행 전 재시도 |",
              "| --- | --- | --- | --- | --- | --- |"]
     kst = timezone(timedelta(hours=9))
@@ -294,6 +300,16 @@ def markdown(report, phases):
             lo, hi = value["worst_best"]
             interval = "산출 불가" if ci is None else f"[{pp(ci[0])}, {pp(ci[1])}]"
             lines.append(f"| {radius:.2f}m | {labels[key]} | {pp(value['paired_estimate'])} | {interval} | [{pp(lo)}, {pp(hi)}] |")
+    if multiroute:
+        lines += ["", "정면 경로의 실제 측면 통과와 정지 상태 피격을 원자료에서 검산했다.", "",
+                  "| 경로 | 구성 | 시행 | 측면 통과 | 통과 후 도착 | 접촉 | 정지피격 | 계측불명 |",
+                  "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |"]
+        for mission in main["passages"]["by_route"]:
+            for phase,arm,label in configurations:
+                c = report[phase]["passages"]["by_route"][mission][arm]
+                totals = " | ".join(str(c[k]) for k in ("scheduled","pass","pass_and_arrive","contact","stationary_contact","unmeasured"))
+                lines.append(f"| `{mission}` | {label} | {totals} |")
+        lines += ["", "[주 비교 교행별 실측](primary/passages.json) · [B0 교행별 실측](reference/passages.json)"]
     op = main["operational"]
     latency = "산출 불가" if op["max_inference_ms"] is None else f"{op['max_inference_ms']:.3f}ms"
     lines += ["", f"학습 구성 {op['measured']}회에서 DWA 복귀 총 {op['fallback_count']}회, "
@@ -308,13 +324,25 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("study", "primary-environment", "reference-environment", "out"):
         parser.add_argument("--"+name, type=Path, required=True)
-    parser.add_argument("--replication", action="store_true", help="audit the registered 256-pair independent study")
+    suites = parser.add_mutually_exclusive_group()
+    suites.add_argument("--multiroute", action="store_true", help="audit the registered 520-pair study")
+    parser.add_argument("--primary-passage", type=Path, help="closed primary head-on measurements")
+    parser.add_argument("--reference-passage", type=Path, help="closed B0 head-on measurements")
+    suites.add_argument("--replication", action="store_true", help="audit the registered 256-pair independent study")
     args = parser.parse_args()
+    if args.multiroute != bool(args.primary_passage and args.reference_passage) or (not args.multiroute and (args.primary_passage or args.reference_passage)):
+        parser.error("both physical passage reports are required for the multiroute publication only")
     require(not args.out.exists(), "use a new publication directory")
     primary = runner.read(args.study/"primary/plan.json")["plan"]["evidence"]
     revision = primary["autonomy_revision"]
-    if args.replication:
-        from replication import study
+    if args.replication or args.multiroute:
+        if args.multiroute:
+            from multiroute import study
+            import audit_multiroute
+            for name in ("experiments/m6/multiroute/study.py", "scripts/m6/audit_multiroute.py", study.PASSAGE_SCRIPT):
+                require((ROOT/name).read_bytes() == runner.committed_file(revision, name), f"audit with acquisition version of {name}")
+        else:
+            from replication import study
         policy = runner.read(study.PROTOCOL)
         # Use the acquisition versions for raw ROS decoding, physical criteria and study inputs.
         for name in ("experiments/m2/mission_spec.py", "experiments/m2/scene.py", "experiments/m2/run_mission.py",
@@ -323,7 +351,7 @@ def main():
             require((ROOT/name).read_bytes() == runner.committed_file(revision, name), f"audit with acquisition version of {name}")
         evidence = study.evidence_at(revision, primary["development_gate"]["path"], primary["operations_report"]["path"],
                                      policy, primary["docker_image_id"])
-        scope = "M6 preregistered warehouse replication"
+        scope = "M6 independent eight-route warehouse study" if args.multiroute else "M6 preregistered warehouse replication"
     else:
         policy = runner.read(design.PROTOCOL)
         evidence = check_source(revision, primary["development_gate"]["path"], policy, primary["docker_image_id"])
@@ -336,12 +364,22 @@ def main():
         session = check_session(env, runner.read(folder/"plan.json"), policy, mode)
         report[mode] = verify_phase(folder, mode, policy, evidence, seen_ids, seen_bags)
         report[mode]["session"] = session
+        if args.multiroute:
+            passage_path = args.primary_passage if mode == "primary" else args.reference_passage
+            report[mode]["passages"] = audit_multiroute.verify(folder,passage_path,policy,mode)
+    if args.multiroute:
+        report["operational_adoption"] = audit_multiroute.deployment(report, policy)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=args.out.parent) as temp:
         publication = Path(temp)/"publication"
         publication.mkdir()
         for mode in ("primary", "reference"):
             (publication/mode).mkdir()
+            if args.multiroute:
+                path = args.primary_passage if mode == "primary" else args.reference_passage
+                dest = publication/report[mode]["passages"]["file"]
+                shutil.copyfile(path,dest)
+                require(runner.file_hash(dest) == report[mode]["passages"]["sha256"], "changed after passage audit")
             for name in ARTIFACTS:
                 dest = publication/mode/name
                 shutil.copyfile(args.study/mode/name, dest)

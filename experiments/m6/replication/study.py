@@ -86,11 +86,11 @@ def operations_gate(report, gate_identity, model, policy, image):
                 'M5 trial lacks active candidate evidence')
 
 
-def evidence_at(revision, gate_path, operations_path, policy, image):
-    subprocess.run(['git', '-C', str(ROOT), 'merge-base', '--is-ancestor', PREREGISTERED, revision], check=True)
-    protocol_raw = committed_file(PREREGISTERED, PROTOCOL.relative_to(ROOT))
+def evidence_at(revision, gate_path, operations_path, policy, image, *, protocol=PROTOCOL, registration=PREREGISTERED, pins=None):
+    subprocess.run(['git', '-C', str(ROOT), 'merge-base', '--is-ancestor', registration, revision], check=True)
+    protocol_raw = committed_file(registration, protocol.relative_to(ROOT))
     require(policy == json.loads(protocol_raw), 'policy differs from preregistration')
-    require(PROTOCOL.read_bytes() == protocol_raw == committed_file(revision, PROTOCOL.relative_to(ROOT)), 'changed registered protocol')
+    require(protocol.read_bytes() == protocol_raw == committed_file(revision, protocol.relative_to(ROOT)), 'changed registered protocol')
     pinned = {'experiments/m6/replication/missions.json': 'mission_manifest_sha256',
               'experiments/m6/replication/generate_missions.py': 'generator_sha256',
               'experiments/m6/replication/schedule.py': 'schedule_code_sha256',
@@ -99,8 +99,10 @@ def evidence_at(revision, gate_path, operations_path, policy, image):
               'experiments/m6/gazebo-protocol.json': 'original_protocol_sha256',
               'experiments/m2/missions.json': 'original_manifest_sha256',
               'experiments/m6/confirmation/missions.json': 'previous_confirmation_manifest_sha256'}
-    for path, key in pinned.items():
-        require(digest(ROOT/path) == policy[key] == hexdigest(committed_file(revision, path)), 'changed registered input: '+path)
+    if pins is None:
+        pins = {path: policy[key] for path, key in pinned.items()}
+    for path, expected in pins.items():
+        require(digest(ROOT/path) == expected == hexdigest(committed_file(revision, path)), 'changed registered input: '+path)
     ready, model = inherited_model(policy)
     require(ready['docker_image_id'] == image and ready['upstream'] == policy['upstream_revision'], 'wrong pinned image or upstream')
     seed, hashes = candidate_identity(ROOT/BUNDLE, model)
@@ -114,7 +116,7 @@ def evidence_at(revision, gate_path, operations_path, policy, image):
     operations_gate(ops, gate_id, model, policy, image)
     for source in {gate['autonomy_revision'], ops['autonomy_revision']}:
         check_candidate(source, revision)
-    return {'autonomy_revision': revision, 'preregistered_revision': PREREGISTERED,
+    return {'autonomy_revision': revision, 'preregistered_revision': registration,
             'docker_image_id': image, 'upstream': policy['upstream_revision'], 'seed':seed,
             'hashes':hashes, 'model_source':model.evidence, 'protocol_sha256':hexdigest(protocol_raw),
             'mission_manifest_sha256':policy['mission_manifest_sha256'], 'schedule_sha256':policy['schedule_sha256'],
@@ -123,7 +125,7 @@ def evidence_at(revision, gate_path, operations_path, policy, image):
                                                             'autonomy_revision':ops['autonomy_revision']}}
 
 
-def setup(args, policy):
+def setup(args, policy, *, operations=None, resolver=evidence_at):
     revision = subprocess.check_output(['git', '-C', str(ROOT), 'rev-parse', 'HEAD'],text=True).strip()
     env = args.environment
     require((env/'autonomy.sha').read_text().strip() == revision
@@ -131,5 +133,6 @@ def setup(args, policy):
             and '100% tests passed, 0 tests failed out of 2' in (env/'contact-calibration.log').read_text(),
             'physical calibration or acquisition source mismatch')
     image = (env.parent/'docker-image-id').read_text().strip()
-    evidence = evidence_at(revision, args.confirmation_gate, args.replication_operations, policy, image)
+    operations = operations or args.replication_operations
+    evidence = resolver(revision, args.confirmation_gate, operations, policy, image)
     return evidence, ROOT/BUNDLE

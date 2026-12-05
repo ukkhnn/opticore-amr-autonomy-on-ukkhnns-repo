@@ -27,3 +27,39 @@
 정면 두 경로에서는 B0·B1·후보 전체의 실제 로봇 위치와 관측한 장애물 궤적으로 접근, 교행과 측면 통과를 별도 검산한다. 시작–목표 축에서 장애물이 처음 ≥1m 앞에 있고, 나란해진 시각 직전 0.5초 장애물의 축방향 접근속도 ≥0.10m/s, 횡분리가 두 물체 외접반경 합보다 ≥0.05m 크며, 로봇이 장애물과 반대쪽으로 스스로 ≥0.45m 이동해야 한다. 이후 로봇이 그 교행 지점을 축방향으로 ≥1m 지나고, 전체 시행에 접촉이 없어야 '움직이는 대상 측면 통과'다. 마지막 0.2초의 실제 경로 평균속도 <0.03m/s에서 접촉하면 정지피격으로 센다. 일관된 물리 계측을 확인할 수 없는 경우 불명으로 센다. 도착·단순 측면 통과·측면 통과 후 제시간 내 도착을 각각 집계한다.
 
 **기본 운용 승격**에는 기존 4기준 및 실행 무결성에 더해, 후보가 **새 정면 경로 각각에서 측면 통과와 120초 내 무접촉 실제 도착을 같은 시행에서 적어도 1회** 달성하고, 두 경로 후보 전체에서 **정지피격 0회 및 기하 계측 불명 0회**여야 한다. 경로별 원자료와 3개 구성의 결과, 원래 통계 판정과 추가 운용 판정을 구분해 발행한다.
+
+## 실행과 재검산
+
+새 후보의 8개 개발 물리 임무 성공 보고서를 `experiments/m6/multiroute-development.json`으로 커밋한다. 같은 후보의 seed 7 M5 `all` 세션 후 운용 보고서를 만들고 커밋한다. 아래 두 독립 단계는 같은 고정 커밋과 같은 원본 디렉터리에서 순서대로 실행한다.
+
+```sh
+python3 scripts/m6/summarize_confirmation_operations.py --multiroute "$M5_SESSION/output" \
+  --gate experiments/m6/multiroute-development.json --out experiments/m6/multiroute-operations.json
+export M6_DEVELOPMENT_GATE=experiments/m6/multiroute-development.json
+export M6_OPERATIONS_REPORT=experiments/m6/multiroute-operations.json
+export M6_MULTIROUTE_DIR="$PWD/.cowork/m6/multiroute"
+bash scripts/m5/run_local.sh m6-multiroute-primary
+bash scripts/m5/run_local.sh m6-multiroute-reference
+```
+
+두 단계의 `assessment.json`이 생성된 뒤 커밋 `39c0b95`의 측정기를 사용해 닫힌 두 단계의 정면 기하 보고서를 각각 생성한다. `PASSAGE_DIR`에는 두 새 파일을 쓸 수 있는 로컬 디렉터리를 지정한다. 이 명령은 저장소의 기존 rosbags·NumPy 환경에서 실행한다.
+
+```sh
+mkdir -p "$PASSAGE_DIR"
+for phase in primary reference; do
+  python3 scripts/m6/verify_headon_passage.py \
+    --index "$M6_MULTIROUTE_DIR/$phase/results.json" \
+    --manifest experiments/m6/multiroute/missions.json --out "$PASSAGE_DIR/$phase.json"
+done
+```
+
+최종 발행기는 원래 Humble/Fortress 환경에서 전체 목표 수신·파라미터·종료 이벤트와 원시 bag을 다시 채점한다. 또한 212개 정면 슬롯의 신원·분모를 확인하고 계측된 각 슬롯의 궤적을 ROS 기본 역직렬화로 다시 읽어 별도 기하 보고서와 수치까지 대조한다. 측정할 수 없는 슬롯도 양쪽 보고서에서 일치해야 한다. 출력 디렉터리는 새 경로를 지정한다.
+
+```sh
+source /opt/ros/humble/setup.bash
+python3 scripts/m6/publish_confirmation.py --multiroute --study "$M6_MULTIROUTE_DIR" \
+  --primary-environment "$PRIMARY_SESSION/output/trials" \
+  --reference-environment "$REFERENCE_SESSION/output/trials" \
+  --primary-passage "$PASSAGE_DIR/primary.json" --reference-passage "$PASSAGE_DIR/reference.json" \
+  --out experiments/m6/multiroute-results
+```

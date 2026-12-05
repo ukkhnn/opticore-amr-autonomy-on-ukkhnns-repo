@@ -103,16 +103,19 @@ def check_dual(directory, case, run, summary, map_hash, manager_hash):
     return {"active_health_modes": modes, "phases_witnessed": phases}
 
 
-def summarize(output, gate_path, replication=False):
+def summarize(output, gate_path, replication=False, multiroute=False):
     base = output/"trials"
     summary_path = base/"development/summary.json"
     batch = read(summary_path)
     revision = (base/"autonomy.sha").read_text().strip()
     image = (output/"docker-image-id").read_text().strip()
     upstream = (base/"upstream.sha").read_text().strip()
-    if replication:
+    if replication or multiroute:
         from replication import study
-        prereg = read(study.PROTOCOL)
+        protocol = study.PROTOCOL
+        if multiroute:
+            from multiroute.study import PROTOCOL as protocol
+        prereg = read(protocol)
         old = prereg["previous_release_revision"]
         ready, selected = study.inherited_model(prereg)
     else:
@@ -187,9 +190,11 @@ def main():
     parser.add_argument("session", type=Path, help="run_local's output directory for a finished all suite, M5_SEED=7")
     parser.add_argument("--gate", required=True, type=Path, help="the qualified eight-mission development report")
     parser.add_argument("--out", required=True, type=Path)
-    parser.add_argument("--replication", action="store_true", help="verify the bundle from the audited post-squash release")
+    phase = parser.add_mutually_exclusive_group()
+    phase.add_argument("--multiroute", action="store_true", help="use the fourth study model and qualification")
+    phase.add_argument("--replication", action="store_true", help="verify the bundle from the audited post-squash release")
     args = parser.parse_args()
-    report = summarize(args.session.resolve(), args.gate.resolve(), args.replication)
+    report = summarize(args.session.resolve(), args.gate.resolve(), args.replication, args.multiroute)
     with args.out.open("x") as f:
         json.dump(report, f, indent=2, allow_nan=False)
         f.write("\n")

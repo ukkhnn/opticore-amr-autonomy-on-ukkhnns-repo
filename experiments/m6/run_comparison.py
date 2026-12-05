@@ -42,6 +42,9 @@ def resolve_case(mission_id, policy):
 
 
 def summarize(rows, schedule, mode, policy):
+    if "routes_by_family" in policy:
+        from multiroute.design import summarize as summarize_routes
+        return summarize_routes(rows, schedule, mode, policy)
     if "repeats_by_family" in policy:
         from replication.scores import summarize as summarize_replication
         return summarize_replication(rows, schedule, mode, policy)
@@ -54,6 +57,17 @@ def jobs(mode, policy):
     by_family = {}
     path = policy.get("mission_manifest_path")
     manifest = load_cases(ROOT / path) if path else load_cases()
+    if "routes_by_family" in policy:
+        from multiroute.design import jobs as route_jobs
+        routes = {family: [c["id"] for c in manifest["missions"] if c["family"] == family and c["split"] == policy["split"]]
+                  for family in policy["families"]}
+        if routes != policy["routes_by_family"] or any(len(ids) != 2 for ids in routes.values()):
+            raise ValueError("changed multiroute manifest or families")
+        schedule = route_jobs(mode, policy)
+        raw = (json.dumps(schedule, indent=2) + "\n").encode()
+        if hashlib.sha256(raw).hexdigest() != policy["schedule_sha256"][mode]:
+            raise ValueError("changed multiroute assignment")
+        return schedule
     for case in manifest["missions"]:
         if case["split"] == policy["split"]:
             if case["family"] in by_family:
@@ -305,6 +319,8 @@ def execute(args, policy, evidence, bundle, schedule):
                         cmd.extend(("--confirmation-gate", args.confirmation_gate))
                     if getattr(args, "replication_operations", None):
                         cmd.extend(("--replication-operations", args.replication_operations))
+                    if getattr(args, "multiroute_operations", None):
+                        cmd.extend(("--multiroute-operations", args.multiroute_operations))
                     print(f"{index+1}/{len(schedule)} {job} attempt {attempt}", flush=True)
                     with log.open("x") as stream:
                         proc = subprocess.Popen(cmd, stdout=stream, stderr=subprocess.STDOUT)
@@ -338,7 +354,9 @@ def main():
     gates = parser.add_mutually_exclusive_group()
     gates.add_argument("--confirmation-gate", help="committed development gate for the fresh follow-up study")
     gates.add_argument("--operations-report", help="committed operational evidence for the selected winner")
-    parser.add_argument("--replication-operations", help="M5 report for the new 256-pair replication")
+    operations = parser.add_mutually_exclusive_group()
+    operations.add_argument("--multiroute-operations", help="verified M5 report for the registered eight-route study")
+    operations.add_argument("--replication-operations", help="M5 report for the new 256-pair replication")
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--environment", required=True, type=Path, help="calibrated run_on_humble trials directory")
     parser.add_argument("--trial", type=int, help=argparse.SUPPRESS)
@@ -346,10 +364,13 @@ def main():
     args = parser.parse_args()
     if args.mode == "preflight" and (args.trial is not None or args.attempt):
         parser.error("preflight does not accept a trial or attempt")
-    if args.replication_operations:
+    if args.multiroute_operations or args.replication_operations:
         if not args.confirmation_gate or args.mode not in ("primary", "reference"):
             parser.error("replication requires the development gate and a primary or reference phase")
-        from replication import study
+        if args.multiroute_operations:
+            from multiroute import study
+        else:
+            from replication import study
         policy = read(study.PROTOCOL)
         evidence, bundle = study.setup(args, policy)
     elif args.confirmation_gate:
