@@ -263,6 +263,8 @@ def markdown(report, phases):
         verdict = ("등록한 창고 경로에서 학습 구성을 채택한다." if
                    report["operational_adoption"]["decision"] == "adopt_on_registered_warehouse" else
                    "기본 운용에 기존 B1을 유지한다.")
+    if "preflight_report" in report.get("evidence", {}):
+        title = "# 다섯 번째 독립 Gazebo 시험"
     scope_note = "B0는 같은 여덟 경로의 별도 참조 측정이다." if multiroute else "B0는 같은 네 경로의 별도 참조 측정이다."
     lines = [title, "", f"**{verdict}** 평가기의 원본 판정은 `{decision}`이다.",
              "", f"주 비교 {main['pairs_with_both_goals_confirmed']}/{pairs}쌍에서 양쪽 목표 수신이 확인됐다. "
@@ -317,6 +319,8 @@ def markdown(report, phases):
               f"양쪽 무접촉 도착을 비교할 수 있는 운송 시간은 {len(main['paired_success_times'])}쌍에서 얻었다.", "",
               "[주 비교 판정](primary/assessment.json) · [B0 참조 판정](reference/assessment.json) · "
               "[임무별 집계·목표 수신·불명 기록 및 원본 재검산](verification.json)", ""]
+    if "preflight_report" in report.get("evidence", {}):
+        lines += ["[여덟 출발점의 목표 발행 전 물리 검증](preflight/report.json)", ""]
     return "\n".join(lines)
 
 
@@ -325,21 +329,28 @@ def main():
     for name in ("study", "primary-environment", "reference-environment", "out"):
         parser.add_argument("--"+name, type=Path, required=True)
     suites = parser.add_mutually_exclusive_group()
+    suites.add_argument("--worldchecked", action="store_true", help="audit the fifth study and all eight goal-free preflights")
     suites.add_argument("--multiroute", action="store_true", help="audit the registered 520-pair study")
     parser.add_argument("--primary-passage", type=Path, help="closed primary head-on measurements")
     parser.add_argument("--reference-passage", type=Path, help="closed B0 head-on measurements")
     suites.add_argument("--replication", action="store_true", help="audit the registered 256-pair independent study")
     args = parser.parse_args()
-    if args.multiroute != bool(args.primary_passage and args.reference_passage) or (not args.multiroute and (args.primary_passage or args.reference_passage)):
+    passage_study = args.multiroute or args.worldchecked
+    if passage_study != bool(args.primary_passage and args.reference_passage) or (not passage_study and (args.primary_passage or args.reference_passage)):
         parser.error("both physical passage reports are required for the multiroute publication only")
     require(not args.out.exists(), "use a new publication directory")
     primary = runner.read(args.study/"primary/plan.json")["plan"]["evidence"]
     revision = primary["autonomy_revision"]
-    if args.replication or args.multiroute:
-        if args.multiroute:
-            from multiroute import study
+    if args.replication or passage_study:
+        if passage_study:
             import audit_multiroute
-            for name in ("experiments/m6/multiroute/study.py", "scripts/m6/audit_multiroute.py", study.PASSAGE_SCRIPT):
+            if args.worldchecked:
+                from worldchecked import study
+                study_sources = ("experiments/m6/worldchecked/study.py", "experiments/m6/worldchecked/preflight.py")
+            else:
+                from multiroute import study
+                study_sources = ("experiments/m6/multiroute/study.py",)
+            for name in (*study_sources, "scripts/m6/audit_multiroute.py", study.PASSAGE_SCRIPT):
                 require((ROOT/name).read_bytes() == runner.committed_file(revision, name), f"audit with acquisition version of {name}")
         else:
             from replication import study
@@ -351,7 +362,10 @@ def main():
             require((ROOT/name).read_bytes() == runner.committed_file(revision, name), f"audit with acquisition version of {name}")
         evidence = study.evidence_at(revision, primary["development_gate"]["path"], primary["operations_report"]["path"],
                                      policy, primary["docker_image_id"])
-        scope = "M6 independent eight-route warehouse study" if args.multiroute else "M6 preregistered warehouse replication"
+        scope = "M6 independent eight-route warehouse study" if passage_study else "M6 preregistered warehouse replication"
+        if args.worldchecked:
+            evidence = study.with_preflight(evidence,args.study/"preflight",policy,verify_raw=True)
+            scope = "M6 fifth independent warehouse study with physical spawn verification"
     else:
         policy = runner.read(design.PROTOCOL)
         evidence = check_source(revision, primary["development_gate"]["path"], policy, primary["docker_image_id"])
@@ -364,18 +378,24 @@ def main():
         session = check_session(env, runner.read(folder/"plan.json"), policy, mode)
         report[mode] = verify_phase(folder, mode, policy, evidence, seen_ids, seen_bags)
         report[mode]["session"] = session
-        if args.multiroute:
+        if passage_study:
             passage_path = args.primary_passage if mode == "primary" else args.reference_passage
             report[mode]["passages"] = audit_multiroute.verify(folder,passage_path,policy,mode)
-    if args.multiroute:
+    if passage_study:
         report["operational_adoption"] = audit_multiroute.deployment(report, policy)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=args.out.parent) as temp:
         publication = Path(temp)/"publication"
         publication.mkdir()
+        if args.worldchecked:
+            item = evidence["preflight_report"]
+            dest = publication/item["path"]
+            dest.parent.mkdir()
+            shutil.copyfile(args.study/item["path"],dest)
+            require(runner.digest(dest)==item["sha256"], "changed preflight report during publication")
         for mode in ("primary", "reference"):
             (publication/mode).mkdir()
-            if args.multiroute:
+            if passage_study:
                 path = args.primary_passage if mode == "primary" else args.reference_passage
                 dest = publication/report[mode]["passages"]["file"]
                 shutil.copyfile(path,dest)

@@ -319,6 +319,8 @@ def execute(args, policy, evidence, bundle, schedule):
                         cmd.extend(("--confirmation-gate", args.confirmation_gate))
                     if getattr(args, "replication_operations", None):
                         cmd.extend(("--replication-operations", args.replication_operations))
+                    if getattr(args, "worldchecked_operations", None):
+                        cmd.extend(("--worldchecked-operations", args.worldchecked_operations))
                     if getattr(args, "multiroute_operations", None):
                         cmd.extend(("--multiroute-operations", args.multiroute_operations))
                     print(f"{index+1}/{len(schedule)} {job} attempt {attempt}", flush=True)
@@ -355,6 +357,7 @@ def main():
     gates.add_argument("--confirmation-gate", help="committed development gate for the fresh follow-up study")
     gates.add_argument("--operations-report", help="committed operational evidence for the selected winner")
     operations = parser.add_mutually_exclusive_group()
+    operations.add_argument("--worldchecked-operations", help="verified M5 report for the world-validated eight-route study")
     operations.add_argument("--multiroute-operations", help="verified M5 report for the registered eight-route study")
     operations.add_argument("--replication-operations", help="M5 report for the new 256-pair replication")
     parser.add_argument("--out", required=True, type=Path)
@@ -364,10 +367,12 @@ def main():
     args = parser.parse_args()
     if args.mode == "preflight" and (args.trial is not None or args.attempt):
         parser.error("preflight does not accept a trial or attempt")
-    if args.multiroute_operations or args.replication_operations:
+    if args.worldchecked_operations or args.multiroute_operations or args.replication_operations:
         if not args.confirmation_gate or args.mode not in ("primary", "reference"):
             parser.error("replication requires the development gate and a primary or reference phase")
-        if args.multiroute_operations:
+        if args.worldchecked_operations:
+            from worldchecked import study
+        elif args.multiroute_operations:
             from multiroute import study
         else:
             from replication import study

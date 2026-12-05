@@ -2,18 +2,22 @@
 # Build and calibrate once, then run serially in isolated ROS domains and Gazebo partitions.
 set -eo pipefail
 if [[ $# != 4 ]]; then
-  echo "Usage: $0 UPSTREAM CANDIDATES NEW_RESULTS {all|paired|baseline|blockage|faults|pair|fleet|transport|sequence|selected|m6-smoke|m6-preflight|m6-primary|m6-reference|m6-development|m6-confirm-primary|m6-confirm-reference|m6-replication-primary|m6-replication-reference|m6-multiroute-primary|m6-multiroute-reference}" >&2
+  echo "Usage: $0 UPSTREAM CANDIDATES NEW_RESULTS {all|paired|baseline|blockage|faults|pair|fleet|transport|sequence|selected|m6-smoke|m6-preflight|m6-primary|m6-reference|m6-development|m6-confirm-primary|m6-confirm-reference|m6-replication-primary|m6-replication-reference|m6-multiroute-primary|m6-multiroute-reference|m6-worldchecked-preflight|m6-worldchecked-primary|m6-worldchecked-reference}" >&2
   exit 2
 fi
 repo=$(cd "$(dirname "$0")/../.." && pwd -P)
 upstream=$(cd "$1" && pwd -P)
 candidates=$(cd "$2" && pwd -P)
 suite=$4
-case "$suite" in all|paired|baseline|blockage|faults|pair|fleet|transport|sequence|selected|m6-smoke|m6-preflight|m6-primary|m6-reference|m6-development|m6-confirm-primary|m6-confirm-reference|m6-replication-primary|m6-replication-reference|m6-multiroute-primary|m6-multiroute-reference) ;; *) exit 2;; esac
+case "$suite" in all|paired|baseline|blockage|faults|pair|fleet|transport|sequence|selected|m6-smoke|m6-preflight|m6-primary|m6-reference|m6-development|m6-confirm-primary|m6-confirm-reference|m6-replication-primary|m6-replication-reference|m6-multiroute-primary|m6-multiroute-reference|m6-worldchecked-preflight|m6-worldchecked-primary|m6-worldchecked-reference) ;; *) exit 2;; esac
 mkdir -p "$(dirname "$3")"
 mkdir "$3"
 out=$(cd "$3" && pwd -P)
 phase=preflight
+if [[ $suite == m6-worldchecked-* ]]; then
+  exec 9>/study/physical-worker.lock
+  flock -n 9 || { echo "Another worldchecked physical worker is active." >&2; exit 1; }
+fi
 trap 'rc=$?; printf "%s %s\n" "$phase" "$rc" > "$out/exit-status"' EXIT
 if [[ -f "$upstream/UPSTREAM_COMMIT" ]]; then
   upstream_revision=$(cat "$upstream/UPSTREAM_COMMIT")
@@ -67,7 +71,16 @@ fi
 if [[ $suite == m6-* ]]; then
   comparison_args=()
   phase_name=${suite#m6-}
-  if [[ $suite == m6-multiroute-* ]]; then
+  if [[ $suite == m6-worldchecked-preflight ]]; then
+    python3 experiments/m6/worldchecked/preflight.py --manifest experiments/m6/worldchecked/missions.json \
+      --environment "$out" --out /study/preflight
+    phase=complete
+    exit 0
+  elif [[ $suite == m6-worldchecked-* ]]; then
+    phase_name=${suite#m6-worldchecked-}
+    comparison_args+=(--confirmation-gate "${M6_DEVELOPMENT_GATE:?missing development gate}"
+                      --worldchecked-operations "${M6_OPERATIONS_REPORT:?missing M5 report}")
+  elif [[ $suite == m6-multiroute-* ]]; then
     phase_name=${suite#m6-multiroute-}
     comparison_args+=(--confirmation-gate "${M6_DEVELOPMENT_GATE:?missing development gate}"
                       --multiroute-operations "${M6_OPERATIONS_REPORT:?missing M5 report}")
