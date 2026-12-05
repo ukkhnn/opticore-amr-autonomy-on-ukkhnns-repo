@@ -37,18 +37,31 @@ def takes_path_revision(method):
     return "path_revision" in signature(method).parameters
 
 
-def advance(guide, f, previous, stamp=None, *, return_route=False):
-    if stamp is None:
-        stamp = {"scan_stamp": f.scan_stamp}
+@cache
+def takes_swept_coverage(method):
+    return "swept_coverage" in signature(method).parameters
+
+
+def select_route(guide, f, previous, stamp):
     methods = type(guide)
     route = f.path
     if 0. <= f.now - f.scan_stamp <= .5:
         route_stamp = dict(stamp) if takes_scan_stamp(methods.select_corridor) else {}
         if takes_path_revision(methods.select_corridor):
             route_stamp["path_revision"] = f.revision
+        if takes_swept_coverage(methods.select_corridor):
+            route_stamp.update(swept_coverage=f.coverage, goal_key=tuple(np.round(in_map(f.goal, f), 6)))
         route = guide.select_corridor(f.now, f.robot, route, previous, f.points, f.coverage[:2], **route_stamp)
         route = guide.detour.select(f.now, f.robot, route, f.goal, f.points, f.coverage, not guide.retained,
                                     path_revision=f.revision, scan_stamp=f.scan_stamp)
+    return route
+
+
+def advance(guide, f, previous, stamp=None, *, return_route=False):
+    if stamp is None:
+        stamp = {"scan_stamp": f.scan_stamp}
+    methods = type(guide)
+    route = select_route(guide, f, previous, stamp)
     target = None
     if f.actor_target:
         target_stamp = stamp if takes_scan_stamp(methods.target) else {}

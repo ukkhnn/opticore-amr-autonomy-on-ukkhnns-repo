@@ -6,6 +6,7 @@ import numpy as np
 
 from amr_learned_planner.core.crossing_link import crossing_link
 from amr_learned_planner.core.crossing_pass import CrossingPass
+from amr_learned_planner.core.passed_aisle import PassedAisle
 from amr_learned_planner.core.scan_detour import ScanDetour, observed_passage
 from amr_learned_planner.core.static_aisle_return import static_aisle_return
 from amr_learned_planner.core.visible_rejoin import VisibleRejoin, observed_approach
@@ -384,6 +385,7 @@ class RouteGuidance:
         self.offset = 0.0
         self.moving_pass = None
         self.oncoming = OncomingPass()
+        self.passed_aisle = PassedAisle()
         self.crossing = None
         self.crossing_corridor = None
         self.rejoin = None
@@ -413,7 +415,8 @@ class RouteGuidance:
         projected = (offset[:, 0] * delta[0] + offset[:, 1] * delta[1]) / length
         return bool(np.max(np.abs(across)) <= .12 and np.min(np.diff(projected)) >= -.01)
 
-    def select_corridor(self, now, robot, current, previous, points, coverage, *, scan_stamp=None, path_revision=None):
+    def select_corridor(self, now, robot, current, previous, points, coverage, *, scan_stamp=None, path_revision=None,
+                        swept_coverage=None, goal_key=None):
         """Wait out a sensed blockage on an earlier A* corridor when a replan backtracks.
 
         Both routes match the active goal. The current path still supplies the
@@ -427,10 +430,20 @@ class RouteGuidance:
         self.oncoming.path_revision = path_revision
         following_oncoming = self.oncoming.aisle is not None and (
             self.oncoming.track_id is not None or self.oncoming.watch_id is not None)
-        if (self.crossing is not None or following_oncoming) and scan_stamp is not None and -1.e-9 <= now - scan_stamp <= .5:
+        following_passage = following_oncoming or self.passed_aisle.track_id is not None
+        if (self.crossing is not None or following_passage) and scan_stamp is not None and -1.e-9 <= now - scan_stamp <= .5:
             self.oncoming.observe(scan_stamp, robot, points)
         self.retained = False
         self.spanning_distance = None
+        if following_passage and self.crossing is None and self.detour.origin is None:
+            surveyed = previous if previous and current and self.straight_corridor(previous, current[-1]) else None
+            route = self.passed_aisle.select(now, scan_stamp, path_revision, robot, current, surveyed, points,
+                                            swept_coverage, self.oncoming, goal_key)
+            if route is not None:
+                self.retained = True
+                return route
+            if self.passed_aisle.blocked:
+                return current
         if not previous:
             return current
         x0, y0 = previous[0]
@@ -623,6 +636,16 @@ class RouteGuidance:
     def prepare(self, now, robot, path, state, goal, points, *, coverage=None, scan_stamp=None):
         self.turn_error = None
         destination = math.dist((robot.x, robot.y), goal)
+        if self.passed_aisle.chosen_at == now:
+            if self.passed_aisle.blocked:
+                self.mode = "YIELD"
+                return 0., 0.
+            dx, dy = self.passed_aisle.aim - [robot.x, robot.y]
+            heading = math.atan2(dy, dx)
+            error = math.atan2(math.sin(heading - robot.theta), math.cos(heading - robot.theta))
+            along, cross = relative_geometry(robot, points, (robot.x, robot.y), heading)
+            self.mode = "REJOIN"
+            return SteeringPlan(now, error, destination, points, along, cross, 0., False, False, "REJOIN", path)
         lead = sample_ahead(path, state.segment_index, state.projection, 1.35)
         dx, dy = lead[0] - state.projection[0], lead[1] - state.projection[1]
         heading = math.atan2(dy, dx) if math.hypot(dx, dy) > .02 else robot.theta + state.heading_error
