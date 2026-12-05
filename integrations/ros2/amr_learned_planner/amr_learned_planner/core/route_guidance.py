@@ -7,6 +7,7 @@ import numpy as np
 from amr_learned_planner.core.crossing_link import crossing_link
 from amr_learned_planner.core.crossing_pass import CrossingPass
 from amr_learned_planner.core.passed_aisle import PassedAisle
+from amr_learned_planner.core.oncoming_band import OncomingBand
 from amr_learned_planner.core.scan_detour import ScanDetour, observed_passage
 from amr_learned_planner.core.static_aisle_return import static_aisle_return
 from amr_learned_planner.core.visible_rejoin import VisibleRejoin, observed_approach
@@ -220,6 +221,7 @@ class OncomingPass:
 
     def __init__(self):
         self.tracker = ScanObstacleTracker()
+        self.band = OncomingBand()
         self.stamp = -math.inf
         self.history = {}
         self.track_id = None
@@ -308,30 +310,36 @@ class OncomingPass:
                 sign = 1. if (position - state.projection) @ normal > .10 else -1.
             if incumbent * sign < 0. and points is not None and coverage is not None:
                 aisle = PassingAisle.from_route(path, state, axis, incumbent, self.stamp)
-                if aisle is not None:
-                    c, s = math.cos(robot.theta), math.sin(robot.theta)
-                    body = np.array([[c, s], [-s, c]])
-                    across = np.asarray([p for _, p in samples]) @ normal
-                    thirds = [np.median(group) for group in np.array_split(across, 3)]
-                    steps = np.sign(lateral) * np.diff(thirds)
-                    # A changing view of a compact face can shift its centroid.
-                    # Two consecutive displacements past its surface uncertainty
-                    # support an actual crossing of the established lane.
-                    sustained = np.min(steps) > 0. and np.sum(steps) > .5 * track.radius
-                    # A projected centre within the chassis sweep threatens
-                    # the incumbent even with a full track radius of uncertainty.
-                    threatens = np.min(steps) > 0. and abs(predicted - incumbent) < .49
-                    if (sign * (.92 * sign - predicted) < .49 + track.radius
-                            or not (sustained or threatens) and aisle.observes_entry(
-                                position, body, normal, incumbent, points, coverage)):
+                origin = np.asarray(state.projection)
+                lead = max(.65, min(1.05, .23 * along))
+                c, s = math.cos(robot.theta), math.sin(robot.theta)
+                body = np.array([[c, s], [-s, c]])
+                if aisle is None:
+                    # A curved global path cannot certify a straight six-metre
+                    # lane. Its actual downstream leg can support a short sweep.
+                    prior_visible = visible_passing_aim(origin, axis, incumbent, lead, robot,
+                                                        path, state, points, coverage) is not None
+                else:
+                    prior_visible = aisle.observes_entry(position, body, normal, incumbent, points, coverage)
+                across = np.asarray([p for _, p in samples]) @ normal
+                thirds = [np.median(group) for group in np.array_split(across, 3)]
+                steps = np.sign(lateral) * np.diff(thirds)
+                # A changing view of a compact face can shift its centroid.
+                # Two consecutive displacements past its surface uncertainty
+                # support an actual crossing of the established lane.
+                sustained = np.min(steps) > 0. and np.sum(steps) > .5 * track.radius
+                # A projected centre within the chassis sweep threatens
+                # the incumbent even with a full track radius of uncertainty.
+                threatens = np.min(steps) > 0. and abs(predicted - incumbent) < .49
+                if (sign * (.92 * sign - predicted) < .49 + track.radius
+                        or prior_visible and not (sustained or threatens)):
+                    continue
+                if aisle is None or not aisle.observes_entry(position, body, normal, .92 * sign, points, coverage):
+                    # Oblique traffic can require a larger heading change. The
+                    # alternate chord and its 2.1 m exit must both be visible.
+                    if not sustained or visible_passing_aim(
+                            origin, axis, .92 * sign, lead, robot, path, state, points, coverage) is None:
                         continue
-                    if not aisle.observes_entry(position, body, normal, .92 * sign, points, coverage):
-                        # Oblique traffic can require a larger heading change. The
-                        # alternate chord and its 2.1 m exit must both be visible.
-                        lead = max(.65, min(1.05, .23 * along))
-                        if not sustained or visible_passing_aim(
-                                aisle.origin, axis, .92 * sign, lead, robot, path, state, points, coverage) is None:
-                            continue
             self.origin, self.axis = np.asarray(state.projection), axis
             self.aisle = None
             self.offset = .92 * sign
@@ -367,6 +375,17 @@ class OncomingPass:
                 self.track_id, self.watch_id = None, retained_id
                 return None, None
             self.track_id, self.watch_id = retained_id, None
+            if self.aisle.measured_entry and mode == "PASS" and along < 3.2:
+                samples = self.history.get(track.track_id, ())
+                if abs(track.last_seen - stamp) >= 1.e-9 or len(samples) < 6 or stamp - samples[0][0] < .5:
+                    if self.band.holding and self.band.key == (self.aisle.acquired, track.track_id):
+                        return "YIELD", None
+                else:
+                    times = np.array([t for t, _ in samples])
+                    times -= times.mean()
+                    velocity = times @ np.asarray([p for _, p in samples]) / (times @ times)
+                    if self.band.hold(self.aisle, robot, track, stamp, points, coverage, velocity):
+                        return "YIELD", None
             return mode, aim
         if along < -.70:
             self.track_id = None

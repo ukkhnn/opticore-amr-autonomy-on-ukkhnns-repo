@@ -87,7 +87,7 @@ def test_reversing_an_established_lane_needs_motion_and_a_visible_sweep(side):
     angles = np.linspace(-math.pi, math.pi, 720)
     coverage = angles, np.ones(720, dtype=bool), np.array([.25, 0.]), np.full(720, 8.)
 
-    def choose(cross, lateral, *, blocked=False, yaw=0.):
+    def choose(cross, lateral, *, blocked=False, yaw=0., curved=False):
         guide = OncomingPass()
         guide.stamp = 1.2
         track = SimpleNamespace(track_id=3, x=6.5, y=side * cross, radius=.23,
@@ -97,7 +97,8 @@ def test_reversing_an_established_lane_needs_motion_and_a_visible_sweep(side):
                             for t in np.linspace(0., 1.2, 13)]
         cloud = np.array([[2.5, -.92*side]]) if blocked else np.empty((0, 2))
         pose = RobotState(robot.x, robot.y, yaw*side, robot.v, 0.)
-        guide.acquire(pose, route, state, 0., 15., .8*side, cloud, coverage)
+        candidate = [(0., 0.), (2., 0.), (4., .35*side), (15., 0.)] if curved else route
+        guide.acquire(pose, candidate, state, 0., 15., .8*side, cloud, coverage)
         return guide
 
     # A changing view can move the centre a few centimetres on a perfectly
@@ -110,3 +111,6 @@ def test_reversing_an_established_lane_needs_motion_and_a_visible_sweep(side):
     # observed chord with its downstream exit remains available.
     assert choose(-.85, .21, yaw=.25).track_id == 3
     assert choose(-.20, .078, yaw=.25).track_id is None
+    assert choose(-.20, .078, curved=True).track_id is None
+    assert choose(-.85, .21, curved=True).track_id == 3
+    assert choose(-.85, .21, blocked=True, curved=True).track_id is None
