@@ -1,0 +1,108 @@
+{
+  "source": ".cowork/m5/live-IM2svyyb/output/study/development/replicate-head_on-01",
+  "revision": "689d234228f4149276d3b4c783b11247c5c6b145",
+  "run_id": "9fb099bd20c64fccb0f40522376748bb",
+  "sha256": {
+    "index": "cd564829fec1897065ac5b52a74faf3e970adc8ff8c1771e6f88cbb5ee725ba1",
+    "manifest": "2a580e0360a54e980670ee53f96fdfcb31af50194c17ef55e0cf535c11d2c72f",
+    "run": "7accf2e5ccbd984e85d356bea76b7e38e66ad03fef4eb02e06b92b46691fb9d1",
+    "actor": "4936361a4d42e34ecc161c447d0c7a450601d9c927ce6878ac0f5054e5729673",
+    "events": "f487fa3b61d671ae6863bda77e65ccdd4b01b06521cee6d25126690a8f230dd3",
+    "bag": {
+      "metadata.yaml": "894a5f3df7cad552c05ccb615cad6b4cee06cd5be2ae352a23e958ebd77315db",
+      "bag_0.db3": "c135a1e45b3ca45b1e9d522c683f2ba4510756c427dc2543747aeccc54084f7a"
+    },
+    "replay": "99bda9c8a50b460f93b208b79b925f5adeb5d864c6a5ea082e0bb34383d2c5bd",
+    "band_source": "04aa6ae90a6366da542f8cf5eb34b040806c630f51030655913f7de407cefe6f"
+  },
+  "native": {
+    "outcome": "BLOCKED_TIMEOUT",
+    "elapsed_s": 36.532,
+    "collision": false,
+    "endpoint_map_xy_m": [
+      45.5119,
+      -6.8869
+    ],
+    "goal_error_m": 41.027,
+    "required_post_abeam_forward_m": 1.0,
+    "passage": {
+      "minimum_centre_distance_m": 0.9637,
+      "required_lateral_separation_m": 0.7877,
+      "abeam_elapsed_s": 21.0243,
+      "actor_approach_speed_mps": 0.7412,
+      "robot_side_displacement_m": 0.9709,
+      "signed_lateral_separation_m": -0.9709,
+      "forward_clearance_after_abeam_m": 0.1418,
+      "moving_lateral_pass": false
+    },
+    "first_zero_target_after_registration_s": 20.832,
+    "first_yield_after_registration_s": 20.832,
+    "published_policy_command_at_first_zero_target_vw": [
+      0.3303,
+      -0.1795
+    ],
+    "first_zero_arbiter_command_after_zero_target_s": 21.732
+  },
+  "fixed_replay": {
+    "compared_pre_shield_targets": 719,
+    "mismatch_elapsed_s_at_absolute_0p0002": [
+      17.032,
+      18.032
+    ],
+    "measured_registration": {
+      "elapsed_s": 15.184,
+      "track_id": 13,
+      "signed_offset_m": -0.5327,
+      "mode": "PASS",
+      "centre_error_at_observation_m": 0.2511,
+      "recorded_target_vw": [
+        0.4102,
+        -0.565
+      ]
+    },
+    "binary_braking": {
+      "calls": 54,
+      "true_returns": 0,
+      "evaluated_margin_calls": 14,
+      "both_margins_at_least_0p49m": 0,
+      "samples": [
+        [
+          20.132,
+          13,
+          0.3674,
+          0.5402,
+          0.3742
+        ],
+        [
+          20.232,
+          13,
+          0.3809,
+          0.5265,
+          0.439
+        ],
+        [
+          20.332,
+          13,
+          0.392,
+          0.4905,
+          0.4688
+        ],
+        [
+          20.432,
+          13,
+          0.4075,
+          0.4724,
+          0.5019
+        ]
+      ]
+    }
+  },
+  "sample_fields": [
+    "elapsed_scan_s",
+    "track_id",
+    "measured_forward_mps",
+    "wall_after_braking_m",
+    "mover_after_braking_m"
+  ],
+  "method": "Replay once per recorded control stamp through termination. The four samples use the first call per distinct scan stamp. Both stopping margins must reach 0.49 m on the same call before the 360-degree swept check. Track error uses the public map transform and measured actor position at LiDAR observation time. The native passage and endpoint use recorded Gazebo poses."
+}
