@@ -63,3 +63,9 @@ python3 scripts/m6/publish_confirmation.py --multiroute --study "$M6_MULTIROUTE_
   --primary-passage "$PASSAGE_DIR/primary.json" --reference-passage "$PASSAGE_DIR/reference.json" \
   --out experiments/m6/multiroute-results
 ```
+
+## 2026-12-05 기술 중단
+
+네 번째 시험은 2026-12-05 23:37:28 KST에 종료했다. 등록한 여덟 경로 중 `multiroute-crossing-1`의 로봇 시작 위치가 고정 지게차 `forklift_1`과 겹쳤다. B1과 후보 모두 최초 시도와 허용된 재시도에서 출발할 수 없었다. 네 bag의 Gazebo 접촉 센서 기록 12,724건 모두 같은 두 물체의 접촉을 보였고, 목표 메시지는 0건이었다. 이 경로에는 주 비교 52쌍(104회)과 B0 10회가 원래부터 배정돼 있었다. [시도별 센서 검산과 원래 일정 해시](../../experiments/m6/multiroute-technical-stop/receipt.json)
+
+주 비교 1,040회 중 2회는 목표를 발행한 뒤 성능 결과를 봉인했고, 2회는 목표 발행 전 무효였으며, 1,036회는 시작하지 않았다. B0 80회도 시작하지 않았다. 시작한 4개 슬롯의 6회 시도에는 닫힌 bag이 각각 있다. 마지막 슬롯의 두 시도는 원래 결과 인덱스 3행과 별도로 원자료에 남아 있다. 사전등록한 완전성 기준에 따라 주행 성능 판정은 보류하고 기본 운용은 B1을 유지한다. [전체 원자료의 SHA-256](../../experiments/m6/multiroute-technical-stop/raw-sha256.json) · [성능을 열지 않는 검산 도구](../../scripts/m6/record_technical_stop.py)

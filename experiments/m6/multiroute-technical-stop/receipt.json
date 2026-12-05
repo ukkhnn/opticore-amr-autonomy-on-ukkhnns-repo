@@ -1,0 +1,229 @@
+{
+  "disposition": "technical_stop_before_full_acquisition",
+  "default_planner": "B1",
+  "performance_assessed": false,
+  "operator_confirmed_closed_utc": "2026-12-05T14:37:28.253536+00:00",
+  "dispatcher_exit": {
+    "marker": "output/trials/exit-status",
+    "contents": "trials 143",
+    "mtime_ns": 1796481448253536242,
+    "sha256": "a34288b73eaa37857df54b54ddaa9dd794106627661e2e887f879265d2f555ee"
+  },
+  "started_utc": "2026-12-05T14:20:59Z",
+  "session": "live-0Gb4mWUg",
+  "execution": {
+    "autonomy_revision": "fe48bc5a65b120fa944584966024ec73813ca70f",
+    "preregistered_revision": "f698e321a04bbb69a659157f8a12a91d350d2e9f",
+    "docker_image_id": "sha256:80c1de731d0aa032aec28e2ab6d49a819326ae1a5aec6557f250c356f67f388b",
+    "upstream": "e8c9197ac2801c2770c83a7ee696b2b992d473b8",
+    "seed": 7,
+    "hashes": {
+      "bundle.json": "af9ff8dc913d7a8b3cece4e3dd07e7c2f517bc7f139d5bb5421100926c4fffb4",
+      "weights.npz": "f71c048c5c6b41214ff760e415225f9407727fb76f0071d3b89c01e1d0dbd7b3",
+      "golden.npz": "4352a86d76879d71eb752874d2afcc7f573dc2aed45f4325d424b51eb9034146"
+    },
+    "model_source": {
+      "path": "experiments/m6/return-selection.json",
+      "sha256": "1da30d938bcf1172f039f60efd93658f0cf9e50c7dcc772bb75e1f5912f0e256",
+      "pool_sha256": "98a45c2cd62d944ca69b6f3c29f5b445ce5382dfd8ceb4c03bc88ec181c9129a",
+      "selected_seed": 7,
+      "training_source": {
+        "path": "scripts/m5/train_passing_actor.py",
+        "sha256": "1215e478f47be254c66c0cb3598ff9f1910048eb10427679724e65c87c4a7095"
+      }
+    },
+    "protocol_sha256": "56c94c820b1722e79e970777cddf0a752857abf5a0c5f2122deb713817404fd6",
+    "mission_manifest_sha256": "209d660b71bca73981c99347d4e17f0ee52c7e2ce006cd63da0fa8393d534bea",
+    "schedule_sha256": {
+      "primary": "21bc799b64d8c370592072bc5a4fb99805291620a3f2d2f812bb8c23a3fd98e8",
+      "reference": "cc3ca27397ca3904d232fc129caf9f07019e4cfde1707cdd2d9772b252a73b99"
+    },
+    "candidate_launch": [
+      "command:=operational",
+      "followup_navigation:=true"
+    ],
+    "persistent_actor": true,
+    "development_gate": {
+      "path": "experiments/m6/multiroute-development.json",
+      "sha256": "e6c97525b300f9afbebdd6a38c5630f802be608c0ae1ede6e1e9574ae3941e9c",
+      "autonomy_revision": "689d234228f4149276d3b4c783b11247c5c6b145"
+    },
+    "operations_report": {
+      "path": "experiments/m6/multiroute-operations.json",
+      "sha256": "2eb8cfe5606fbb03f96f822e4709fa33854718837d3d07d3c83da1ef3120ab42",
+      "autonomy_revision": "689d234228f4149276d3b4c783b11247c5c6b145"
+    }
+  },
+  "registered_schedule_sha256": {
+    "primary": "21bc799b64d8c370592072bc5a4fb99805291620a3f2d2f812bb8c23a3fd98e8",
+    "reference": "cc3ca27397ca3904d232fc129caf9f07019e4cfde1707cdd2d9772b252a73b99"
+  },
+  "affected_mission": "multiroute-crossing-1",
+  "affected_assignments": {
+    "primary_pairs": 52,
+    "primary_slots": 104,
+    "reference_slots": 10
+  },
+  "primary": {
+    "scheduled": 1040,
+    "started_slots": 4,
+    "started_attempts": 6,
+    "native_index_rows": 3,
+    "goal_dispatched_sealed_slots": 2,
+    "invalid_pre_goal_slots": 2,
+    "invalid_pre_goal_attempts": 4,
+    "unstarted_slots": 1036
+  },
+  "reference": {
+    "scheduled": 80,
+    "started_slots": 0,
+    "unstarted_slots": 80
+  },
+  "attempts": [
+    {
+      "slot_index": 0,
+      "attempt": 0,
+      "directory": "000-multiroute-head_on-1-b1-34-attempt-0",
+      "mission": "multiroute-head_on-1",
+      "arm": "b1",
+      "repeat": 34,
+      "goal_messages": 1,
+      "bag_sha256": "6bf6d776ec0e3e73323d121d1fcbcc5b102f265807b76b575c5fd7e54d59f65e"
+    },
+    {
+      "slot_index": 1,
+      "attempt": 0,
+      "directory": "001-multiroute-head_on-1-operational-34-attempt-0",
+      "mission": "multiroute-head_on-1",
+      "arm": "operational",
+      "repeat": 34,
+      "goal_messages": 1,
+      "bag_sha256": "d952e52967b6b6f8496f2ef4c8c2af05545f129a7302c64226ccd9f366e32e7c"
+    },
+    {
+      "slot_index": 2,
+      "attempt": 0,
+      "directory": "002-multiroute-crossing-1-b1-80-attempt-0",
+      "mission": "multiroute-crossing-1",
+      "arm": "b1",
+      "repeat": 80,
+      "goal_messages": 0,
+      "bag_sha256": "1d227956648602f64190043d810b3a85d491c2b73f3b4b5418c2e24401367249",
+      "readiness": {
+        "run_id": "99b0871f4c3c4de8b7f4875480502f52",
+        "reason": "RuntimeError: startup deadline: awaiting fresh clear collision measurement",
+        "sensor_message_counts": {
+          "/amr1/m2/contacts": 3183,
+          "/amr1/ground_truth": 8209,
+          "/amr1/lidar": 1668,
+          "/amr1/odom": 8209,
+          "/amr1/global_path": 0
+        },
+        "contact_pair": [
+          "amr1",
+          "forklift_1"
+        ],
+        "active_contact_samples": 3183,
+        "clear_contact_samples": 0,
+        "contact_simulation_seconds": [
+          1.216,
+          166.68
+        ]
+      }
+    },
+    {
+      "slot_index": 2,
+      "attempt": 1,
+      "directory": "002-multiroute-crossing-1-b1-80-attempt-1",
+      "mission": "multiroute-crossing-1",
+      "arm": "b1",
+      "repeat": 80,
+      "goal_messages": 0,
+      "bag_sha256": "c297043507ce78dfa7745c4dd4d0a0bee0ac2c22cea1db5300a9b6e4233546fc",
+      "readiness": {
+        "run_id": "13e2fe2a1fc641ef89c6acccbec2b366",
+        "reason": "RuntimeError: startup deadline: awaiting fresh clear collision measurement",
+        "sensor_message_counts": {
+          "/amr1/m2/contacts": 3181,
+          "/amr1/ground_truth": 8207,
+          "/amr1/lidar": 1663,
+          "/amr1/odom": 8207,
+          "/amr1/global_path": 0
+        },
+        "contact_pair": [
+          "amr1",
+          "forklift_1"
+        ],
+        "active_contact_samples": 3181,
+        "clear_contact_samples": 0,
+        "contact_simulation_seconds": [
+          1.624,
+          166.984
+        ]
+      }
+    },
+    {
+      "slot_index": 3,
+      "attempt": 0,
+      "directory": "003-multiroute-crossing-1-operational-80-attempt-0",
+      "mission": "multiroute-crossing-1",
+      "arm": "operational",
+      "repeat": 80,
+      "goal_messages": 0,
+      "bag_sha256": "f417806903b7b7005b79b5512ebaeb262dd67bc4903b5f15a71ed4b061485dc8",
+      "readiness": {
+        "run_id": "62b60168a03841fea0bd2f3293eaa111",
+        "reason": "RuntimeError: startup deadline: awaiting fresh clear collision measurement",
+        "sensor_message_counts": {
+          "/amr1/m2/contacts": 3172,
+          "/amr1/ground_truth": 8166,
+          "/amr1/lidar": 1662,
+          "/amr1/odom": 8166,
+          "/amr1/global_path": 0
+        },
+        "contact_pair": [
+          "amr1",
+          "forklift_1"
+        ],
+        "active_contact_samples": 3172,
+        "clear_contact_samples": 0,
+        "contact_simulation_seconds": [
+          1.296,
+          166.188
+        ]
+      }
+    },
+    {
+      "slot_index": 3,
+      "attempt": 1,
+      "directory": "003-multiroute-crossing-1-operational-80-attempt-1",
+      "mission": "multiroute-crossing-1",
+      "arm": "operational",
+      "repeat": 80,
+      "goal_messages": 0,
+      "bag_sha256": "aef142afe2c6006ffc7d9060416fb227481ae9e988071ac283d4fb51e99e0240",
+      "readiness": {
+        "run_id": "c551f6eee2ce4a40bd3c4875e6e83612",
+        "reason": "RuntimeError: startup deadline: awaiting fresh clear collision measurement",
+        "sensor_message_counts": {
+          "/amr1/m2/contacts": 3188,
+          "/amr1/ground_truth": 8238,
+          "/amr1/lidar": 1649,
+          "/amr1/odom": 8238,
+          "/amr1/global_path": 0
+        },
+        "contact_pair": [
+          "amr1",
+          "forklift_1"
+        ],
+        "active_contact_samples": 3188,
+        "clear_contact_samples": 0,
+        "contact_simulation_seconds": [
+          1.284,
+          167.008
+        ]
+      }
+    }
+  ],
+  "raw_manifest_sha256": "bf8051d3120adc52c15cc299753dd5d6c6265c4ecd689bf6e83247886b9c3257"
+}
