@@ -99,6 +99,7 @@ class PassingAisle:
     intervened: bool = False
     cleared: float | None = None
     handoff_revision: int | None = None
+    measured_entry: bool = False
 
     @classmethod
     def from_route(cls, path, state, axis, offset, stamp):
@@ -111,6 +112,38 @@ class PassingAisle:
         if forward[-1] < 5.8 or np.any(np.diff(forward) < -.02) or np.any(np.abs(local @ normal) > .15):
             return None
         return cls(np.asarray(state.projection), axis, math.copysign(.88, offset), stamp, np.asarray(path[-1]))
+
+    @classmethod
+    def for_approach(cls, robot, path, state, axis, track, closing, lateral, stamp, points, coverage):
+        """Enter the only measured side lane before an approaching object occupies the aisle."""
+        pos = np.array([robot.x, robot.y])
+        normal = np.array([-axis[1], axis[0]])
+        center = np.array([track.x, track.y])
+        along = (center - pos) @ axis
+        cross = (center - state.projection) @ normal
+        if (abs(lateral) > .18 * closing or abs(cross) > .85
+                or not 3.2 < along <= 7.8 or math.dist(pos, state.projection) > 1.):
+            return None
+        aisle = cls.from_route(path, state, axis, 1., stamp)
+        if aisle is None:
+            return None
+        c, s = math.cos(robot.theta), math.sin(robot.theta)
+        body = np.array([[c, s], [-s, c]])
+        encounter = along / (closing + .45)
+        observed = []
+        for side in (-1., 1.):
+            offset = float(np.clip(cross + side * .90, -.95, .95))
+            lane = normal * (offset - (pos - aisle.origin) @ normal)
+            entry = body @ (lane + 1.20 * axis)
+            if entry[0] < abs(entry[1]) or not observed_passage(
+                    points, coverage, entry, body @ (lane + 4.2 * axis)):
+                continue
+            observed.append((offset, side * (offset - cross - lateral * encounter)))
+        if len(observed) != 1 or observed[0][1] < .49 + track.radius:
+            return None
+        aisle.offset = observed[0][0]
+        aisle.intervened = aisle.measured_entry = True
+        return aisle
 
     def target(self, stamp, robot, path, state, points, coverage, heading, along, revision=None):
         normal = np.array([-self.axis[1], self.axis[0]])
@@ -151,7 +184,8 @@ class PassingAisle:
         if np.linalg.norm(np.asarray(path[-1]) - self.goal) > .4 + .07 * distance_to_goal:
             return "RELEASE_STOP", None
         along_route, cross = local @ self.axis, local @ normal
-        if not 0. <= along_route < 6. or abs(cross) > 1. or math.dist(position, state.projection) > 1.:
+        if (along_route < (-.02 if self.measured_entry else 0.) or along_route >= 6.
+                or abs(cross) > 1. or math.dist(position, state.projection) > 1.):
             return "YIELD", None
         # The revised A* may initially backtrack around the moving return.
         # The old A* supplies only this finite local reference. Each command
@@ -159,7 +193,7 @@ class PassingAisle:
         lane = normal * (self.offset - cross)
         c, s = math.cos(robot.theta), math.sin(robot.theta)
         base = np.array([[c, s], [-s, c]])
-        aim = lane + .70 * self.axis
+        aim = lane + (1.20 if self.measured_entry and abs(self.offset - cross) > .24 else .70) * self.axis
         # With the approaching object alongside, a near-stationary pivot sweeps
         # a different footprint. Wait for the track to clear before realigning.
         forward_aim = base @ aim
@@ -208,11 +242,14 @@ class OncomingPass:
             history[track.track_id] = samples
         self.history = history
 
-    def acquire(self, robot, path, state, heading, destination, incumbent):
+    def acquire(self, robot, path, state, heading, destination, incumbent, points=None, coverage=None,
+                *, measured_track=None):
         axis = np.array([math.cos(heading), math.sin(heading)])
         normal = np.array([-axis[1], axis[0]])
         position = np.array([robot.x, robot.y])
         for track in self.tracker.tracks:
+            if measured_track is not None and track.track_id != measured_track:
+                continue
             samples = self.history[track.track_id]
             if (track.last_seen != self.stamp or not .12 <= track.radius <= .55 or len(samples) < 6
                     or self.stamp - samples[0][0] < .9):
@@ -230,6 +267,16 @@ class OncomingPass:
             closing = -velocity @ axis
             lateral = velocity @ normal
             if not .25 < closing <= 1.65:
+                continue
+            if points is not None and coverage is not None:
+                aisle = PassingAisle.for_approach(robot, path, state, axis, track, closing, lateral,
+                                                 self.stamp, points, coverage)
+                if aisle is not None:
+                    self.aisle = aisle
+                    self.origin, self.axis, self.offset = aisle.origin, aisle.axis, aisle.offset
+                    self.track_id = track.track_id
+                    return
+            if measured_track is not None:
                 continue
             if abs(lateral) < .065 and abs(cross) < .35 and incumbent:
                 aisle = PassingAisle.from_route(path, state, axis, incumbent, self.stamp)
@@ -264,7 +311,7 @@ class OncomingPass:
             return ("YIELD", None) if self.track_id is not None else (None, None)
         self.observe(stamp, robot, points)
         if self.track_id is None:
-            self.acquire(robot, path, state, heading, destination, incumbent)
+            self.acquire(robot, path, state, heading, destination, incumbent, points, coverage)
             if self.track_id is not None:
                 self.watch_id = None
         retained_id = self.track_id if self.track_id is not None else self.watch_id
@@ -294,6 +341,15 @@ class OncomingPass:
             return None, None
         lead = max(.65, min(1.05, .23 * along))
         aim = visible_passing_aim(self.origin, self.axis, self.offset, lead, robot, path, state, points, coverage)
+        if aim is None and along > 3.2:
+            # A marginal lateral estimate can select a side whose sweep is
+            # obstructed. While the object is still distant, allow a later
+            # acquisition of this same track to verify the available lane.
+            self.acquire(robot, path, state, heading, destination, incumbent, points, coverage,
+                         measured_track=self.track_id)
+            if self.aisle is not None:
+                return self.aisle.target(stamp, robot, path, state, points, coverage, heading, along,
+                                         self.path_revision)
         return ("PASS", aim) if aim is not None else ("YIELD", None)
 
 
