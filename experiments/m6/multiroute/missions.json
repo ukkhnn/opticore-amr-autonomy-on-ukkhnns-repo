@@ -1,0 +1,259 @@
+{
+  "version": 1,
+  "frame": "map",
+  "start_yaw_rad": 0.0,
+  "timeout_sec": 120.0,
+  "map_sha256": "9c05eb3ca202e7d370830ef1abf9c86a8757a12e4606bb4b3096a289d5ddc7ea",
+  "stations": {
+    "multiroute-static-1-start": [
+      49.0,
+      17.0
+    ],
+    "multiroute-static-1-goal": [
+      1.25,
+      18.25
+    ],
+    "multiroute-crossing-1-start": [
+      6.25,
+      15.25
+    ],
+    "multiroute-crossing-1-goal": [
+      54.0,
+      13.75
+    ],
+    "multiroute-head_on-1-start": [
+      6.0,
+      19.75
+    ],
+    "multiroute-head_on-1-goal": [
+      53.25,
+      21.0
+    ],
+    "multiroute-blockage-1-start": [
+      44.0,
+      2.75
+    ],
+    "multiroute-blockage-1-goal": [
+      28.0,
+      2.75
+    ],
+    "multiroute-static-2-start": [
+      47.5,
+      -14.0
+    ],
+    "multiroute-static-2-goal": [
+      1.25,
+      -13.5
+    ],
+    "multiroute-crossing-2-start": [
+      6.75,
+      11.25
+    ],
+    "multiroute-crossing-2-goal": [
+      55.25,
+      11.5
+    ],
+    "multiroute-head_on-2-start": [
+      48.5,
+      -7.0
+    ],
+    "multiroute-head_on-2-goal": [
+      2.0,
+      -7.0
+    ],
+    "multiroute-blockage-2-start": [
+      28.25,
+      -4.0
+    ],
+    "multiroute-blockage-2-goal": [
+      13.25,
+      -4.0
+    ]
+  },
+  "missions": [
+    {
+      "id": "multiroute-static-1",
+      "split": "test",
+      "family": "static",
+      "from": "multiroute-static-1-start",
+      "to": "multiroute-static-1-goal",
+      "actor": null
+    },
+    {
+      "id": "multiroute-crossing-1",
+      "split": "test",
+      "family": "crossing",
+      "from": "multiroute-crossing-1-start",
+      "to": "multiroute-crossing-1-goal",
+      "actor": {
+        "size": [
+          0.5,
+          0.5,
+          1.3
+        ],
+        "knots": [
+          [
+            0,
+            16.916205,
+            12.413703
+          ],
+          [
+            20,
+            16.916205,
+            12.413703
+          ],
+          [
+            28,
+            17.073195,
+            17.411237
+          ]
+        ]
+      }
+    },
+    {
+      "id": "multiroute-head_on-1",
+      "split": "test",
+      "family": "head_on",
+      "from": "multiroute-head_on-1-start",
+      "to": "multiroute-head_on-1-goal",
+      "actor": {
+        "size": [
+          0.5,
+          0.5,
+          1.3
+        ],
+        "knots": [
+          [
+            0,
+            25.993005,
+            20.278915
+          ],
+          [
+            2,
+            25.993005,
+            20.278915
+          ],
+          [
+            25,
+            7.999301,
+            19.802891
+          ]
+        ]
+      }
+    },
+    {
+      "id": "multiroute-blockage-1",
+      "split": "test",
+      "family": "blockage",
+      "from": "multiroute-blockage-1-start",
+      "to": "multiroute-blockage-1-goal",
+      "actor": {
+        "size": [
+          0.6,
+          1.8,
+          1.0
+        ],
+        "knots": [
+          [
+            0,
+            36.5,
+            2.75
+          ]
+        ],
+        "remove_at": 23
+      }
+    },
+    {
+      "id": "multiroute-static-2",
+      "split": "test",
+      "family": "static",
+      "from": "multiroute-static-2-start",
+      "to": "multiroute-static-2-goal",
+      "actor": null
+    },
+    {
+      "id": "multiroute-crossing-2",
+      "split": "test",
+      "family": "crossing",
+      "from": "multiroute-crossing-2-start",
+      "to": "multiroute-crossing-2-goal",
+      "actor": {
+        "size": [
+          0.5,
+          0.5,
+          1.3
+        ],
+        "knots": [
+          [
+            0,
+            16.236988,
+            13.798935
+          ],
+          [
+            17,
+            16.236988,
+            13.798935
+          ],
+          [
+            25,
+            16.26276,
+            8.799001
+          ]
+        ]
+      }
+    },
+    {
+      "id": "multiroute-head_on-2",
+      "split": "test",
+      "family": "head_on",
+      "from": "multiroute-head_on-2-start",
+      "to": "multiroute-head_on-2-goal",
+      "actor": {
+        "size": [
+          0.5,
+          0.5,
+          1.3
+        ],
+        "knots": [
+          [
+            0,
+            28.5,
+            -7.0
+          ],
+          [
+            2,
+            28.5,
+            -7.0
+          ],
+          [
+            25,
+            46.5,
+            -7.0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "multiroute-blockage-2",
+      "split": "test",
+      "family": "blockage",
+      "from": "multiroute-blockage-2-start",
+      "to": "multiroute-blockage-2-goal",
+      "actor": {
+        "size": [
+          0.6,
+          1.8,
+          1.0
+        ],
+        "knots": [
+          [
+            0,
+            20.75,
+            -4.0
+          ]
+        ],
+        "remove_at": 23
+      }
+    }
+  ]
+}
