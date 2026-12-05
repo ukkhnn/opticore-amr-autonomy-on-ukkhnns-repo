@@ -114,6 +114,12 @@ class PassingAisle:
             return None
         return cls(np.asarray(state.projection), axis, math.copysign(.88, offset), stamp, np.asarray(path[-1]))
 
+    def observes_entry(self, position, body, normal, offset, points, coverage):
+        lane = normal * (offset - (position - self.origin) @ normal)
+        entry = body @ (lane + 1.20 * self.axis)
+        return (entry[0] >= abs(entry[1])
+                and observed_passage(points, coverage, entry, body @ (lane + 4.2 * self.axis)))
+
     @classmethod
     def for_approach(cls, robot, path, state, axis, track, closing, lateral, stamp, points, coverage):
         """Enter the only measured side lane before an approaching object occupies the aisle."""
@@ -134,10 +140,7 @@ class PassingAisle:
         observed = []
         for side in (-1., 1.):
             offset = float(np.clip(cross + side * .90, -.95, .95))
-            lane = normal * (offset - (pos - aisle.origin) @ normal)
-            entry = body @ (lane + 1.20 * axis)
-            if entry[0] < abs(entry[1]) or not observed_passage(
-                    points, coverage, entry, body @ (lane + 4.2 * axis)):
+            if not aisle.observes_entry(pos, body, normal, offset, points, coverage):
                 continue
             observed.append((offset, side * (offset - cross - lateral * encounter)))
         if len(observed) != 1 or observed[0][1] < .49 + track.radius:
@@ -303,6 +306,32 @@ class OncomingPass:
                 sign = -math.copysign(1., predicted)
             else:
                 sign = 1. if (position - state.projection) @ normal > .10 else -1.
+            if incumbent * sign < 0. and points is not None and coverage is not None:
+                aisle = PassingAisle.from_route(path, state, axis, incumbent, self.stamp)
+                if aisle is not None:
+                    c, s = math.cos(robot.theta), math.sin(robot.theta)
+                    body = np.array([[c, s], [-s, c]])
+                    across = np.asarray([p for _, p in samples]) @ normal
+                    thirds = [np.median(group) for group in np.array_split(across, 3)]
+                    steps = np.sign(lateral) * np.diff(thirds)
+                    # A changing view of a compact face can shift its centroid.
+                    # Two consecutive displacements past its surface uncertainty
+                    # support an actual crossing of the established lane.
+                    sustained = np.min(steps) > 0. and np.sum(steps) > .5 * track.radius
+                    # A projected centre within the chassis sweep threatens
+                    # the incumbent even with a full track radius of uncertainty.
+                    threatens = np.min(steps) > 0. and abs(predicted - incumbent) < .49
+                    if (sign * (.92 * sign - predicted) < .49 + track.radius
+                            or not (sustained or threatens) and aisle.observes_entry(
+                                position, body, normal, incumbent, points, coverage)):
+                        continue
+                    if not aisle.observes_entry(position, body, normal, .92 * sign, points, coverage):
+                        # Oblique traffic can require a larger heading change. The
+                        # alternate chord and its 2.1 m exit must both be visible.
+                        lead = max(.65, min(1.05, .23 * along))
+                        if not sustained or visible_passing_aim(
+                                aisle.origin, axis, .92 * sign, lead, robot, path, state, points, coverage) is None:
+                            continue
             self.origin, self.axis = np.asarray(state.projection), axis
             self.aisle = None
             self.offset = .92 * sign

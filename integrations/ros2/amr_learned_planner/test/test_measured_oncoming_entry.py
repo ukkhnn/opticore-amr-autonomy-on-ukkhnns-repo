@@ -77,3 +77,36 @@ def test_existing_pass_on_the_measured_side_keeps_its_own_approach():
         mode, aim = guide.target(t, t, robot, route, state, points, coverage, 0., 12., .8)
     assert guide.track_id is not None and not guide.aisle.measured_entry
     assert mode is None and aim is None
+
+
+@pytest.mark.parametrize("side", [-1., 1.])
+def test_reversing_an_established_lane_needs_motion_and_a_visible_sweep(side):
+    robot = RobotState(0., 0., 0., .4, 0.)
+    route = [(0., 0.), (15., 0.)]
+    state = path_state(route, robot, .65)
+    angles = np.linspace(-math.pi, math.pi, 720)
+    coverage = angles, np.ones(720, dtype=bool), np.array([.25, 0.]), np.full(720, 8.)
+
+    def choose(cross, lateral, *, blocked=False, yaw=0.):
+        guide = OncomingPass()
+        guide.stamp = 1.2
+        track = SimpleNamespace(track_id=3, x=6.5, y=side * cross, radius=.23,
+                                vx=-.75, vy=side*lateral, last_seen=1.2)
+        guide.tracker.tracks = [track]
+        guide.history[3] = [(float(t), (track.x + .75*(1.2-t), side*(cross + lateral*(t-1.2))))
+                            for t in np.linspace(0., 1.2, 13)]
+        cloud = np.array([[2.5, -.92*side]]) if blocked else np.empty((0, 2))
+        pose = RobotState(robot.x, robot.y, yaw*side, robot.v, 0.)
+        guide.acquire(pose, route, state, 0., 15., .8*side, cloud, coverage)
+        return guide
+
+    # A changing view can move the centre a few centimetres on a perfectly
+    # axial object. Both corridors are observable in this first example.
+    assert choose(-.20, .078).track_id is None
+    changed = choose(-.85, .21)
+    assert changed.track_id == 3 and changed.offset * side < 0.
+    assert choose(-.85, .21, blocked=True).track_id is None
+    # Sustained crossing motion can require a larger turn. The shorter
+    # observed chord with its downstream exit remains available.
+    assert choose(-.85, .21, yaw=.25).track_id == 3
+    assert choose(-.20, .078, yaw=.25).track_id is None
