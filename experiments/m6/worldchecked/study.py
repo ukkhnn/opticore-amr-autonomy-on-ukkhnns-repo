@@ -1,4 +1,5 @@
 """Bind the fifth study to registered geometry, existing candidate gates and goal-free physical validation."""
+import json
 from pathlib import Path
 
 from replication import study as previous
@@ -33,7 +34,17 @@ def with_preflight(evidence, directory, policy, verify_raw):
     return {**evidence,'preflight_report':{'path':'preflight/report.json','sha256':checksum}}
 
 
+def check_primary_closed(directory, evidence):
+    if not (directory/'assessment.json').is_file():
+        raise ValueError('reference requires the closed registered primary phase')
+    plan = json.loads((directory/'plan.json').read_bytes())['plan']
+    previous.require(plan['mode']=='primary' and plan['evidence']==evidence,
+                     'reference gates or preflight differ from the closed primary')
+
+
 def setup(args, policy):
     evidence,bundle = previous.setup(args,policy,operations=args.worldchecked_operations,resolver=evidence_at)
     evidence = with_preflight(evidence,args.out.parent/'preflight',policy,verify_raw=args.trial is None)
+    if args.mode=='reference' and args.trial is None:
+        check_primary_closed(args.out.parent/'primary',evidence)
     return evidence,bundle

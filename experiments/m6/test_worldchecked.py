@@ -115,3 +115,14 @@ def test_measured_pass_and_actual_arrival_error_are_separately_audited(tmp_path,
     assert audit.trajectory_metrics(tmp_path,row)['moving_lateral_pass'] is True
     with pytest.raises(ValueError,match='terminal pose'):
         audit.trajectory_metrics(tmp_path,{**row,'physical_goal_error_m':.1})
+
+
+def test_reference_requires_same_closed_primary(tmp_path):
+    e={'preflight_report':{'sha256':'first'}}
+    with pytest.raises(ValueError,match='closed registered'):
+        study.check_primary_closed(tmp_path,e)
+    (tmp_path/'assessment.json').write_text('{}')
+    (tmp_path/'plan.json').write_text(json.dumps({'plan':{'mode':'primary','evidence':e}}))
+    study.check_primary_closed(tmp_path,e)
+    with pytest.raises(ValueError,match='differ'):
+        study.check_primary_closed(tmp_path,{'preflight_report':{'sha256':'second'}})
