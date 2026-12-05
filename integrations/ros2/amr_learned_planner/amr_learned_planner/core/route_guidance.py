@@ -226,7 +226,9 @@ class OncomingPass:
         self.offset = 0.
 
     def observe(self, stamp, robot, points):
-        if stamp == self.stamp:
+        # Acquisition stamps share a nanosecond clock. Two conversions of the
+        # same stamp must not erase the track while a side passage is active.
+        if abs(stamp - self.stamp) < 1.e-9:
             return
         if stamp < self.stamp or stamp - self.stamp > .5:
             self.tracker.reset()
@@ -271,7 +273,7 @@ class OncomingPass:
             if points is not None and coverage is not None:
                 aisle = PassingAisle.for_approach(robot, path, state, axis, track, closing, lateral,
                                                  self.stamp, points, coverage)
-                if aisle is not None:
+                if aisle is not None and (measured_track is not None or incumbent * aisle.offset <= 0.):
                     self.aisle = aisle
                     self.origin, self.axis, self.offset = aisle.origin, aisle.axis, aisle.offset
                     self.track_id = track.track_id
