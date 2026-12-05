@@ -1,0 +1,1086 @@
+{
+  "candidate": {
+    "revision": "eacc1b8319f0b3d8397831644f533a11147b5747",
+    "source_sha256": {
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/aisle_rejoin.py": "c9ad6ec20c1a2ef006d483da38d27fd03dd04a3f32f08aad02006c268931387e",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/crossing_link.py": "b6f083e471ecf6ed6a3ba87beb2dda6bbdadc96fab8220012891be8de2f89d99",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/crossing_pass.py": "30aba5c70506de09fd92d571118e997841a9f899dc9bb5385a501645b17502b5",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/passed_aisle.py": "4176b97d6a81f06827b4052fbd26736a4069c47391b5e926de91010bd4af334b",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/route_guidance.py": "30f18c8ff5af7e6c99e2cd141767edb13d8c5bb799dd79fb8bb71a40e1430f76",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/scan_detour.py": "3089ab655fcb9b940182cc5ae04d1092c3f2646fe10f890e6f91e607e80f7e43",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/static_aisle_return.py": "8334707d7acba88a03fcd96df7cd3d66cfa5d672f43da3385745293564aca454",
+      "integrations/ros2/amr_learned_planner/amr_learned_planner/core/visible_rejoin.py": "20244bb613df76646cb407df8ba217b61d92d5434148c780dcce1b80e32339bd"
+    }
+  },
+  "closed_replication": [
+    {
+      "bag_sha256": {
+        "bag_0.db3": "e2286a9209118384ac3a1bab924f9ea3b21a5e66d7da59978bcf338f4d158243",
+        "metadata.yaml": "5185e24e051e876a5739b0b712db4e7971c3be7f6d56ed9b6fdfe57082691c02"
+      },
+      "directory": "002-replicate-head_on-operational-43-attempt-0",
+      "elapsed_range_s": {
+        "front_identity": [
+          14.804,
+          21.904
+        ]
+      },
+      "hold_onsets_s": [],
+      "mean_guarded_target_mps": null,
+      "recorded_disposition": "TIMEOUT",
+      "recorded_goal_error_m": 22.2515,
+      "replay_sha256": "3b07b7bf662e50e48fce7c86d00b03c8c0bbe57a0cf71eafa8083f8b9900ef99",
+      "run_sha256": "b42cbff1df40995c440385029f980d9751557ab7e469d3ff7e54fb7a42a2ed00",
+      "ticks": {
+        "front_identity": 141
+      }
+    },
+    {
+      "bag_sha256": {
+        "bag_0.db3": "c88a24269188edccc5694f233c4b684c8b9b38f834bc3073d48a9afbebfd3767",
+        "metadata.yaml": "afeb0cc1f17801ec7fe6bd399dfef9a989fb22c230fe7d6361b50492cb82c155"
+      },
+      "directory": "009-replicate-head_on-operational-00-attempt-0",
+      "elapsed_range_s": {
+        "front_identity": [
+          14.972,
+          22.372
+        ]
+      },
+      "hold_onsets_s": [],
+      "mean_guarded_target_mps": null,
+      "recorded_disposition": "TIMEOUT",
+      "recorded_goal_error_m": 23.3735,
+      "replay_sha256": "e736ae21363fc7c5e930c0764e3efec417b329f916746a137cff33f25b14ff00",
+      "run_sha256": "c164b6b7d58af518328e78fb9245c17cad0026b63fd535af039c28df6ee21c29",
+      "ticks": {
+        "front_identity": 148
+      }
+    },
+    {
+      "bag_sha256": {
+        "bag_0.db3": "3bd3d0e7823a05890e91e717ed259c6b2139cfe9794c9640ac538becfcc8276c",
+        "metadata.yaml": "8a344ea23fedccae34b2d0f024932c2f5d8cffbe3774cf3a6482abbe9c67b77b"
+      },
+      "directory": "048-replicate-head_on-operational-35-attempt-0",
+      "elapsed_range_s": {
+        "confirmed": [
+          23.692,
+          40.492
+        ],
+        "front_identity": [
+          15.14,
+          40.492
+        ],
+        "selected": [
+          23.692,
+          40.492
+        ]
+      },
+      "hold_onsets_s": [],
+      "mean_guarded_target_mps": 0.4291,
+      "recorded_disposition": "PATH_TIMEOUT",
+      "recorded_goal_error_m": 40.4767,
+      "replay_sha256": "aa3b8ccef36c75ba273cbfec459d232850d5c7dd5c163f7631e11da43987291c",
+      "run_sha256": "2c7b806c3b84de938e8062e186fb6252dca13dbbb4148bbb2b32490294967889",
+      "ticks": {
+        "confirmed": 333,
+        "front_identity": 502,
+        "guarded_above_0p03": 333,
+        "recomputed_inputs": 333,
+        "selected": 333
+      }
+    },
+    {
+      "bag_sha256": {
+        "bag_0.db3": "ff8830381a73e9aabecc5b914a74e8e5d4f50b1530d7a19c38b4327983ce6aaa",
+        "metadata.yaml": "1c7a985a3c21fa9a0d8b46a0c59d0cfecaeee8bdca68ee1ed98da904ea15569a"
+      },
+      "directory": "063-replicate-head_on-operational-09-attempt-0",
+      "elapsed_range_s": {
+        "front_identity": [
+          14.952,
+          23.752
+        ]
+      },
+      "hold_onsets_s": [],
+      "mean_guarded_target_mps": null,
+      "recorded_disposition": "TIMEOUT",
+      "recorded_goal_error_m": 0.6892,
+      "replay_sha256": "a6574744fd7bc27a7b48df154008a215b7acf68b50f8c30c2a2eb8d3409b83e7",
+      "run_sha256": "e1294064e83e698434835f4918213252fb2fa0d24159838b0c8256b6d3a38dba",
+      "ticks": {
+        "front_identity": 177
+      }
+    },
+    {
+      "bag_sha256": {
+        "bag_0.db3": "262182468391e032cd1f90fcb98b030287810b6554cd0ce8f9e9e8cbe988085e",
+        "metadata.yaml": "a5ed403faecbfa6bfc82b7040d61cfb173dcb0d13d727e9d595a776ca05c3313"
+      },
+      "directory": "069-replicate-head_on-operational-46-attempt-0",
+      "elapsed_range_s": {
+        "confirmed": [
+          23.036,
+          40.68
+        ],
+        "front_identity": [
+          15.08,
+          40.68
+        ],
+        "held": [
+          26.832,
+          27.232
+        ],
+        "selected": [
+          23.036,
+          26.78
+        ]
+      },
+      "hold_onsets_s": [
+        26.832
+      ],
+      "mean_guarded_target_mps": 0.3958,
+      "recorded_disposition": "BLOCKED_TIMEOUT",
+      "recorded_goal_error_m": 40.6803,
+      "replay_sha256": "6316a804dd70bff8845b42b45247161dca7c491b1c3fb12e3850452fc3b837a6",
+      "run_sha256": "d624eca1e8f6f17a914a988363b38eaab42c35243aa3984c8a6987c8fa431244",
+      "ticks": {
+        "confirmed": 348,
+        "front_identity": 506,
+        "guarded_above_0p03": 29,
+        "held": 9,
+        "recomputed_inputs": 29,
+        "selected": 29
+      }
+    },
+    {
+      "bag_sha256": {
+        "bag_0.db3": "73c4f3fbdde14a81ded9780de2d30384127a7c3375d1c9784e796fb915759e35",
+        "metadata.yaml": "268f786ed63db9a6ceb6f87e78f5ad7f31c61c8ed1923a449d55d90e475cf656"
+      },
+      "directory": "071-replicate-head_on-operational-36-attempt-0",
+      "elapsed_range_s": {
+        "confirmed": [
+          23.824,
+          58.772
+        ],
+        "front_identity": [
+          14.472,
+          59.972
+        ],
+        "held": [
+          26.872,
+          35.072
+        ],
+        "selected": [
+          23.824,
+          26.824
+        ]
+      },
+      "hold_onsets_s": [
+        26.872
+      ],
+      "mean_guarded_target_mps": 0.4038,
+      "recorded_disposition": "TIMEOUT",
+      "recorded_goal_error_m": 25.9275,
+      "replay_sha256": "a47b0468e2d81cf2ab3f465e8ceff4147dfd9131adb392ebb09012376ae4e6fb",
+      "run_sha256": "78e09d54f62dacbcb6e7b7e86e368f9c7f48e0b45e1d11a489ea6dbc674f71f9",
+      "ticks": {
+        "confirmed": 687,
+        "front_identity": 895,
+        "guarded_above_0p03": 60,
+        "held": 162,
+        "recomputed_inputs": 60,
+        "selected": 60
+      }
+    },
+    {
+      "bag_sha256": {
+        "bag_0.db3": "0d3ed9b5b9d6afdffddf27fd81ec48e51b45f70b356d9566be26aeda48e5ae5f",
+        "metadata.yaml": "76f58a2d0e396861febb28e4ca0779e8e9593eb781212009b2042c8d7c528cd1"
+      },
+      "directory": "115-replicate-head_on-operational-08-attempt-0",
+      "elapsed_range_s": {
+        "confirmed": [
+          22.916,
+          31.364
+        ],
+        "front_identity": [
+          14.864,
+          31.364
+        ],
+        "held": [
+          31.416,
+          38.216
+        ],
+        "selected": [
+          25.008,
+          31.364
+        ]
+      },
+      "hold_onsets_s": [
+        31.416
+      ],
+      "mean_guarded_target_mps": 0.4271,
+      "recorded_disposition": "PATH_TIMEOUT",
+      "recorded_goal_error_m": 40.4391,
+      "replay_sha256": "dd2d82eacab7324777bb5ff40cd80469b89e200f0b3e9ff90ba107eea11ce245",
+      "run_sha256": "a2a8d1fd40243d4ee78378798690700aa6b5fc067afe9475c1c566c741763a0e",
+      "ticks": {
+        "confirmed": 169,
+        "front_identity": 329,
+        "guarded_above_0p03": 128,
+        "held": 136,
+        "recomputed_inputs": 128,
+        "selected": 128
+      }
+    },
+    {
+      "bag_sha256": {
+        "bag_0.db3": "c0bfae766aad6b9f7b3f1a66b925cb30a61ea1d5fd4819e68edb2ff76c9c4f87",
+        "metadata.yaml": "4bf7c16f0b5d747bdad7def438f73851ffb18776775dde30d2d1bde752a3fb85"
+      },
+      "directory": "128-replicate-head_on-operational-42-attempt-0",
+      "elapsed_range_s": {
+        "front_identity": [
+          15.376,
+          22.276
+        ]
+      },
+      "hold_onsets_s": [],
+      "mean_guarded_target_mps": null,
+      "recorded_disposition": "TIMEOUT",
+      "recorded_goal_error_m": 27.4958,
+      "replay_sha256": "3fae4e444a34440b4e0fd285df42efbceb9d6c5299f3520fe513b17ddd922c9a",
+      "run_sha256": "4d3858242dcc9ed1644184a562f299ebf196e467d489f7ba92a6529ebc577269",
+      "ticks": {
+        "front_identity": 138
+      }
+    },
+    {
+      "bag_sha256": {
+        "bag_0.db3": "e699f9ee7ddf7167ed0a2b4222e21200e1ac40a1bf9332bc82ecc8c6bc4a054c",
+        "metadata.yaml": "8a442105a4e7c95921cb1bcbf531ad1581c0677d330fdc53ba31d199e3ab1383"
+      },
+      "directory": "131-replicate-head_on-operational-05-attempt-0",
+      "elapsed_range_s": {
+        "confirmed": [
+          24.168,
+          59.068
+        ],
+        "front_identity": [
+          15.316,
+          59.968
+        ],
+        "held": [
+          29.216,
+          31.016
+        ],
+        "selected": [
+          24.168,
+          29.168
+        ]
+      },
+      "hold_onsets_s": [
+        29.216
+      ],
+      "mean_guarded_target_mps": 0.4135,
+      "recorded_disposition": "TIMEOUT",
+      "recorded_goal_error_m": 23.3967,
+      "replay_sha256": "1440db6de8f55b5bedc1d89798bc07126dcd00cae501661896ac8e21ef6d8df5",
+      "run_sha256": "6961213b4686be54ad324d410c3e4e90aa9017adc3c9d2c7928fbdf03f2bff6c",
+      "ticks": {
+        "confirmed": 691,
+        "front_identity": 883,
+        "guarded_above_0p03": 101,
+        "held": 36,
+        "recomputed_inputs": 101,
+        "selected": 101
+      }
+    },
+    {
+      "bag_sha256": {
+        "bag_0.db3": "cb4eaf86bb2e90d2d9f7b05826d45c44a19175a1f7166ec305a7082dadf5745b",
+        "metadata.yaml": "8338c5b8cc3a9642e96772a70d81e90aaa9d1601ab1dcbc329224b103589c62f"
+      },
+      "directory": "165-replicate-head_on-operational-41-attempt-0",
+      "elapsed_range_s": {
+        "front_identity": [
+          15.248,
+          22.648
+        ]
+      },
+      "hold_onsets_s": [],
+      "mean_guarded_target_mps": null,
+      "recorded_disposition": "TIMEOUT",
+      "recorded_goal_error_m": 27.2582,
+      "replay_sha256": "9cf3c25b1b091c8a514b60cabe996d4b3d89886f077d7064012238dcf93e59e7",
+      "run_sha256": "e6287f767c015312f93c5c976b4ccea17dc960cdb7ac1463f39c18e8cebb9f28",
+      "ticks": {
+        "front_identity": 147
+      }
+    },
+    {
+      "bag_sha256": {
+        "bag_0.db3": "fc41ac9f1468c8a1e6c36f500fa1ac5f4326cbfbe5ae1ad91d4996495a233a96",
+        "metadata.yaml": "e62ab37b4047d2e71ef1a892da4370d7c2d72c35fa7d875d83d7d9d87c4dce26"
+      },
+      "directory": "191-replicate-head_on-operational-25-attempt-0",
+      "elapsed_range_s": {
+        "confirmed": [
+          22.968,
+          35.216
+        ],
+        "front_identity": [
+          15.116,
+          35.216
+        ],
+        "held": [
+          35.268,
+          59.968
+        ],
+        "selected": [
+          23.116,
+          35.216
+        ]
+      },
+      "hold_onsets_s": [
+        35.268
+      ],
+      "mean_guarded_target_mps": 0.4352,
+      "recorded_disposition": "TIMEOUT",
+      "recorded_goal_error_m": 30.9957,
+      "replay_sha256": "11e131662b5a86ea755e80159b4682e4e821b14ff47d2e1c3cfd96ba60815c8d",
+      "run_sha256": "903a20ff4093b02f74964fb0d8d791fe6ec8d87472f3cc1de1b51006a5b5d026",
+      "ticks": {
+        "confirmed": 243,
+        "front_identity": 398,
+        "guarded_above_0p03": 241,
+        "held": 487,
+        "recomputed_inputs": 241,
+        "selected": 241
+      }
+    },
+    {
+      "bag_sha256": {
+        "bag_0.db3": "e6600c1731018e9262a2b57ef91d8f040cf008baa729d3270d73637e53cfe1c1",
+        "metadata.yaml": "3076245713e40b295c7763bf0b174ce4549332a1723d98e71d45ebd0c9173568"
+      },
+      "directory": "209-replicate-head_on-operational-38-attempt-0",
+      "elapsed_range_s": {
+        "confirmed": [
+          23.708,
+          58.56
+        ],
+        "front_identity": [
+          15.108,
+          59.96
+        ],
+        "held": [
+          28.208,
+          37.608
+        ],
+        "selected": [
+          23.708,
+          28.16
+        ]
+      },
+      "hold_onsets_s": [
+        28.208
+      ],
+      "mean_guarded_target_mps": 0.4179,
+      "recorded_disposition": "TIMEOUT",
+      "recorded_goal_error_m": 26.2308,
+      "replay_sha256": "44b72cac32c9a88c80ccc0641b383f5c77e823dda31609727b9de85ee7a723a8",
+      "run_sha256": "6a4a0f30fea0f4778ed7917c65ff852e3a90c9789c4df407a6a23357f5d6e953",
+      "ticks": {
+        "confirmed": 689,
+        "front_identity": 888,
+        "guarded_above_0p03": 89,
+        "held": 188,
+        "recomputed_inputs": 89,
+        "selected": 89
+      }
+    },
+    {
+      "bag_sha256": {
+        "bag_0.db3": "2238cb0998da11b3c1dbc0e1c7a6c9eeb9e32c21e7da5a333948ae8db54ff5bd",
+        "metadata.yaml": "e14859e79352220d0df1707c0879aee741d1fe785e86c4f654107889ac69e957"
+      },
+      "directory": "218-replicate-head_on-operational-30-attempt-0",
+      "elapsed_range_s": {
+        "confirmed": [
+          23.604,
+          58.504
+        ],
+        "front_identity": [
+          15.052,
+          59.952
+        ],
+        "held": [
+          27.704,
+          37.732
+        ],
+        "selected": [
+          23.604,
+          27.652
+        ]
+      },
+      "hold_onsets_s": [
+        27.704
+      ],
+      "mean_guarded_target_mps": 0.4158,
+      "recorded_disposition": "TIMEOUT",
+      "recorded_goal_error_m": 29.126,
+      "replay_sha256": "995ffd576597f49790fc064e3e0eee375887ab6956a485230e4818fa698ec4eb",
+      "run_sha256": "d76613731746a4a6761c1b1006ac9c7a5c0295895c349eb17ad389791ef5293f",
+      "ticks": {
+        "confirmed": 685,
+        "front_identity": 884,
+        "guarded_above_0p03": 80,
+        "held": 197,
+        "recomputed_inputs": 80,
+        "selected": 80
+      }
+    },
+    {
+      "bag_sha256": {
+        "bag_0.db3": "e381ca3e4c8c20c90368a54748741467fb40ac50b4cb69fca1dc357348b48bd6",
+        "metadata.yaml": "1c5bdd7ee07bedda4d714892657da4d30c8752903295b05886427b57e58aca56"
+      },
+      "directory": "286-replicate-head_on-operational-34-attempt-0",
+      "elapsed_range_s": {
+        "front_identity": [
+          14.996,
+          22.496
+        ]
+      },
+      "hold_onsets_s": [],
+      "mean_guarded_target_mps": null,
+      "recorded_disposition": "TIMEOUT",
+      "recorded_goal_error_m": 24.18,
+      "replay_sha256": "8ffb86e71d50d71c4d664c6406a372f78b82227f525fdd786ab3975c74f1bf6b",
+      "run_sha256": "e620ab70770dfd6957d7fd7bc50ad46e4e5f2b1be790e2d9c9cf66612066bbae",
+      "ticks": {
+        "front_identity": 149
+      }
+    },
+    {
+      "bag_sha256": {
+        "bag_0.db3": "86da5913746bea1d988ce59ff2fe81b2af83800e952539b4a162ee8242ea641b",
+        "metadata.yaml": "d2fed1850d6a8c6e1d961a47264dca53f6b1d228b0e1cfc945127244e8d4d30e"
+      },
+      "directory": "366-replicate-head_on-operational-24-attempt-0",
+      "elapsed_range_s": {
+        "confirmed": [
+          23.056,
+          58.004
+        ],
+        "front_identity": [
+          15.104,
+          59.956
+        ],
+        "held": [
+          28.356,
+          41.656
+        ],
+        "selected": [
+          23.056,
+          28.304
+        ]
+      },
+      "hold_onsets_s": [
+        28.356
+      ],
+      "mean_guarded_target_mps": 0.4307,
+      "recorded_disposition": "TIMEOUT",
+      "recorded_goal_error_m": 27.5373,
+      "replay_sha256": "7147f31d14747a11509d56cd46c917e53519026922f0b2759042efe0ef113473",
+      "run_sha256": "f142a287a0a8e09d21afdf10ff98751b595479f2961e33808d9a200a4b8c9c99",
+      "ticks": {
+        "confirmed": 688,
+        "front_identity": 882,
+        "guarded_above_0p03": 41,
+        "held": 261,
+        "recomputed_inputs": 41,
+        "selected": 41
+      }
+    },
+    {
+      "bag_sha256": {
+        "bag_0.db3": "e4c96227b2f2fb7950bfb164ab623c74d38d6ecdfa6a8e25596919527c0aefbd",
+        "metadata.yaml": "06bd3b3edc3f179ba8eb0af80834224467a29f6d8dd4caa0841bbaa9417c94ab"
+      },
+      "directory": "374-replicate-head_on-operational-45-attempt-0",
+      "elapsed_range_s": {
+        "confirmed": [
+          23.588,
+          40.288
+        ],
+        "front_identity": [
+          15.136,
+          40.288
+        ],
+        "selected": [
+          24.228,
+          40.288
+        ]
+      },
+      "hold_onsets_s": [],
+      "mean_guarded_target_mps": 0.4264,
+      "recorded_disposition": "PATH_TIMEOUT",
+      "recorded_goal_error_m": 40.3978,
+      "replay_sha256": "98d6e6a7b7f8401bd031e7c97b96388f9b9058377a9c818c635f51942590c071",
+      "run_sha256": "133c47f579fbf6589e17d8eed516a4e01cd476d41d8c174ba410f53ac82181b0",
+      "ticks": {
+        "confirmed": 330,
+        "front_identity": 496,
+        "guarded_above_0p03": 318,
+        "recomputed_inputs": 318,
+        "selected": 318
+      }
+    },
+    {
+      "bag_sha256": {
+        "bag_0.db3": "c7563d5df86ab96e5d0ab87dd4e1dbc1cd0061b6480ade0cca41c4ee72291d33",
+        "metadata.yaml": "cdf1cdc81df586c03d3295ac8b499e1114f067c7ae536edc596bd4e15a5f0c02"
+      },
+      "directory": "388-replicate-head_on-operational-21-attempt-0",
+      "elapsed_range_s": {
+        "confirmed": [
+          24.492,
+          59.44
+        ],
+        "front_identity": [
+          15.24,
+          59.992
+        ],
+        "held": [
+          29.592,
+          31.44
+        ],
+        "selected": [
+          24.492,
+          29.94
+        ]
+      },
+      "hold_onsets_s": [
+        29.592,
+        29.992
+      ],
+      "mean_guarded_target_mps": 0.4082,
+      "recorded_disposition": "TIMEOUT",
+      "recorded_goal_error_m": 24.2063,
+      "replay_sha256": "aaa04ebbe67e00adcf117190125d2e9de526066241d39a88a15f53e14bcf62a2",
+      "run_sha256": "8567ae08380af80ec1b7634a59bfab147a8692c8cbe4e2eb7ce390ca0bdf2d87",
+      "ticks": {
+        "confirmed": 690,
+        "front_identity": 884,
+        "guarded_above_0p03": 106,
+        "held": 31,
+        "recomputed_inputs": 106,
+        "selected": 106
+      }
+    },
+    {
+      "bag_sha256": {
+        "bag_0.db3": "56e2f49e8cf6ea8333362b3c7c25ac9c146196e559549ce6cab3ce7765547ce2",
+        "metadata.yaml": "9e94daeb5fb0c1cd5cf2154b7400a02263d4a418fa46d28f4ea1e49d1d1dcad7"
+      },
+      "directory": "406-replicate-head_on-operational-03-attempt-0",
+      "elapsed_range_s": {
+        "confirmed": [
+          24.284,
+          59.232
+        ],
+        "front_identity": [
+          15.032,
+          59.984
+        ],
+        "held": [
+          30.384,
+          32.232
+        ],
+        "selected": [
+          24.284,
+          30.332
+        ]
+      },
+      "hold_onsets_s": [
+        30.384
+      ],
+      "mean_guarded_target_mps": 0.4113,
+      "recorded_disposition": "TIMEOUT",
+      "recorded_goal_error_m": 24.4349,
+      "replay_sha256": "6eb30ed65519191d53eee47349fe1144a5cdf4eac6a1c8cf0a40e416a19498fa",
+      "run_sha256": "87fa35492229950a81cfe5715d88fd952f2f00f04f08e6c8069b87ff044783d4",
+      "ticks": {
+        "confirmed": 689,
+        "front_identity": 886,
+        "guarded_above_0p03": 120,
+        "held": 37,
+        "recomputed_inputs": 120,
+        "selected": 120
+      }
+    },
+    {
+      "bag_sha256": {
+        "bag_0.db3": "54c25aeb219a8f46eaacb467200869a15a87f974bdff973c8c26aae9f5f2bb6d",
+        "metadata.yaml": "a44c10c98aee1279876b56c969fb0bfd7d4688fb107bcdb600619bfb1361ec9c"
+      },
+      "directory": "412-replicate-head_on-operational-12-attempt-0",
+      "elapsed_range_s": {
+        "confirmed": [
+          23.264,
+          58.116
+        ],
+        "front_identity": [
+          15.064,
+          59.964
+        ],
+        "held": [
+          36.164,
+          42.516
+        ],
+        "selected": [
+          26.42,
+          36.116
+        ]
+      },
+      "hold_onsets_s": [
+        36.164
+      ],
+      "mean_guarded_target_mps": 0.4346,
+      "recorded_disposition": "TIMEOUT",
+      "recorded_goal_error_m": 28.1729,
+      "replay_sha256": "0c56a027ed7858c4e20d1220a4402d35430b5c9aa765e737b9e26a76eb81a5fe",
+      "run_sha256": "6b5cc8da5dfdcd4a4db38fe66efd12ee9fbbd6ba2209efb6ba819aa0c5e84ba4",
+      "ticks": {
+        "confirmed": 682,
+        "front_identity": 879,
+        "guarded_above_0p03": 190,
+        "held": 126,
+        "recomputed_inputs": 190,
+        "selected": 190
+      }
+    },
+    {
+      "bag_sha256": {
+        "bag_0.db3": "aeb87bf75e9d9fc842b3543c89d33ed0a1c0a4d498f6a5ee73cf340cdfe77c9c",
+        "metadata.yaml": "448e8f00a3c06ff2491992f782de8f26863d154db55de6db92192cb349fb7c18"
+      },
+      "directory": "415-replicate-head_on-operational-20-attempt-0",
+      "elapsed_range_s": {
+        "confirmed": [
+          23.796,
+          40.044
+        ],
+        "front_identity": [
+          15.044,
+          40.044
+        ],
+        "selected": [
+          23.796,
+          40.044
+        ]
+      },
+      "hold_onsets_s": [],
+      "mean_guarded_target_mps": 0.4281,
+      "recorded_disposition": "PATH_TIMEOUT",
+      "recorded_goal_error_m": 40.749,
+      "replay_sha256": "b637f236bc29a5e81ad3eb10520c1dfda5beac8b9de8b800ba66b4a3283ddb25",
+      "run_sha256": "21bc099b17f236cad06b3ef6236af6dc39b2d4b5b96984e0923bb557bcaf2bf5",
+      "ticks": {
+        "confirmed": 320,
+        "front_identity": 493,
+        "guarded_above_0p03": 320,
+        "recomputed_inputs": 320,
+        "selected": 320
+      }
+    },
+    {
+      "bag_sha256": {
+        "bag_0.db3": "96aeecb5f42d04a8342e320c41470410e59d81cc0b7ab75d856b01951f9be4e4",
+        "metadata.yaml": "1c50ec19ab3bbb688dc3668f47cb5590a0bc5d4e33dffdc44f2787882989bcc7"
+      },
+      "directory": "420-replicate-head_on-operational-44-attempt-0",
+      "elapsed_range_s": {
+        "confirmed": [
+          23.012,
+          57.96
+        ],
+        "front_identity": [
+          15.06,
+          59.96
+        ],
+        "held": [
+          33.46,
+          39.712
+        ],
+        "selected": [
+          23.012,
+          33.412
+        ]
+      },
+      "hold_onsets_s": [
+        33.46
+      ],
+      "mean_guarded_target_mps": 0.4432,
+      "recorded_disposition": "TIMEOUT",
+      "recorded_goal_error_m": 27.4767,
+      "replay_sha256": "aa4e2a2709cf423499c3cfff662beb1077eefe822f9c260cd7abdba00e5a4851",
+      "run_sha256": "96621fbb50dfb6fa0dd672904ab67c02deff5cdbef1007f549ba24683b7ca14e",
+      "ticks": {
+        "confirmed": 687,
+        "front_identity": 885,
+        "guarded_above_0p03": 162,
+        "held": 123,
+        "recomputed_inputs": 162,
+        "selected": 162
+      }
+    },
+    {
+      "bag_sha256": {
+        "bag_0.db3": "9621e4ea7154884576876192d4b10083c1a8696c2208d69b6dc556d77d57f33d",
+        "metadata.yaml": "b6ef871dae280db3c4d6172c95acb1db35f71a4e2b6a73bf1c946027fedfdab3"
+      },
+      "directory": "457-replicate-head_on-operational-33-attempt-0",
+      "elapsed_range_s": {
+        "confirmed": [
+          23.808,
+          26.256
+        ],
+        "front_identity": [
+          15.156,
+          26.256
+        ],
+        "held": [
+          26.308,
+          59.956
+        ],
+        "selected": [
+          23.808,
+          26.256
+        ]
+      },
+      "hold_onsets_s": [
+        26.308
+      ],
+      "mean_guarded_target_mps": 0.4236,
+      "recorded_disposition": "TIMEOUT",
+      "recorded_goal_error_m": 29.8743,
+      "replay_sha256": "df7f40906d79848c0ccd1dca449cfdb8b4e0dd756c29b07e62d80723d10b3f65",
+      "run_sha256": "f5dc56ee5157f634a1e8cfba369ad16aeac0fee206566f6dd1fe4698d28d729c",
+      "ticks": {
+        "confirmed": 50,
+        "front_identity": 219,
+        "guarded_above_0p03": 50,
+        "held": 659,
+        "recomputed_inputs": 50,
+        "selected": 50
+      }
+    },
+    {
+      "bag_sha256": {
+        "bag_0.db3": "436e0a45d82fe0e7fae5a736cd37d32443be0ba3df0ef44b628bd9a5ea743599",
+        "metadata.yaml": "712cfbf1fba374eed3e5d824e2eaefb32aeef10f30501a27bf393b92bbc91b52"
+      },
+      "directory": "471-replicate-head_on-operational-07-attempt-0",
+      "elapsed_range_s": {
+        "confirmed": [
+          22.896,
+          25.544
+        ],
+        "front_identity": [
+          14.944,
+          25.544
+        ],
+        "held": [
+          23.196,
+          23.396
+        ],
+        "selected": [
+          23.096,
+          23.344
+        ]
+      },
+      "hold_onsets_s": [
+        23.196,
+        23.396
+      ],
+      "mean_guarded_target_mps": 0.3479,
+      "recorded_disposition": "BLOCKED_TIMEOUT",
+      "recorded_goal_error_m": 40.752,
+      "replay_sha256": "71278dcffa955bf48b1a0e0f6d4a997e5747d7754d845dd301c18cdb1cd0579d",
+      "run_sha256": "38b1d93bd42fa40ef0c39e755a187af53e459a84909205f4ec84a8b485b62ff3",
+      "ticks": {
+        "confirmed": 54,
+        "front_identity": 210,
+        "guarded_above_0p03": 4,
+        "held": 3,
+        "recomputed_inputs": 4,
+        "selected": 4
+      }
+    },
+    {
+      "bag_sha256": {
+        "bag_0.db3": "a646780e98df5d75b30fdde3a152d708f5ff0c7dd3b6b14314835142f2cce515",
+        "metadata.yaml": "61c3368ee1208e5593570e516b8006fc8035753c9bcbdbc1cef39261163f5b65"
+      },
+      "directory": "474-replicate-head_on-operational-17-attempt-0",
+      "elapsed_range_s": {
+        "confirmed": [
+          23.464,
+          39.456
+        ],
+        "front_identity": [
+          15.056,
+          39.456
+        ],
+        "selected": [
+          25.712,
+          39.456
+        ]
+      },
+      "hold_onsets_s": [],
+      "mean_guarded_target_mps": 0.4373,
+      "recorded_disposition": "PATH_TIMEOUT",
+      "recorded_goal_error_m": 40.343,
+      "replay_sha256": "43cc42fcdf942b1510e9af5ba52a905b9bd27d8e7edd25c8b78a8555ea9dd810",
+      "run_sha256": "90abac3ddc3cb4fc408f803df00e590aa386d4b9be35374527601f2709b424ae",
+      "ticks": {
+        "confirmed": 316,
+        "front_identity": 481,
+        "guarded_above_0p03": 272,
+        "recomputed_inputs": 272,
+        "selected": 272
+      }
+    }
+  ],
+  "development": [
+    {
+      "bag_sha256": {
+        "bag_0.db3": "a9ef05c228e5b34c4895b27989dfb0b8a6752248b779057918578041d4f03f4c",
+        "metadata.yaml": "87edee139adb27e2b4c1ffa797e3a2d56158cfd37237cfa3c64028f34e741074"
+      },
+      "directory": "replicate-head_on-00",
+      "elapsed_range_s": {
+        "confirmed": [
+          23.452,
+          58.352
+        ],
+        "front_identity": [
+          14.6,
+          59.952
+        ],
+        "held": [
+          35.152,
+          40.452
+        ],
+        "selected": [
+          25.264,
+          35.1
+        ]
+      },
+      "hold_onsets_s": [
+        35.152
+      ],
+      "mean_guarded_target_mps": 0.4169,
+      "recorded_disposition": "TIMEOUT",
+      "recorded_goal_error_m": 29.9485,
+      "replay_sha256": "97aa9fa6e379899f8335f8a34c6f31928a32a48f92dce4777c52676a8b0451a7",
+      "run_sha256": "9efc4d2e5fe3606a50535183cf0197674a89aa754564e5556866df14726490e7",
+      "ticks": {
+        "confirmed": 689,
+        "front_identity": 898,
+        "guarded_above_0p03": 196,
+        "held": 106,
+        "recomputed_inputs": 196,
+        "selected": 196
+      }
+    },
+    {
+      "bag_sha256": {
+        "bag_0.db3": "7359e9b6f21a2f129ee66ccc8247b25e7abe23d4029bab400fc5f30780f81d05",
+        "metadata.yaml": "c217f37329137e22988d1532c01c6b4dd41bb0b2504c048e03740515f000bc4b"
+      },
+      "directory": "dev-passage-east-00",
+      "elapsed_range_s": {},
+      "hold_onsets_s": [],
+      "mean_guarded_target_mps": null,
+      "recorded_disposition": "ARRIVED",
+      "recorded_goal_error_m": 0.0808,
+      "replay_sha256": "d7d2f9de884f1763dc3122b1aae2da9ce7d0943ec78e4b7fb6bced7814ffdf4e",
+      "run_sha256": "749b795fff5deab781df3e58e640d9799a04e6a5d08c23896904edd8b315f3f9",
+      "ticks": {}
+    },
+    {
+      "bag_sha256": {
+        "bag_0.db3": "0e3e97810145576497c25cb26809a9d0c0641ada4cb7aca0d26b22aa367a3ed5",
+        "metadata.yaml": "b096d8eca810e9c7e9827d89e2bfc776543a5d77c14ccf8e2ac04169f9b75a89"
+      },
+      "directory": "dev-passage-west-00",
+      "elapsed_range_s": {
+        "confirmed": [
+          22.692,
+          57.64
+        ],
+        "front_identity": [
+          14.94,
+          59.992
+        ]
+      },
+      "hold_onsets_s": [],
+      "mean_guarded_target_mps": null,
+      "recorded_disposition": "ARRIVED",
+      "recorded_goal_error_m": 0.073,
+      "replay_sha256": "d4063b139b297b41d8e1a6b6a21165f5cffb3742e381d1e3023d78098246f85c",
+      "run_sha256": "2c7917e7c4d0d134c56f56bc2c995e436de8b20c46233512d9f37a362672b37f",
+      "ticks": {
+        "confirmed": 700,
+        "front_identity": 901
+      }
+    },
+    {
+      "bag_sha256": {
+        "bag_0.db3": "3baedfa77269f8144e4db7259d1a8e8710032b073b89a71de218dba67d39b7b5",
+        "metadata.yaml": "cd1cd2de04fc20dee77e95c7b243ab665b755504d4a2d3e01e7dea39de375ef5"
+      },
+      "directory": "replicate-head_on-01",
+      "elapsed_range_s": {
+        "confirmed": [
+          24.144,
+          58.996
+        ],
+        "front_identity": [
+          14.944,
+          59.996
+        ],
+        "held": [
+          27.044,
+          28.944
+        ],
+        "selected": [
+          24.144,
+          26.996
+        ]
+      },
+      "hold_onsets_s": [
+        27.044
+      ],
+      "mean_guarded_target_mps": 0.4026,
+      "recorded_disposition": "TIMEOUT",
+      "recorded_goal_error_m": 23.8519,
+      "replay_sha256": "7c827d7d4e3c021ead70b25252f04a86361ed82dacd4c218398170fafe0baccb",
+      "run_sha256": "205a1c0967807b67143a4cb3eb8a89b3f140f860a5c8219b53cd949931f76153",
+      "ticks": {
+        "confirmed": 688,
+        "front_identity": 890,
+        "guarded_above_0p03": 58,
+        "held": 39,
+        "recomputed_inputs": 58,
+        "selected": 58
+      }
+    },
+    {
+      "bag_sha256": {
+        "bag_0.db3": "9dc81103649c06d058265dd5f2a54dee6222a07fbae24e31c929e83d7a83d6a8",
+        "metadata.yaml": "4ca31400a6465bf33809522727691f4739918418c7f90741aad3f9d79fbca72e"
+      },
+      "directory": "dev-passage-east-01",
+      "elapsed_range_s": {},
+      "hold_onsets_s": [],
+      "mean_guarded_target_mps": null,
+      "recorded_disposition": "ARRIVED",
+      "recorded_goal_error_m": 0.0782,
+      "replay_sha256": "77cac909d90380761f0eb66b497e8e76754839662fa205d8014ae1df668c928e",
+      "run_sha256": "60c6bb814fe99322556f5acbe8a517dd0af64a25362c6aeb91c1614106281d0d",
+      "ticks": {}
+    },
+    {
+      "bag_sha256": {
+        "bag_0.db3": "e75ea590fb9e45d75ca435f0130bc3b7105b2f4bf44ed0f950977643ff996bcc",
+        "metadata.yaml": "0a7cd2725334154b701fcdb71f3df8b51e54594b146fc6eca6e85d01461cde96"
+      },
+      "directory": "dev-passage-west-01",
+      "elapsed_range_s": {
+        "confirmed": [
+          22.76,
+          57.708
+        ],
+        "front_identity": [
+          14.908,
+          59.96
+        ]
+      },
+      "hold_onsets_s": [],
+      "mean_guarded_target_mps": null,
+      "recorded_disposition": "ARRIVED",
+      "recorded_goal_error_m": 0.0804,
+      "replay_sha256": "49a85b7cdeee234765a98a9dd63d0699312cb18de09e6135bf38064c3c090c7f",
+      "run_sha256": "55926bbd32f07dbb073c83ca6365d192513b494f0e0cc0403d4742427842b54a",
+      "ticks": {
+        "confirmed": 700,
+        "front_identity": 902
+      }
+    },
+    {
+      "bag_sha256": {
+        "bag_0.db3": "fd5b703248fd9738bac16044df7f1c731b1c00bdc92200b4923796214f1b6eb0",
+        "metadata.yaml": "c648af810b881f558da9e0da3883143b13666d40f9e3ec4bd1ae81b1c4c0a0fc"
+      },
+      "directory": "replicate-head_on-02",
+      "elapsed_range_s": {
+        "front_identity": [
+          15.064,
+          23.164
+        ]
+      },
+      "hold_onsets_s": [],
+      "mean_guarded_target_mps": null,
+      "recorded_disposition": "COLLISION",
+      "recorded_goal_error_m": 43.3252,
+      "replay_sha256": "a666c6fac18969c816966266b982715bc48ff72c1c43d92f25839efed1ae7dae",
+      "run_sha256": "0558e88a014f6fd3f8d7b62de605b05a806413f13b86ba83bb77760a6f780223",
+      "ticks": {
+        "front_identity": 160
+      }
+    },
+    {
+      "bag_sha256": {
+        "bag_0.db3": "322653124c93cb9c0fb25e761a46d238be47abcea399c9429c8c6c1bb14aa0f2",
+        "metadata.yaml": "428d08538eb7502e8ac2021f4798a90c2916085c2a8ce979c0a0d195d2e4711e"
+      },
+      "directory": "dev-passage-east-02",
+      "elapsed_range_s": {},
+      "hold_onsets_s": [],
+      "mean_guarded_target_mps": null,
+      "recorded_disposition": "ARRIVED",
+      "recorded_goal_error_m": 0.0733,
+      "replay_sha256": "a83efb5ca6b59fa6e7686da18735d54920b907d74556963e9a2cf2f4bdc7fe77",
+      "run_sha256": "f7a3dc1a4b72a9f8fd68da17e46b4735edc8ef8f4de30bdaede146afdcefb5de",
+      "ticks": {}
+    },
+    {
+      "bag_sha256": {
+        "bag_0.db3": "dfd46b8d73fe0e06d77182bb9405fcb8564ead252c2d10eaeb724cdd3e25902c",
+        "metadata.yaml": "4a34c3e1f02cf7d6d79a0dbe9b28e4e5f156f693a90da9da15cd86070e0833f1"
+      },
+      "directory": "dev-passage-west-02",
+      "elapsed_range_s": {},
+      "hold_onsets_s": [],
+      "mean_guarded_target_mps": null,
+      "recorded_disposition": "COLLISION",
+      "recorded_goal_error_m": 34.9433,
+      "replay_sha256": "8d238f560e41343071fab9887c70c7c75afda70021228614606d945e716434a5",
+      "run_sha256": "ef0762f5d04c94ebe606b2fc636746faaf52dd0d2c23f22a962336cebaa3d1e4",
+      "ticks": {}
+    }
+  ],
+  "scope": "First 60 seconds at archived poses. Selected paths and seed7 targets precede the final shield. Physical outcomes belong to the recorded controller.",
+  "source_indexes": {
+    ".cowork/m5/live-OjRTgO8O/output/study/development/report.json": "e70af20855b1a8403d8271f7d1bcd515cf5dc090740ecd3609d488dbec7e43b8",
+    ".cowork/m6/replication/primary/results.json": "fa31a99b37e1d7b6e7e7105418b956811448df393a17dba7747d8651e9569789"
+  }
+}
