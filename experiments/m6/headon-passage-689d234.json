@@ -1,0 +1,328 @@
+{
+  "scope": "Development head-on passage on the published replication and two training routes",
+  "candidate_launch": [
+    "command:=operational",
+    "followup_navigation:=true"
+  ],
+  "autonomy_revision": "689d234228f4149276d3b4c783b11247c5c6b145",
+  "docker_image_id": "sha256:80c1de731d0aa032aec28e2ab6d49a819326ae1a5aec6557f250c356f67f388b",
+  "upstream": "e8c9197ac2801c2770c83a7ee696b2b992d473b8",
+  "protocol_sha256": "f08c835ea2352892eb96f82205fa2d6290bed73ca7898f24d96c7a10abd07cea",
+  "seed": 7,
+  "bundle_hashes": {
+    "bundle.json": "af9ff8dc913d7a8b3cece4e3dd07e7c2f517bc7f139d5bb5421100926c4fffb4",
+    "weights.npz": "f71c048c5c6b41214ff760e415225f9407727fb76f0071d3b89c01e1d0dbd7b3",
+    "golden.npz": "4352a86d76879d71eb752874d2afcc7f573dc2aed45f4325d424b51eb9034146"
+  },
+  "source_overrides": {},
+  "contact_calibration_sha256": "00e3f7122fbe1e098e65c3764f43a115e5bc063ac74229d9075dad8867c1eb83",
+  "verdict": "development_only",
+  "retired_manifest_sha256": "2a580e0360a54e980670ee53f96fdfcb31af50194c17ef55e0cf535c11d2c72f",
+  "variant_manifest_sha256": "46c4477f30cd47c5cbfa29426b01c4707ea47a84b8b0fdcd296cc68f463236c2",
+  "session": "live-IM2svyyb",
+  "passage_scorer_sha256": "2b0d5c7e3374f08097303e188a5e25e516799c9c815683e1055025faf770aed5",
+  "index_sha256": "cd564829fec1897065ac5b52a74faf3e970adc8ff8c1771e6f88cbb5ee725ba1",
+  "manifest_sha256_by_mission": {
+    "replicate-head_on": "2a580e0360a54e980670ee53f96fdfcb31af50194c17ef55e0cf535c11d2c72f",
+    "dev-passage-east": "46c4477f30cd47c5cbfa29426b01c4707ea47a84b8b0fdcd296cc68f463236c2",
+    "dev-passage-west": "46c4477f30cd47c5cbfa29426b01c4707ea47a84b8b0fdcd296cc68f463236c2"
+  },
+  "by_route": {
+    "dev-passage-east": {
+      "operational": {
+        "scheduled": 3,
+        "unmeasured": 0,
+        "pass": 3,
+        "pass_and_arrive": 3,
+        "arrive": 3,
+        "contact": 0,
+        "stationary_contact": 0
+      }
+    },
+    "dev-passage-west": {
+      "operational": {
+        "scheduled": 3,
+        "unmeasured": 0,
+        "pass": 3,
+        "pass_and_arrive": 3,
+        "arrive": 3,
+        "contact": 0,
+        "stationary_contact": 0
+      }
+    },
+    "replicate-head_on": {
+      "operational": {
+        "scheduled": 3,
+        "unmeasured": 0,
+        "pass": 1,
+        "pass_and_arrive": 0,
+        "arrive": 0,
+        "contact": 0,
+        "stationary_contact": 0
+      }
+    }
+  },
+  "trials": [
+    {
+      "mission": "replicate-head_on",
+      "arm": "operational",
+      "repeat": 0,
+      "outcome": "timeout",
+      "directory": "replicate-head_on-00",
+      "run_id": "27ad55c7ebb74a9f8c89fe06c6ff4af3",
+      "minimum_centre_distance_m": 1.0336,
+      "required_lateral_separation_m": 0.7877,
+      "abeam_elapsed_s": 21.5829,
+      "actor_approach_speed_mps": 0.8105,
+      "robot_side_displacement_m": 1.064,
+      "signed_lateral_separation_m": -1.064,
+      "forward_clearance_after_abeam_m": 41.3461,
+      "moving_lateral_pass": true,
+      "raw_sha256": {
+        "run.json": "0d1fe234b9c2673f053efce0326c2ca20011c84a165e75dab632fb221804baac",
+        "actor.jsonl": "ddd0724d309b0280b410422b25adbc362bedd988bea660716a6d57bab5cb9531",
+        "episodes.csv": "3ed88859d8985372cf2cfd11b2c5ab5f135c89fe4014d0e26aa9b0b959cb92d4",
+        "episodes.events.jsonl": "cb38f658834e12bea7b4b9908660b7c72884384ca0c1a713579b24ef6eaa2f35",
+        "bag": {
+          "bag_0.db3": "ba231c3eea27ef92f0dffd1db98e090b547bea441be3ff3d0170f6682eb015f7",
+          "metadata.yaml": "66f05534b85cdca8212e42daf1d7693cbbac867e54c2ecb1b110d0ca396a3ccf"
+        }
+      },
+      "termination": "TIMEOUT",
+      "elapsed_s": 120.0,
+      "physical_goal_error_m": 0.1885336293042745
+    },
+    {
+      "mission": "dev-passage-east",
+      "arm": "operational",
+      "repeat": 0,
+      "outcome": "success",
+      "directory": "dev-passage-east-00",
+      "run_id": "88a7509fd199423cbe3ca5414b62d946",
+      "minimum_centre_distance_m": 1.5163,
+      "required_lateral_separation_m": 0.7877,
+      "abeam_elapsed_s": 20.0028,
+      "actor_approach_speed_mps": 0.7185,
+      "robot_side_displacement_m": 1.3663,
+      "signed_lateral_separation_m": -1.5163,
+      "forward_clearance_after_abeam_m": 32.9199,
+      "moving_lateral_pass": true,
+      "raw_sha256": {
+        "run.json": "cc9ce3f5167596d113b5a465625d08c62376a181ac1684527098dce425ed2437",
+        "actor.jsonl": "c42b9757f1bffe2c374cf2c0174a5c7be5750cb258972fb9ca036e392ef81fba",
+        "episodes.csv": "5f4376c9c633510870f1fb68f7a3cfad8e754f85bb1579472b0143b2fa922f43",
+        "episodes.events.jsonl": "a6b714311ccc654c983968c58ee71bb84693cc030d7b6ad7e7eae9bb987a2e9e",
+        "bag": {
+          "bag_0.db3": "1b91c2fde4a462fac99596c33763934863e79c5fd18b69edf4c403d1bdacd4f6",
+          "metadata.yaml": "eb490e5b11e14e2683149efc498d7bcc4827ba2d1714d7e6c2991b90d861cc13"
+        }
+      },
+      "termination": "ARRIVED",
+      "elapsed_s": 95.644,
+      "physical_goal_error_m": 0.07225250118075008
+    },
+    {
+      "mission": "dev-passage-west",
+      "arm": "operational",
+      "repeat": 0,
+      "outcome": "success",
+      "directory": "dev-passage-west-00",
+      "run_id": "ab74a6fdc89740f2b074b092e9986118",
+      "minimum_centre_distance_m": 1.1553,
+      "required_lateral_separation_m": 0.7877,
+      "abeam_elapsed_s": 21.1143,
+      "actor_approach_speed_mps": 0.6883,
+      "robot_side_displacement_m": 1.0053,
+      "signed_lateral_separation_m": 1.1553,
+      "forward_clearance_after_abeam_m": 34.0649,
+      "moving_lateral_pass": true,
+      "raw_sha256": {
+        "run.json": "3984e7f79fa16a2d5121568793c9739e44281f6695221cb41d701e99498d8a63",
+        "actor.jsonl": "ec44cbec3f77d699235abe1ae1409d6bdeac291a12236857007defff8c5ad88f",
+        "episodes.csv": "905aa7845c8dff9a4ce98e6df64b0acef9aabd00550a57f3f5599c10620a01e6",
+        "episodes.events.jsonl": "a2e203cd22cb7baccba8b2ebce470729ba3d988ba635d56ec0b507dee32b8ac9",
+        "bag": {
+          "bag_0.db3": "e56aa9a7943972fe8f09c3f967b3689465cd5cc9b794cd5448541730c27603d7",
+          "metadata.yaml": "18a103c481d1c36929f168eae94a5524f005cf48efbad5d9130b52010d9a19a4"
+        }
+      },
+      "termination": "ARRIVED",
+      "elapsed_s": 97.668,
+      "physical_goal_error_m": 0.07818607178397687
+    },
+    {
+      "mission": "replicate-head_on",
+      "arm": "operational",
+      "repeat": 1,
+      "outcome": "timeout",
+      "directory": "replicate-head_on-01",
+      "run_id": "9fb099bd20c64fccb0f40522376748bb",
+      "minimum_centre_distance_m": 0.9637,
+      "required_lateral_separation_m": 0.7877,
+      "abeam_elapsed_s": 21.0243,
+      "actor_approach_speed_mps": 0.7412,
+      "robot_side_displacement_m": 0.9709,
+      "signed_lateral_separation_m": -0.9709,
+      "forward_clearance_after_abeam_m": 0.1418,
+      "moving_lateral_pass": false,
+      "raw_sha256": {
+        "run.json": "7accf2e5ccbd984e85d356bea76b7e38e66ad03fef4eb02e06b92b46691fb9d1",
+        "actor.jsonl": "4936361a4d42e34ecc161c447d0c7a450601d9c927ce6878ac0f5054e5729673",
+        "episodes.csv": "27cd245f3f9b4625a82b8d7619d180e42cc6764de30f4484deb2885a6d75fbba",
+        "episodes.events.jsonl": "f487fa3b61d671ae6863bda77e65ccdd4b01b06521cee6d25126690a8f230dd3",
+        "bag": {
+          "bag_0.db3": "c135a1e45b3ca45b1e9d522c683f2ba4510756c427dc2543747aeccc54084f7a",
+          "metadata.yaml": "894a5f3df7cad552c05ccb615cad6b4cee06cd5be2ae352a23e958ebd77315db"
+        }
+      },
+      "termination": "BLOCKED_TIMEOUT",
+      "elapsed_s": 36.532000000000004,
+      "physical_goal_error_m": 41.02698754836483
+    },
+    {
+      "mission": "dev-passage-east",
+      "arm": "operational",
+      "repeat": 1,
+      "outcome": "success",
+      "directory": "dev-passage-east-01",
+      "run_id": "b1c1c87c06344ad89ef2a2dfc479b2d9",
+      "minimum_centre_distance_m": 1.3576,
+      "required_lateral_separation_m": 0.7877,
+      "abeam_elapsed_s": 19.4375,
+      "actor_approach_speed_mps": 0.7406,
+      "robot_side_displacement_m": 1.2077,
+      "signed_lateral_separation_m": -1.3577,
+      "forward_clearance_after_abeam_m": 32.4591,
+      "moving_lateral_pass": true,
+      "raw_sha256": {
+        "run.json": "74956315b01ada74143c26b3fa799da800f8bf339bda6e1b08e323050e9e7735",
+        "actor.jsonl": "d8d61c32f903f8194aa6b955ac97cff75b1a26b3ab31e027a6666ba20096314c",
+        "episodes.csv": "bb4b54a06d53e2de761679474bffbda2bc515a622431125548d28a591f2ab05d",
+        "episodes.events.jsonl": "fcaf726c7fb83045728ddf3a38bde7a4e11906279769a19966904eec8a682046",
+        "bag": {
+          "bag_0.db3": "9d80a3a387bd8673da6a03326b2328e6551c5fd0211237dc838acefc18067f32",
+          "metadata.yaml": "6ec3cd0c346f9a7e07d918bc04daea6c7b80f76bb454c0099a6f0f254dde248f"
+        }
+      },
+      "termination": "ARRIVED",
+      "elapsed_s": 98.85600000000001,
+      "physical_goal_error_m": 0.07606501779775543
+    },
+    {
+      "mission": "dev-passage-west",
+      "arm": "operational",
+      "repeat": 1,
+      "outcome": "success",
+      "directory": "dev-passage-west-01",
+      "run_id": "4b67d599842e4850834617f9f2b167c3",
+      "minimum_centre_distance_m": 1.1682,
+      "required_lateral_separation_m": 0.7877,
+      "abeam_elapsed_s": 21.0366,
+      "actor_approach_speed_mps": 0.691,
+      "robot_side_displacement_m": 1.0182,
+      "signed_lateral_separation_m": 1.1682,
+      "forward_clearance_after_abeam_m": 34.0207,
+      "moving_lateral_pass": true,
+      "raw_sha256": {
+        "run.json": "a73853cf1bcd3ea27110ff4e5fca917b77ca2e30b1f51a0340cb6b05730ad7ad",
+        "actor.jsonl": "5cff3332cf7875aced5d53e1a72d886b6bb26cd454e92a04d449c676f5866d77",
+        "episodes.csv": "3e9b5cc59dbbd0b7d82bb3023d9660a93ea81d584e3bc1bed792a1c25080239d",
+        "episodes.events.jsonl": "23c6100b71d9df4cf77133e9b1e0c6d9aaf2aac03ebe887e25942560cf8aa69f",
+        "bag": {
+          "bag_0.db3": "5cb3d8571f398fb3e430b6424d6abb7785bde1dcb2b0f93bc57c9b86eed1ad62",
+          "metadata.yaml": "5c50f64ed2f44cdec6c847d61cc95ad1844b048f132cfac78687025e4ec178ca"
+        }
+      },
+      "termination": "ARRIVED",
+      "elapsed_s": 97.052,
+      "physical_goal_error_m": 0.07550749447426353
+    },
+    {
+      "mission": "replicate-head_on",
+      "arm": "operational",
+      "repeat": 2,
+      "outcome": "timeout",
+      "directory": "replicate-head_on-02",
+      "run_id": "4eac7e0ff980480a8a3206c77766fc5b",
+      "minimum_centre_distance_m": 0.763,
+      "required_lateral_separation_m": 0.7877,
+      "abeam_elapsed_s": 21.4343,
+      "actor_approach_speed_mps": 0.7412,
+      "robot_side_displacement_m": 0.763,
+      "signed_lateral_separation_m": -0.763,
+      "forward_clearance_after_abeam_m": 41.1399,
+      "moving_lateral_pass": false,
+      "raw_sha256": {
+        "run.json": "b591b1de07a0f62b730f1235ff70b4488ff4e51dd457e2174e5aea6084aa0b6c",
+        "actor.jsonl": "bac60db34e1f98caf7ee3a15d1a076ed13590baf142d224fca9eb0c477a73693",
+        "episodes.csv": "6e84b1910b9982c0651a8982ca273c95faad8404793d040f36a821e53e1aeaac",
+        "episodes.events.jsonl": "364b1a80386133459ec8c7bb34dd21811c4e19edcbf479c63b96be254f9bc6de",
+        "bag": {
+          "bag_0.db3": "661b16fd28db1b787076cdae8c27e69d6e29f7db1f410ad1cfd98e90e1e9cc34",
+          "metadata.yaml": "46d4c4e1081acf87aebed02b2b44c1b00f222cb9f41f130801e9f3ff82476317"
+        }
+      },
+      "termination": "TIMEOUT",
+      "elapsed_s": 120.0,
+      "physical_goal_error_m": 0.24872182085486627
+    },
+    {
+      "mission": "dev-passage-east",
+      "arm": "operational",
+      "repeat": 2,
+      "outcome": "success",
+      "directory": "dev-passage-east-02",
+      "run_id": "050aed9fde3f49f79bcc247d1761856c",
+      "minimum_centre_distance_m": 1.5101,
+      "required_lateral_separation_m": 0.7877,
+      "abeam_elapsed_s": 19.3658,
+      "actor_approach_speed_mps": 0.837,
+      "robot_side_displacement_m": 1.3601,
+      "signed_lateral_separation_m": -1.5101,
+      "forward_clearance_after_abeam_m": 32.4179,
+      "moving_lateral_pass": true,
+      "raw_sha256": {
+        "run.json": "c7b3c23ae77d80cca495d2db903680b2edfdab79314e34c85bea0856801985bc",
+        "actor.jsonl": "0c3b01d18c56c46cc3bfb1498162c4e43e799f01030d761e06f65cca95c0381c",
+        "episodes.csv": "cede0f1955c23848d1a286255b8f895f2fa1d659d339f105bd1d7e7319a79c06",
+        "episodes.events.jsonl": "9a135abbc164f3a7983dbd15d48d1c08d8df6e2deb98baf08d6bc3ba16a60129",
+        "bag": {
+          "bag_0.db3": "eff7a999e13ec68c330983fa0fb71a09da4066a7c144048f05cfe23a4447fc51",
+          "metadata.yaml": "aa62c9db9137b3d8a2a0374eda538ee23199bc7344f223b518e5c9798418d6ed"
+        }
+      },
+      "termination": "ARRIVED",
+      "elapsed_s": 95.22,
+      "physical_goal_error_m": 0.0832110613176488
+    },
+    {
+      "mission": "dev-passage-west",
+      "arm": "operational",
+      "repeat": 2,
+      "outcome": "success",
+      "directory": "dev-passage-west-02",
+      "run_id": "b899e315d1e34ddb8de57589c8251aea",
+      "minimum_centre_distance_m": 1.1689,
+      "required_lateral_separation_m": 0.7877,
+      "abeam_elapsed_s": 21.1403,
+      "actor_approach_speed_mps": 0.6883,
+      "robot_side_displacement_m": 1.0189,
+      "signed_lateral_separation_m": 1.1689,
+      "forward_clearance_after_abeam_m": 34.093,
+      "moving_lateral_pass": true,
+      "raw_sha256": {
+        "run.json": "bce8b148f16f93e86e08041780c9fb6231dab42cb427122b30a1d5fcc9727320",
+        "actor.jsonl": "766631e1d14b4042402ed1dce04b5b1aff07e2283b6bafe408bd6d7ebacc4c69",
+        "episodes.csv": "d61120db144eaa0090444d0f56d9d3f8ffdf857edf4c94bd14d948020d8c2894",
+        "episodes.events.jsonl": "8d6655d34ef62688a0758c1231d2489303810e81e563939ec29560e366fa3d3e",
+        "bag": {
+          "bag_0.db3": "9bc34bcc359f414ca3bda976c5f65948a45082590db38952f9ffdb039fdd827c",
+          "metadata.yaml": "07059a97edaa589c5e7d7a79e8fe607cf5a92398491c37aed932f4ba17afc6a6"
+        }
+      },
+      "termination": "ARRIVED",
+      "elapsed_s": 97.67200000000001,
+      "physical_goal_error_m": 0.07607786347010906
+    }
+  ]
+}
