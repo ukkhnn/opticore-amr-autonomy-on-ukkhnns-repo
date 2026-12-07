@@ -152,3 +152,39 @@ def test_reversing_a_visible_lane_at_a_bend_uses_motion_across_the_downstream_ai
     assert choice(.2, blocked_side=.68).track_id == 4
     # The opposite exit still requires the ordinary full raw sweep.
     assert choice(.36, blocked_side=-.68).track_id is None
+
+
+@pytest.mark.parametrize("heading", [0., 2.3])
+@pytest.mark.parametrize("side", [-1., 1.])
+def test_straight_lane_retains_a_visible_exit_clear_of_the_predicted_track(heading, side):
+    c, s = math.cos(heading), math.sin(heading)
+    rotation = np.array([[c, -s], [s, c]])
+    robot = RobotState(1., -2., heading, .4, 0.)
+    origin = np.array([robot.x, robot.y])
+    route = [tuple(origin), tuple(origin + rotation @ [15., 0.])]
+    state = path_state(route, robot, .65)
+    angles = np.linspace(-math.pi, math.pi, 720)
+    coverage = angles, np.ones(720, dtype=bool), np.array([.25, 0.]), np.full(720, 8.)
+
+    def choose(lateral, *, blocked=None, speed=.4):
+        guide = OncomingPass()
+        stamp = guide.stamp = 1.2
+        center = origin + rotation @ [6.5, side * 1.04]
+        velocity = rotation @ [-.75, side * lateral]
+        track = SimpleNamespace(track_id=4, x=center[0], y=center[1], vx=velocity[0],
+                                vy=velocity[1], radius=.23, last_seen=stamp)
+        guide.tracker.tracks = [track]
+        guide.history[4] = [(t, center + velocity * (t - stamp)) for t in np.linspace(0., stamp, 13)]
+        points = np.empty((0, 2)) if blocked is None else np.array([[2.5, blocked * side]])
+        moving = RobotState(robot.x, robot.y, heading, speed, 0.)
+        guide.acquire(moving, route, state, heading, 15., -.8 * side, points, coverage)
+        return guide
+
+    assert choose(-.15).track_id is None
+    assert choose(-.15, speed=.15).track_id == 4
+    # The centre clears the lane at abeam, but its radius still overlaps at the rear.
+    assert choose(-.17).track_id == 4
+    hazard = choose(-.27)
+    assert hazard.track_id == 4 and hazard.offset * side > 0.
+    assert choose(-.15, blocked=-.8).track_id == 4
+    assert choose(-.27, blocked=.92).track_id is None
