@@ -1,0 +1,9 @@
+# Straight passing lane replay
+
+The controller at `e6230fa` keeps a visible side lane when the measured oncoming object clears it through the encounter. The comparison against `ee91d19` used the same filtered poses, velocities, A* revisions, raw LiDAR and actor proposals from 147 closed recordings. The new controller was replayed on those inputs. Arrival and contact for its resulting trajectory still require a closed-loop run.
+
+Of 77,895 comparable target commands, 142 differed on the eastbound development run that ended in stationary contact. The first change occurred at 14.092 s. Of the changed commands, 137 occurred by the recorded contact at 20.932 s and five occurred during recorder shutdown. The earlier 79 cases and the other 67 comparison runs had zero changed commands.
+
+The measured eastbound actor remained 1.475 m from the centre of the original passing lane at the predicted encounter 6.002 s after the LiDAR timestamp. The fitted prediction gave 0.858 m against the 0.735 m footprint and track-radius threshold. In the oblique control named `dev-oncoming-north`, the actor crossed the mission centreline. Its measured separation from the original passing lane was 0.374 m at the predicted encounter, inside the 0.723 m threshold. The controller preserved that reversal. The finite-leg calculations in the witness use constant assumed robot speeds and list the interval actually covered by actor measurements. The synthetic counterparts are labelled separately.
+
+The replay CLI checks the 147 original run, bag, actor, event and trace hashes and reproduces the archived command comparison. Its docstring gives the invocation. [Replay CLI](../../scripts/m6/replay_straight_passing.py) · [Recording index and comparison](straight-passing-replay.json) · [Measured motion witness](straight-passing-witness.json)

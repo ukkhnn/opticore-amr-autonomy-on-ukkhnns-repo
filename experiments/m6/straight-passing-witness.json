@@ -1,0 +1,628 @@
+{
+  "scope": "Retrospective diagnostic at the recorded baseline acquisition. Constant-speed finite sweeps are assumptions. Only observed actor interpolation uses an actual trajectory. Records headed synthetic change the measured transverse velocity solely to test an opposing case.",
+  "units": "m, s, radians; margin = centre separation minus 0.49 m and the measured track radius",
+  "script_sha256": {
+    "opticore-east-straight-acquisition.py": "1a2fd2dd996428bb1a45eebc242b516f7ce3cda773c87ba3cf382d2e2e4f5c80",
+    "opticore-east-straight-counterexample.py": "5d2027299426f692666b6a3e811e1450c64dd22c2818f1713f2f0255cd6e7f9d",
+    "opticore-east-straight-oblique.py": "f59a1b0e922a97460cc75e57cc5089eb66f5a7134e3fa67dbb1589e6f913b452"
+  },
+  "receipt_sha256": "09a2548b12ef8d8ba0be458b98915c87406ea6d139ab232f7fd38f942a12e743",
+  "witnesses": [
+    {
+      "role": "same-aisle east",
+      "folder": ".cowork/m5/live-NnuZnqZh/output/study/development/dev-passage-east-01",
+      "source_sha256": {
+        "run.json": "8823c63978b2d5a4b81db06d905e5a4b14f86ea8d12dee4c246346e0176b1e6d",
+        "actor.jsonl": "dd396a78535fb00ee3d1d30aaef80c7826f038953f6cacfc607c472a6600593b",
+        "episodes.events.jsonl": "836651198e54d1a3d3bfff0f7dc8f652090b49f8988e69e29fd458995c4a6042",
+        "replay.jsonl": "8174ad08d012b9791c62318085aabaa1e62168ed4e71a0a03187eeeb3b0068a5",
+        "bag": {
+          "bag_0.db3": "0745efb087b19f1b9ec227b1281e91f4956586b6b50eeedf9cf3b5da2eab3b8e",
+          "metadata.yaml": "6b095e7d9eea47834701fd1cf82b31bf50e39bfe9e71ce0ed57d671efc204b22"
+        }
+      },
+      "session": "live-NnuZnqZh",
+      "case": "dev-passage-east-01",
+      "outcome": "collision",
+      "contact_end": 20.932000000000002,
+      "acqs": [
+        {
+          "t": 14.092000000000002,
+          "scan": 14.04,
+          "track": 19,
+          "incumbent": -0.8,
+          "sign": 1.0,
+          "chosen": 0.92,
+          "observed": true,
+          "straight": true,
+          "threatens": false,
+          "sustained": true,
+          "radius": 0.24496763450911746,
+          "threshold": 0.7349676345091174,
+          "speed": 0.3867156783441819,
+          "yaw_rate": -0.49039516233521063,
+          "along": 6.104881113280537,
+          "cross": 0.6137889488629719,
+          "predicted": 0.057634079752108436,
+          "horizon": 6.002453478342305,
+          "real_cross": 0.6749999087303862,
+          "real_future": 0.6749999087303865,
+          "forecast_minus_inc": 0.8576340797521085,
+          "curr_minus_inc": 1.413788948862972,
+          "true_forecast_minus_inc": 1.4749999087303864,
+          "history_span": 1.5999999999999979,
+          "track_lateral": -0.09265459051328732,
+          "true_lateral": 8.740285422481486e-16,
+          "observed_last": 21.14,
+          "axis_map": [
+            1.0,
+            4.7112877971872135e-17
+          ],
+          "median_thirds_track": [
+            0.7458782339566054,
+            0.6652879927866551,
+            0.6154304802950379
+          ],
+          "median_thirds_true": [
+            0.6749999087303862,
+            0.6749999087303862,
+            0.6749999087303862
+          ],
+          "legs": {
+            "1.05/2.10 at 0.450": {
+              "fit": {
+                "margin": 0.34363,
+                "t": 19.1485,
+                "covered": 5.0565
+              },
+              "tracker": {
+                "margin": 0.45212,
+                "t": 19.1485,
+                "covered": 5.0565
+              },
+              "stopped": {
+                "margin": 3.51213,
+                "t": 19.1485,
+                "covered": 5.0565
+              },
+              "measured": {
+                "margin": 0.78898,
+                "t": 19.1485,
+                "covered": 5.0565
+              }
+            },
+            "1.05/2.10 at 0.387": {
+              "fit": {
+                "margin": 0.12954,
+                "t": 19.97598,
+                "covered": 5.884
+              },
+              "tracker": {
+                "margin": 0.43835,
+                "t": 19.47506,
+                "covered": 5.884
+              },
+              "stopped": {
+                "margin": 3.51213,
+                "t": 19.97598,
+                "covered": 5.884
+              },
+              "measured": {
+                "margin": 0.74003,
+                "t": 19.7724,
+                "covered": 5.884
+              }
+            },
+            "1.05/2.10 at 0.150": {
+              "fit": {
+                "margin": -0.07282,
+                "t": 21.60891,
+                "covered": 15.1695
+              },
+              "tracker": {
+                "margin": 0.26373,
+                "t": 20.7219,
+                "covered": 15.1695
+              },
+              "stopped": {
+                "margin": 3.51213,
+                "t": 29.26151,
+                "covered": 15.1695
+              },
+              "measured": {
+                "margin": 0.65321,
+                "t": 21.036,
+                "covered": 7.048
+              }
+            },
+            "1.20/4.20 at 0.450": {
+              "fit": {
+                "margin": 0.16079,
+                "t": 19.66328,
+                "covered": 9.6804
+              },
+              "tracker": {
+                "margin": 0.45133,
+                "t": 19.18112,
+                "covered": 9.6804
+              },
+              "stopped": {
+                "margin": 1.63724,
+                "t": 23.77235,
+                "covered": 9.6804
+              },
+              "measured": {
+                "margin": 0.74003,
+                "t": 19.45663,
+                "covered": 7.048
+              }
+            },
+            "1.20/4.20 at 0.387": {
+              "fit": {
+                "margin": 0.13029,
+                "t": 19.99519,
+                "covered": 11.2645
+              },
+              "tracker": {
+                "margin": 0.43908,
+                "t": 19.45858,
+                "covered": 11.2645
+              },
+              "stopped": {
+                "margin": 1.63724,
+                "t": 25.3565,
+                "covered": 11.2645
+              },
+              "measured": {
+                "margin": 0.74003,
+                "t": 19.76219,
+                "covered": 7.048
+              }
+            },
+            "1.20/4.20 at 0.150": {
+              "fit": {
+                "margin": -0.12798,
+                "t": 21.57556,
+                "covered": 29.0411
+              },
+              "tracker": {
+                "margin": 0.21351,
+                "t": 20.70203,
+                "covered": 29.0411
+              },
+              "stopped": {
+                "margin": 1.63724,
+                "t": 43.13306,
+                "covered": 29.0411
+              },
+              "measured": {
+                "margin": 0.59883,
+                "t": 21.036,
+                "covered": 7.048
+              }
+            }
+          },
+          "synthetic": [
+            {
+              "v_cross": 0.0,
+              "forecast_gap": 1.41379,
+              "observed_lane": 0.0,
+              "registered": null,
+              "full_timed_margin": 0.67882
+            },
+            {
+              "v_cross": -0.093,
+              "forecast_gap": 0.85556,
+              "observed_lane": 0.0,
+              "registered": null,
+              "full_timed_margin": 0.12824
+            },
+            {
+              "v_cross": -0.16,
+              "forecast_gap": 0.4534,
+              "observed_lane": 0.92,
+              "registered": 19,
+              "full_timed_margin": -0.26801
+            },
+            {
+              "v_cross": -0.2,
+              "forecast_gap": 0.2133,
+              "observed_lane": 0.92,
+              "registered": 19,
+              "full_timed_margin": -0.50224
+            },
+            {
+              "v_cross": -0.24,
+              "forecast_gap": 0.0268,
+              "observed_lane": 0.92,
+              "registered": 19,
+              "full_timed_margin": -0.73363
+            },
+            {
+              "v_cross": -0.3,
+              "forecast_gap": 0.38695,
+              "observed_lane": 0.0,
+              "registered": null,
+              "full_timed_margin": -0.39636
+            }
+          ]
+        }
+      ],
+      "timeline": [
+        [
+          0.136,
+          0.0,
+          "TRACK",
+          null
+        ],
+        [
+          0.392,
+          -0.8,
+          "PASS",
+          null
+        ],
+        [
+          2.492,
+          0.0,
+          "TRACK",
+          null
+        ],
+        [
+          12.74,
+          -0.8,
+          "PASS",
+          null
+        ],
+        [
+          14.092,
+          0.0,
+          "PASS",
+          19
+        ],
+        [
+          17.896,
+          0.0,
+          "YIELD",
+          19
+        ]
+      ]
+    },
+    {
+      "role": "oblique north",
+      "folder": ".cowork/m5/live-j5CNjldf/output/study/development/dev-oncoming-north",
+      "source_sha256": {
+        "run.json": "551fcd6a288ab47cdbd7a5183f6ed60b4b320be6afc1ccbebbedc9696496dcf5",
+        "actor.jsonl": "0ac1a258137543e185de3d9da0be85769e9fda07cf027d0ad646b3efc0927f59",
+        "episodes.events.jsonl": "112dde54f535b0c5a8a7b990e780f4f1fafafa87bc4518b039163be283558b7d",
+        "replay.jsonl": "f0758bc3a855a94e2fa1c197b4d85a9ee2caf570acce33478104a7073b102238",
+        "bag": {
+          "bag_0.db3": "71c9483ff2f97d53fc336e99358dd1b033df65df8120015c89e16452b5070ab9",
+          "metadata.yaml": "a1de11c72e931b67b134ab9dcbf2ad2adac517ead4d21a13d6eb4f5de0cc80f7"
+        }
+      },
+      "session": "live-j5CNjldf",
+      "case": "dev-oncoming-north",
+      "outcome": "success",
+      "contact_end": 92.88000000000001,
+      "acqs": [
+        {
+          "t": 15.232,
+          "scan": 15.18,
+          "track": 15,
+          "incumbent": 0.8,
+          "sign": -1.0,
+          "chosen": -0.92,
+          "observed": true,
+          "straight": true,
+          "threatens": true,
+          "sustained": false,
+          "radius": 0.2334007679468453,
+          "threshold": 0.7234007679468453,
+          "speed": 0.30400086967272166,
+          "yaw_rate": 0.16180744384959272,
+          "along": 6.8699420919916,
+          "cross": -0.3207306832834906,
+          "predicted": 0.9477502695042295,
+          "horizon": 7.1711641802116555,
+          "real_cross": -0.31430661115984065,
+          "real_future": 0.4262842195232461,
+          "forecast_minus_inc": 0.14775026950422943,
+          "curr_minus_inc": 1.1207306832834907,
+          "true_forecast_minus_inc": 0.37371578047675397,
+          "history_span": 1.0,
+          "track_lateral": 0.1768863354555468,
+          "true_lateral": 0.11153930069929245,
+          "observed_last": 93.08,
+          "axis_map": [
+            -0.9999999999999999,
+            -1.8783890892512292e-16
+          ],
+          "median_thirds_track": [
+            -0.43091041942698877,
+            -0.3845335133878235,
+            -0.3207306832834906
+          ],
+          "median_thirds_true": [
+            -0.4081332778265075,
+            -0.3614266111598403,
+            -0.3242266111598399
+          ],
+          "legs": {
+            "1.05/2.10 at 0.450": {
+              "fit": {
+                "margin": 0.58208,
+                "t": 20.48494,
+                "covered": 5.2529
+              },
+              "tracker": {
+                "margin": 1.14878,
+                "t": 20.48494,
+                "covered": 5.2529
+              },
+              "stopped": {
+                "margin": 4.17643,
+                "t": 20.48494,
+                "covered": 5.2529
+              },
+              "measured": {
+                "margin": 0.97822,
+                "t": 20.48494,
+                "covered": 5.2529
+              }
+            },
+            "1.05/2.10 at 0.304": {
+              "fit": {
+                "margin": -0.52933,
+                "t": 22.59487,
+                "covered": 7.7757
+              },
+              "tracker": {
+                "margin": 0.58463,
+                "t": 22.74357,
+                "covered": 7.7757
+              },
+              "stopped": {
+                "margin": 4.17643,
+                "t": 23.00772,
+                "covered": 7.7757
+              },
+              "measured": {
+                "margin": -0.40963,
+                "t": 22.96996,
+                "covered": 7.7757
+              }
+            },
+            "1.05/2.10 at 0.150": {
+              "fit": {
+                "margin": -0.28336,
+                "t": 23.98535,
+                "covered": 15.7588
+              },
+              "tracker": {
+                "margin": 0.62092,
+                "t": 24.20397,
+                "covered": 15.7588
+              },
+              "stopped": {
+                "margin": 4.17643,
+                "t": 30.99083,
+                "covered": 15.7588
+              },
+              "measured": {
+                "margin": -0.56176,
+                "t": 24.43944,
+                "covered": 15.7588
+              }
+            },
+            "1.20/4.20 at 0.450": {
+              "fit": {
+                "margin": -0.70354,
+                "t": 21.62677,
+                "covered": 9.859
+              },
+              "tracker": {
+                "margin": 0.55908,
+                "t": 21.71407,
+                "covered": 9.859
+              },
+              "stopped": {
+                "margin": 2.17222,
+                "t": 25.09097,
+                "covered": 9.859
+              },
+              "measured": {
+                "margin": -0.29933,
+                "t": 21.96197,
+                "covered": 9.859
+              }
+            },
+            "1.20/4.20 at 0.304": {
+              "fit": {
+                "margin": -0.53427,
+                "t": 22.56737,
+                "covered": 14.5938
+              },
+              "tracker": {
+                "margin": 0.58392,
+                "t": 22.71458,
+                "covered": 14.5938
+              },
+              "stopped": {
+                "margin": 2.17222,
+                "t": 29.82583,
+                "covered": 14.5938
+              },
+              "measured": {
+                "margin": -0.40615,
+                "t": 22.95326,
+                "covered": 14.5938
+              }
+            },
+            "1.20/4.20 at 0.150": {
+              "fit": {
+                "margin": -0.22215,
+                "t": 23.91013,
+                "covered": 29.5769
+              },
+              "tracker": {
+                "margin": 0.55777,
+                "t": 23.96979,
+                "covered": 29.5769
+              },
+              "stopped": {
+                "margin": 2.17222,
+                "t": 44.80891,
+                "covered": 29.5769
+              },
+              "measured": {
+                "margin": -0.59008,
+                "t": 24.336,
+                "covered": 29.5769
+              }
+            }
+          }
+        }
+      ],
+      "timeline": [
+        [
+          0.136,
+          0.0,
+          "TRACK",
+          null
+        ],
+        [
+          0.432,
+          0.0,
+          "ALIGN",
+          null
+        ],
+        [
+          3.98,
+          0.0,
+          "TRACK",
+          null
+        ],
+        [
+          14.632,
+          0.8,
+          "PASS",
+          null
+        ],
+        [
+          15.232,
+          0.0,
+          "PASS",
+          15
+        ],
+        [
+          23.08,
+          0.0,
+          "TRACK",
+          null
+        ]
+      ]
+    },
+    {
+      "role": "oblique south",
+      "folder": ".cowork/m5/live-j5CNjldf/output/study/development/dev-oncoming-south",
+      "source_sha256": {
+        "run.json": "83207a4755207477a369ef43e4d06cde5e60c83a896fa880bd45451ff72beda2",
+        "actor.jsonl": "0c5e59408affdfab5acfbf56885a6c53e00731fef0e457be0978b1a684cd9498",
+        "episodes.events.jsonl": "99690ab5f651404089eb94c6163b1b2bbf6c4d3103df911df6119fbacc8df927",
+        "replay.jsonl": "214801a5ca40800c71c703f53e7633f77ac1acf5edd39cc49e8719f90138b35f",
+        "bag": {
+          "bag_0.db3": "2737e156350a32d55e83d8e580fd63bd65c2f3093b3fcd3f06929bdbbe533692",
+          "metadata.yaml": "4f58354c3d7bbc4c43a5dec2db588504ebd83964e75731513d082b94a54ac61f"
+        }
+      },
+      "session": "live-j5CNjldf",
+      "case": "dev-oncoming-south",
+      "outcome": "success",
+      "contact_end": 90.44800000000001,
+      "acqs": [
+        {
+          "t": 15.2,
+          "scan": 15.148,
+          "track": 15,
+          "incumbent": 0.8,
+          "sign": 1.0,
+          "chosen": 0.92,
+          "observed": false,
+          "straight": true,
+          "threatens": false,
+          "sustained": false,
+          "radius": 0.23550257828250837,
+          "threshold": 0.7255025782825084,
+          "speed": 0.30714265684867287,
+          "yaw_rate": 0.18529532617889483,
+          "along": 6.924485663162057,
+          "cross": -0.03998448605981139,
+          "predicted": -0.5925702679693088,
+          "horizon": 7.083739289972743,
+          "real_cross": -0.02742661115983956,
+          "real_future": -0.7586132778265066,
+          "forecast_minus_inc": 1.3925702679693088,
+          "curr_minus_inc": 0.8399844860598115,
+          "true_forecast_minus_inc": 1.5586132778265065,
+          "history_span": 1.0,
+          "track_lateral": -0.07800763965038916,
+          "true_lateral": -0.10585090909091051,
+          "observed_last": 90.636,
+          "axis_map": [
+            -1.0,
+            2.246390929682306e-16
+          ],
+          "median_thirds_track": [
+            0.062161862333352094,
+            0.00560775496224776,
+            0.01964529016773121
+          ],
+          "median_thirds_true": [
+            0.06268005550682779,
+            0.02010672217349438,
+            -0.017093277826506017
+          ],
+          "legs": {}
+        }
+      ],
+      "timeline": [
+        [
+          0.128,
+          0.0,
+          "TRACK",
+          null
+        ],
+        [
+          0.4,
+          0.0,
+          "ALIGN",
+          null
+        ],
+        [
+          4.0,
+          0.0,
+          "TRACK",
+          null
+        ],
+        [
+          14.6,
+          0.8,
+          "PASS",
+          null
+        ],
+        [
+          15.2,
+          0.0,
+          "PASS",
+          15
+        ],
+        [
+          22.8,
+          0.0,
+          "TRACK",
+          null
+        ]
+      ]
+    }
+  ]
+}
