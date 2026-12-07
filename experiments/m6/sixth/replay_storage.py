@@ -262,6 +262,11 @@ def indexed(index):
     index = index.resolve(strict=True)
     if index.parts[-5:] != (".cowork", "m6", "sixth", "primary", "results.json"):
         fail("packing requires the indexed primary phase of the new sixth study")
+    yield from read_index(index)
+
+
+def read_index(index):
+    """Validate the native index on the host or a read-only container mount."""
     roster = read_json(index)
     plan = roster["plan"]
     evidence = plan["evidence"]
@@ -310,7 +315,7 @@ def materialized(folder):
                             raise
                         # An interrupted cleanup can leave both forms. Only the native index
                         # can authorize fallback to the surviving original after archive damage.
-                        row = next((r for f, r, _ in indexed(folder.parent / "results.json") if f == folder), None)
+                        row = next((r for f, r, _ in read_index(folder.parent / "results.json") if f == folder), None)
                         if row is None or sha(folder / "run.json") != row["run_sha256"]:
                             raise
                         dst.seek(0)

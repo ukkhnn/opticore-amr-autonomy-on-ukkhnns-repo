@@ -173,3 +173,21 @@ def test_two_packers_and_two_readers(trial):
         readers = [pool.submit(consume) for _ in range(2)]
         assert sorted(future.result(timeout=8) for future in writers) == [False, True]
         assert all(future.result(timeout=8) == raw for future in readers)
+
+
+def test_recover_surviving_original_in_readonly_mount_alias(trial, tmp_path):
+    import shutil
+
+    index, folder, row, ev, raw = trial
+    with patch.object(Path, "unlink", side_effect=OSError("interrupted cleanup")):
+        with pytest.raises(OSError):
+            storage.store(folder, row, ev)
+    mounted = tmp_path / "raw-study" / "primary"
+    shutil.copytree(folder.parent, mounted)
+    copied = mounted / folder.name
+    (copied / storage.STORAGE / storage.ARCHIVE).write_bytes(b"damaged archive")
+    with pytest.raises(ValueError):
+        list(storage.indexed(mounted / "results.json"))
+    with storage.materialized(copied) as source:
+        assert (source / storage.TRACE).read_bytes() == raw
+    assert (copied / storage.TRACE).read_bytes() == raw
