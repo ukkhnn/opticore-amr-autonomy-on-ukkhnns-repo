@@ -36,12 +36,12 @@ def controllers():
             for version in VERSIONS]
 
 
-def inputs():
+def inputs(archive_root=ROOT):
     manifest_hashes = {name: sha256_file(ROOT / name) for name in MANIFESTS}
     sessions, tasks = [], []
     for name, repeats, expected in SESSIONS:
         index = Path(".cowork/m5") / name / "output/study/development/report.json"
-        report = read(ROOT / index)
+        report = read(archive_root / index)
         rows = [row for row in report["trials"] if row["repeat"] < repeats]
         schedule = [(mission, rep) for rep in range(repeats) for mission in ROUTES]
         # The last session was still collecting repeat 02 when these 24 runs were selected.
@@ -55,7 +55,7 @@ def inputs():
         sessions.append({"index": str(index), "acquisition": report["autonomy_revision"], "selected_index_sha256": expected})
         for row in rows:
             manifest = MANIFESTS[0] if row["mission"] == ROUTES[0] else MANIFESTS[1]
-            tasks.append((ROOT / index.parent / row["directory"], row, report["autonomy_revision"], manifest_hashes[manifest]))
+            tasks.append((archive_root / index.parent / row["directory"], row, report["autonomy_revision"], manifest_hashes[manifest]))
     return sessions, tasks, manifest_hashes
 
 

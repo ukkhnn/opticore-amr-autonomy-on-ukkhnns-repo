@@ -1,0 +1,1392 @@
+{
+  "baseline": "e2f8ff885f052e7e589adace5d64fa70be8c8843",
+  "candidate": "e5b38b5440c78a407f06b5f5c97ec8d5d665a26c",
+  "scope": "First 28 seconds at fixed recorded filtered poses, angular motion, A* and raw LiDAR. Uses the recorded actor proposal; compares the guarded target before the final shield. Archived physical outcomes do not estimate candidate outcomes.",
+  "comparison_tolerance": 0.0002,
+  "rows": [
+    {
+      "source": ".cowork/m6/worldchecked/primary/015-worldchecked-head_on-2-operational-22-attempt-0",
+      "run_sha256": "0d9c62df685d4ffa8f608a8f0ff62609ef912f1407e0e1a0d51229fddb9858d2",
+      "bag_sha256": {
+        "metadata.yaml": "ba1c33c475b6e4480ae52a7a487ece4c8bf839b7077bd7c88f501893e485890c",
+        "bag_0.db3": "8327fdb283d738d2005a95b138659d43ae1d8b052628a148ee192601ca795394"
+      },
+      "trace_sha256": "04f1d633be5c2cb0f13e70f833ab5ba7860a462d20c3695da947adfca040c547",
+      "source_revision": "e2f8ff885f052e7e589adace5d64fa70be8c8843",
+      "recorded_outcome": "collision",
+      "compared_targets": 433,
+      "baseline_matches_recording": 433,
+      "changed_targets": 111,
+      "baseline_first_negative_registration": [
+        15.584,
+        -0.92
+      ],
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m6/worldchecked/primary/021-worldchecked-head_on-2-operational-21-attempt-0",
+      "run_sha256": "432ef932d51e042b41a253598530d414411bed4c8faf7c34a1770b5fdaaee355",
+      "bag_sha256": {
+        "metadata.yaml": "32c82f6e7ed224aca1fe2ae85e8cdd32866f1af268f617e338c049913a639212",
+        "bag_0.db3": "62a893c606b80b8ebec9f97ebaa43e06f26bbd5fd203c64bd9ed51896adf6ef6"
+      },
+      "trace_sha256": "5fae7f71b7eb35b85c499591b28ef40d095f17edd9002fa3a033d43e84a664eb",
+      "source_revision": "e2f8ff885f052e7e589adace5d64fa70be8c8843",
+      "recorded_outcome": "success",
+      "compared_targets": 549,
+      "baseline_matches_recording": 549,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": null,
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m6/worldchecked/primary/024-worldchecked-head_on-2-operational-80-attempt-0",
+      "run_sha256": "9c67494780797eedabea55b36914e0843ff0b8e62daf67fdc90f158449cea5d3",
+      "bag_sha256": {
+        "metadata.yaml": "801e9850bf84356e8ec98ab076fa838ecfb9d102d4a4f2c046f41fbd6177bd62",
+        "bag_0.db3": "8abfba8146ec9fdca17c619cf9b790a772fd776dca979da929eac4138fa98fe7"
+      },
+      "trace_sha256": "67f2f18545ee2b1716c27d82297454ba9d4c296302882eb265444571e05800d8",
+      "source_revision": "e2f8ff885f052e7e589adace5d64fa70be8c8843",
+      "recorded_outcome": "success",
+      "compared_targets": 549,
+      "baseline_matches_recording": 546,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": null,
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m6/worldchecked/primary/065-worldchecked-head_on-2-operational-57-attempt-0",
+      "run_sha256": "3225770dd5319849a12eac4f85135071a226779b67cb15df00c94b2499d2926c",
+      "bag_sha256": {
+        "metadata.yaml": "64bb80190b615774774598fb0d147912bdf39e1952d440caa5701ecac0c676a5",
+        "bag_0.db3": "ca1b0fdef709a771c243f29af64dcfa16c04f6a9dfced1ff6701c0b13949221f"
+      },
+      "trace_sha256": "fd446de8d2644362f4152c395dc5696d28624ead4700e72f8c8ca681a2759fa2",
+      "source_revision": "e2f8ff885f052e7e589adace5d64fa70be8c8843",
+      "recorded_outcome": "success",
+      "compared_targets": 548,
+      "baseline_matches_recording": 543,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": null,
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m6/worldchecked/primary/093-worldchecked-head_on-2-operational-76-attempt-0",
+      "run_sha256": "730b7915c5df1b1a9252b6c32b4c3c32dfcf11af34c39dff7b7e8be4f5b953e6",
+      "bag_sha256": {
+        "metadata.yaml": "17d979390265d0097d1d26f47235c16dafe2bb6fcbacf2bccb705d827832fd0e",
+        "bag_0.db3": "72759aaa28cfd5ee204590b3f2aac74df573844b14572d90280ba7f11e34771e"
+      },
+      "trace_sha256": "a50f91f75048b923122513a7f2ff242b0e8a5a8e79fa40dfc598dccd9996e478",
+      "source_revision": "e2f8ff885f052e7e589adace5d64fa70be8c8843",
+      "recorded_outcome": "success",
+      "compared_targets": 548,
+      "baseline_matches_recording": 544,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": null,
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m6/worldchecked/primary/103-worldchecked-head_on-2-operational-59-attempt-0",
+      "run_sha256": "ef6bfb843c70bac248cc272a8ec5279ae765ade72347fa24e0a238ed8acc65b8",
+      "bag_sha256": {
+        "metadata.yaml": "56145f5ec146bf0a22ab82cb055224c5ef2c73903e372ca8a5685991e3806cae",
+        "bag_0.db3": "c3c49830094e1ef3af1c271e8996c5980b1d86665648a9fbcfa72c2a8f49979f"
+      },
+      "trace_sha256": "8379cfc3f57a300ba61fdbeb9147f9939df29825ebe9c2f59c15c93240b12d8f",
+      "source_revision": "e2f8ff885f052e7e589adace5d64fa70be8c8843",
+      "recorded_outcome": "success",
+      "compared_targets": 528,
+      "baseline_matches_recording": 527,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": null,
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m6/worldchecked/primary/144-worldchecked-head_on-2-operational-23-attempt-0",
+      "run_sha256": "34ee908d1a9fa73b6fa8ceebaa9756198bd7aa4e239d968ac2217fce71f25a24",
+      "bag_sha256": {
+        "metadata.yaml": "bc6e9ba1d39f30287d90041aa375fde73e3c9182ed59c06872a1fe29c72e5fc8",
+        "bag_0.db3": "43d516537bd70b15a9b1afcfb53998fe83e32b970f4b01d6b2de5df3aa577209"
+      },
+      "trace_sha256": "681da3bafdbc36805e38c30afcf6fea3b9fec66d91101bd2b84e335e654967e9",
+      "source_revision": "e2f8ff885f052e7e589adace5d64fa70be8c8843",
+      "recorded_outcome": "success",
+      "compared_targets": 548,
+      "baseline_matches_recording": 545,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": null,
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m6/worldchecked/primary/155-worldchecked-head_on-2-operational-12-attempt-0",
+      "run_sha256": "b3274c5c6e4ed5575ce888e41adad35fc142f6f68636f35f4af31e529730f277",
+      "bag_sha256": {
+        "metadata.yaml": "b0c4a789e4ce039012027df355b56f9f0e5b1433c572d2f0965885193c1dcf6d",
+        "bag_0.db3": "5064ee946737e002388ea454feef2f17e04be0d2d7b74034605f6d866a7cec8e"
+      },
+      "trace_sha256": "306901ed0fd86e724976a7c8ac567b6f86c43b22f5965b491e2df061619a2e37",
+      "source_revision": "e2f8ff885f052e7e589adace5d64fa70be8c8843",
+      "recorded_outcome": "success",
+      "compared_targets": 547,
+      "baseline_matches_recording": 543,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": null,
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m6/worldchecked/primary/157-worldchecked-head_on-2-operational-93-attempt-0",
+      "run_sha256": "0ae48e88334d32f09be821c458bdc784eb7c764cfa6b2d1f5787ab9018bd0705",
+      "bag_sha256": {
+        "metadata.yaml": "d72925ffad74548c9684b6ded717522d610ed3000a1bd013c2ad7d38720cfea2",
+        "bag_0.db3": "b386a2fa0b95940db8d2c3ebf6c1f1578970d72bee52e206f22b3ba7d4200705"
+      },
+      "trace_sha256": "8a62aa786a0cc6740a51feb4016a204adc706f3d8f3fcc6782e2480aff286255",
+      "source_revision": "e2f8ff885f052e7e589adace5d64fa70be8c8843",
+      "recorded_outcome": "collision",
+      "compared_targets": 435,
+      "baseline_matches_recording": 435,
+      "changed_targets": 111,
+      "baseline_first_negative_registration": [
+        15.768,
+        -0.92
+      ],
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m6/worldchecked/primary/174-worldchecked-head_on-2-operational-69-attempt-0",
+      "run_sha256": "b06acd7d716d8ec0391caa129f4fb863acbfd27fe944e3ea4551df3152f21ca9",
+      "bag_sha256": {
+        "metadata.yaml": "f5ddafe745a95ad425f88d8b4259999807e22b71160b67aef9668c48ee8bc532",
+        "bag_0.db3": "c401565ff9ee75a25b7fffbcdc71fdf2b91522af1f30d12bc05713f704e2aed7"
+      },
+      "trace_sha256": "527cda4be04f73f814a060e839c1f3991a257113dbe029d48c80eed29cefd0d7",
+      "source_revision": "e2f8ff885f052e7e589adace5d64fa70be8c8843",
+      "recorded_outcome": "success",
+      "compared_targets": 548,
+      "baseline_matches_recording": 544,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": null,
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m6/worldchecked/primary/236-worldchecked-head_on-2-operational-26-attempt-0",
+      "run_sha256": "2739b53e38db63287d6db9480312ba4efad5402d3b885e35679e1fddadcb7a3c",
+      "bag_sha256": {
+        "metadata.yaml": "d9d478627593d9939fa7ef65223016fae786c42ecfa91b044bb111acee7b9535",
+        "bag_0.db3": "2b117953e39a6f6c5efb79ea8706fd1e43407cc2a8d2ca82dc05868269b776e7"
+      },
+      "trace_sha256": "699f8154cae0455eedb84901c02d54e0e4b0e880807d2110e1b3f2dfa6bd8531",
+      "source_revision": "e2f8ff885f052e7e589adace5d64fa70be8c8843",
+      "recorded_outcome": "success",
+      "compared_targets": 549,
+      "baseline_matches_recording": 545,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": null,
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m6/worldchecked/primary/245-worldchecked-head_on-2-operational-78-attempt-0",
+      "run_sha256": "b4c86cf584690ef34c6d405f39d1da68a001136cdaf303e7d916df25bac22174",
+      "bag_sha256": {
+        "metadata.yaml": "a3b62f21ab698a08ddbbe42a96b8663d7bed81f40bd41b564b5fc03f706c42c9",
+        "bag_0.db3": "2f201779298e64181b824408eb05afb18f53853ae9a8d8ca3df43e41b17cadc6"
+      },
+      "trace_sha256": "b96aba5047143506f846004a50fc7035b332d7c88c8be5c02ae754ffc1fa8ed1",
+      "source_revision": "e2f8ff885f052e7e589adace5d64fa70be8c8843",
+      "recorded_outcome": "success",
+      "compared_targets": 548,
+      "baseline_matches_recording": 547,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": null,
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m6/worldchecked/primary/249-worldchecked-head_on-2-operational-89-attempt-0",
+      "run_sha256": "33fff51a8cdb7846ba3d1e12a44aa0860b931c29b9f4bfe641e98e3301b3b258",
+      "bag_sha256": {
+        "metadata.yaml": "ee21fb771c4ea13433ba5eefe0dd5fb0b37cb4c5c3cb5eda6481466730fa3db7",
+        "bag_0.db3": "5a44a0b6635dfeb48bac48306debea6de452cf598ee6c4562d23a09dea8effc4"
+      },
+      "trace_sha256": "0697b616d996aa47e6be5e20aa32895461e7297132a11bd136a7e6b9def2ef10",
+      "source_revision": "e2f8ff885f052e7e589adace5d64fa70be8c8843",
+      "recorded_outcome": "success",
+      "compared_targets": 549,
+      "baseline_matches_recording": 549,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": null,
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m6/worldchecked/primary/256-worldchecked-head_on-2-operational-68-attempt-0",
+      "run_sha256": "5b56c7b89bdc7f8c215fd2ee221dbdcc4ae6aaec3f07878f7e07e84dc3d5972d",
+      "bag_sha256": {
+        "metadata.yaml": "bceab3d2bcb42fb2cde7eb0d830071ac5255eb7e393d5ec4c96dd4a8f2ea3cff",
+        "bag_0.db3": "c815c1c41159edd9cdbc13c90c667a8c8a840a546035bdb41c663d3d03cf9cf4"
+      },
+      "trace_sha256": "f9d065ddb2504c16834130b122078832880462990aab2ff0d662ebed4c5248d8",
+      "source_revision": "e2f8ff885f052e7e589adace5d64fa70be8c8843",
+      "recorded_outcome": "collision",
+      "compared_targets": 431,
+      "baseline_matches_recording": 431,
+      "changed_targets": 111,
+      "baseline_first_negative_registration": [
+        15.516,
+        -0.92
+      ],
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m6/worldchecked/primary/267-worldchecked-head_on-2-operational-67-attempt-0",
+      "run_sha256": "05352eb7041b64272520d34f2169721392bf6d6fc6985d6ba54b83a39a1390cf",
+      "bag_sha256": {
+        "metadata.yaml": "ee8be0d6e0059d627861180895bd5426f0aaac48fcfadc47a2efe4c8e807e563",
+        "bag_0.db3": "7d46ea9f65b9a5ca3b620a8e8e285d03fa9ccdeb96c357325167b00470ffe2d5"
+      },
+      "trace_sha256": "6683f32409f2f1bc1190c31b031df358723ba21cbdacea72243603f9bbc4aff3",
+      "source_revision": "e2f8ff885f052e7e589adace5d64fa70be8c8843",
+      "recorded_outcome": "success",
+      "compared_targets": 550,
+      "baseline_matches_recording": 547,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": null,
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m6/worldchecked/primary/275-worldchecked-head_on-2-operational-41-attempt-0",
+      "run_sha256": "ee5bfc6d8cec29fb4b869f8342a8fcbc905bc63a6d4dd2a25ce685974cd72cd9",
+      "bag_sha256": {
+        "metadata.yaml": "bc144b97a91c81c6435de05bf897ab0e71aed7052916334fa7dc912f288e424a",
+        "bag_0.db3": "ab4892ba85f16212e2bb1a9d1ea008f0ad33a582ae2bc562cabe78978ef304cd"
+      },
+      "trace_sha256": "2a912918463bbd647ada2f507b497f31955cfd091a8c4bed0052cf523e605312",
+      "source_revision": "e2f8ff885f052e7e589adace5d64fa70be8c8843",
+      "recorded_outcome": "success",
+      "compared_targets": 549,
+      "baseline_matches_recording": 548,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": null,
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m6/worldchecked/primary/285-worldchecked-head_on-2-operational-37-attempt-0",
+      "run_sha256": "93ab053420a39410cc2b431dba13b2c968853d3569325ed212cc9174ff49bacd",
+      "bag_sha256": {
+        "metadata.yaml": "2106bc0a4961def967a368810841329580da11a22e0a375f51fd68cb5d66ccce",
+        "bag_0.db3": "6d341edb2c9283c513ea6713f3ed0d3bd64cbfcfac71469f4793a760e55fe45c"
+      },
+      "trace_sha256": "ed4a87934911eeb9c75226b0e16dcf364b2311c9a155349279bfe9c1ad649069",
+      "source_revision": "e2f8ff885f052e7e589adace5d64fa70be8c8843",
+      "recorded_outcome": "success",
+      "compared_targets": 545,
+      "baseline_matches_recording": 537,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": null,
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m6/worldchecked/primary/303-worldchecked-head_on-2-operational-71-attempt-0",
+      "run_sha256": "dc39fe2bb46befc470585b0e526c1360353be3216ba380c05ba772b632393990",
+      "bag_sha256": {
+        "metadata.yaml": "d8d584eff567650034ff860a51d1dab1b5c9695aa2944030853d1de90467d7f1",
+        "bag_0.db3": "cbc195f9c91ba0217a1961bf762b59db8713176bb52d1ceae7f23fe986b1a8ad"
+      },
+      "trace_sha256": "af387dedf61c424320da5a0b13facc2c210bba8490c15a3048a801a706b0994d",
+      "source_revision": "e2f8ff885f052e7e589adace5d64fa70be8c8843",
+      "recorded_outcome": "success",
+      "compared_targets": 547,
+      "baseline_matches_recording": 541,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": null,
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m6/worldchecked/primary/311-worldchecked-head_on-2-operational-15-attempt-0",
+      "run_sha256": "b65f6749714fd4d921a3850410b61d974b15b0cb2faeaa809a308af64f388bfe",
+      "bag_sha256": {
+        "metadata.yaml": "fff362e997d3bc247a2d80bcc607f7c6da97c59d1c19583205096888f0c34add",
+        "bag_0.db3": "456d92c84ff8c691956ffe35753ba324e87aa5f70364b3f62082b6d27cbc8e3e"
+      },
+      "trace_sha256": "153cdbe982ef5a249e7e90c72add51dd8594f97f0e290f5b3cb9d1d119ac25e9",
+      "source_revision": "e2f8ff885f052e7e589adace5d64fa70be8c8843",
+      "recorded_outcome": "success",
+      "compared_targets": 548,
+      "baseline_matches_recording": 545,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": null,
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m6/worldchecked/primary/314-worldchecked-head_on-2-operational-91-attempt-0",
+      "run_sha256": "659a2ff2c6d8d350a469d0b871b2288ed3fa61b11207578d66fd77566efb7fcd",
+      "bag_sha256": {
+        "metadata.yaml": "09282dc16e805946602501f44a91032e0e159931af355d8b994e3df9fc0ce058",
+        "bag_0.db3": "804c439f8693056e517bf40f2f3683e66b17a7bc2f3f33b95e58f395c9f5e21b"
+      },
+      "trace_sha256": "a8c044853412a10fac3949103c68b8fa622960d916b573779c4a1f561096faf2",
+      "source_revision": "e2f8ff885f052e7e589adace5d64fa70be8c8843",
+      "recorded_outcome": "success",
+      "compared_targets": 540,
+      "baseline_matches_recording": 539,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": null,
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m6/worldchecked/primary/318-worldchecked-head_on-2-operational-18-attempt-0",
+      "run_sha256": "7853f14382628e6022b67f33223d0674be229f6f69db36e91352d91e38858501",
+      "bag_sha256": {
+        "metadata.yaml": "7ae885a81e571f1d8f5a4a05fd7e99e11f983305306ed936e27a0fee803064ff",
+        "bag_0.db3": "506f78859221840f2e4576cb32118f0df17f1b9434bc4a7319f1fd3d3b6b7b7e"
+      },
+      "trace_sha256": "8aefbcafd19e6b68022405815cc2c1707bf14015b4257e69834411d0cad86011",
+      "source_revision": "e2f8ff885f052e7e589adace5d64fa70be8c8843",
+      "recorded_outcome": "collision",
+      "compared_targets": 433,
+      "baseline_matches_recording": 433,
+      "changed_targets": 131,
+      "baseline_first_negative_registration": [
+        15.544,
+        -0.92
+      ],
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m6/worldchecked/primary/327-worldchecked-head_on-2-operational-44-attempt-0",
+      "run_sha256": "8448dc51d32ba0c30273f442307249af5233c4d7208c20968152a1f4ec9343fd",
+      "bag_sha256": {
+        "metadata.yaml": "f4be589f595c47251b6a7160981d3c7102a83c3512be2daf2469e4fce934e8de",
+        "bag_0.db3": "d820b47553f5cbb5aca896ebc9145ec0204b6ac0f2f901054e3ee01f75b6d478"
+      },
+      "trace_sha256": "4bb02937c4b384aac70779f4c0e1f842f87c73cb00d3458fe3243cb122c034df",
+      "source_revision": "e2f8ff885f052e7e589adace5d64fa70be8c8843",
+      "recorded_outcome": "success",
+      "compared_targets": 549,
+      "baseline_matches_recording": 547,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": null,
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m6/worldchecked/primary/338-worldchecked-head_on-2-operational-87-attempt-0",
+      "run_sha256": "93b15e5b39460ff2f40750f3c1524f36eefd1150aa32b62f64b5374888ee54cb",
+      "bag_sha256": {
+        "metadata.yaml": "e30e556fbc12762a5980a54bb639c2d3020079de2f8859c1e1c97a6fcb6f4ab1",
+        "bag_0.db3": "042deeafa834514c72c923c711e9f60536da18b9b40d5589db28833e3ed5dad9"
+      },
+      "trace_sha256": "21b97ee4a0055b0d26c0ed64ac5ae95c91fb942d4099d5424383bfee8729a89d",
+      "source_revision": "e2f8ff885f052e7e589adace5d64fa70be8c8843",
+      "recorded_outcome": "collision",
+      "compared_targets": 431,
+      "baseline_matches_recording": 431,
+      "changed_targets": 131,
+      "baseline_first_negative_registration": [
+        15.576,
+        -0.92
+      ],
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m6/worldchecked/primary/372-worldchecked-head_on-2-operational-36-attempt-0",
+      "run_sha256": "2585caddfad82f33c2b8add1aeb9bf2ab61dce47299c091800e9de77c086a7e1",
+      "bag_sha256": {
+        "metadata.yaml": "067fc887f7856bc2ff2cb09e9915aea228a48ff1ebd080b423a12cb74aedeb15",
+        "bag_0.db3": "68d03f16328b816699a69a58343a69f1a66c9089270dae0336cb8567df3bfc32"
+      },
+      "trace_sha256": "9c4b59b3a09caccbbc2a357798df2d8369f052abcc0a069580c2588102bc6f6b",
+      "source_revision": "e2f8ff885f052e7e589adace5d64fa70be8c8843",
+      "recorded_outcome": "success",
+      "compared_targets": 549,
+      "baseline_matches_recording": 545,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": null,
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m6/worldchecked/primary/387-worldchecked-head_on-2-operational-25-attempt-0",
+      "run_sha256": "c751288265a57b2c58f6750a08089d2d34204cf5ac7516fda75fdc16087bd87f",
+      "bag_sha256": {
+        "metadata.yaml": "78d40e35ae8a5851b4a91af313b826a50b7e8814e3b5b2d0e556fb7d77ffd002",
+        "bag_0.db3": "051ece72639e2d3063ecfae8f72e728eaf0e8323051a20c6c2bf231f31fb2e37"
+      },
+      "trace_sha256": "6ccddebbc5cbee9a2b75831f22682760d980fe66c656915a1d9fbab4f5a94849",
+      "source_revision": "e2f8ff885f052e7e589adace5d64fa70be8c8843",
+      "recorded_outcome": "collision",
+      "compared_targets": 434,
+      "baseline_matches_recording": 433,
+      "changed_targets": 134,
+      "baseline_first_negative_registration": [
+        15.6,
+        -0.92
+      ],
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m6/worldchecked/primary/396-worldchecked-head_on-2-operational-11-attempt-0",
+      "run_sha256": "26c61f3d2948a348964b459c3465ecc5e7df2510135b6b9d87961dcc05438db2",
+      "bag_sha256": {
+        "metadata.yaml": "d23205be1c831c5f3c666cf7ed0867f794bbda767d0dc71dab6ea4a09cab311f",
+        "bag_0.db3": "fbbdf2e8bb12ec733eed11c1c6ae71ff9c92fb240f5515d8ab9683fdcf039774"
+      },
+      "trace_sha256": "bdf924683dfe5bd5730ca110c239d86798dd648a32f2ea4854de99639336568e",
+      "source_revision": "e2f8ff885f052e7e589adace5d64fa70be8c8843",
+      "recorded_outcome": "collision",
+      "compared_targets": 451,
+      "baseline_matches_recording": 451,
+      "changed_targets": 124,
+      "baseline_first_negative_registration": [
+        16.404,
+        -0.92
+      ],
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m6/worldchecked/primary/431-worldchecked-head_on-2-operational-60-attempt-0",
+      "run_sha256": "82698fbc95c92f145235c5b28d4fb25bcebdac358fb4c7cc452a1cd60563a328",
+      "bag_sha256": {
+        "metadata.yaml": "82f067866bd8b9bb61effcd582afb1fd542ae93bbf23377fec967b1e91920b27",
+        "bag_0.db3": "5b9f4465ddb746c3ed097e85475b85e4a3ecf64818c696639ce1b08a03870b5a"
+      },
+      "trace_sha256": "81a91b4992cf8975909e793dd946eac4b366e29d846b420220423f7cd8b368b4",
+      "source_revision": "e2f8ff885f052e7e589adace5d64fa70be8c8843",
+      "recorded_outcome": "success",
+      "compared_targets": 547,
+      "baseline_matches_recording": 547,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": null,
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m6/worldchecked/primary/451-worldchecked-head_on-2-operational-42-attempt-0",
+      "run_sha256": "b8b5b5fdc1fe7c463d04c926a29017101803960dc49286b71cd92ecd1e0e698e",
+      "bag_sha256": {
+        "metadata.yaml": "4ce30cae73b4d935f49ff6bc522135d496e59eab9fd10e0506abb2532e65433b",
+        "bag_0.db3": "75481357da1175364344e90f0ffba65fc8c2ac4ed7ac046893b1b3fdbd472717"
+      },
+      "trace_sha256": "575531a500ee4ddb9c56e4d7434d09e16f3906c55301923d6ddddc9ce47686f9",
+      "source_revision": "e2f8ff885f052e7e589adace5d64fa70be8c8843",
+      "recorded_outcome": "success",
+      "compared_targets": 551,
+      "baseline_matches_recording": 549,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": null,
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m6/worldchecked/primary/477-worldchecked-head_on-2-operational-48-attempt-0",
+      "run_sha256": "be514412bae0c1b7f7ac04584854b43166218462dba03162c6dabfcab9bb5441",
+      "bag_sha256": {
+        "metadata.yaml": "49f0abdb90e742fe3532111678f21f14165c46434b64106133cf34c401083370",
+        "bag_0.db3": "1d3cd1f343c25a7e184e98768c08c3b0b6631de74cf32dd7d8b4461f1d23e5ce"
+      },
+      "trace_sha256": "ed326085dfc089996b2aa9e7ecee687c42de3b888f37f5bad5c344f80d2b0c54",
+      "source_revision": "e2f8ff885f052e7e589adace5d64fa70be8c8843",
+      "recorded_outcome": "success",
+      "compared_targets": 549,
+      "baseline_matches_recording": 543,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": null,
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m6/worldchecked/primary/478-worldchecked-head_on-2-operational-06-attempt-0",
+      "run_sha256": "2747e6813cf0937f064fc0b69e5f30039f566c2f3bcf7694617c51e5e0e06075",
+      "bag_sha256": {
+        "metadata.yaml": "df5bc4b1f315f0f91143c616ea8072cf7428f9a6646bd4c34e1521f23fb5dd25",
+        "bag_0.db3": "e79ca54004f5407bfc8ee7ba2f9cf1e5bce419533d21d42286d2ad279a478f84"
+      },
+      "trace_sha256": "6c3d718e7f4ee60fd0252c29e7b7d7fc123630bdb83b045ec8e34ca829e8aff1",
+      "source_revision": "e2f8ff885f052e7e589adace5d64fa70be8c8843",
+      "recorded_outcome": "success",
+      "compared_targets": 547,
+      "baseline_matches_recording": 547,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": null,
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m6/worldchecked/primary/497-worldchecked-head_on-2-operational-34-attempt-0",
+      "run_sha256": "69cf40db5cfab6ade8f1e281b6b61cda4e556626b2b9a89b9523d38d6bc7165c",
+      "bag_sha256": {
+        "metadata.yaml": "90b069cb86ed362b15df0c073cf080d70562cb101aecb22b688ea44098f0166f",
+        "bag_0.db3": "b378561c1fd9cca54a9b6c9524140946ee63a6a2cf5d061ef5f431e0c5955efc"
+      },
+      "trace_sha256": "0e1c4f4edf06a0361771c6eea210f81ce6f6f5c3ef1b740709a5ce6a8613e9a4",
+      "source_revision": "e2f8ff885f052e7e589adace5d64fa70be8c8843",
+      "recorded_outcome": "success",
+      "compared_targets": 551,
+      "baseline_matches_recording": 547,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": null,
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m6/worldchecked/primary/526-worldchecked-head_on-2-operational-52-attempt-0",
+      "run_sha256": "9c751e1b8e6e2611fa4cebe33ce7f580a5f5b3fc896760db32fe71dd441623b3",
+      "bag_sha256": {
+        "metadata.yaml": "4709a0351ccc8e9cf9dbcb859c5a1f3f8a4a231a1ec71af5000ea71aeb1314cb",
+        "bag_0.db3": "ef1f80c7026f26d5cdbc42c7555aacd9fd76749057603c73e6545b8975d1ba58"
+      },
+      "trace_sha256": "269b90347ec5704d0ed8a649c07ba652dd25f89c015f9c7c25eb04e8e6c67ae7",
+      "source_revision": "e2f8ff885f052e7e589adace5d64fa70be8c8843",
+      "recorded_outcome": "success",
+      "compared_targets": 546,
+      "baseline_matches_recording": 546,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": null,
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m6/worldchecked/primary/532-worldchecked-head_on-2-operational-03-attempt-0",
+      "run_sha256": "d76fd7e93b9148aec9654136ebc42110a91e6c29cea39f17aaeecd3dfdac2abe",
+      "bag_sha256": {
+        "metadata.yaml": "1a3344e62ec7560b11432385b102a8a99986a257db47cd4be3563a79b66239e7",
+        "bag_0.db3": "a0e1776bb323502613fb007575330a1469dccdb88200c030f97ebb9b2e6e1060"
+      },
+      "trace_sha256": "4faddfa39403bca3396a8543d91fc8835d07a4176a49dcbcd59c246489ee2c4a",
+      "source_revision": "e2f8ff885f052e7e589adace5d64fa70be8c8843",
+      "recorded_outcome": "success",
+      "compared_targets": 550,
+      "baseline_matches_recording": 546,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": null,
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m6/worldchecked/primary/567-worldchecked-head_on-2-operational-81-attempt-0",
+      "run_sha256": "0287a894ce3289c54804760ab862fa42d2ca967e32f47bd359abaf0783e032ee",
+      "bag_sha256": {
+        "metadata.yaml": "71ca5f45fafac0ee94331efc1554070a38bd557a5cf36f65e7d9deaece6aa067",
+        "bag_0.db3": "be5097db4142f11518509b979ee82f824c547c4493f4f36744277df7ede36e8b"
+      },
+      "trace_sha256": "f4a27c29465c0477c56c3a9f28c10ffe4da824fbcc87cb2c985ba02f6951c1e2",
+      "source_revision": "e2f8ff885f052e7e589adace5d64fa70be8c8843",
+      "recorded_outcome": "collision",
+      "compared_targets": 432,
+      "baseline_matches_recording": 427,
+      "changed_targets": 133,
+      "baseline_first_negative_registration": [
+        15.528,
+        -0.92
+      ],
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m6/worldchecked/primary/578-worldchecked-head_on-2-operational-55-attempt-0",
+      "run_sha256": "74c8c98c5bff237ef89e88242320e315557229cccdd3dde6fbeb652d737862ba",
+      "bag_sha256": {
+        "metadata.yaml": "c9eb0c68a75b4c965a9402cd44a9d79b3729c864dd2820dfcd6b4f6054da88fc",
+        "bag_0.db3": "27671a2831ac96cf516cee61c873911947901b08830bdecebaa5ecd3364fbfb2"
+      },
+      "trace_sha256": "a9641734b7241d280ad9f6c226094db0935b29301fdcd4ee1c8cd6ddcd21776d",
+      "source_revision": "e2f8ff885f052e7e589adace5d64fa70be8c8843",
+      "recorded_outcome": "success",
+      "compared_targets": 549,
+      "baseline_matches_recording": 546,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": null,
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m6/worldchecked/primary/590-worldchecked-head_on-2-operational-85-attempt-0",
+      "run_sha256": "bd9246d1a0ab75191c99cb17f86dc2323375ef5106f0dace47db32be39793609",
+      "bag_sha256": {
+        "metadata.yaml": "c53dbc9d4f9426c50b8dce726e74d48b15e0b1c29e0c2d28f2386458f5a69829",
+        "bag_0.db3": "0ccc745c5b947d416a881fd44da9e9d56013c0d0d28b6b84fea1edff605d235e"
+      },
+      "trace_sha256": "91766142881dba4340399320ca31c973c4d16e923921b3be2b33956a4f2c9fcc",
+      "source_revision": "e2f8ff885f052e7e589adace5d64fa70be8c8843",
+      "recorded_outcome": "success",
+      "compared_targets": 548,
+      "baseline_matches_recording": 548,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": null,
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m6/worldchecked/primary/648-worldchecked-head_on-2-operational-30-attempt-0",
+      "run_sha256": "549b3e795d114992832eebe4e2f0708ad5b05ab4a5df8607f256f7cb4f1c9e38",
+      "bag_sha256": {
+        "metadata.yaml": "4f02ba963efc07f818b93242bdee354c4b355e833d399e732631c18c69dae004",
+        "bag_0.db3": "1b5a0d9f50281ae3a41d1904cc6b2c5e29af2532759045e54d8dc6b73c71ea35"
+      },
+      "trace_sha256": "756b8fb847585e22db29d2bef83bfbc27971c89c6c6e2c09b42ce56b7204ed0d",
+      "source_revision": "e2f8ff885f052e7e589adace5d64fa70be8c8843",
+      "recorded_outcome": "collision",
+      "compared_targets": 432,
+      "baseline_matches_recording": 432,
+      "changed_targets": 134,
+      "baseline_first_negative_registration": [
+        15.512,
+        -0.92
+      ],
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m6/worldchecked/primary/691-worldchecked-head_on-2-operational-74-attempt-0",
+      "run_sha256": "99ba12ef94e2339097585b5dffb5e637228d74ae8617bd654c670ece3d4c806e",
+      "bag_sha256": {
+        "metadata.yaml": "1bf6d97189171d250f36d7745810dd8eebc26627e1e7c03c9811749be9687f39",
+        "bag_0.db3": "b19edac2c438bdbc58d52d4f52d82048f143f5ffa7a65cf9130e5ea9b73ac8e4"
+      },
+      "trace_sha256": "438c7a239c1fa09c0f4b95090204948554305a263b86d13e169912512ee8d33f",
+      "source_revision": "e2f8ff885f052e7e589adace5d64fa70be8c8843",
+      "recorded_outcome": "collision",
+      "compared_targets": 437,
+      "baseline_matches_recording": 436,
+      "changed_targets": 120,
+      "baseline_first_negative_registration": [
+        15.952,
+        -0.92
+      ],
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m6/worldchecked/primary/737-worldchecked-head_on-2-operational-24-attempt-0",
+      "run_sha256": "b9c16a1865c2ec66b398135faca7c74d3e1da5bc31417dcbddebe0e27dc342ed",
+      "bag_sha256": {
+        "metadata.yaml": "ce7295d42a37c70d1f876d585cde6cd2a9011efd2230a776ec27888783ca5fea",
+        "bag_0.db3": "3406c33c45f99a3a630218b335744c615f5cb6412c53b7dfeb2fe1091f61146e"
+      },
+      "trace_sha256": "d3f5dac8d0ecc29a64425baec85eed07da58007f752fe65abf6c5bf93f5c1765",
+      "source_revision": "e2f8ff885f052e7e589adace5d64fa70be8c8843",
+      "recorded_outcome": "success",
+      "compared_targets": 549,
+      "baseline_matches_recording": 546,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": null,
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m6/worldchecked/primary/744-worldchecked-head_on-2-operational-94-attempt-0",
+      "run_sha256": "c11803c9d2e501138167b8806765726ba3fd6c13ddee331fe5433cd075a8e5d3",
+      "bag_sha256": {
+        "metadata.yaml": "8840eda6c1391e93022e905e2174d1025b955c564271c8654f6ba46dadd4e667",
+        "bag_0.db3": "e98216273744e100027e39db8963087df64ffaf1f8541a4a8048a81cfd3f1db1"
+      },
+      "trace_sha256": "a10da64aab9d3bdcd9752a8792641a9d0ba611a231f8dcf207faec5ad65fb780",
+      "source_revision": "e2f8ff885f052e7e589adace5d64fa70be8c8843",
+      "recorded_outcome": "success",
+      "compared_targets": 549,
+      "baseline_matches_recording": 546,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": null,
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m6/worldchecked/primary/780-worldchecked-head_on-2-operational-19-attempt-0",
+      "run_sha256": "16025477fd19440de03c88efbe7feddff537ee87a27775643c28ece7db20ffbb",
+      "bag_sha256": {
+        "metadata.yaml": "7f97268481e8165b537a8b980a9f0fcf70dbebbefd35d28428131c1cb76e42f6",
+        "bag_0.db3": "5255d06d736383f456c1cb029d3c8dfc357667d838f787255fdaba0e903066ba"
+      },
+      "trace_sha256": "2c8217113036369a1a3c9931b5f84a24ec4f2c3e378bd3db061e38f3ee2d7b67",
+      "source_revision": "e2f8ff885f052e7e589adace5d64fa70be8c8843",
+      "recorded_outcome": "success",
+      "compared_targets": 549,
+      "baseline_matches_recording": 546,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": null,
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m6/worldchecked/primary/784-worldchecked-head_on-2-operational-64-attempt-0",
+      "run_sha256": "e1e9405c0df1a9d1c9bfd9867d042af0cd5d81f11335c1097215387abf1a312b",
+      "bag_sha256": {
+        "metadata.yaml": "5dca112e50b6419ee26caeeb71dfa905fb61126c9cc8b77b208d19fb9c06ec93",
+        "bag_0.db3": "f20cd8f555e0a1d66e1ce3b974bdcbcb65711b9ae31a534d60add2f62d3c5109"
+      },
+      "trace_sha256": "8c1ecefd10606f668c93a5cbb201ad1b66dfb641a9b9fa910ea994b9b7aa3615",
+      "source_revision": "e2f8ff885f052e7e589adace5d64fa70be8c8843",
+      "recorded_outcome": "success",
+      "compared_targets": 548,
+      "baseline_matches_recording": 548,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": null,
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m6/worldchecked/primary/795-worldchecked-head_on-2-operational-95-attempt-0",
+      "run_sha256": "f7f65703965a89e900904021f95e9a8bb15957993a57cfa9ff53b2545b0358fb",
+      "bag_sha256": {
+        "metadata.yaml": "94db94907842f01464398241ce429e72cc0d62768daba6ca327b3a3058449773",
+        "bag_0.db3": "dc299205d714e10c1791910dd907a96b9248a8ba7830b6e118efae67449feb2e"
+      },
+      "trace_sha256": "952b9aca023fbd2bd52bf65ba879a5f705ac5d5112b86ba5d2cc14170505f9bf",
+      "source_revision": "e2f8ff885f052e7e589adace5d64fa70be8c8843",
+      "recorded_outcome": "collision",
+      "compared_targets": 438,
+      "baseline_matches_recording": 437,
+      "changed_targets": 116,
+      "baseline_first_negative_registration": [
+        15.532,
+        -0.92
+      ],
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m6/worldchecked/primary/819-worldchecked-head_on-2-operational-51-attempt-0",
+      "run_sha256": "745749f908be21a9ac03e828c1e9cbe5f560d4c7fc709a22ca626ba59fa6e0c5",
+      "bag_sha256": {
+        "metadata.yaml": "b8143c749d418452f32a45e2d14ab82aee1e96f60447bb1bd40cb69bdf243561",
+        "bag_0.db3": "9bd9b63935addbdd486a1f7beb78963cc3dcee6675e89e64d0c95f71f12a9f73"
+      },
+      "trace_sha256": "8ab79cb0435ae1dbac15926c3e695ff45ad9fa35b27317fc3b85a87161464243",
+      "source_revision": "e2f8ff885f052e7e589adace5d64fa70be8c8843",
+      "recorded_outcome": "collision",
+      "compared_targets": 433,
+      "baseline_matches_recording": 433,
+      "changed_targets": 75,
+      "baseline_first_negative_registration": [
+        15.616,
+        -0.92
+      ],
+      "candidate_first_negative_registration": [
+        16.316,
+        -0.92
+      ]
+    },
+    {
+      "source": ".cowork/m6/worldchecked/primary/829-worldchecked-head_on-2-operational-50-attempt-0",
+      "run_sha256": "8c7ea4f1e8f234a0fcc1741255872edb5239a9f40c0990cc235a500424c8fc8e",
+      "bag_sha256": {
+        "metadata.yaml": "8f0da22629396e0243c5591fb463ccc2c65e9ecbfe1ea6708148bf4cfe760342",
+        "bag_0.db3": "5a94946d56d136457a44428796b370d979a2a21e0dea1ac4fea59e9df1587f14"
+      },
+      "trace_sha256": "7847803a05ee5889fca238ffce3e37d3e3f3a529fe3262e0775719e2020cc465",
+      "source_revision": "e2f8ff885f052e7e589adace5d64fa70be8c8843",
+      "recorded_outcome": "success",
+      "compared_targets": 551,
+      "baseline_matches_recording": 544,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": null,
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m6/worldchecked/primary/833-worldchecked-head_on-2-operational-73-attempt-0",
+      "run_sha256": "abb5758e62c006a921eafeb7ad24231356383f1662da721c088636a3ea328dc6",
+      "bag_sha256": {
+        "metadata.yaml": "bec772fb3a23d9c31cfbcb16e1616d763770a451ef05250f32914e2a3193c893",
+        "bag_0.db3": "99daad765f2cdd6aab8c8744337a838824269fb9878f647c09f08622c20be129"
+      },
+      "trace_sha256": "4eeff971616f2c0471f427e078dc2ec399c32e21f2dd6800563ebb99b51a6908",
+      "source_revision": "e2f8ff885f052e7e589adace5d64fa70be8c8843",
+      "recorded_outcome": "collision",
+      "compared_targets": 435,
+      "baseline_matches_recording": 435,
+      "changed_targets": 72,
+      "baseline_first_negative_registration": [
+        15.644,
+        -0.92
+      ],
+      "candidate_first_negative_registration": [
+        16.592,
+        -0.92
+      ]
+    },
+    {
+      "source": ".cowork/m6/worldchecked/primary/866-worldchecked-head_on-2-operational-47-attempt-0",
+      "run_sha256": "f5b6c6fa355309c2aaa9345d48b782af119121e93b8e190ca55c515f974ae5e4",
+      "bag_sha256": {
+        "metadata.yaml": "defb67e20de9016361993bccf1226cf07cc7210feffe420768c0d95e9684b4af",
+        "bag_0.db3": "ff12244a08a57b86fcdb6e6c2cc5eae403b11ddb27216a3a8710b6112e5ffa3e"
+      },
+      "trace_sha256": "8660de30c82ae8b48d154452c1b0b4b353f7ad77f5d74d59d1277b4fbdde15a6",
+      "source_revision": "e2f8ff885f052e7e589adace5d64fa70be8c8843",
+      "recorded_outcome": "success",
+      "compared_targets": 547,
+      "baseline_matches_recording": 544,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": null,
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m6/worldchecked/primary/903-worldchecked-head_on-2-operational-53-attempt-0",
+      "run_sha256": "684f4565301585b1b8eec519a4a8620fd84edfb0cfc790f65f9cc256abc6a336",
+      "bag_sha256": {
+        "metadata.yaml": "ea08502aaf9b545e3ce38a2db6ed94a891070dc0be431e687716a1474278e20a",
+        "bag_0.db3": "034b871f5b72b3d4acc47958cb2ce07d43d84302f149061a0b3c1a8cae7b719b"
+      },
+      "trace_sha256": "98f406ed67710f3fc02077a08db9322ba1d4a80e759d12b7feefaa11a5055d18",
+      "source_revision": "e2f8ff885f052e7e589adace5d64fa70be8c8843",
+      "recorded_outcome": "collision",
+      "compared_targets": 437,
+      "baseline_matches_recording": 437,
+      "changed_targets": 116,
+      "baseline_first_negative_registration": [
+        15.564,
+        -0.92
+      ],
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m6/worldchecked/primary/909-worldchecked-head_on-2-operational-66-attempt-0",
+      "run_sha256": "eaab69657fb4d4ec5459bee28b012dd652b031dde4c53a2fe0157cddb62e6952",
+      "bag_sha256": {
+        "metadata.yaml": "a99eae755c3e2c8190cb28012fd1ca47aa932a31ac3c46670e7b9a5ca4c5685b",
+        "bag_0.db3": "3225298df0aac595193d3f2706243959fe1812fc8f439d50569a11b3a89e5d47"
+      },
+      "trace_sha256": "83b80aa502486cf7c91ff3a55fcd3ca9045194543c1851d9cb29311c77e37778",
+      "source_revision": "e2f8ff885f052e7e589adace5d64fa70be8c8843",
+      "recorded_outcome": "collision",
+      "compared_targets": 431,
+      "baseline_matches_recording": 431,
+      "changed_targets": 131,
+      "baseline_first_negative_registration": [
+        15.608,
+        -0.92
+      ],
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m6/worldchecked/primary/916-worldchecked-head_on-2-operational-01-attempt-0",
+      "run_sha256": "20a1041a41fafa4f7406ef5ceb01284694d115150f16a5cfc6d59c3e9f0e5326",
+      "bag_sha256": {
+        "metadata.yaml": "e32733d9df4504b199cbf071040ac7d8f27e4448de68d5213013b21b3cf1dbb5",
+        "bag_0.db3": "c5fe11fcb72bd3925467846489c5b472b99ed8abafd3eb217159d8c77ae93846"
+      },
+      "trace_sha256": "bef4687483a96ae407686e07ff82947b086e603ca44b2f3fec8c8d0cf70e4b2e",
+      "source_revision": "e2f8ff885f052e7e589adace5d64fa70be8c8843",
+      "recorded_outcome": "success",
+      "compared_targets": 548,
+      "baseline_matches_recording": 548,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": null,
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m6/worldchecked/primary/937-worldchecked-head_on-2-operational-63-attempt-0",
+      "run_sha256": "662bf20f0cbe60ad92810d32ad4e8fc1ceb7a112bf781cce6137572b217c7e1f",
+      "bag_sha256": {
+        "metadata.yaml": "8ee793eafcfdfa619fa0b89206a7217301b7cb642575b3b0d6c32a40c3d6ebb9",
+        "bag_0.db3": "19f35d6156709433dae4a48fe232721851a280507c74348bdb303c75ca43835f"
+      },
+      "trace_sha256": "4e3f7e8bd2253f34b202815123d208f182167a7b23b929573c45d3fe42405c98",
+      "source_revision": "e2f8ff885f052e7e589adace5d64fa70be8c8843",
+      "recorded_outcome": "collision",
+      "compared_targets": 431,
+      "baseline_matches_recording": 429,
+      "changed_targets": 102,
+      "baseline_first_negative_registration": [
+        15.612,
+        -0.92
+      ],
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m6/worldchecked/primary/974-worldchecked-head_on-2-operational-70-attempt-0",
+      "run_sha256": "9cc8874f6b2fb8464c8701bf811e8f7f7e36c7c82601de812d09f27cee6dd0f7",
+      "bag_sha256": {
+        "metadata.yaml": "9461e1235bd7783c3e971e0acb75d60259994455100960ccbf97ff7700e4a90b",
+        "bag_0.db3": "bf1429a2bec37987c2f6d80c879e1521763140e2ecb6eae87c902eaa275adf0e"
+      },
+      "trace_sha256": "3b4e729d5ca35273b08f1a989ff96d1db819dbc7e324fac9a0aa48fe3cbf2997",
+      "source_revision": "e2f8ff885f052e7e589adace5d64fa70be8c8843",
+      "recorded_outcome": "success",
+      "compared_targets": 552,
+      "baseline_matches_recording": 551,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": null,
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m6/worldchecked/primary/1009-worldchecked-head_on-2-operational-04-attempt-0",
+      "run_sha256": "8a5f43975623423aa26dd6aa2f5ac045b1bccb9d01940c8e2d7d5bcde7e040f0",
+      "bag_sha256": {
+        "metadata.yaml": "b4251a200145684b0e28e5a821057020445e61d577941e6e5c2e7992acf3b01c",
+        "bag_0.db3": "0222d027173580d0a27493d3abd94e2c6f7fde0ecaed224d343f999fe841a7ca"
+      },
+      "trace_sha256": "42057844b6e8a26713e50c9f9a28267da6fdceb6d6093ebc19a0077d1979d6a0",
+      "source_revision": "e2f8ff885f052e7e589adace5d64fa70be8c8843",
+      "recorded_outcome": "success",
+      "compared_targets": 550,
+      "baseline_matches_recording": 547,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": null,
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m6/worldchecked/primary/1012-worldchecked-head_on-2-operational-45-attempt-0",
+      "run_sha256": "35ae1e6552c4ef6c7e4a12f504c87eabaf7d439b699da4f851ac02a5db8995bc",
+      "bag_sha256": {
+        "metadata.yaml": "19b16da79a10bf74ae0791dae57b6084f787a47aa3613675a257fb026063d33f",
+        "bag_0.db3": "4b43efb6c254cba6ec20139e07c8277038a54cfea7c09d864432c267e93d25c0"
+      },
+      "trace_sha256": "05d2bc597c1d93cba269f6de1c1d38ebe2387e7c3c060c390075e29113cdc323",
+      "source_revision": "e2f8ff885f052e7e589adace5d64fa70be8c8843",
+      "recorded_outcome": "success",
+      "compared_targets": 550,
+      "baseline_matches_recording": 545,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": null,
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m6/worldchecked/primary/1027-worldchecked-head_on-2-operational-46-attempt-0",
+      "run_sha256": "d28989e2e3beb230752cfadab346f169584a008a02cfa09d5f79063e50726198",
+      "bag_sha256": {
+        "metadata.yaml": "02a0194badd75c69b8c251753936e9aec62247669bbd0a6716976719c6fcae35",
+        "bag_0.db3": "8e13dfcc06a9afc6ea63d5bc0c92d80cda844567ad7fe17736e7e1275b189e99"
+      },
+      "trace_sha256": "20a17011d96c6621e2511ceda4bf708dafe1e370b37de2cf15881b85fa84cd9a",
+      "source_revision": "e2f8ff885f052e7e589adace5d64fa70be8c8843",
+      "recorded_outcome": "success",
+      "compared_targets": 547,
+      "baseline_matches_recording": 543,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": null,
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m5/live-OjRTgO8O/output/study/development/replicate-head_on-00",
+      "run_sha256": "9efc4d2e5fe3606a50535183cf0197674a89aa754564e5556866df14726490e7",
+      "bag_sha256": {
+        "metadata.yaml": "87edee139adb27e2b4c1ffa797e3a2d56158cfd37237cfa3c64028f34e741074",
+        "bag_0.db3": "a9ef05c228e5b34c4895b27989dfb0b8a6752248b779057918578041d4f03f4c"
+      },
+      "trace_sha256": "97aa9fa6e379899f8335f8a34c6f31928a32a48f92dce4777c52676a8b0451a7",
+      "source_revision": "72d0e045f8ad604f52f99aab67f4d381b57ed28c",
+      "recorded_outcome": "timeout",
+      "compared_targets": 485,
+      "baseline_matches_recording": 471,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": [
+        14.552,
+        -0.88
+      ],
+      "candidate_first_negative_registration": [
+        14.552,
+        -0.88
+      ]
+    },
+    {
+      "source": ".cowork/m5/live-OjRTgO8O/output/study/development/dev-passage-east-00",
+      "run_sha256": "749b795fff5deab781df3e58e640d9799a04e6a5d08c23896904edd8b315f3f9",
+      "bag_sha256": {
+        "metadata.yaml": "c217f37329137e22988d1532c01c6b4dd41bb0b2504c048e03740515f000bc4b",
+        "bag_0.db3": "7359e9b6f21a2f129ee66ccc8247b25e7abe23d4029bab400fc5f30780f81d05"
+      },
+      "trace_sha256": "d7d2f9de884f1763dc3122b1aae2da9ce7d0943ec78e4b7fb6bced7814ffdf4e",
+      "source_revision": "72d0e045f8ad604f52f99aab67f4d381b57ed28c",
+      "recorded_outcome": "success",
+      "compared_targets": 552,
+      "baseline_matches_recording": 545,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": [
+        13.372,
+        -0.92
+      ],
+      "candidate_first_negative_registration": [
+        13.372,
+        -0.92
+      ]
+    },
+    {
+      "source": ".cowork/m5/live-OjRTgO8O/output/study/development/dev-passage-west-00",
+      "run_sha256": "2c7917e7c4d0d134c56f56bc2c995e436de8b20c46233512d9f37a362672b37f",
+      "bag_sha256": {
+        "metadata.yaml": "b096d8eca810e9c7e9827d89e2bfc776543a5d77c14ccf8e2ac04169f9b75a89",
+        "bag_0.db3": "0e3e97810145576497c25cb26809a9d0c0641ada4cb7aca0d26b22aa367a3ed5"
+      },
+      "trace_sha256": "d4063b139b297b41d8e1a6b6a21165f5cffb3742e381d1e3023d78098246f85c",
+      "source_revision": "72d0e045f8ad604f52f99aab67f4d381b57ed28c",
+      "recorded_outcome": "success",
+      "compared_targets": 550,
+      "baseline_matches_recording": 550,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": null,
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m5/live-OjRTgO8O/output/study/development/replicate-head_on-01",
+      "run_sha256": "205a1c0967807b67143a4cb3eb8a89b3f140f860a5c8219b53cd949931f76153",
+      "bag_sha256": {
+        "metadata.yaml": "cd1cd2de04fc20dee77e95c7b243ab665b755504d4a2d3e01e7dea39de375ef5",
+        "bag_0.db3": "3baedfa77269f8144e4db7259d1a8e8710032b073b89a71de218dba67d39b7b5"
+      },
+      "trace_sha256": "7c827d7d4e3c021ead70b25252f04a86361ed82dacd4c218398170fafe0baccb",
+      "source_revision": "72d0e045f8ad604f52f99aab67f4d381b57ed28c",
+      "recorded_outcome": "timeout",
+      "compared_targets": 548,
+      "baseline_matches_recording": 469,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": [
+        14.896,
+        -0.88
+      ],
+      "candidate_first_negative_registration": [
+        14.896,
+        -0.88
+      ]
+    },
+    {
+      "source": ".cowork/m5/live-OjRTgO8O/output/study/development/dev-passage-east-01",
+      "run_sha256": "60c6bb814fe99322556f5acbe8a517dd0af64a25362c6aeb91c1614106281d0d",
+      "bag_sha256": {
+        "metadata.yaml": "4ca31400a6465bf33809522727691f4739918418c7f90741aad3f9d79fbca72e",
+        "bag_0.db3": "9dc81103649c06d058265dd5f2a54dee6222a07fbae24e31c929e83d7a83d6a8"
+      },
+      "trace_sha256": "77cac909d90380761f0eb66b497e8e76754839662fa205d8014ae1df668c928e",
+      "source_revision": "72d0e045f8ad604f52f99aab67f4d381b57ed28c",
+      "recorded_outcome": "success",
+      "compared_targets": 552,
+      "baseline_matches_recording": 551,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": null,
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m5/live-OjRTgO8O/output/study/development/dev-passage-west-01",
+      "run_sha256": "55926bbd32f07dbb073c83ca6365d192513b494f0e0cc0403d4742427842b54a",
+      "bag_sha256": {
+        "metadata.yaml": "0a7cd2725334154b701fcdb71f3df8b51e54594b146fc6eca6e85d01461cde96",
+        "bag_0.db3": "e75ea590fb9e45d75ca435f0130bc3b7105b2f4bf44ed0f950977643ff996bcc"
+      },
+      "trace_sha256": "49a85b7cdeee234765a98a9dd63d0699312cb18de09e6135bf38064c3c090c7f",
+      "source_revision": "72d0e045f8ad604f52f99aab67f4d381b57ed28c",
+      "recorded_outcome": "success",
+      "compared_targets": 553,
+      "baseline_matches_recording": 552,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": null,
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m5/live-OjRTgO8O/output/study/development/replicate-head_on-02",
+      "run_sha256": "0558e88a014f6fd3f8d7b62de605b05a806413f13b86ba83bb77760a6f780223",
+      "bag_sha256": {
+        "metadata.yaml": "c648af810b881f558da9e0da3883143b13666d40f9e3ec4bd1ae81b1c4c0a0fc",
+        "bag_0.db3": "fd5b703248fd9738bac16044df7f1c731b1c00bdc92200b4923796214f1b6eb0"
+      },
+      "trace_sha256": "a666c6fac18969c816966266b982715bc48ff72c1c43d92f25839efed1ae7dae",
+      "source_revision": "72d0e045f8ad604f52f99aab67f4d381b57ed28c",
+      "recorded_outcome": "collision",
+      "compared_targets": 451,
+      "baseline_matches_recording": 310,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": [
+        15.016,
+        -0.567
+      ],
+      "candidate_first_negative_registration": [
+        15.016,
+        -0.567
+      ]
+    },
+    {
+      "source": ".cowork/m5/live-OjRTgO8O/output/study/development/dev-passage-east-02",
+      "run_sha256": "f7a3dc1a4b72a9f8fd68da17e46b4735edc8ef8f4de30bdaede146afdcefb5de",
+      "bag_sha256": {
+        "metadata.yaml": "428d08538eb7502e8ac2021f4798a90c2916085c2a8ce979c0a0d195d2e4711e",
+        "bag_0.db3": "322653124c93cb9c0fb25e761a46d238be47abcea399c9429c8c6c1bb14aa0f2"
+      },
+      "trace_sha256": "a83efb5ca6b59fa6e7686da18735d54920b907d74556963e9a2cf2f4bdc7fe77",
+      "source_revision": "72d0e045f8ad604f52f99aab67f4d381b57ed28c",
+      "recorded_outcome": "success",
+      "compared_targets": 553,
+      "baseline_matches_recording": 551,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": null,
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m5/live-OjRTgO8O/output/study/development/dev-passage-west-02",
+      "run_sha256": "ef0762f5d04c94ebe606b2fc636746faaf52dd0d2c23f22a962336cebaa3d1e4",
+      "bag_sha256": {
+        "metadata.yaml": "4a34c3e1f02cf7d6d79a0dbe9b28e4e5f156f693a90da9da15cd86070e0833f1",
+        "bag_0.db3": "dfd46b8d73fe0e06d77182bb9405fcb8564ead252c2d10eaeb724cdd3e25902c"
+      },
+      "trace_sha256": "8d238f560e41343071fab9887c70c7c75afda70021228614606d945e716434a5",
+      "source_revision": "72d0e045f8ad604f52f99aab67f4d381b57ed28c",
+      "recorded_outcome": "collision",
+      "compared_targets": 438,
+      "baseline_matches_recording": 337,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": null,
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m5/live-Mu1OdnFP/output/study/development/replicate-head_on-00",
+      "run_sha256": "b0e033b0abd54a4853ac6e97f09409c9c445a0f752b2bac23f112cc5bd0a2468",
+      "bag_sha256": {
+        "metadata.yaml": "48dce3586de01118e1cf5f18fddac3badaabe8725bca6072b47ec3ea67f62e46",
+        "bag_0.db3": "76c18969c9a7082368a77b2f6b0976ff7cbc2b7c1358566347672faa6210763a"
+      },
+      "trace_sha256": "2d1b4e18fc765257133ba2ae0d7c7af02bf5b3e6410712c8569866d0d33ad516",
+      "source_revision": "9cbdb4ead8482ce11610509e7cb085d17da2bfd2",
+      "recorded_outcome": "timeout",
+      "compared_targets": 549,
+      "baseline_matches_recording": 526,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": [
+        14.916,
+        -0.509
+      ],
+      "candidate_first_negative_registration": [
+        14.916,
+        -0.509
+      ]
+    },
+    {
+      "source": ".cowork/m5/live-Mu1OdnFP/output/study/development/dev-passage-east-00",
+      "run_sha256": "ecff89a767eabc991e83dd7911c6dc48443cea0d759d1c2d17d72a78d19ce4cc",
+      "bag_sha256": {
+        "metadata.yaml": "3ed43e2b0dcaae9ebc65d3b9ad7853382ace66d78fc684cdfdb853fa2e706260",
+        "bag_0.db3": "31d3603b572b9f2670ff6740b9579595e0b56c9d97e6bf8cee456a8cf75a6cc1"
+      },
+      "trace_sha256": "58a1dbcb7ebbf8251ea7470f49700d8a379cea61222a995cdd0fb8567cefd9f5",
+      "source_revision": "9cbdb4ead8482ce11610509e7cb085d17da2bfd2",
+      "recorded_outcome": "success",
+      "compared_targets": 552,
+      "baseline_matches_recording": 551,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": null,
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m5/live-Mu1OdnFP/output/study/development/dev-passage-west-00",
+      "run_sha256": "b9935182b74cf5c0c50d99bbae8b5dcf6cbc458628a0d640d6b1b1564a89a8cf",
+      "bag_sha256": {
+        "metadata.yaml": "d45d9a1d4f987730818a07af34278c690f59cbb97bf8b01bcbaec0395494b5b7",
+        "bag_0.db3": "9ea0ec71d54d8b5dd904262bbf7e8599092b13d351a72400f170fe7743f9d955"
+      },
+      "trace_sha256": "e542d8d20db5c22acfa8cc03a1537002861cf71862471825f88c433bafa4c750",
+      "source_revision": "9cbdb4ead8482ce11610509e7cb085d17da2bfd2",
+      "recorded_outcome": "success",
+      "compared_targets": 551,
+      "baseline_matches_recording": 550,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": null,
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m5/live-Mu1OdnFP/output/study/development/replicate-head_on-01",
+      "run_sha256": "4ae5adc4663f144e63b07e76c405a9fe69a9e31b2077a9bc147452f00da46c34",
+      "bag_sha256": {
+        "metadata.yaml": "49a51b405631d3c4130a11aa3dbcedc74466c1a164111378e3d6ae219299f8fc",
+        "bag_0.db3": "16540e6dde5f20a40850295444ff77d84ac9a0549d4f164b4078cbb4dbb8b28e"
+      },
+      "trace_sha256": "7ba7b9ed5d65d3646bd39c27371f0cf180b1ba8a2f3371148f0537a994b6ebb6",
+      "source_revision": "9cbdb4ead8482ce11610509e7cb085d17da2bfd2",
+      "recorded_outcome": "success",
+      "compared_targets": 547,
+      "baseline_matches_recording": 544,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": null,
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m5/live-Mu1OdnFP/output/study/development/dev-passage-east-01",
+      "run_sha256": "057706568fbe5f5d125cc35bdb15734e83b0685bf0f4f96cadeb40594205a6ce",
+      "bag_sha256": {
+        "metadata.yaml": "e31db2b49495e3eb75060f139e745463856765a4929179623be1a62096de68a4",
+        "bag_0.db3": "d791301f9254f50901ba20a0f6991a7a7ec4401729a40e7ceec069a79cccfcb5"
+      },
+      "trace_sha256": "6aa0a1a195196d3d72bfa416aaf5c22c8585b8eda7811aa5ed019bebac34a854",
+      "source_revision": "9cbdb4ead8482ce11610509e7cb085d17da2bfd2",
+      "recorded_outcome": "success",
+      "compared_targets": 553,
+      "baseline_matches_recording": 550,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": [
+        13.692,
+        -0.92
+      ],
+      "candidate_first_negative_registration": [
+        13.692,
+        -0.92
+      ]
+    },
+    {
+      "source": ".cowork/m5/live-Mu1OdnFP/output/study/development/dev-passage-west-01",
+      "run_sha256": "83b5fffcfb19c13e841b56dc2f79ab65c59f926e427fc057838dee191b18738e",
+      "bag_sha256": {
+        "metadata.yaml": "614f9b219ffef2fd904fa64a0b1563090e730be4a70727c7af951a504720bda0",
+        "bag_0.db3": "e5a679329a3c1120da352db3d2f22da567a9b2b31f2767bffe7700d47cac9d95"
+      },
+      "trace_sha256": "d12fe72cb8f7096a17dc89369653bf69de3915c01e9cea1218a97b1c8289d262",
+      "source_revision": "9cbdb4ead8482ce11610509e7cb085d17da2bfd2",
+      "recorded_outcome": "collision",
+      "compared_targets": 437,
+      "baseline_matches_recording": 341,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": null,
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m5/live-Mu1OdnFP/output/study/development/replicate-head_on-02",
+      "run_sha256": "64d2004d62ec42dee0c44f068ac5aa7f096b33f0e00ac90d87ee45730fed1445",
+      "bag_sha256": {
+        "metadata.yaml": "75740b6ae6817a08353529510ab623aaefd7671b5b20bc1199ddd1848cab19d6",
+        "bag_0.db3": "ad694e709a61cc2419247debcd77d42db2a082268eee99e3734e39fce08e12b0"
+      },
+      "trace_sha256": "28d8f2418e5ca785f75084c5b7d9589c34b5a800080498c053f0b96b1e222549",
+      "source_revision": "9cbdb4ead8482ce11610509e7cb085d17da2bfd2",
+      "recorded_outcome": "timeout",
+      "compared_targets": 545,
+      "baseline_matches_recording": 530,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": [
+        14.88,
+        -0.51
+      ],
+      "candidate_first_negative_registration": [
+        14.88,
+        -0.51
+      ]
+    },
+    {
+      "source": ".cowork/m5/live-Mu1OdnFP/output/study/development/dev-passage-east-02",
+      "run_sha256": "a3c2524c6e33b158ed5d4c64fb30d1e4a579a4c341b96d1f12745c3811f1fe5b",
+      "bag_sha256": {
+        "metadata.yaml": "e4c2d348929637d38dfe9ea4c7f7661bd5937e01decce69bc373dbb4269992d3",
+        "bag_0.db3": "9e593d59fcdb97f5a4f3eb4056214a8dae78aaba4be963eb9ec32c6379e331ef"
+      },
+      "trace_sha256": "2f18ae564055739023c3ba7aea737dd312f6b985ca1921ff20c37d8c970973a6",
+      "source_revision": "9cbdb4ead8482ce11610509e7cb085d17da2bfd2",
+      "recorded_outcome": "success",
+      "compared_targets": 551,
+      "baseline_matches_recording": 551,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": null,
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m5/live-Mu1OdnFP/output/study/development/dev-passage-west-02",
+      "run_sha256": "421dbaf6912d499e953e4386f82380b414924985741867efa3419efe1420c6e1",
+      "bag_sha256": {
+        "metadata.yaml": "8434c4b45796ff82e6fb2a24eeaf52cbfde888ee545eb99fd5618d6e20688873",
+        "bag_0.db3": "884079bde5290574f44baab04c3baae6af436acbb7139f2c9535f65fd5ef235d"
+      },
+      "trace_sha256": "d791b7b708688310688f88bcd9704aaa698863d591541917db3e0258359f2324",
+      "source_revision": "9cbdb4ead8482ce11610509e7cb085d17da2bfd2",
+      "recorded_outcome": "collision",
+      "compared_targets": 438,
+      "baseline_matches_recording": 438,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": [
+        14.792,
+        -0.92
+      ],
+      "candidate_first_negative_registration": [
+        14.792,
+        -0.92
+      ]
+    },
+    {
+      "source": ".cowork/m5/live-GEleW2EH/output/study/development/replicate-head_on-00",
+      "run_sha256": "b273b5a1efd7f552a8fd897cb87d0a8c7173202154ce1f91146cbe67dc563cd6",
+      "bag_sha256": {
+        "metadata.yaml": "0bf2c5bacb23747ae03b93bfebc195cad00d91586e1a38cbbad030a53bdadf32",
+        "bag_0.db3": "0bc3e76edf8c47a17f948e13598efb413c6ce5386948456d30c391478162814d"
+      },
+      "trace_sha256": "e78ced74587dd5d589fbf4566728f9065e347626744eff50c492bc4428f03ca2",
+      "source_revision": "eacc1b8319f0b3d8397831644f533a11147b5747",
+      "recorded_outcome": "timeout",
+      "compared_targets": 546,
+      "baseline_matches_recording": 545,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": [
+        14.956,
+        -0.88
+      ],
+      "candidate_first_negative_registration": [
+        14.956,
+        -0.88
+      ]
+    },
+    {
+      "source": ".cowork/m5/live-GEleW2EH/output/study/development/dev-passage-east-00",
+      "run_sha256": "584335602fe619121e2e639b93b20381ee1f1ffd30d8b37604533d3150f072a9",
+      "bag_sha256": {
+        "metadata.yaml": "66f55e91e2df9e0fa6312c4294dc03364a996711e446833aa1d412d4a0f27c18",
+        "bag_0.db3": "e05131c94eb48d21a86c07e711be4f4f14356923e2dd65e4c6b4af3f8edfba1a"
+      },
+      "trace_sha256": "02c1e1b0b13dbb4931ea42ad223aa45f917f8cfb24826bd82bffcbc16c15e5d2",
+      "source_revision": "eacc1b8319f0b3d8397831644f533a11147b5747",
+      "recorded_outcome": "collision",
+      "compared_targets": 404,
+      "baseline_matches_recording": 285,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": [
+        13.46,
+        -0.92
+      ],
+      "candidate_first_negative_registration": [
+        13.46,
+        -0.92
+      ]
+    },
+    {
+      "source": ".cowork/m5/live-GEleW2EH/output/study/development/dev-passage-west-00",
+      "run_sha256": "09868fee2dfe116ab3bf36f9bf059bc58462b39d9ac1368d4455b6ce6847d43b",
+      "bag_sha256": {
+        "metadata.yaml": "f02ae77afe2bdc5fc59a25c7fb0ad0e031956876a1a2ab44a8e4b6d9f8841df8",
+        "bag_0.db3": "4f0fed5e65e45e28a3e1678a6b85df11528113e07cd38adfe6acb79b54e88654"
+      },
+      "trace_sha256": "aabee059445255dc5f0ae1741a547fd488056c91c6b5e38cb557931aede7fd01",
+      "source_revision": "eacc1b8319f0b3d8397831644f533a11147b5747",
+      "recorded_outcome": "collision",
+      "compared_targets": 440,
+      "baseline_matches_recording": 356,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": null,
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m5/live-GEleW2EH/output/study/development/replicate-head_on-01",
+      "run_sha256": "ef6c93eb3f09f3c9dcf67b557f465c8ed9877ba76c55880df557277b0f0a104d",
+      "bag_sha256": {
+        "metadata.yaml": "c128e0825d1647b52b9473745aef2da7e37e146f44f2edfc7f1cca707a41d451",
+        "bag_0.db3": "3e0c35685742a070bf40c62ab2a9ae62dc9c86a8b3ee6f002985f9e874cdfe31"
+      },
+      "trace_sha256": "5e7a597e83389c9da3eed327fe672a98902c5a10bd0cbaaffff537869475fdf0",
+      "source_revision": "eacc1b8319f0b3d8397831644f533a11147b5747",
+      "recorded_outcome": "timeout",
+      "compared_targets": 548,
+      "baseline_matches_recording": 548,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": [
+        14.98,
+        -0.537
+      ],
+      "candidate_first_negative_registration": [
+        14.98,
+        -0.537
+      ]
+    },
+    {
+      "source": ".cowork/m5/live-GEleW2EH/output/study/development/dev-passage-east-01",
+      "run_sha256": "5e5a3a7c6c3055972ffcd0c27324664201406bef68744e0650f85264a52deee5",
+      "bag_sha256": {
+        "metadata.yaml": "8691a7fddd33a652db5d06bce0c8271a061baa1e49fa42a61353b505a71208f6",
+        "bag_0.db3": "8c05a9bd23f459409a14afb97daf6bbda115e7c7260e4283d36010a442eaabf6"
+      },
+      "trace_sha256": "e2f9a7a4797b4437db0d0f8fa721cb605e62c0b4282c18f602efae400b9c396c",
+      "source_revision": "eacc1b8319f0b3d8397831644f533a11147b5747",
+      "recorded_outcome": "success",
+      "compared_targets": 553,
+      "baseline_matches_recording": 550,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": null,
+      "candidate_first_negative_registration": null
+    },
+    {
+      "source": ".cowork/m5/live-GEleW2EH/output/study/development/dev-passage-west-01",
+      "run_sha256": "9c10ff1d5e71896460d1a8e1c61621a4e64027d0be38b48c77289067157122cf",
+      "bag_sha256": {
+        "metadata.yaml": "050de3997093bf7f00467d17ca2c8ee572e01745b2646c85d62ef12a9c6935b3",
+        "bag_0.db3": "2830782c7f8ee0d5f0965e36f5f1590e73214e157caad911a0bcc946a65ac22a"
+      },
+      "trace_sha256": "69fc051a813d0d5df62a8e7c35d13a81e8cb5f38f0c54916f4fd440ae1045258",
+      "source_revision": "eacc1b8319f0b3d8397831644f533a11147b5747",
+      "recorded_outcome": "success",
+      "compared_targets": 549,
+      "baseline_matches_recording": 547,
+      "changed_targets": 0,
+      "baseline_first_negative_registration": null,
+      "candidate_first_negative_registration": null
+    }
+  ]
+}
