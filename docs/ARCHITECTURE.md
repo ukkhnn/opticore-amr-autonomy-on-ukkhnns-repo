@@ -2,7 +2,7 @@
 
 이 문서는 학습형 local planner가 AMR-Lite 학습 환경과 `opticore-amr` ROS2 스택에서
 **같은 관측, 같은 행동, 같은 안전 계층**으로 동작하기 위한 계약을 정의한다.
-마일스톤과 gate는 [ROADMAP.md](ROADMAP.md)를 따른다.
+아래 계약과 [로드맵](ROADMAP.md)은 10월 스파이크의 설계다. 이후 실제 창고 비교에 사용한 목표별 중재기·통행 제어·접촉 계측은 [창고 주행 시스템](closeout/system.md)을 따른다.
 
 ## 1. 용어
 

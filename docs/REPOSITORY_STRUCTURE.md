@@ -6,40 +6,41 @@
 
 ## 현재 구조
 
+코드·실험 기록은 `dev@cc772cd`(2026-12-07)를 기준으로 한다. 여기에 덧붙인 [종료 보고서](closeout/README.md)는 실험 결과를, [검산 안내](closeout/reproduction.md)는 Git에 포함된 증거와 별도로 필요한 자료를 설명한다.
+
 ```text
 opticore-amr-autonomy/
 ├── packages/
 │   └── amr_lite/
-│       ├── amr_lite/            envs, sensors, planning, learning, rl, deploy, experiments, evaluation, cli
-│       ├── assets/maps/         opticore-amr warehouse map 사본 (SHA-256 고정)
-│       ├── configs/             env, robot_profiles/, procedural, paired/, ppo_v2, dagger,
-│       │                        evaluation_*_v2, sweeps/, gates/
-│       ├── tests/               golden/ 관측 vector 포함
-│       ├── README.md
-│       └── pyproject.toml
-├── integrations/
-│   └── ros2/
-│       └── amr_learned_planner/ ament_python: core/, 노드, launch/, config/, test/
+│       ├── amr_lite/               환경·센서·경로·학습·평가·배포·CLI
+│       ├── assets/maps/            opticore-amr 창고 지도 사본
+│       ├── configs/                로봇 프로파일, m2/ 관측·행동 계약, 학습 설정
+│       └── tests/                  Lite 회귀 시험과 골든 관측
+├── integrations/ros2/
+│   ├── amr_learned_planner/        정책·위치추정·명령 중재·기록 노드와 launch
+│   └── amr_m2_contact_monitor/     Fortress 물리 접촉 계측·장애물 위치 도구와 보정 시험
 ├── experiments/
-│   ├── phase0_amr_lite/
-│       ├── README.md
-│       ├── RESULTS.md
-│       ├── DECISIONS.md
-│       ├── KNOWN_LIMITATIONS.md
-│       └── artifacts/
-│   └── m1_reproducibility/
-│       ├── README.md
-│       ├── RESULTS.md
-│       └── artifacts/
+│   ├── phase0_amr_lite/            스파이크 결과·설계 결정·대표 산출물
+│   ├── m1_reproducibility/         M1 manifest·통계 CSV·그래프
+│   ├── m2/                         창고 임무 명세·장면·기준선 실행기와 파일럿
+│   ├── m3/                         센서·동역학 비교, 학습·재개와 4m 창고 진단
+│   ├── m4/                         커리큘럼·개발 평가·혼합 학습 결과
+│   ├── m5/                         단일·두 로봇·fleet 실행기, 후보 등록부와 운용 결과
+│   └── m6/
+│       ├── models/                 왕복·회피 모델 2단계 × 5개 seed와 체크섬
+│       ├── independent/            첫 독립 시험의 계획·시행·판정·검산 결과
+│       ├── confirmation-results/   2차 독립 시험(192쌍)
+│       ├── replication-results/    3차 독립 시험(256쌍)
+│       ├── multiroute-technical-stop/  4차 기술 중단·봉인 기록
+│       ├── worldchecked-results/   5차 출발점 검증·520쌍·정면 교행 결과
+│       ├── confirmation/, replication/, multiroute/, worldchecked/  2–5차 설계·규약
+│       └── sixth/, seventh/        6·7차 사전등록·보관 도구·자격 미달 종료 기록
+├── scripts/                        m2/–m6/ 학습·기동·재생·검산·발행 도구
 ├── docs/
-│   ├── ROADMAP.md
-│   ├── ARCHITECTURE.md
-│   ├── EXPERIMENT_PLAYBOOK.md
-│   ├── RUNBOOK.md
-│   ├── NEXT_STEPS.md
-│   ├── REPOSITORY_STRUCTURE.md
-│   ├── internals/           서브시스템별 코드 동작 설명
-│   └── handover/            spike 회고, 검증 현황, 방향, 온보딩
+│   ├── closeout/                   종료 보고서·개발 경과·최종 제어 구조·검산 안내
+│   ├── m2/–m6/                     Post-M1 단계별 규약·측정 결과·재현 절차
+│   ├── internals/                  초기 서브시스템별 코드 해설
+│   └── handover/                   2026-10-14 스파이크 인수인계
 ├── README.md
 └── LICENSE
 ```
@@ -51,7 +52,7 @@ opticore-amr-autonomy/
 계속 개발하고 다른 구성요소에서 재사용할 실행 코드를 둔다.
 
 - 패키지는 자체 설정, 테스트, 설치 정보를 가진다.
-- 패키지 코드는 `experiments/`를 import하지 않는다.
+- Post-M1 Lite 창고 환경은 저장소 상대 경로의 [`m2/missions.json`](../experiments/m2/missions.json)과 [`m4/curriculum.json`](../experiments/m4/curriculum.json)을 읽는다. 해당 환경의 학습·재현에는 패키지 코드와 이 명세가 함께 필요하다.
 - AMR-Lite의 새 기능과 수정은 `packages/amr_lite/`에서 진행한다.
 - 향후 공통 모듈이 명확해지면 별도 패키지로 분리한다.
 
@@ -62,18 +63,22 @@ opticore-amr-autonomy/
 - Phase 0 결과는 `phase0_amr_lite/`에 보존한다.
 - M1 재현성 결과는 `m1_reproducibility/`에 보존한다.
 - 새 마일스톤은 기존 폴더를 덮어쓰지 않고 새 폴더를 만든다.
-- 예: `m1_reproducibility/`, `m2_dynamic_safety/`
 - 결과표, 사용 config, 대표 그래프와 실패 분석을 함께 남긴다.
-- 큰 중간 checkpoint와 재생성 가능한 dataset은 Git에 넣지 않는다.
+- 최종 인계에 필요한 왕복·회피 가중치와 부모 체크포인트는 [`m6/models/`](../experiments/m6/models/)에 포함한다. 큰 중간 checkpoint, 학습 데이터 전체, 원시 ROS bag은 선별 결과와 별도로 보관한다.
+
+### `scripts/`
+
+마일스톤별로 실행과 검산에 사용한 도구를 둔다. 예를 들어 [M5 로컬 실행기](../scripts/m5/run_local.sh)는 고정한 소스와 이미지로 창고를 띄우고, [M6 후속 시험 발행기](../scripts/m6/publish_confirmation.py)는 완료된 시행의 원본을 읽어 공개용 결과를 만든다.
 
 ### `docs/`
 
-특정 실험 하나에 종속되지 않는 프로젝트 수준 문서를 둔다.
+프로젝트 수준의 설계·인수인계 문서와 단계별 실험 규약·결과 해설을 둔다.
 
 - 로드맵과 의사결정 gate
 - 저장소·브랜치 운영 방식
 - 공통 observation/action 계약
-- 향후 ROS2/Gazebo 통합 설계
+- `m2/`–`m6/`: 창고 기준선부터 독립 평가까지 각 시점의 규약·해석·실행 절차.
+- `closeout/`: 최종 판단과 그 근거를 가로질러 읽는 입구.
 - `internals/`: 서브시스템별로 코드가 실제로 하는 일, 설정, 검증 범위, 알려진 한계.
   코드를 바꾸면 해당 문서도 같은 PR에서 고친다 (claude 제안사항).
 - `handover/`: 특정 시점의 인수인계 기록(spike 회고, 근거 수준, 방향 제안). 기준
@@ -81,22 +86,20 @@ opticore-amr-autonomy/
 
 ### `integrations/`
 
-ROS2/Gazebo 연결 코드를 둔다. 현재 `ros2/amr_learned_planner`가 opticore-amr에
-연결하는 ament_python 패키지다.
+ROS2/Gazebo 연결 코드를 둔다. `ros2/amr_learned_planner`는 `opticore-amr`에 연결하는 ament_python 패키지이고, `ros2/amr_m2_contact_monitor`는 Fortress 물리 계측을 제공하는 C++ 패키지다.
 
 - ROS2 adapter는 `packages/`의 관측·행동 계약과 shield, NumPy runtime을 import하고
   복사하지 않는다.
-- 판단 로직은 ROS 의존이 없는 `core/`에 두고 rclpy 노드는 얇게 유지한다.
-- opticore-amr 저장소는 수정하지 않는다. 워크스페이스에 symlink로 연결하고, 그쪽
-  launch 변경은 팀 결정 후 해당 저장소에서 진행한다.
+- ROS 독립적인 경로·장애물 처리는 `core/`에 있고, 시각·목표에 따른 운용 권한은 `operational_arbiter_node.py`가 관리한다.
+- 창고 실험은 고정한 `opticore-amr` 위에 overlay를 빌드한다. [빌드·기동 방법](m2/baseline-launch.md)
 
 ## 의존성 방향
 
 ```text
-experiments ──uses──> packages
-integrations ─uses──> packages
-docs          describes all areas
-packages      must not depend on experiments or integrations
+experiments/의 실행기  →  packages/의 환경·정책
+integrations/ros2/   →  packages/의 관측·안전 필터·NumPy 추론기
+scripts/             →  마일스톤별 실행기·기록
+Lite 창고 환경       →  experiments/의 고정 JSON 입력
 ```
 
 이 방향을 지키면 Lite 환경과 ROS2 runtime을 독립적으로 테스트할 수 있다.
