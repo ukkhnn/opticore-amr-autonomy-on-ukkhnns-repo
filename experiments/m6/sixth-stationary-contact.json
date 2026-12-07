@@ -1,0 +1,134 @@
+{
+  "index_sha256": "952722f3ff485c9914829611e439916e7fc2d7e600fe1a9c2548628331988e91",
+  "manifest_sha256_by_mission": {
+    "worldchecked-head_on-2": "3b6fca7bb29dc8a868c26a5be42ea2b1db2600664615ea8ab9f6f71b4dd9a1a4",
+    "dev-passage-east": "46c4477f30cd47c5cbfa29426b01c4707ea47a84b8b0fdcd296cc68f463236c2"
+  },
+  "by_route": {
+    "dev-passage-east": {
+      "operational": {
+        "scheduled": 3,
+        "unmeasured": 0,
+        "pass": 3,
+        "pass_and_arrive": 3,
+        "arrive": 3,
+        "contact": 0,
+        "stationary_contact": 0
+      }
+    },
+    "worldchecked-head_on-2": {
+      "operational": {
+        "scheduled": 3,
+        "unmeasured": 0,
+        "pass": 3,
+        "pass_and_arrive": 3,
+        "arrive": 3,
+        "contact": 0,
+        "stationary_contact": 0
+      }
+    }
+  },
+  "trials": [
+    {
+      "mission": "worldchecked-head_on-2",
+      "arm": "operational",
+      "repeat": 0,
+      "outcome": "success",
+      "directory": "worldchecked-head_on-2-00",
+      "run_id": "af4c93ccf9304cddb58b6a0aa873f337",
+      "minimum_centre_distance_m": 1.8863,
+      "required_lateral_separation_m": 0.7877,
+      "abeam_elapsed_s": 21.6025,
+      "actor_approach_speed_mps": 0.7439,
+      "robot_side_displacement_m": 1.8903,
+      "signed_lateral_separation_m": 1.8903,
+      "forward_clearance_after_abeam_m": 39.967,
+      "moving_lateral_pass": true
+    },
+    {
+      "mission": "dev-passage-east",
+      "arm": "operational",
+      "repeat": 0,
+      "outcome": "success",
+      "directory": "dev-passage-east-00",
+      "run_id": "13c652511d834ab69c29a30df09cd0bf",
+      "minimum_centre_distance_m": 1.5244,
+      "required_lateral_separation_m": 0.7877,
+      "abeam_elapsed_s": 19.7242,
+      "actor_approach_speed_mps": 0.8033,
+      "robot_side_displacement_m": 1.3744,
+      "signed_lateral_separation_m": -1.5244,
+      "forward_clearance_after_abeam_m": 32.6977,
+      "moving_lateral_pass": true
+    },
+    {
+      "mission": "worldchecked-head_on-2",
+      "arm": "operational",
+      "repeat": 1,
+      "outcome": "success",
+      "directory": "worldchecked-head_on-2-01",
+      "run_id": "2711c9a7425b449f89ef2ae3a89192bb",
+      "minimum_centre_distance_m": 1.868,
+      "required_lateral_separation_m": 0.7877,
+      "abeam_elapsed_s": 22.0168,
+      "actor_approach_speed_mps": 0.8014,
+      "robot_side_displacement_m": 1.8704,
+      "signed_lateral_separation_m": 1.8704,
+      "forward_clearance_after_abeam_m": 40.2994,
+      "moving_lateral_pass": true
+    },
+    {
+      "mission": "dev-passage-east",
+      "arm": "operational",
+      "repeat": 1,
+      "outcome": "success",
+      "directory": "dev-passage-east-01",
+      "run_id": "779625a1b94043068b1119cec77bd7a4",
+      "minimum_centre_distance_m": 1.6951,
+      "required_lateral_separation_m": 0.7877,
+      "abeam_elapsed_s": 19.9795,
+      "actor_approach_speed_mps": 0.708,
+      "robot_side_displacement_m": 1.5479,
+      "signed_lateral_separation_m": -1.6979,
+      "forward_clearance_after_abeam_m": 32.8808,
+      "moving_lateral_pass": true
+    },
+    {
+      "mission": "worldchecked-head_on-2",
+      "arm": "operational",
+      "repeat": 2,
+      "outcome": "success",
+      "directory": "worldchecked-head_on-2-02",
+      "run_id": "d562157be9b046ec8341645b4ca7ed8b",
+      "minimum_centre_distance_m": 1.4963,
+      "required_lateral_separation_m": 0.7877,
+      "abeam_elapsed_s": 21.6859,
+      "actor_approach_speed_mps": 0.8014,
+      "robot_side_displacement_m": 1.5133,
+      "signed_lateral_separation_m": 1.5133,
+      "forward_clearance_after_abeam_m": 40.0672,
+      "moving_lateral_pass": true
+    },
+    {
+      "mission": "dev-passage-east",
+      "arm": "operational",
+      "repeat": 2,
+      "outcome": "success",
+      "directory": "dev-passage-east-02",
+      "run_id": "f4d7615bdbd74e4ca37bae57d436423e",
+      "minimum_centre_distance_m": 1.325,
+      "required_lateral_separation_m": 0.7877,
+      "abeam_elapsed_s": 19.6365,
+      "actor_approach_speed_mps": 0.7095,
+      "robot_side_displacement_m": 1.175,
+      "signed_lateral_separation_m": -1.325,
+      "forward_clearance_after_abeam_m": 32.6193,
+      "moving_lateral_pass": true
+    }
+  ],
+  "scope": "Development regression of stationary contact on the retired fifth-study and eastbound training routes",
+  "verdict": "development_only",
+  "autonomy_revision": "ee91d19a8eaf4a87e26ae4fba95b3e3bf0279dfb",
+  "source_overrides": {},
+  "scorer_sha256": "2b0d5c7e3374f08097303e188a5e25e516799c9c815683e1055025faf770aed5"
+}
