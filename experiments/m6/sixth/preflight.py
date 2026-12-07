@@ -1,6 +1,5 @@
 """Validate four development gates, then observe each registered sixth-study spawn without a goal."""
 import argparse
-import json
 from pathlib import Path
 import shutil
 import sqlite3
@@ -74,6 +73,8 @@ def main():
     policy = runner.read(study.PROTOCOL)
     evidence,_ = study.admission(args,policy)
     folder = args.out.resolve()
+    if folder.parent.exists() and any(p.name != "physical-worker.lock" for p in folder.parent.iterdir()):
+        raise ValueError("sixth preflight requires a separate new study root")
     folder.mkdir(parents=True,exist_ok=False)
     runner.save(folder/"qualification.json",evidence)
     for name in ("autonomy.sha","upstream.sha","registered-contact-tests.json","contact-calibration.log"):

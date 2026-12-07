@@ -1,5 +1,6 @@
 """Admit only the frozen sixth candidate, all four measured development gates and its eight clear starts."""
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -11,6 +12,8 @@ from verify_headon_passage import summarize as summarize_passage
 
 PROTOCOL = Path(__file__).with_name("protocol.json")
 PREREGISTERED = "3c9cc3f607ca0a406230d86faba1d634c8f655f5"
+STORAGE_REGISTRATION = "fece071394c0ef965ab3de65cd97e9a38e8076fd"
+STORAGE_POLICY = "experiments/m6/sixth/storage.json"
 PASSAGE_SCRIPT = "scripts/m6/verify_headon_passage.py"
 SCOPES = {
     "stationary_contact": "Development regression of stationary contact on the retired fifth-study and eastbound training routes",
@@ -61,6 +64,23 @@ def validate_passage(report, kind, policy, image, hashes):
     return ids
 
 
+def storage_registration(revision):
+    subprocess.run(["git", "-C", str(shared.ROOT), "merge-base", "--is-ancestor", STORAGE_REGISTRATION, revision], check=True)
+    raw = shared.committed_file(STORAGE_REGISTRATION, STORAGE_POLICY)
+    shared.require(raw == (shared.ROOT/STORAGE_POLICY).read_bytes() == shared.committed_file(revision, STORAGE_POLICY),
+                   "changed sixth trace registration")
+    registered = json.loads(raw)
+    codec = registered["encoder_source"]
+    expected = registered["encoder_sha256"]
+    shared.require(registered["study_registration"] == PREREGISTERED
+                   and registered["protocol_sha256"] == shared.digest(PROTOCOL)
+                   and shared.digest(shared.ROOT/codec) == expected == shared.hexdigest(shared.committed_file(revision, codec)),
+                   "wrong sixth replay encoder or study")
+    return {"registration_revision":STORAGE_REGISTRATION, "path":STORAGE_POLICY, "sha256":shared.hexdigest(raw),
+            "format":registered["format"], "encoder_source_revision":registered["encoder_source_revision"],
+            "encoder_sha256":expected}
+
+
 def evidence_at(revision, gate, operations, policy, image):
     shared.require((gate,operations) == (policy["development_gate_path"],policy["operations_report_path"]),
                    "sixth study requires its own eight-mission and seven-condition gates")
@@ -80,7 +100,7 @@ def evidence_at(revision, gate, operations, policy, image):
         shared.require(not ids.intersection(used), "reused run in the two separate development passage gates")
         ids.update(used)
         reports[kind] = {"path":path,"sha256":shared.hexdigest(raw),"autonomy_revision":policy["frozen_candidate"]}
-    return {**result,"development_passage_reports":reports}
+    return {**result,"development_passage_reports":reports,"replay_storage":storage_registration(revision)}
 
 
 def with_preflight(evidence, directory, policy, verify_raw):

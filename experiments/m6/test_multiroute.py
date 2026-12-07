@@ -37,8 +37,9 @@ def test_admissible_geometry_schedule_and_sizes_are_frozen():
     assert sensitivity['dynamic_completion']==pytest.approx(.9790293803)
 
 
-def test_missing_geometry_slot_or_tampered_counts_cannot_promote(tmp_path):
-    policy=runner.read(study.PROTOCOL)
+@pytest.mark.parametrize("registered_protocol", [study.PROTOCOL, runner.ROOT/"experiments/m6/sixth/protocol.json"])
+def test_missing_geometry_slot_or_tampered_counts_cannot_promote(tmp_path, registered_protocol):
+    policy=runner.read(registered_protocol)
     report={'scope':'fixture','evidence':{}}
     for mode in ('primary','reference'):
         directory=tmp_path/mode;directory.mkdir();schedule=runner.jobs(mode,policy)
@@ -59,7 +60,7 @@ def test_missing_geometry_slot_or_tampered_counts_cannot_promote(tmp_path):
         assert report[mode]['passages']['head_on_slots_verified']==(192 if mode=='primary' else 20)
         altered=deepcopy(passage);altered['trials'].pop()
         with pytest.raises(ValueError,match='missing or surplus'):design.passage_gate(native,altered,policy,mode,index)
-        altered=deepcopy(passage);altered['by_route'][routes[0]][rows[0]['arm']]['unmeasured']-=1
+        altered=deepcopy(passage);altered['by_route'][routes[0]][next(iter(altered['by_route'][routes[0]]))]['unmeasured']-=1
         with pytest.raises(ValueError,match='aggregates'):design.passage_gate(native,altered,policy,mode,index)
     report['operational_adoption']=audit.deployment(report,policy)
     assert report['operational_adoption']['decision']=='retain_b1'

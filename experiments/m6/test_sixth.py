@@ -104,3 +104,27 @@ def test_native_scoring_functions_and_old_preflight_are_unchanged():
     for name in ("experiments/m6/worldchecked/preflight.py","experiments/m6/worldchecked/study.py",
                  "experiments/m6/worldchecked/protocol.json","experiments/m6/worldchecked/missions.json"):
         assert (ROOT/name).read_bytes()==runner.committed_file(geometry.SEED,name)
+
+
+def test_real_previous_nine_have_registered_format_but_cannot_qualify_new_candidate():
+    archived = runner.read(ROOT/"experiments/m6/headon-passage-689d234.json")
+    args = (archived["docker_image_id"], archived["bundle_hashes"])
+    archived_policy = {**P, "frozen_candidate":archived["autonomy_revision"]}
+    assert len(set(study.validate_passage(archived, "original_passage", archived_policy, *args))) == 9
+    with pytest.raises(ValueError, match="wrong development passage source"):
+        study.validate_passage(archived, "original_passage", P, *args)
+
+
+def test_registered_codec_and_reference_scope(tmp_path, monkeypatch):
+    from sixth import replay_storage
+    registered = study.storage_registration(study.STORAGE_REGISTRATION)
+    assert registered["format"] == replay_storage.FORMAT
+    assert registered["encoder_sha256"] == runner.file_hash(Path(replay_storage.__file__))
+    def invalid(*args):
+        raise ValueError("archive integrity failure")
+    monkeypatch.setattr(replay_storage, "materialized", invalid)
+    monkeypatch.setattr(runner, "score", lambda *args: {"outcome":"timeout"})
+    for arm in ("b0","b1"):
+        assert runner.score_attempt(tmp_path, ("mission",arm,0), P, {}) == {"outcome":"timeout"}
+    with pytest.raises(ValueError, match="archive integrity"):
+        runner.score_attempt(tmp_path, ("mission","operational",0), P, {})

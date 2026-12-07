@@ -116,6 +116,29 @@ def exception_hashes(folder):
     return hashes
 
 
+def trace_receipt(folder, row):
+    from sixth import replay_storage as storage
+    previous = {"directory":folder.name, "run_id":row["run_id"], "bytes":row["replay_bytes"], "sha256":row["replay_sha256"]}
+    archive = folder/storage.STORAGE
+    if not archive.exists():
+        return {**previous, "representation":"native"}
+    raw = folder/storage.TRACE
+    try:
+        # The just-completed raw re-score verified the decoded bytes of an archive-only trial.
+        # If both forms survived, check which one is valid before publishing the archive receipt.
+        receipt = storage.verify_archive(folder, archive) if raw.exists() else storage.read_json(archive/"receipt.json")
+        packed = archive/storage.ARCHIVE
+        require((receipt["bytes"], receipt["sha256"], receipt["run_sha256"], receipt["archive_bytes"], receipt["archive_sha256"])
+                == (row["replay_bytes"], row["replay_sha256"], row["run_sha256"], packed.stat().st_size, runner.file_hash(packed)),
+                "archive receipt differs from native trace or stored archive")
+        return {**previous, "representation":"archive", "receipt_sha256":runner.file_hash(archive/"receipt.json"),
+                "archive_bytes":receipt["archive_bytes"], "archive_sha256":receipt["archive_sha256"]}
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        require(raw.is_file() and raw.stat().st_size == row["replay_bytes"] and runner.file_hash(raw) == row["replay_sha256"],
+                f"{folder}: neither trace representation verifies")
+        return {**previous, "representation":"verified_surviving_native", "archive_error":str(exc)}
+
+
 def verify_phase(directory, mode, policy, evidence, seen_ids, seen_bags):
     native = {name: runner.read(directory/name) for name in ARTIFACTS}
     schedule = runner.jobs(mode, policy)
@@ -128,6 +151,8 @@ def verify_phase(directory, mode, policy, evidence, seen_ids, seen_bags):
     counts, by_mission = Counter(), defaultdict(lambda: defaultdict(Counter))
     confirmed_pairs, exceptions, integrity = defaultdict(set), [], []
     op_rows = []
+    sixth = policy.get("schema") == "m6-warehouse-sixth-v1"
+    trace_receipts = []
     received = []
     for index, (job, row) in enumerate(zip(schedule, rows)):
         mission, arm, repeat = job
@@ -144,6 +169,9 @@ def verify_phase(directory, mode, policy, evidence, seen_ids, seen_bags):
             require(folder.name in markers, f"missing attempt marker {folder}")
             markers.remove(folder.name)
             counts["attempts"] += 1
+            if sixth and (folder/".sixth-replay").exists():
+                require(mode == "primary" and arm == "operational" and number == attempt and outcome in runner.MEASURED,
+                        f"{folder}: archive outside the registered measured M6 arm")
             file = folder/"run.json"
             try:
                 raw = runner.read(file)
@@ -199,12 +227,16 @@ def verify_phase(directory, mode, policy, evidence, seen_ids, seen_bags):
             counts["measured_rows_rescored"] += 1
             if arm == "operational":
                 op_rows.append(scored)
+                if sixth:
+                    trace_receipts.append(trace_receipt(folder, scored))
     require(not markers, f"unexpected attempts outside schedule: {sorted(markers)}")
     assess = runner.summarize(rows, schedule, mode, policy)
     require(assess == native["assessment.json"], f"{mode}: native assessment differs from recomputation")
     result = {"schedule_slots": len(schedule), "counts": counts, "native_assessment_reproduced": True,
               "native_sha256": {name: runner.digest(directory/name) for name in ARTIFACTS},
               "raw_counts_by_mission": by_mission, "goal_receipts": received, "exceptions": exceptions, "additional_integrity_findings": integrity}
+    if sixth:
+        result["operational_replay_receipts"] = trace_receipts
     if mode == "primary":
         result.update(pairs_with_both_goals_confirmed=sum(len(arms) == 2 for arms in confirmed_pairs.values()),
                       pairs_both_measured=sum(c["known_pairs"] for c in assess["metrics"]["all_contacts"]["discordant_by_mission"]),
@@ -398,6 +430,10 @@ def main():
             shutil.copyfile(args.study/item["path"],dest)
             require(runner.digest(dest)==item["sha256"], "changed preflight report during publication")
             if args.sixth:
+                registered = evidence["replay_storage"]
+                storage_copy = publication/"storage.json"
+                shutil.copyfile(ROOT/registered["path"],storage_copy)
+                require(runner.digest(storage_copy) == registered["sha256"], "changed sixth replay storage registration")
                 source = args.study/"preflight/qualification.json"
                 qualification = dest.parent/"qualification.json"
                 shutil.copyfile(source,qualification)
