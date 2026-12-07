@@ -115,11 +115,34 @@ class PassingAisle:
             return None
         return cls(np.asarray(state.projection), axis, math.copysign(.88, offset), stamp, np.asarray(path[-1]))
 
+    def entry_legs(self, position, normal, offset):
+        lateral_shift = normal * (offset - (position - self.origin) @ normal)
+        return lateral_shift + 1.20 * self.axis, lateral_shift + 4.2 * self.axis
+
     def observes_entry(self, position, body, normal, offset, points, coverage):
-        lane = normal * (offset - (position - self.origin) @ normal)
-        entry = body @ (lane + 1.20 * self.axis)
+        join, exit_point = self.entry_legs(position, normal, offset)
+        entry = body @ join
         return (entry[0] >= abs(entry[1])
-                and observed_passage(points, coverage, entry, body @ (lane + 4.2 * self.axis)))
+                and observed_passage(points, coverage, entry, body @ exit_point))
+
+    def clears_incumbent(self, position, normal, offset, velocity, along, cross, closing, lateral, radius):
+        """Check the initial chord and the signed lane gap until the moving body has passed."""
+        margin = .49 + radius
+        join, exit_point = self.entry_legs(position, normal, offset)
+        length = np.linalg.norm(join)
+        entry_speed = velocity @ join / length
+        if entry_speed <= 0. or np.sign(offset) * (offset - cross) <= margin:
+            return False
+        station = join @ self.axis
+        join_time = length / min(entry_speed, .45)
+        if along - closing * join_time - station <= margin:
+            return False
+        # The diagonal chord gives less axial progress than the subsequent straight.
+        # Use its slower rate until the entire clearance radius is behind the robot.
+        until_rear = (along + margin) / (closing + station / join_time)
+        final_cross = cross + lateral * until_rear
+        return (max(np.linalg.norm(velocity), .45) * until_rear <= exit_point @ self.axis
+                and np.sign(offset) * (offset - final_cross) > margin)
 
     @classmethod
     def for_approach(cls, robot, path, state, axis, track, closing, lateral, stamp, points, coverage):
@@ -364,6 +387,10 @@ class OncomingPass:
                 threatens = np.min(steps) > 0. and abs(predicted - incumbent) < .49
                 if (sign * (.92 * sign - predicted) < .49 + track.radius
                         or prior_visible and not (sustained or threatens)):
+                    continue
+                if (aisle is not None and prior_visible and aisle.clears_incumbent(
+                        position, normal, incumbent, robot.v * body[0], along, cross, closing, lateral, track.radius)):
+                    # Sustained lateral motion alone does not threaten the measured straight lane.
                     continue
                 if (aisle is None and prior_visible and abs(cross - incumbent) > .49 + track.radius
                         and crossing_at_track(path, state, center, axis, centers, lateral, track.radius) is False):
