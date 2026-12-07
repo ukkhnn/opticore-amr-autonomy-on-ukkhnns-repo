@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 import pytest
 
-from sixth import replay_storage as storage
+from experiments.m6.sixth import replay_storage as storage
 
 
 def checksum(raw):
