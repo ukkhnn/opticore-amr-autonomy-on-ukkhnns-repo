@@ -1,0 +1,779 @@
+{
+  "schema": "m6-seventh-public-east-posthoc-v1",
+  "scope": "Four selected closed public native development trials. No new trajectories, admission evidence or prospective performance estimates.",
+  "clock": "Times are Gazebo simulation seconds after the recorded goal stamp. Actor fits use original scan stamps. Native health and arbiter transitions are shown through min(28 s, terminal).",
+  "units": "Lateral coordinates use the signed normal to the frozen local route tangent at acquisition. Actor positions are observed Gazebo poses in the map frame. Actor and robot separations are centre-to-centre.",
+  "finding": "The actor moved longitudinally in all four trials. At side selection, the estimated lateral velocity of the visible LiDAR face reversed the proposed side on the two native collisions. The seventh guard retained the original side on the sixth collision tape. The seventh collision tape had a curved local A*; the straight-aisle guard was never called and the downstream crossing test accepted the apparent lateral drift. The robot subsequently lost measured clearance and stopped before contact. The two seventh arrivals kept their original side.",
+  "interpretation": "These development recordings identify an estimation and side-selection failure under the fixed model and safety limits. Same-route arrivals demonstrate feasible passage in the simulator. Fixed-tape replay does not establish an alternate outcome, a retraining benefit, or a need for GPU compute.",
+  "replay": {
+    "command_from_repository_root": "PYTHONPATH=packages/amr_lite:integrations/ros2/amr_learned_planner:scripts/m6 python /path/to/replay_seventh_east.py --out RESULT.json",
+    "helper_snapshot": "1e2c05feb87d860dff3e4a90c9aeba15c1b0f611",
+    "rosbags_tested_version": "0.10.11",
+    "rosbags_reader_sha256": "25138eef648203235125aede93cf295096b3c83dabcbe799f479ea935a890d87",
+    "numpy_version": "1.26.4",
+    "target_match_abs_tolerance_per_component": 0.0002,
+    "limitation": "Replay reuses recorded policy proposals, TF, odometry, LiDAR and A*. A different command on these inputs does not establish a different closed-loop outcome."
+  },
+  "common_runtime": {
+    "docker_image_id": "sha256:80c1de731d0aa032aec28e2ab6d49a819326ae1a5aec6557f250c356f67f388b",
+    "upstream": "e8c9197ac2801c2770c83a7ee696b2b992d473b8",
+    "seed": 7,
+    "hashes": {
+      "bundle.json": "af9ff8dc913d7a8b3cece4e3dd07e7c2f517bc7f139d5bb5421100926c4fffb4",
+      "weights.npz": "f71c048c5c6b41214ff760e415225f9407727fb76f0071d3b89c01e1d0dbd7b3",
+      "golden.npz": "4352a86d76879d71eb752874d2afcc7f573dc2aed45f4325d424b51eb9034146"
+    },
+    "candidate_launch": [
+      "command:=operational",
+      "followup_navigation:=true"
+    ]
+  },
+  "rows": [
+    {
+      "raw_directory": ".cowork/m5/live-WhBKNSox/output/study/development/dev-passage-east-02",
+      "run_id": "7239e26cc4874924b5115c290e5fd604",
+      "revision": "480799ef932e337cfea3cf9a0ac4a4a2e44dd3c2",
+      "sha256": {
+        "run.json": "5cbd218a3fccd479cd574b8aaba9a18f51ae516d925f52d714c2ece298983b3d",
+        "actor.jsonl": "0f0ee3980da51f70bb81d8a704837c15a3bed826ad78fa8adc2f83392ff01dd9",
+        "episodes.csv": "929944d2d37b457acb806d729e5acf0a1a4a83fb9e2bb5478cb3840581b7f245",
+        "episodes.events.jsonl": "6a4d05eb6c995cee04352a8ef8726caf3bd04bcb99814a03097594f8e4b0c730",
+        "replay.jsonl": "14e5a090d7382a6733bb05962c4b33f700124f76270f6c1c29d33d0303bbb546",
+        "bag/bag_0.db3": "95161067d97ca3e73773d9dda758b6383f1a0db26e6023148cce2a785f1b5b81",
+        "bag/metadata.yaml": "c99e33b529c42c5448ebecbdd0700cd62a02bc8289129242d8862f3a760df2cc"
+      },
+      "goal_stamp_sim_s": 16.148,
+      "terminal_elapsed_s": 20.72,
+      "termination": "COLLISION",
+      "arrived": false,
+      "contact_pairs_at_first_event": [
+        [
+          "amr1",
+          "m2_mission_obstacle"
+        ]
+      ],
+      "first_contact_elapsed_s": 20.72,
+      "physical": {
+        "minimum_centre_distance_m": 0.6367,
+        "required_lateral_separation_m": 0.7877,
+        "abeam_elapsed_s": null,
+        "actor_approach_speed_mps": null,
+        "robot_side_displacement_m": null,
+        "signed_lateral_separation_m": null,
+        "forward_clearance_after_abeam_m": null,
+        "moving_lateral_pass": false,
+        "robot_speed_before_contact_mps": 1.6e-05,
+        "stationary_contact": true
+      },
+      "health_navigation_mode": [
+        [
+          0.004,
+          "TRACK"
+        ],
+        [
+          0.452,
+          "PASS"
+        ],
+        [
+          2.552,
+          "TRACK"
+        ],
+        [
+          12.804,
+          "PASS"
+        ],
+        [
+          18.004,
+          "YIELD"
+        ]
+      ],
+      "health_shield_mode": [
+        [
+          0.004,
+          null
+        ],
+        [
+          0.452,
+          "PASS"
+        ],
+        [
+          18.904,
+          "STOP"
+        ]
+      ],
+      "arbiter_authority": [
+        [
+          0.0,
+          "WAIT_INPUT"
+        ],
+        [
+          0.504,
+          "LEARNED"
+        ]
+      ],
+      "last_command_above_0p02_mps_before_contact_elapsed_s": 18.404,
+      "fixed_input": {
+        "window_elapsed_s": [
+          0.0,
+          20.72
+        ],
+        "compared_ready_target_ticks": 405,
+        "recorded_pass_onsets_on_ready_targets": [
+          {
+            "elapsed_s": 0.452,
+            "replayed_incumbent_m": -0.8
+          },
+          {
+            "elapsed_s": 12.804,
+            "replayed_incumbent_m": -0.8
+          }
+        ],
+        "native_revision_vs_recorded_target": {
+          "matching_ticks": 405,
+          "max_abs_error_linear_mps_angular_radps": [
+            2.2306973684882436e-08,
+            1.87257839234789e-08
+          ],
+          "native_vs_replayed_navigation_mode_mismatch_ticks": 0
+        },
+        "across_revisions_different_target_ticks": 0,
+        "across_revisions_first_difference_elapsed_s": null,
+        "diagnostics_by_revision": {
+          "ee91d19": {
+            "retention_check_calls": 0,
+            "first_tracked_pass_or_retention": {
+              "straight_six_m": {
+                "classified_straight": false,
+                "max_abs_lateral_m": 0.3,
+                "forward_extent_m": 5.875736
+              },
+              "downstream_crossing": {
+                "supported": true,
+                "station_m": 6.187444,
+                "lateral_steps_m": [
+                  0.066349,
+                  0.044498
+                ]
+              },
+              "control_elapsed_s": 14.104,
+              "scan_elapsed_s": 14.052,
+              "path_revision": 6,
+              "track_id": 19,
+              "acquired": true,
+              "proposed_side_sign": 1,
+              "incumbent_m": -0.8,
+              "acquired_side_m": 0.92,
+              "fit_span_s": 1.6,
+              "fit_samples": 17,
+              "measured_track_radius_m": 0.206884,
+              "along_m": 6.06318,
+              "cross_m": 0.488977,
+              "closing_mps": 0.737425,
+              "estimated_lateral_mps": -0.088375,
+              "observed_actor_lateral_mps": 0.0,
+              "encounter_horizon_s": 5.65729,
+              "predicted_lateral_m": -0.010986,
+              "observed_actor_lateral_at_horizon_m": 0.525,
+              "observed_actor_to_incumbent_at_horizon_m": 1.325,
+              "prior_visible": true,
+              "sustained": true,
+              "threatens": false
+            },
+            "first_yield_failed_sweep": {
+              "control_elapsed_s": 18.004,
+              "source": "scan_detour.py",
+              "return_line": 98,
+              "leg_index_zero_based": 1,
+              "observed_segment_clearance_m": 0.485726
+            }
+          },
+          "480799e": {
+            "retention_check_calls": 0,
+            "first_tracked_pass_or_retention": {
+              "straight_six_m": {
+                "classified_straight": false,
+                "max_abs_lateral_m": 0.3,
+                "forward_extent_m": 5.875736
+              },
+              "downstream_crossing": {
+                "supported": true,
+                "station_m": 6.187444,
+                "lateral_steps_m": [
+                  0.066349,
+                  0.044498
+                ]
+              },
+              "control_elapsed_s": 14.104,
+              "scan_elapsed_s": 14.052,
+              "path_revision": 6,
+              "track_id": 19,
+              "acquired": true,
+              "proposed_side_sign": 1,
+              "incumbent_m": -0.8,
+              "acquired_side_m": 0.92,
+              "fit_span_s": 1.6,
+              "fit_samples": 17,
+              "measured_track_radius_m": 0.206884,
+              "along_m": 6.06318,
+              "cross_m": 0.488977,
+              "closing_mps": 0.737425,
+              "estimated_lateral_mps": -0.088375,
+              "observed_actor_lateral_mps": 0.0,
+              "encounter_horizon_s": 5.65729,
+              "predicted_lateral_m": -0.010986,
+              "observed_actor_lateral_at_horizon_m": 0.525,
+              "observed_actor_to_incumbent_at_horizon_m": 1.325,
+              "prior_visible": true,
+              "sustained": true,
+              "threatens": false
+            },
+            "first_yield_failed_sweep": {
+              "control_elapsed_s": 18.004,
+              "source": "scan_detour.py",
+              "return_line": 98,
+              "leg_index_zero_based": 1,
+              "observed_segment_clearance_m": 0.485726
+            }
+          }
+        }
+      }
+    },
+    {
+      "raw_directory": ".cowork/m5/live-WhBKNSox/output/study/development/dev-passage-east-00",
+      "run_id": "262a27ad41654b53ae340b647d95a649",
+      "revision": "480799ef932e337cfea3cf9a0ac4a4a2e44dd3c2",
+      "sha256": {
+        "run.json": "822bbdde3cefec0475b4c69ac1a637a6fc506a9ff6ada7235b830c3bf1c633ae",
+        "actor.jsonl": "3213aa0d594b1f5d236becd1e26ed0b12ff3bb6a922a9d8e6a92f7930cc7b86f",
+        "episodes.csv": "354e0eabdc39213a030eb4371cf61578a1460123cdaddf4fbfa771577c4f8c63",
+        "episodes.events.jsonl": "1fe0c566edd07e2679aa3c7c3808300b03b577944e50f5fa02085ba21cfda317",
+        "replay.jsonl": "c43f4246970d2d96dc8397c3c435c28eeae18d16074576e9867ee60098626caf",
+        "bag/bag_0.db3": "2beae03a0698bccd995e1e68d903ca84c4eef63f16ae46a4165d1f73e84cc632",
+        "bag/metadata.yaml": "b29af3ca1a9ecd6237aaab57d7fab6b57e14ad4079285b0ecbda06fe1f71a09b"
+      },
+      "goal_stamp_sim_s": 17.136,
+      "terminal_elapsed_s": 92.716,
+      "termination": "ARRIVED",
+      "arrived": true,
+      "contact_pairs_at_first_event": [],
+      "first_contact_elapsed_s": null,
+      "physical": {
+        "minimum_centre_distance_m": 1.5014,
+        "required_lateral_separation_m": 0.7877,
+        "abeam_elapsed_s": 19.4985,
+        "actor_approach_speed_mps": 0.7634,
+        "robot_side_displacement_m": 1.3516,
+        "signed_lateral_separation_m": -1.5016,
+        "forward_clearance_after_abeam_m": 32.5553,
+        "moving_lateral_pass": true
+      },
+      "health_navigation_mode": [
+        [
+          0.016,
+          "TRACK"
+        ],
+        [
+          0.416,
+          "PASS"
+        ],
+        [
+          2.416,
+          "TRACK"
+        ],
+        [
+          12.816,
+          "PASS"
+        ],
+        [
+          20.22,
+          "YIELD"
+        ],
+        [
+          20.316,
+          "TRACK"
+        ]
+      ],
+      "health_shield_mode": [
+        [
+          0.016,
+          null
+        ],
+        [
+          0.416,
+          "PASS"
+        ]
+      ],
+      "arbiter_authority": [
+        [
+          0.0,
+          "WAIT_INPUT"
+        ],
+        [
+          0.464,
+          "LEARNED"
+        ]
+      ],
+      "last_command_above_0p02_mps_before_contact_elapsed_s": null,
+      "fixed_input": {
+        "window_elapsed_s": [
+          0.0,
+          28.0
+        ],
+        "compared_ready_target_ticks": 551,
+        "recorded_pass_onsets_on_ready_targets": [
+          {
+            "elapsed_s": 0.416,
+            "replayed_incumbent_m": -0.8
+          },
+          {
+            "elapsed_s": 12.816,
+            "replayed_incumbent_m": -0.8
+          }
+        ],
+        "native_revision_vs_recorded_target": {
+          "matching_ticks": 551,
+          "max_abs_error_linear_mps_angular_radps": [
+            2.0664561950489713e-08,
+            2.2042433767133218e-08
+          ],
+          "native_vs_replayed_navigation_mode_mismatch_ticks": 0
+        },
+        "across_revisions_different_target_ticks": 0,
+        "across_revisions_first_difference_elapsed_s": null,
+        "diagnostics_by_revision": {
+          "ee91d19": {
+            "retention_check_calls": 0,
+            "first_tracked_pass_or_retention": {
+              "straight_six_m": {
+                "classified_straight": true,
+                "max_abs_lateral_m": 0.1,
+                "forward_extent_m": 5.958579
+              },
+              "control_elapsed_s": 14.316,
+              "scan_elapsed_s": 14.264,
+              "path_revision": 6,
+              "track_id": 20,
+              "acquired": true,
+              "proposed_side_sign": -1,
+              "incumbent_m": -0.8,
+              "acquired_side_m": -0.92,
+              "fit_span_s": 1.6,
+              "fit_samples": 17,
+              "measured_track_radius_m": 0.297088,
+              "along_m": 5.84562,
+              "cross_m": 0.61995,
+              "closing_mps": 0.724727,
+              "estimated_lateral_mps": -0.069538,
+              "observed_actor_lateral_mps": 0.0,
+              "encounter_horizon_s": 5.501073,
+              "predicted_lateral_m": 0.237413,
+              "observed_actor_lateral_at_horizon_m": 0.675,
+              "observed_actor_to_incumbent_at_horizon_m": 1.475,
+              "prior_visible": null,
+              "sustained": null,
+              "threatens": null
+            }
+          },
+          "480799e": {
+            "retention_check_calls": 0,
+            "first_tracked_pass_or_retention": {
+              "straight_six_m": {
+                "classified_straight": true,
+                "max_abs_lateral_m": 0.1,
+                "forward_extent_m": 5.958579
+              },
+              "control_elapsed_s": 14.316,
+              "scan_elapsed_s": 14.264,
+              "path_revision": 6,
+              "track_id": 20,
+              "acquired": true,
+              "proposed_side_sign": -1,
+              "incumbent_m": -0.8,
+              "acquired_side_m": -0.92,
+              "fit_span_s": 1.6,
+              "fit_samples": 17,
+              "measured_track_radius_m": 0.297088,
+              "along_m": 5.84562,
+              "cross_m": 0.61995,
+              "closing_mps": 0.724727,
+              "estimated_lateral_mps": -0.069538,
+              "observed_actor_lateral_mps": 0.0,
+              "encounter_horizon_s": 5.501073,
+              "predicted_lateral_m": 0.237413,
+              "observed_actor_lateral_at_horizon_m": 0.675,
+              "observed_actor_to_incumbent_at_horizon_m": 1.475,
+              "prior_visible": null,
+              "sustained": null,
+              "threatens": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "raw_directory": ".cowork/m5/live-WhBKNSox/output/study/development/dev-passage-east-01",
+      "run_id": "bd55881bb5654b378b7c2aa953f2f246",
+      "revision": "480799ef932e337cfea3cf9a0ac4a4a2e44dd3c2",
+      "sha256": {
+        "run.json": "2573da9d04ed5c16a0c10baffa201d304a89b5f5e100276d809360abfd938243",
+        "actor.jsonl": "e5a45f6c36b7db2a627e756ac3d0b42a84d8b32b9362c326eb8f9632ffda5f48",
+        "episodes.csv": "fae07e37ed41465f35cc61f45ad0eb50d2133cb86ff20477a6d126d98830a51c",
+        "episodes.events.jsonl": "6e710e3d88a3ebfc13a33e5b4056397b888c1d04739b06bf06ef37424990d84b",
+        "replay.jsonl": "be51800b4a273f8556c0d114176fa9aa076d41e947e3c60ecba7506ce5c3843f",
+        "bag/bag_0.db3": "6c57a3b2d275c3aed5d37315a3c7eced688a6cc27a63fd06565d6576f8240e8f",
+        "bag/metadata.yaml": "5f17b92ef627dc35f633fba34bcd508628b84b15b55172a41d7b523e80c80626"
+      },
+      "goal_stamp_sim_s": 15.728,
+      "terminal_elapsed_s": 95.372,
+      "termination": "ARRIVED",
+      "arrived": true,
+      "contact_pairs_at_first_event": [],
+      "first_contact_elapsed_s": null,
+      "physical": {
+        "minimum_centre_distance_m": 1.4994,
+        "required_lateral_separation_m": 0.7877,
+        "abeam_elapsed_s": 19.3852,
+        "actor_approach_speed_mps": 0.7356,
+        "robot_side_displacement_m": 1.3496,
+        "signed_lateral_separation_m": -1.4996,
+        "forward_clearance_after_abeam_m": 32.442,
+        "moving_lateral_pass": true
+      },
+      "health_navigation_mode": [
+        [
+          0.024,
+          "TRACK"
+        ],
+        [
+          0.384,
+          "PASS"
+        ],
+        [
+          2.324,
+          "TRACK"
+        ],
+        [
+          12.724,
+          "PASS"
+        ],
+        [
+          20.224,
+          "TRACK"
+        ]
+      ],
+      "health_shield_mode": [
+        [
+          0.024,
+          null
+        ],
+        [
+          0.384,
+          "PASS"
+        ]
+      ],
+      "arbiter_authority": [
+        [
+          0.004,
+          "WAIT_INPUT"
+        ],
+        [
+          0.424,
+          "LEARNED"
+        ]
+      ],
+      "last_command_above_0p02_mps_before_contact_elapsed_s": null,
+      "fixed_input": {
+        "window_elapsed_s": [
+          0.0,
+          28.0
+        ],
+        "compared_ready_target_ticks": 552,
+        "recorded_pass_onsets_on_ready_targets": [
+          {
+            "elapsed_s": 0.384,
+            "replayed_incumbent_m": -0.8
+          },
+          {
+            "elapsed_s": 12.724,
+            "replayed_incumbent_m": -0.8
+          }
+        ],
+        "native_revision_vs_recorded_target": {
+          "matching_ticks": 545,
+          "max_abs_error_linear_mps_angular_radps": [
+            7.632327935547245e-06,
+            0.014367505468947328
+          ],
+          "native_vs_replayed_navigation_mode_mismatch_ticks": 0
+        },
+        "across_revisions_different_target_ticks": 0,
+        "across_revisions_first_difference_elapsed_s": null,
+        "diagnostics_by_revision": {
+          "ee91d19": {
+            "retention_check_calls": 0,
+            "first_tracked_pass_or_retention": {
+              "straight_six_m": {
+                "classified_straight": true,
+                "max_abs_lateral_m": 0.1,
+                "forward_extent_m": 5.958579
+              },
+              "control_elapsed_s": 14.024,
+              "scan_elapsed_s": 13.972,
+              "path_revision": 6,
+              "track_id": 19,
+              "acquired": true,
+              "proposed_side_sign": -1,
+              "incumbent_m": -0.8,
+              "acquired_side_m": -0.92,
+              "fit_span_s": 1.6,
+              "fit_samples": 17,
+              "measured_track_radius_m": 0.259447,
+              "along_m": 6.018292,
+              "cross_m": 0.657159,
+              "closing_mps": 0.727252,
+              "estimated_lateral_mps": -0.069341,
+              "observed_actor_lateral_mps": 0.0,
+              "encounter_horizon_s": 5.676613,
+              "predicted_lateral_m": 0.263535,
+              "observed_actor_lateral_at_horizon_m": 0.675,
+              "observed_actor_to_incumbent_at_horizon_m": 1.475,
+              "prior_visible": null,
+              "sustained": null,
+              "threatens": null
+            }
+          },
+          "480799e": {
+            "retention_check_calls": 0,
+            "first_tracked_pass_or_retention": {
+              "straight_six_m": {
+                "classified_straight": true,
+                "max_abs_lateral_m": 0.1,
+                "forward_extent_m": 5.958579
+              },
+              "control_elapsed_s": 14.024,
+              "scan_elapsed_s": 13.972,
+              "path_revision": 6,
+              "track_id": 19,
+              "acquired": true,
+              "proposed_side_sign": -1,
+              "incumbent_m": -0.8,
+              "acquired_side_m": -0.92,
+              "fit_span_s": 1.6,
+              "fit_samples": 17,
+              "measured_track_radius_m": 0.259447,
+              "along_m": 6.018292,
+              "cross_m": 0.657159,
+              "closing_mps": 0.727252,
+              "estimated_lateral_mps": -0.069341,
+              "observed_actor_lateral_mps": 0.0,
+              "encounter_horizon_s": 5.676613,
+              "predicted_lateral_m": 0.263535,
+              "observed_actor_lateral_at_horizon_m": 0.675,
+              "observed_actor_to_incumbent_at_horizon_m": 1.475,
+              "prior_visible": null,
+              "sustained": null,
+              "threatens": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "raw_directory": ".cowork/m5/live-NnuZnqZh/output/study/development/dev-passage-east-01",
+      "run_id": "6e58f677515b491f9cea3c01a97c0333",
+      "revision": "ee91d19a8eaf4a87e26ae4fba95b3e3bf0279dfb",
+      "sha256": {
+        "run.json": "8823c63978b2d5a4b81db06d905e5a4b14f86ea8d12dee4c246346e0176b1e6d",
+        "actor.jsonl": "dd396a78535fb00ee3d1d30aaef80c7826f038953f6cacfc607c472a6600593b",
+        "episodes.csv": "f2632679be4747b770a30efd5d92f75f053821f2645e5af50d29f4cd130da5d2",
+        "episodes.events.jsonl": "836651198e54d1a3d3bfff0f7dc8f652090b49f8988e69e29fd458995c4a6042",
+        "replay.jsonl": "8174ad08d012b9791c62318085aabaa1e62168ed4e71a0a03187eeeb3b0068a5",
+        "bag/bag_0.db3": "0745efb087b19f1b9ec227b1281e91f4956586b6b50eeedf9cf3b5da2eab3b8e",
+        "bag/metadata.yaml": "6b095e7d9eea47834701fd1cf82b31bf50e39bfe9e71ce0ed57d671efc204b22"
+      },
+      "goal_stamp_sim_s": 15.86,
+      "terminal_elapsed_s": 20.932,
+      "termination": "COLLISION",
+      "arrived": false,
+      "contact_pairs_at_first_event": [
+        [
+          "amr1",
+          "m2_mission_obstacle"
+        ]
+      ],
+      "first_contact_elapsed_s": 20.932,
+      "physical": {
+        "minimum_centre_distance_m": 0.6522,
+        "required_lateral_separation_m": 0.7877,
+        "abeam_elapsed_s": null,
+        "actor_approach_speed_mps": null,
+        "robot_side_displacement_m": null,
+        "signed_lateral_separation_m": null,
+        "forward_clearance_after_abeam_m": null,
+        "moving_lateral_pass": false,
+        "robot_speed_before_contact_mps": 1e-06,
+        "stationary_contact": true
+      },
+      "health_navigation_mode": [
+        [
+          0.04,
+          "TRACK"
+        ],
+        [
+          0.392,
+          "PASS"
+        ],
+        [
+          2.492,
+          "TRACK"
+        ],
+        [
+          12.74,
+          "PASS"
+        ],
+        [
+          17.896,
+          "YIELD"
+        ]
+      ],
+      "health_shield_mode": [
+        [
+          0.04,
+          null
+        ],
+        [
+          0.392,
+          "PASS"
+        ],
+        [
+          19.04,
+          "STOP"
+        ]
+      ],
+      "arbiter_authority": [
+        [
+          0.004,
+          "WAIT_INPUT"
+        ],
+        [
+          0.44,
+          "LEARNED"
+        ]
+      ],
+      "last_command_above_0p02_mps_before_contact_elapsed_s": 18.292,
+      "fixed_input": {
+        "window_elapsed_s": [
+          0.0,
+          20.932
+        ],
+        "compared_ready_target_ticks": 411,
+        "recorded_pass_onsets_on_ready_targets": [
+          {
+            "elapsed_s": 0.392,
+            "replayed_incumbent_m": -0.8
+          },
+          {
+            "elapsed_s": 12.74,
+            "replayed_incumbent_m": -0.8
+          }
+        ],
+        "native_revision_vs_recorded_target": {
+          "matching_ticks": 411,
+          "max_abs_error_linear_mps_angular_radps": [
+            6.312693215282383e-05,
+            1.7472749913594043e-08
+          ],
+          "native_vs_replayed_navigation_mode_mismatch_ticks": 0
+        },
+        "across_revisions_different_target_ticks": 137,
+        "across_revisions_first_difference_elapsed_s": 14.092,
+        "diagnostics_by_revision": {
+          "ee91d19": {
+            "retention_check_calls": 0,
+            "first_tracked_pass_or_retention": {
+              "straight_six_m": {
+                "classified_straight": true,
+                "max_abs_lateral_m": 0.1,
+                "forward_extent_m": 5.958579
+              },
+              "control_elapsed_s": 14.092,
+              "scan_elapsed_s": 14.04,
+              "path_revision": 6,
+              "track_id": 19,
+              "acquired": true,
+              "proposed_side_sign": 1,
+              "incumbent_m": -0.8,
+              "acquired_side_m": 0.92,
+              "fit_span_s": 1.6,
+              "fit_samples": 17,
+              "measured_track_radius_m": 0.244968,
+              "along_m": 6.104881,
+              "cross_m": 0.613789,
+              "closing_mps": 0.680586,
+              "estimated_lateral_mps": -0.092655,
+              "observed_actor_lateral_mps": -0.0,
+              "encounter_horizon_s": 6.002453,
+              "predicted_lateral_m": 0.057634,
+              "observed_actor_lateral_at_horizon_m": 0.675,
+              "observed_actor_to_incumbent_at_horizon_m": 1.475,
+              "prior_visible": true,
+              "sustained": true,
+              "threatens": false
+            },
+            "first_yield_failed_sweep": {
+              "control_elapsed_s": 17.896,
+              "source": "scan_detour.py",
+              "return_line": 98,
+              "leg_index_zero_based": 1,
+              "observed_segment_clearance_m": 0.474015
+            }
+          },
+          "480799e": {
+            "retention_check_calls": 2,
+            "first_tracked_pass_or_retention": {
+              "straight_six_m": {
+                "classified_straight": true,
+                "max_abs_lateral_m": 0.1,
+                "forward_extent_m": 5.958579
+              },
+              "retention_check": {
+                "retains_side": true,
+                "required_margin_m": 0.734968,
+                "entry_speed_mps": 0.386532,
+                "entry_time_s": 3.508528,
+                "remaining_at_join_m": 2.517026,
+                "rear_clear_time_s": 6.68862,
+                "required_forward_m": 3.009879,
+                "visible_forward_m": 4.2,
+                "signed_final_lane_gap_m": 0.794058
+              },
+              "control_elapsed_s": 14.092,
+              "scan_elapsed_s": 14.04,
+              "path_revision": 6,
+              "track_id": 21,
+              "acquired": false,
+              "proposed_side_sign": 1,
+              "incumbent_m": -0.8,
+              "acquired_side_m": null,
+              "fit_span_s": 0.1,
+              "fit_samples": 2,
+              "measured_track_radius_m": 0.193651,
+              "along_m": 6.104881,
+              "cross_m": 0.613789,
+              "closing_mps": 0.680586,
+              "estimated_lateral_mps": -0.092655,
+              "observed_actor_lateral_mps": 0.0,
+              "encounter_horizon_s": 6.002453,
+              "predicted_lateral_m": 0.057634,
+              "observed_actor_lateral_at_horizon_m": 0.675,
+              "observed_actor_to_incumbent_at_horizon_m": 1.475,
+              "prior_visible": true,
+              "sustained": true,
+              "threatens": false
+            }
+          }
+        }
+      }
+    }
+  ]
+}

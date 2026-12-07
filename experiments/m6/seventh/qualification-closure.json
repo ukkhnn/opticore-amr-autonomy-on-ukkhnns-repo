@@ -1,0 +1,35 @@
+{
+  "scope": "Qualification closure for the seventh preregistered independent warehouse study",
+  "registered": "c5d1376284ca2de1917fbc4906af259ad858a687",
+  "protocol_sha256": "73682421455a1d1055bf446bdefa45915c8389cf5ce1a4c11d00b3c29f7677b2",
+  "candidate": "480799ef932e337cfea3cf9a0ac4a4a2e44dd3c2",
+  "closed_kst": "2026-12-07T15:27:14.449294+09:00",
+  "development": {
+    "six": {
+      "file": "experiments/m6/seventh-stationary-contact.json",
+      "sha256": "e6c769d9718b3f1d886b989cd5260fba2ef859ec55d75b3594607de7b8543242",
+      "session": "live-V5vVZDgP",
+      "rows": 6,
+      "stationary_contacts": 0
+    },
+    "nine": {
+      "file": "experiments/m6/seventh-passage.json",
+      "sha256": "f13adafaa557f12654dd12119a5705cb5bc1b215fa6ce4a1d8c434175fa76482",
+      "session": "live-WhBKNSox",
+      "rows": 9,
+      "stationary_contacts": 1
+    },
+    "eight_mission_gate": "not reached",
+    "seven_condition_gate": "not reached"
+  },
+  "independent": {
+    "preflight_starts": 0,
+    "primary_slots": 0,
+    "primary_pairs": 0,
+    "reference_slots": 0,
+    "raw_directory_created": false,
+    "goal_dispatches": 0
+  },
+  "decision": "candidate_not_admitted_retain_b1",
+  "reason": "One stationary collision in the existing eastbound development control. The preregistered maximum is zero. Neither evaluation opened the shared prospective routes."
+}
