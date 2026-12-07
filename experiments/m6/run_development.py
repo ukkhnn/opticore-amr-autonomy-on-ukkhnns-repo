@@ -5,6 +5,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import run_comparison as compare
+import stationary_contact_review as stationary
 
 REVIEW_MANIFEST = Path("experiments/m6/confirmation/missions.json")
 REVIEW_MISSIONS = ("confirm-crossing", "confirm-head_on")
@@ -34,7 +35,8 @@ def main():
     review = mode in ("motion-pilot", "motion-review")
     variants = mode == "motion-variants"
     passage = mode == "passage-review"
-    if mode not in ("candidate", "baseline") and not (review or variants or passage):
+    regression = mode == stationary.MODE
+    if mode not in ("candidate", "baseline") and not (review or variants or passage or regression):
         raise ValueError(f"unknown development mode: {mode}")
     launch = ["command:=operational"]
     if mode != "baseline":
@@ -58,6 +60,12 @@ def main():
         passage_paths = {"replicate-head_on": REPLICATION_MANIFEST, **{c["id"]: PASSAGE_MANIFEST for c in new_cases}}
         eligible = set(passage_paths)
         missions = requested or list(passage_paths)
+    if regression:
+        passage_paths = stationary.MANIFESTS
+        eligible = set(passage_paths)
+        missions = list(passage_paths)
+        if requested and requested != missions:
+            raise ValueError("stationary-contact review has a fixed two-route schedule")
     if not set(missions) <= eligible or len(missions) != len(set(missions)):
         raise ValueError("mission is duplicated or outside the selected development suite")
     policy = compare.read(compare.PROTOCOL)
@@ -90,21 +98,25 @@ def main():
         report.update(scope="Development head-on passage on the published replication and two training routes",
                       retired_manifest_sha256=published_hash,
                       variant_manifest_sha256=compare.digest(compare.ROOT / PASSAGE_MANIFEST))
+    if regression:
+        checksums = stationary.check_inputs(compare, evidence, policy, launch)
+        report.update(scope=stationary.SCOPE, manifest_sha256=checksums)
+        policy = {**policy, "candidate_launch": launch}
     args.out.mkdir(parents=True, exist_ok=False)
     reverse_path = args.out.resolve() / "return-blockages.json"
     if set(missions) & diagnostics:
         compare.save(reverse_path, reverse)
-    repeats = {"motion-review": 4, "passage-review": 3}.get(mode, 1)
+    repeats = {"motion-review": 4, "passage-review": 3, stationary.MODE: stationary.REPEATS}.get(mode, 1)
     jobs = [(mission, repeat) for repeat in range(repeats) for mission in missions]
     for i, (mission, repeat) in enumerate(jobs):
-        folder = args.out / (f"{mission}-{repeat:02d}" if review or passage else mission)
+        folder = args.out / (f"{mission}-{repeat:02d}" if review or passage or regression else mission)
         arm = "operational"
         print(f"{i+1}/{len(jobs)} {folder.name} {mode}", flush=True)
         options = [policy["localization"], policy["navigation_tuning"],
                    f"m3_bundle:={bundle}", f"m3_trace:={folder / 'replay.jsonl'}", *launch]
         job = (mission, arm, repeat)
         case_policy = {**policy, "mission_manifest_path": str(reverse_path)} if mission in diagnostics else policy
-        if passage:
+        if passage or regression:
             case_policy = {**policy, "mission_manifest_path": str(passage_paths[mission])}
         try:
             compare.run_trial(compare.resolve_case(mission, case_policy), "b1", repeat, 81, folder, extra_launch=options,
@@ -122,7 +134,7 @@ def main():
         except (RuntimeError, OSError, ValueError, KeyError, TypeError) as exc:
             result = {"outcome": "unknown", "detail": str(exc)}
         row = {"mission": mission, "repeat": repeat, "arm": arm, **result}
-        if review or passage:
+        if review or passage or regression:
             row["directory"] = folder.name
         report["trials"].append(row)
         if mode == "candidate" and set(missions) == available and i + 1 == len(missions):
