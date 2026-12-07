@@ -1,0 +1,23 @@
+{
+  "schema": "m6-seventh-storage-registration-v1",
+  "study_registration": "c5d1376284ca2de1917fbc4906af259ad858a687",
+  "protocol_sha256": "73682421455a1d1055bf446bdefa45915c8389cf5ce1a4c11d00b3c29f7677b2",
+  "format": "amr-sixth-replay-v1",
+  "encoder_source_revision": "3b07443520af3b9c657f3e2e22b439d8faa4e938",
+  "encoder_source": "experiments/m6/seventh/replay_storage.py",
+  "encoder_sha256": "0e75174f23e344265b2e5a9ce15b24d0299e509a2b16612aa426dce96f0067a7",
+  "phase": "primary",
+  "arm": "operational",
+  "eligible_file": "replay.jsonl",
+  "eligible_state": "measured, closed, indexed with original SHA-256 and byte count",
+  "representation": "Length-prefixed Zstandard level 6 frames. Only exactly reserializable compact JSON path records are encoded with reversible per-axis differences of binary64 bit patterns and separate byte planes. Other bytes are retained literally in the stream.",
+  "archive": ".seventh-replay/replay.bin",
+  "receipt": ".seventh-replay/receipt.json",
+  "integrity": "Verify original byte count and SHA-256 against the native index. Before removing plaintext verify archive length, archive SHA-256, run identity, and complete decoded byte count and SHA-256. Reverify whenever read. If both forms survive and the archive is damaged, independently verify surviving plaintext against the native index. The seventh phase, protocol SHA-256, registration and arm must match before a closed indexed source can be packed. The previous study archive namespace is rejected.",
+  "ros_bags": "Preserve every ROS bag, database, metadata, measurement and native scoring input in its original logical bytes.",
+  "scratch": "One materialized operational trial per scoring reader.",
+  "codec_source": "experiments/m6/sixth/replay_storage.py",
+  "codec_sha256": "f25873accb122c815dd4b8c4463c163978b0be93ec4fb02685f062ba864a9df8",
+  "codec_source_revision": "6f5071712fcb28f44e00b2dc13d4bb92fbd1f772",
+  "prior_storage_registration_sha256": "da288ac9c0f241495b495cea502b42dab80407fe82e1948dda258a1c8a812b58"
+}

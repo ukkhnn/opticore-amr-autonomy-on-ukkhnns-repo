@@ -50,8 +50,9 @@ def measure_all(folder, evidence, policy):
             if source.is_file():
                 row[name+"_sha256"] = runner.file_hash(source)
         rows.append(row)
+    name = "seventh" if policy["schema"] == "m6-warehouse-seventh-v1" else "sixth"
     return {**calibration,"qualification_sha256":runner.file_hash(folder/"qualification.json"),
-            "scope":"sixth study registered no-goal spawn readiness",
+            "scope":f"{name} study registered no-goal spawn readiness",
             "world_model_sha256":native.WAREHOUSE,"observations":rows,
             "verdict":"passed" if all(r["clear"] for r in rows) else "failed"}
 
@@ -63,15 +64,15 @@ def verify(folder,evidence,policy):
     return runner.file_hash(folder/"report.json")
 
 
-def main():
+def main(study_module=study, operations_option="--sixth-operations"):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--environment",type=Path,required=True)
     parser.add_argument("--out",type=Path,required=True)
     parser.add_argument("--confirmation-gate",required=True)
-    parser.add_argument("--sixth-operations",required=True)
+    parser.add_argument(operations_option,required=True)
     args = parser.parse_args()
-    policy = runner.read(study.PROTOCOL)
-    evidence,_ = study.admission(args,policy)
+    policy = runner.read(study_module.PROTOCOL)
+    evidence,_ = study_module.admission(args,policy)
     folder = args.out.resolve()
     if folder.parent.exists() and any(p.name != "physical-worker.lock" for p in folder.parent.iterdir()):
         raise ValueError("sixth preflight requires a separate new study root")
