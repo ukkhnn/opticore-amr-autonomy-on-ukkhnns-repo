@@ -1,6 +1,7 @@
 """Run the preregistered paired Gazebo comparison, or validate its driver on train."""
 import argparse
 import csv
+from contextlib import nullcontext
 from datetime import datetime
 import hashlib
 import json
@@ -281,6 +282,26 @@ def save(path, data):
     temp.replace(path)
 
 
+def score_attempt(folder, job, policy, evidence):
+    # Keep archive failures outside the native unknown-outcome handling. Resolve the original
+    # filename for the frozen scorer; do not change any older study or either nonlearned arm.
+    uses_archive = policy.get("schema") == "m6-warehouse-sixth-v1" and job[1] == "operational"
+    if uses_archive:
+        from sixth.replay_storage import materialized
+        scope = materialized(folder)
+    else:
+        scope = nullcontext(folder)
+    with scope as source:
+        try:
+            result = score(source, job, policy, evidence)
+        except (ValueError, KeyError, RuntimeError, OSError, TypeError) as exc:
+            return {"outcome":"unknown", "detail":str(exc)}
+        if uses_archive and result["outcome"] in MEASURED:
+            replay = source/"replay.jsonl"
+            result.update(replay_bytes=replay.stat().st_size, replay_sha256=file_hash(replay))
+    return result
+
+
 def execute(args, policy, evidence, bundle, schedule):
     import fcntl
     out = args.out.resolve()
@@ -300,6 +321,13 @@ def execute(args, policy, evidence, bundle, schedule):
         limit = policy["reference_wall_hours"] if args.mode == "reference" else policy["primary_wall_hours"]
         deadline = manifest["started_unix"] + 3600 * limit
         rows = []
+        prior_rows = []
+        if policy.get("schema") == "m6-warehouse-sixth-v1" and (out/"results.json").is_file():
+            previous = read(out/"results.json")
+            prior_rows = previous["rows"]
+            if (previous["plan"] != plan or
+                    [(r["mission"],r["arm"],r["repeat"]) for r in prior_rows] != schedule[:len(prior_rows)]):
+                raise ValueError("invalid sixth-study resume index")
         for index, job in enumerate(schedule):
             result = {"outcome": "missing"}
             for attempt in range(1 + policy["pre_dispatch_retries"]):
@@ -319,6 +347,8 @@ def execute(args, policy, evidence, bundle, schedule):
                         cmd.extend(("--confirmation-gate", args.confirmation_gate))
                     if getattr(args, "replication_operations", None):
                         cmd.extend(("--replication-operations", args.replication_operations))
+                    if getattr(args, "sixth_operations", None):
+                        cmd.extend(("--sixth-operations", args.sixth_operations))
                     if getattr(args, "worldchecked_operations", None):
                         cmd.extend(("--worldchecked-operations", args.worldchecked_operations))
                     if getattr(args, "multiroute_operations", None):
@@ -333,17 +363,17 @@ def execute(args, policy, evidence, bundle, schedule):
                             proc.wait()
                             if isinstance(exc, KeyboardInterrupt):
                                 raise
-                try:
-                    result = score(folder, job, policy, evidence)
-                except (ValueError, KeyError, RuntimeError, OSError, TypeError) as exc:
-                    # With no durable run status we cannot prove the goal was never sent.
-                    result = {"outcome": "unknown", "detail": str(exc)}
+                result = score_attempt(folder, job, policy, evidence)
                 result["attempt"] = attempt
                 result["directory"] = folder.name
                 if result["outcome"] != "pre_dispatch_failure":
                     break
             rows.append({"mission": job[0], "arm": job[1], "repeat": job[2], **result})
-            save(out / "results.json", {"plan": plan, "rows": rows})
+            if index < len(prior_rows) and prior_rows[index]["outcome"] in MEASURED and rows[-1] != prior_rows[index]:
+                raise ValueError("observations differ from the sealed sixth-study slot")
+            # Keep the complete prior index available to the archiver across an interrupted resume.
+            if len(rows) >= len(prior_rows):
+                save(out / "results.json", {"plan": plan, "rows": rows})
         findings = summarize(rows, schedule, args.mode, policy)
         save(out / "assessment.json", findings)
         if findings.get("integrity_errors") or any(r["outcome"] not in MEASURED for r in rows):
@@ -357,6 +387,7 @@ def main():
     gates.add_argument("--confirmation-gate", help="committed development gate for the fresh follow-up study")
     gates.add_argument("--operations-report", help="committed operational evidence for the selected winner")
     operations = parser.add_mutually_exclusive_group()
+    operations.add_argument("--sixth-operations", help="new operational report for the registered sixth study")
     operations.add_argument("--worldchecked-operations", help="verified M5 report for the world-validated eight-route study")
     operations.add_argument("--multiroute-operations", help="verified M5 report for the registered eight-route study")
     operations.add_argument("--replication-operations", help="M5 report for the new 256-pair replication")
@@ -367,10 +398,12 @@ def main():
     args = parser.parse_args()
     if args.mode == "preflight" and (args.trial is not None or args.attempt):
         parser.error("preflight does not accept a trial or attempt")
-    if args.worldchecked_operations or args.multiroute_operations or args.replication_operations:
+    if args.sixth_operations or args.worldchecked_operations or args.multiroute_operations or args.replication_operations:
         if not args.confirmation_gate or args.mode not in ("primary", "reference"):
             parser.error("replication requires the development gate and a primary or reference phase")
-        if args.worldchecked_operations:
+        if args.sixth_operations:
+            from sixth import study
+        elif args.worldchecked_operations:
             from worldchecked import study
         elif args.multiroute_operations:
             from multiroute import study

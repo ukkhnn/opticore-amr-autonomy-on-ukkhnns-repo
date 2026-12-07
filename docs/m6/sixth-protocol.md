@@ -25,3 +25,31 @@
 520쌍 전수 유효, 동적 완료율 후보−B1 ≥+5%p 및 95% 하한 >0, 전체 접촉률 차이 상한 ≤0, 정적 완료율 차이 하한 ≥0, 정적 시간초과율 차이 상한 ≤0을 동시에 요구한다. 정면 각 경로에서 후보의 물리 측면 통과와 120초 내 무접촉 도착을 함께 한 시행이 하나 이상이고, 두 경로 후보 전체에서 정지피격과 계측 불명이 0회여야 기본 운용 승격을 허용한다. 일관된 증거를 확보하지 못한 경우 B1을 유지한다. 통계 판정과 실제 통과·정시 도착을 별도로 발표한다. 여러 연구 전체의 오류율을 단일 연구의 95% 신뢰수준으로 해석하지 않는다.
 
 원본 ROS bag의 바이트, 이름, 실제 목표·시각·센서·actor 증거, 판정 알고리즘을 보존한다. 새 연구에서 이미 채점되어 닫힌 후보 재생 기록만 정확한 원본 크기, SHA-256 및 보관물 SHA-256을 확인하는 무손실 zstd로 저장할 수 있다. 재개·발행 시 본래 바이트와 길이를 다시 검증한다. 부분 보관물이나 실패한 검증으로 원본을 대체하지 않는다. 5차 자료는 계속 기존 저장 형식을 사용한다.
+
+저장 형식 `amr-sixth-replay-v1`의 코덱 소스와 SHA-256을 독립 개봉 전에 고정했다. 기존과 똑같은 JSON 바이트를 복원할 수 있는 경로 좌표 행에만 축별 이진 차분을 적용하며, 그 밖의 바이트는 원문으로 압축한다. 원본과 복원본의 전체 바이트 수·SHA-256, 보관물 전체 바이트 수·SHA-256을 별도로 확인한다. ROS bag은 기존 형식으로 유지한다. [저장 규약](../../experiments/m6/sixth/storage.json) · [저장 및 복원 명령](sixth-replay-storage.md)
+
+## 실행과 재검산
+
+등록 후보의 8회·7조건·6회·9회 보고서를 각각 `experiments/m6/sixth-development.json`, `sixth-operations.json`, `sixth-stationary-contact.json`, `sixth-passage.json`으로 같은 디렉터리에 커밋한다. 네 보고서와 두 단계 검증 코드가 포함된 동일 획득 버전을 고정한다. 아래 명령은 같은 로컬 워커에서 순차 실행한다. 독립 목표 발행 전에 별도 자격을 다시 검증한다.
+
+```sh
+export M6_DEVELOPMENT_GATE=experiments/m6/sixth-development.json
+export M6_OPERATIONS_REPORT=experiments/m6/sixth-operations.json
+export M6_SIXTH_DIR="$PWD/.cowork/m6/sixth"
+bash scripts/m5/run_local.sh m6-sixth-preflight
+bash scripts/m5/run_local.sh m6-sixth-primary
+bash scripts/m5/run_local.sh m6-sixth-reference
+```
+
+두 단계 마감 후 정면 실측과 네이티브 원본 재채점을 수행한다. `PASSAGE_DIR`은 검산 결과 두 파일을 쓸 별도 경로다. `PRIMARY_SESSION`과 `REFERENCE_SESSION`은 각 획득 세션의 경로다. 최종 출판은 원본을 읽기 전용으로 마운트한 고정 ROS 이미지에서 수행한다.
+
+```sh
+for phase in primary reference; do
+  python3 scripts/m6/verify_headon_passage.py --index "$M6_SIXTH_DIR/$phase/results.json" \
+    --manifest experiments/m6/sixth/missions.json --out "$PASSAGE_DIR/$phase.json"
+done
+python3 scripts/m6/publish_confirmation.py --sixth --study "$M6_SIXTH_DIR" \
+  --primary-environment "$PRIMARY_SESSION/output/trials" --reference-environment "$REFERENCE_SESSION/output/trials" \
+  --primary-passage "$PASSAGE_DIR/primary.json" --reference-passage "$PASSAGE_DIR/reference.json" \
+  --out experiments/m6/sixth-results
+```

@@ -1,0 +1,19 @@
+{
+  "schema": "m6-sixth-storage-registration-v1",
+  "study_registration": "3c9cc3f607ca0a406230d86faba1d634c8f655f5",
+  "protocol_sha256": "8999f4515458cc255f92527bbfc865862b1e0f243d86948c843c185767439ccc",
+  "format": "amr-sixth-replay-v1",
+  "encoder_source_revision": "6f5071712fcb28f44e00b2dc13d4bb92fbd1f772",
+  "encoder_source": "experiments/m6/sixth/replay_storage.py",
+  "encoder_sha256": "f25873accb122c815dd4b8c4463c163978b0be93ec4fb02685f062ba864a9df8",
+  "phase": "primary",
+  "arm": "operational",
+  "eligible_file": "replay.jsonl",
+  "eligible_state": "measured, closed, indexed with original SHA-256 and byte count",
+  "representation": "Length-prefixed Zstandard level 6 frames. Only exactly reserializable compact JSON path records are encoded with reversible per-axis differences of binary64 bit patterns and separate byte planes. Other bytes are retained literally in the stream.",
+  "archive": ".sixth-replay/replay.bin",
+  "receipt": ".sixth-replay/receipt.json",
+  "integrity": "Verify original byte count and SHA-256 against the native index. Before removing plaintext verify archive length, archive SHA-256, run identity, and complete decoded byte count and SHA-256. Reverify whenever read. If both forms survive and the archive is damaged, independently verify surviving plaintext against the native index.",
+  "ros_bags": "Preserve every ROS bag, database, metadata, measurement and native scoring input in its original logical bytes.",
+  "scratch": "One materialized operational trial per scoring reader."
+}

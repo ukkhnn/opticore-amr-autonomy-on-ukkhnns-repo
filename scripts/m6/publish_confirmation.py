@@ -20,7 +20,6 @@ import run_comparison as runner
 import confirmation_study as design
 
 ARTIFACTS = ("plan.json", "results.json", "assessment.json")
-SCORE_ERRORS = (ValueError, KeyError, RuntimeError, OSError, TypeError)
 
 
 def require(condition, message):
@@ -117,6 +116,29 @@ def exception_hashes(folder):
     return hashes
 
 
+def trace_receipt(folder, row):
+    from sixth import replay_storage as storage
+    previous = {"directory":folder.name, "run_id":row["run_id"], "bytes":row["replay_bytes"], "sha256":row["replay_sha256"]}
+    archive = folder/storage.STORAGE
+    if not archive.exists():
+        return {**previous, "representation":"native"}
+    raw = folder/storage.TRACE
+    try:
+        # The just-completed raw re-score verified the decoded bytes of an archive-only trial.
+        # If both forms survived, check which one is valid before publishing the archive receipt.
+        receipt = storage.verify_archive(folder, archive) if raw.exists() else storage.read_json(archive/"receipt.json")
+        packed = archive/storage.ARCHIVE
+        require((receipt["bytes"], receipt["sha256"], receipt["run_sha256"], receipt["archive_bytes"], receipt["archive_sha256"])
+                == (row["replay_bytes"], row["replay_sha256"], row["run_sha256"], packed.stat().st_size, runner.file_hash(packed)),
+                "archive receipt differs from native trace or stored archive")
+        return {**previous, "representation":"archive", "receipt_sha256":runner.file_hash(archive/"receipt.json"),
+                "archive_bytes":receipt["archive_bytes"], "archive_sha256":receipt["archive_sha256"]}
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        require(raw.is_file() and raw.stat().st_size == row["replay_bytes"] and runner.file_hash(raw) == row["replay_sha256"],
+                f"{folder}: neither trace representation verifies")
+        return {**previous, "representation":"verified_surviving_native", "archive_error":str(exc)}
+
+
 def verify_phase(directory, mode, policy, evidence, seen_ids, seen_bags):
     native = {name: runner.read(directory/name) for name in ARTIFACTS}
     schedule = runner.jobs(mode, policy)
@@ -129,6 +151,8 @@ def verify_phase(directory, mode, policy, evidence, seen_ids, seen_bags):
     counts, by_mission = Counter(), defaultdict(lambda: defaultdict(Counter))
     confirmed_pairs, exceptions, integrity = defaultdict(set), [], []
     op_rows = []
+    sixth = policy.get("schema") == "m6-warehouse-sixth-v1"
+    trace_receipts = []
     received = []
     for index, (job, row) in enumerate(zip(schedule, rows)):
         mission, arm, repeat = job
@@ -145,6 +169,9 @@ def verify_phase(directory, mode, policy, evidence, seen_ids, seen_bags):
             require(folder.name in markers, f"missing attempt marker {folder}")
             markers.remove(folder.name)
             counts["attempts"] += 1
+            if sixth and (folder/".sixth-replay").exists():
+                require(mode == "primary" and arm == "operational" and number == attempt and outcome in runner.MEASURED,
+                        f"{folder}: archive outside the registered measured M6 arm")
             file = folder/"run.json"
             try:
                 raw = runner.read(file)
@@ -183,10 +210,7 @@ def verify_phase(directory, mode, policy, evidence, seen_ids, seen_bags):
         if seen_goal:
             confirmed_pairs[mission, repeat].add(arm)
             counts["slots_with_goal"] += 1
-        try:
-            scored = runner.score(folder, job, policy, evidence)
-        except SCORE_ERRORS as exc:
-            scored = {"outcome": "unknown", "detail": str(exc)}
+        scored = runner.score_attempt(folder, job, policy, evidence)
         require(scored["outcome"] == outcome, f"{folder}: outcome differs on raw replay")
         if outcome in runner.MEASURED:
             stored = {k: v for k, v in row.items() if k not in ("mission", "arm", "repeat", "directory", "attempt")}
@@ -203,12 +227,16 @@ def verify_phase(directory, mode, policy, evidence, seen_ids, seen_bags):
             counts["measured_rows_rescored"] += 1
             if arm == "operational":
                 op_rows.append(scored)
+                if sixth:
+                    trace_receipts.append(trace_receipt(folder, scored))
     require(not markers, f"unexpected attempts outside schedule: {sorted(markers)}")
     assess = runner.summarize(rows, schedule, mode, policy)
     require(assess == native["assessment.json"], f"{mode}: native assessment differs from recomputation")
     result = {"schedule_slots": len(schedule), "counts": counts, "native_assessment_reproduced": True,
               "native_sha256": {name: runner.digest(directory/name) for name in ARTIFACTS},
               "raw_counts_by_mission": by_mission, "goal_receipts": received, "exceptions": exceptions, "additional_integrity_findings": integrity}
+    if sixth:
+        result["operational_replay_receipts"] = trace_receipts
     if mode == "primary":
         result.update(pairs_with_both_goals_confirmed=sum(len(arms) == 2 for arms in confirmed_pairs.values()),
                       pairs_both_measured=sum(c["known_pairs"] for c in assess["metrics"]["all_contacts"]["discordant_by_mission"]),
@@ -264,7 +292,8 @@ def markdown(report, phases):
                    report["operational_adoption"]["decision"] == "adopt_on_registered_warehouse" else
                    "기본 운용에 기존 B1을 유지한다.")
     if "preflight_report" in report.get("evidence", {}):
-        title = "# 다섯 번째 독립 Gazebo 시험"
+        title = ("# 여섯 번째 독립 Gazebo 시험" if "development_passage_reports" in report["evidence"] else
+                 "# 다섯 번째 독립 Gazebo 시험")
     scope_note = "B0는 같은 여덟 경로의 별도 참조 측정이다." if multiroute else "B0는 같은 네 경로의 별도 참조 측정이다."
     lines = [title, "", f"**{verdict}** 평가기의 원본 판정은 `{decision}`이다.",
              "", f"주 비교 {main['pairs_with_both_goals_confirmed']}/{pairs}쌍에서 양쪽 목표 수신이 확인됐다. "
@@ -329,13 +358,15 @@ def main():
     for name in ("study", "primary-environment", "reference-environment", "out"):
         parser.add_argument("--"+name, type=Path, required=True)
     suites = parser.add_mutually_exclusive_group()
+    suites.add_argument("--sixth", action="store_true", help="audit the sixth study, newly qualified candidate and all goal-free starts")
     suites.add_argument("--worldchecked", action="store_true", help="audit the fifth study and all eight goal-free preflights")
     suites.add_argument("--multiroute", action="store_true", help="audit the registered 520-pair study")
     parser.add_argument("--primary-passage", type=Path, help="closed primary head-on measurements")
     parser.add_argument("--reference-passage", type=Path, help="closed B0 head-on measurements")
     suites.add_argument("--replication", action="store_true", help="audit the registered 256-pair independent study")
     args = parser.parse_args()
-    passage_study = args.multiroute or args.worldchecked
+    spawn_study = args.worldchecked or args.sixth
+    passage_study = args.multiroute or spawn_study
     if passage_study != bool(args.primary_passage and args.reference_passage) or (not passage_study and (args.primary_passage or args.reference_passage)):
         parser.error("both physical passage reports are required for the multiroute publication only")
     require(not args.out.exists(), "use a new publication directory")
@@ -344,7 +375,11 @@ def main():
     if args.replication or passage_study:
         if passage_study:
             import audit_multiroute
-            if args.worldchecked:
+            if args.sixth:
+                from sixth import study
+                study_sources = ("experiments/m6/sixth/study.py", "experiments/m6/sixth/preflight.py",
+                                 "experiments/m6/worldchecked/preflight.py", "experiments/m6/sixth/replay_storage.py")
+            elif args.worldchecked:
                 from worldchecked import study
                 study_sources = ("experiments/m6/worldchecked/study.py", "experiments/m6/worldchecked/preflight.py")
             else:
@@ -363,9 +398,10 @@ def main():
         evidence = study.evidence_at(revision, primary["development_gate"]["path"], primary["operations_report"]["path"],
                                      policy, primary["docker_image_id"])
         scope = "M6 independent eight-route warehouse study" if passage_study else "M6 preregistered warehouse replication"
-        if args.worldchecked:
+        if spawn_study:
             evidence = study.with_preflight(evidence,args.study/"preflight",policy,verify_raw=True)
-            scope = "M6 fifth independent warehouse study with physical spawn verification"
+            scope = ("M6 sixth independent warehouse study with four candidate qualifications" if args.sixth else
+                     "M6 fifth independent warehouse study with physical spawn verification")
     else:
         policy = runner.read(design.PROTOCOL)
         evidence = check_source(revision, primary["development_gate"]["path"], policy, primary["docker_image_id"])
@@ -387,12 +423,22 @@ def main():
     with tempfile.TemporaryDirectory(dir=args.out.parent) as temp:
         publication = Path(temp)/"publication"
         publication.mkdir()
-        if args.worldchecked:
+        if spawn_study:
             item = evidence["preflight_report"]
             dest = publication/item["path"]
             dest.parent.mkdir()
             shutil.copyfile(args.study/item["path"],dest)
             require(runner.digest(dest)==item["sha256"], "changed preflight report during publication")
+            if args.sixth:
+                registered = evidence["replay_storage"]
+                storage_copy = publication/"storage.json"
+                shutil.copyfile(ROOT/registered["path"],storage_copy)
+                require(runner.digest(storage_copy) == registered["sha256"], "changed sixth replay storage registration")
+                source = args.study/"preflight/qualification.json"
+                qualification = dest.parent/"qualification.json"
+                shutil.copyfile(source,qualification)
+                require(runner.digest(qualification) == runner.read(dest)["qualification_sha256"],
+                        "changed preflight candidate qualification during publication")
         for mode in ("primary", "reference"):
             (publication/mode).mkdir()
             if passage_study:
