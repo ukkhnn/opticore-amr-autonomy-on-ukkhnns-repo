@@ -87,6 +87,7 @@ cd ../.. && python -m pytest -q integrations/ros2/amr_learned_planner/test  # RO
 
 ## 현재 상태
 
+- **M6 여섯 번째 시험은 개발 자격 미달로 종료했다(2026-12-07).** 기존 정면 실패 경로는 수정 후보로 3/3회 통과해 도착했으나, 별도 동향 반복에서 정지 피격 1회가 발생했다. 독립 주행은 0회이며 기본 운용은 B1을 유지한다. [자격 판정](docs/m6/decision.md) · [원본 검산](experiments/m6/sixth-passage.json)
 - **M6 다섯 번째 독립 평가 완료(2026-12-07).** 기본 운용은 B1을 유지한다. 후보 정면 96회에서 측면 통과 후 도착 77회, 정지 피격 16회, 계측 불명 0회였다. [채택 판단](docs/m6/decision.md) · [520쌍 및 B0 참조 결과](experiments/m6/worldchecked-results/README.md)
 - **M6 네 번째 독립 평가 기술 중단(2026-12-05).** 시작 위치 한 곳에서 로봇과 고정 지게차가 겹쳐 목표 발행 전 무효가 발생했다. 네 번째 성능 결과는 봉인했고 기본 운용은 B1을 유지한다. 같은 후보의 다섯 번째 평가에는 완전히 새 경로 8개와 목표 발행 전 물리 검사를 등록했다. [중단 기록과 채택 판단](docs/m6/decision.md) · [새 독립 평가 규약](docs/m6/worldchecked-protocol.md)
 - **M6 세 번째 독립 평가 완료(2026-12-04).** 새 창고 경로에서 후보와 B1의 256쌍과 B0 참조 80회를 모두 재채점했다. 후보는 횡단 10/48회, 정면 교행 0/48회 도착했고 정면에서 24회 접촉했다. 사전등록한 네 성능 기준 중 정적 완료율만 충족해 B1을 유지한다. [채택 판단](docs/m6/decision.md) · [경로별 결과와 원본 검산](experiments/m6/replication-results/README.md)

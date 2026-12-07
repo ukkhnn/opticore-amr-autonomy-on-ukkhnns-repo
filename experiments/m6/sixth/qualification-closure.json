@@ -1,0 +1,35 @@
+{
+  "scope": "Qualification closure for the sixth preregistered independent warehouse study",
+  "registered": "3c9cc3f607ca0a406230d86faba1d634c8f655f5",
+  "protocol_sha256": "8999f4515458cc255f92527bbfc865862b1e0f243d86948c843c185767439ccc",
+  "candidate": "ee91d19a8eaf4a87e26ae4fba95b3e3bf0279dfb",
+  "closed_kst": "2026-12-07T14:51:57.855602+09:00",
+  "development": {
+    "six": {
+      "file": "experiments/m6/sixth-stationary-contact.json",
+      "sha256": "bf933065f730009557ba1a0e2cacbba43ca078e6c7034be122a2d10ca0c9d490",
+      "session": "live-wmfPVyWp",
+      "rows": 6,
+      "stationary_contacts": 0
+    },
+    "nine": {
+      "file": "experiments/m6/sixth-passage.json",
+      "sha256": "596fe28fd1d98248e55add755a371ed14bb1afa266a9c661c868cdf03355e425",
+      "session": "live-NnuZnqZh",
+      "rows": 9,
+      "stationary_contacts": 1
+    },
+    "eight_mission_gate": "not reached",
+    "seven_condition_gate": "not reached"
+  },
+  "independent": {
+    "preflight_starts": 0,
+    "primary_slots": 0,
+    "primary_pairs": 0,
+    "reference_slots": 0,
+    "raw_directory_created": false,
+    "goal_dispatches": 0
+  },
+  "decision": "candidate_not_admitted_retain_b1",
+  "reason": "One stationary collision in the existing eastbound development control, which had a preregistered maximum of zero. No independent acquisition was opened."
+}
