@@ -1,0 +1,200 @@
+{
+  "schema": "m6-warehouse-seventh-v1",
+  "mission_manifest_sha256": "74fbd7e5ce0fd664ebfb3849b8579cbca48e1ea41a2b6e2ff3566e7e308c4484",
+  "upstream_revision": "e8c9197ac2801c2770c83a7ee696b2b992d473b8",
+  "families": [
+    "static",
+    "crossing",
+    "head_on",
+    "blockage"
+  ],
+  "primary_arms": [
+    "b1",
+    "operational"
+  ],
+  "reference_arm": "b0",
+  "split": "test",
+  "deadline_sim_s": 120,
+  "worker_count": 1,
+  "primary_wall_hours": 40,
+  "reference_wall_hours": 3.5,
+  "pre_dispatch_retries": 1,
+  "physical_arrival_radius_m": 0.25,
+  "sensitivity_arrival_radius_m": 0.4,
+  "b1_dwa_arrival_tolerance_m": 0.4,
+  "operational_arrival_tolerance_m": 0.1,
+  "max_truth_interpolation_span_s": 0.25,
+  "max_sensor_tf_gap_s": 1.0,
+  "localization": "survey_registration:=true",
+  "navigation_tuning": "tuning:=resolved",
+  "required_dynamic_completion_gain": 0.05,
+  "maximum_contact_increase": 0.0,
+  "maximum_static_completion_loss": 0.0,
+  "maximum_static_timeout_increase": 0.0,
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 20261123,
+  "mission_manifest_path": "experiments/m6/sixth/missions.json",
+  "reference_repeats_per_family": 20,
+  "previous_release_revision": "22c8b78f0be06d90567d01339ad8ca5e65e0b74c",
+  "original_protocol_sha256": "f08c835ea2352892eb96f82205fa2d6290bed73ca7898f24d96c7a10abd07cea",
+  "original_manifest_sha256": "905bd935b6a384c885f0a771bc447e526303ab6e22fb26a84a3f1dca26a1e2c5",
+  "scoring_sha256": "4b9ec148549a99b24b938d79bb7087294a86c9e71f30e4c8ce3d1c033491700f",
+  "generator_sha256": "7189be2ce4ad50c7cc2aa8fc3cb4ae16b3c109477451d36e9b18bc4815fcb44a",
+  "candidate_launch": [
+    "command:=operational",
+    "followup_navigation:=true"
+  ],
+  "persistent_actor": true,
+  "gate_missions": [
+    "train-static",
+    "train-crossing",
+    "train-headon",
+    "train-blockage",
+    "selection-static",
+    "selection-crossing",
+    "selection-headon",
+    "selection-blockage"
+  ],
+  "repeats_by_family": {
+    "static": 232,
+    "crossing": 96,
+    "head_on": 96,
+    "blockage": 96
+  },
+  "schedule_seed": "4b82afe56d7237162cd2c5b50c19392090d617acc943a55cb8c6be73c6f22d14",
+  "replication_scoring_sha256": "0c361061825c705f4c07ae6a8a84f04b86b040fe438069c158a254e7d6a2504c",
+  "previous_confirmation_manifest_sha256": "28589a4de2f150f37152e20655b54a6923266721588e0a9b11bd27e82130f5c5",
+  "previous_confirmation_verification_sha256": "44a928f8454440c525ad49c384c4291cba21c10c1d60e998e583c3c8449f4f6b",
+  "schedule_sha256": {
+    "primary": "265852df8b47529af7a48368ab242e4bba056fd3b674d32ac70d9016292d786d",
+    "reference": "db965c1b4041ba75858b560c3ab02f73b187b4f0a6d99f4eaa6c409a01f90eed"
+  },
+  "routes_by_family": {
+    "static": [
+      "sixth-static-1",
+      "sixth-static-2"
+    ],
+    "crossing": [
+      "sixth-crossing-1",
+      "sixth-crossing-2"
+    ],
+    "head_on": [
+      "sixth-head_on-1",
+      "sixth-head_on-2"
+    ],
+    "blockage": [
+      "sixth-blockage-1",
+      "sixth-blockage-2"
+    ]
+  },
+  "registered_inputs": {
+    "experiments/m2/missions.json": "905bd935b6a384c885f0a771bc447e526303ab6e22fb26a84a3f1dca26a1e2c5",
+    "experiments/m6/confirmation/missions.json": "28589a4de2f150f37152e20655b54a6923266721588e0a9b11bd27e82130f5c5",
+    "experiments/m6/replication/missions.json": "2a580e0360a54e980670ee53f96fdfcb31af50194c17ef55e0cf535c11d2c72f",
+    "experiments/m6/motion-development-missions.json": "7dd0cd99135bd318ce119b5a878013bce0b764fe5e31dba0c6618e170bd20326",
+    "experiments/m6/headon-passage-development-missions.json": "46c4477f30cd47c5cbfa29426b01c4707ea47a84b8b0fdcd296cc68f463236c2",
+    "experiments/m6/replication/scores.py": "0c361061825c705f4c07ae6a8a84f04b86b040fe438069c158a254e7d6a2504c",
+    "experiments/m6/replication/generate_missions.py": "30ca5ade32c9002b8b804dbd391da91fe111e84af16d9e1744fe3d4c08fea23f",
+    "experiments/m6/confirmation/generate_missions.py": "885508dc7233697d60ec202574ac91d889d37f00061ec13c2a25ee71dc49a2c0",
+    "experiments/m6/replication-results/verification.json": "dbfbf9a45192af56996494044e0f84cd77ed601ec5e3778503091b4ed58335ba",
+    "experiments/m6/multiroute/design.py": "d174565efc0641bb5e40dfffc0a0c7d05f92c963201904c0439da3f03a9fff14",
+    "experiments/m6/multiroute/power.py": "e32e45807031cc99cd11e4a03db4f6a90c07073ba27766d174e7653a7821e961",
+    "experiments/m6/multiroute/geometry.py": "4cc1e50093fd87eb4a48a3cc2ec07587394c37f82414ebc90b395f821a523b12",
+    "experiments/m6/multiroute/missions.json": "209d660b71bca73981c99347d4e17f0ee52c7e2ce006cd63da0fa8393d534bea",
+    "experiments/m6/multiroute/protocol.json": "56c94c820b1722e79e970777cddf0a752857abf5a0c5f2122deb713817404fd6",
+    "experiments/m6/worldchecked/world.py": "3cd46df03a7f0ee360c97edbdc2ce310ce134b3e7729990eaef49b64c2c6ef60",
+    "experiments/m6/replication/study.py": "b56d13b386896d079e4a1c5439a78f291407b1ab3c6b4cd4a4e2f0c75fa8a9b9",
+    "scripts/m6/verify_headon_passage.py": "2b0d5c7e3374f08097303e188a5e25e516799c9c815683e1055025faf770aed5",
+    "scripts/m6/audit_multiroute.py": "af17d7a27a72d540fa46081ba7f2af1cb1e47c5cba5dffd46fd3f63473a889cd",
+    "experiments/m6/multiroute-development.json": "e6c97525b300f9afbebdd6a38c5630f802be608c0ae1ede6e1e9574ae3941e9c",
+    "experiments/m6/multiroute-operations.json": "2eb8cfe5606fbb03f96f822e4709fa33854718837d3d07d3c83da1ef3120ab42",
+    "experiments/m6/headon-passage-689d234.json": "a240a73b78d9dd755d0289d7c9132999cde7213097bcb49e2d16bdf9fa0ebc61",
+    "experiments/m6/worldchecked/missions.json": "3b6fca7bb29dc8a868c26a5be42ea2b1db2600664615ea8ab9f6f71b4dd9a1a4",
+    "experiments/m6/worldchecked/geometry.py": "451fa4396255713051a2ab0b00de21c90395fa3619b753eee304e23e0e729b6e",
+    "experiments/m6/worldchecked/protocol.json": "5f58819ebed17a16a8f213f474a3aa756c27022db675f9536f2a16a20403c004",
+    "experiments/m6/worldchecked-results/verification.json": "980c84c4263a76e298330fec1bb0fd334a001bb574a04c2a0f912843bca743a6",
+    "experiments/m6/worldchecked-results/primary/assessment.json": "30abb745cc01a4d6de77fe2efe8ec33b98f36f8031f6c86aea7042fa8a7b7265",
+    "experiments/m6/worldchecked-results/reference/assessment.json": "87aa463bbc1653dbd29f3af654af15c59606a4b798d216a7ab735241eb2fd6e5",
+    "experiments/m5/run_pair.py": "6f6ab7301ad424bb84789309b279b8e101b863539d0110da733eb7cd28fbd3a4",
+    "experiments/m5/run_fleet.py": "6edc78a8ce388d9a279862451b49199e92eb3d470db8a3ef989549bdc45f57a1",
+    "experiments/m5/run_single.py": "a8def6eb489c3155969ac49dfe98b1f179f9fd9e48b018fe94b3ea539f4589d8",
+    "experiments/m6/sixth/qualification-closure.json": "222de2cd14f8b6994a2dfaceb8295eb56c637e08d18447facb604eb7b8f89fa5",
+    "experiments/m6/sixth/protocol.json": "8999f4515458cc255f92527bbfc865862b1e0f243d86948c843c185767439ccc",
+    "experiments/m6/sixth/storage.json": "da288ac9c0f241495b495cea502b42dab80407fe82e1948dda258a1c8a812b58",
+    "experiments/m6/sixth-stationary-contact.json": "bf933065f730009557ba1a0e2cacbba43ca078e6c7034be122a2d10ca0c9d490",
+    "experiments/m6/sixth-passage.json": "596fe28fd1d98248e55add755a371ed14bb1afa266a9c661c868cdf03355e425",
+    "experiments/m6/sixth/replay_storage.py": "f25873accb122c815dd4b8c4463c163978b0be93ec4fb02685f062ba864a9df8"
+  },
+  "operations_headon_requirements": {
+    "min_pass_and_arrive_each_route": 1,
+    "max_stationary_contacts": 0,
+    "max_unmeasured": 0,
+    "minimum_initial_lead_m": 1.0,
+    "min_approach_mps": 0.1,
+    "approach_window_s": 0.5,
+    "min_robot_lateral_m": 0.45,
+    "extra_circumcircle_clearance_m": 0.05,
+    "min_later_forward_m": 1.0,
+    "stationary_window_s": 0.2,
+    "stationary_max_speed_exclusive_mps": 0.03
+  },
+  "registered_geometry_seed": "98b85a6cfbdc132067aff6a6f72bf26fa129cf0f",
+  "frozen_candidate": "480799ef932e337cfea3cf9a0ac4a4a2e44dd3c2",
+  "development_gate_path": "experiments/m6/seventh-development.json",
+  "operations_report_path": "experiments/m6/seventh-operations.json",
+  "preflight": {
+    "routes": 8,
+    "permitted_goal_messages": 0,
+    "required_verdict": "passed",
+    "allowed_acquisitions_per_registered_route": 1,
+    "precedes_both_phases": true,
+    "navigation_performance_access": false,
+    "abort_study_on_failure": true
+  },
+  "draw_domain": "m6-independent-sixth-v1",
+  "stationary_contact_gate_path": "experiments/m6/seventh-stationary-contact.json",
+  "passage_gate_path": "experiments/m6/seventh-passage.json",
+  "development_passage_gates": {
+    "stationary_contact": {
+      "routes": [
+        "worldchecked-head_on-2",
+        "dev-passage-east"
+      ],
+      "repeats": 3,
+      "zero_unmeasured": true,
+      "zero_contacts": true,
+      "minimum_pass_and_arrive_each": 1
+    },
+    "original_passage": {
+      "routes": [
+        "replicate-head_on",
+        "dev-passage-east",
+        "dev-passage-west"
+      ],
+      "repeats": 3,
+      "zero_unmeasured": true,
+      "zero_stationary_contacts": true,
+      "minimum_pass_and_arrive_development_east_and_west": 1
+    }
+  },
+  "raw_storage": {
+    "original_bytes_required": true,
+    "archives_allowed": [
+      "lossless-zstd"
+    ],
+    "eligible_file": "sealed operational replay.jsonl",
+    "required_archive_metadata": [
+      "original_size",
+      "original_sha256",
+      "archive_sha256"
+    ],
+    "verified_on_resume_and_publication": true
+  },
+  "previous_unopened_study": {
+    "closure_revision": "4241c1ff5e474f43ce1df1eca5d2b0727bf1ef1c",
+    "closure_path": "experiments/m6/sixth/qualification-closure.json",
+    "registration": "3c9cc3f607ca0a406230d86faba1d634c8f655f5",
+    "scope": "Previously registered routes and schedule, first independent use. No earlier independent observations or goals.",
+    "development_blinding": "The development team reports that control changes used only the published fifth study and public development trials, without using the sealed routes, schedule or independent observations."
+  }
+}
