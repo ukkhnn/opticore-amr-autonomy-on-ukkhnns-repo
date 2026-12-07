@@ -37,7 +37,8 @@ def test_admissible_geometry_schedule_and_sizes_are_frozen():
     assert sensitivity['dynamic_completion']==pytest.approx(.9790293803)
 
 
-@pytest.mark.parametrize("registered_protocol", [study.PROTOCOL, runner.ROOT/"experiments/m6/sixth/protocol.json"])
+@pytest.mark.parametrize("registered_protocol", [study.PROTOCOL, runner.ROOT/"experiments/m6/sixth/protocol.json",
+                                                  runner.ROOT/"experiments/m6/seventh/protocol.json"])
 def test_missing_geometry_slot_or_tampered_counts_cannot_promote(tmp_path, registered_protocol):
     policy=runner.read(registered_protocol)
     report={'scope':'fixture','evidence':{}}

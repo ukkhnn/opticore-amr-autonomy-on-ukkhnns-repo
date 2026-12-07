@@ -64,35 +64,39 @@ def validate_passage(report, kind, policy, image, hashes):
     return ids
 
 
-def storage_registration(revision):
-    subprocess.run(["git", "-C", str(shared.ROOT), "merge-base", "--is-ancestor", STORAGE_REGISTRATION, revision], check=True)
-    raw = shared.committed_file(STORAGE_REGISTRATION, STORAGE_POLICY)
-    shared.require(raw == (shared.ROOT/STORAGE_POLICY).read_bytes() == shared.committed_file(revision, STORAGE_POLICY),
+def storage_registration(revision, *, addendum=STORAGE_REGISTRATION, storage_policy=STORAGE_POLICY,
+                         registration=PREREGISTERED, protocol=PROTOCOL):
+    subprocess.run(["git", "-C", str(shared.ROOT), "merge-base", "--is-ancestor", addendum, revision], check=True)
+    raw = shared.committed_file(addendum, storage_policy)
+    shared.require(raw == (shared.ROOT/storage_policy).read_bytes() == shared.committed_file(revision, storage_policy),
                    "changed sixth trace registration")
     registered = json.loads(raw)
     codec = registered["encoder_source"]
     expected = registered["encoder_sha256"]
-    shared.require(registered["study_registration"] == PREREGISTERED
-                   and registered["protocol_sha256"] == shared.digest(PROTOCOL)
+    shared.require(registered["study_registration"] == registration
+                   and registered["protocol_sha256"] == shared.digest(protocol)
                    and shared.digest(shared.ROOT/codec) == expected == shared.hexdigest(shared.committed_file(revision, codec)),
                    "wrong sixth replay encoder or study")
-    return {"registration_revision":STORAGE_REGISTRATION, "path":STORAGE_POLICY, "sha256":shared.hexdigest(raw),
+    return {"registration_revision":addendum, "path":storage_policy, "sha256":shared.hexdigest(raw),
             "format":registered["format"], "encoder_source_revision":registered["encoder_source_revision"],
             "encoder_sha256":expected}
 
 
-def evidence_at(revision, gate, operations, policy, image):
+def evidence_at(revision, gate, operations, policy, image, *, protocol=PROTOCOL, registration=PREREGISTERED,
+                storage=storage_registration, excluded_runs=()):
     shared.require((gate,operations) == (policy["development_gate_path"],policy["operations_report_path"]),
                    "sixth study requires its own eight-mission and seven-condition gates")
     pins = {**policy["registered_inputs"],policy["mission_manifest_path"]:policy["mission_manifest_sha256"],
             "experiments/m6/comparison_scores.py":policy["scoring_sha256"],
             "experiments/m6/sixth/geometry.py":policy["generator_sha256"],
             "experiments/m6/gazebo-protocol.json":policy["original_protocol_sha256"]}
-    result = shared.evidence_at(revision,gate,operations,policy,image,protocol=PROTOCOL,registration=PREREGISTERED,pins=pins)
+    result = shared.evidence_at(revision,gate,operations,policy,image,protocol=protocol,registration=registration,pins=pins)
     shared.require(all(result[k]["autonomy_revision"] == policy["frozen_candidate"] for k in ("development_gate","operations_report")),
                    "sixth study requires the registered newly qualified runtime")
     reports = {}
     ids = {r["run_id"] for r in json.loads(shared.committed_file(revision,gate))["trials"]}
+    shared.require(not ids.intersection(excluded_runs), "new development gate contains an earlier run")
+    ids.update(excluded_runs)
     for kind, field in (("stationary_contact","stationary_contact_gate_path"),("original_passage","passage_gate_path")):
         path = policy[field]
         raw = shared.committed_file(revision,path)
@@ -100,7 +104,7 @@ def evidence_at(revision, gate, operations, policy, image):
         shared.require(not ids.intersection(used), "reused run in the two separate development passage gates")
         ids.update(used)
         reports[kind] = {"path":path,"sha256":shared.hexdigest(raw),"autonomy_revision":policy["frozen_candidate"]}
-    return {**result,"development_passage_reports":reports,"replay_storage":storage_registration(revision)}
+    return {**result,"development_passage_reports":reports,"replay_storage":storage(revision)}
 
 
 def with_preflight(evidence, directory, policy, verify_raw):
@@ -116,8 +120,8 @@ def admission(args, policy):
     return shared.setup(args,policy,operations=args.sixth_operations,resolver=evidence_at)
 
 
-def setup(args, policy):
-    evidence,bundle = admission(args,policy)
+def setup(args, policy, *, admit=None):
+    evidence,bundle = (admit or admission)(args,policy)
     evidence = with_preflight(evidence,args.out.parent/"preflight",policy,args.trial is None)
     if args.mode == "reference" and args.trial is None:
         check_primary_closed(args.out.parent/"primary",evidence)

@@ -282,13 +282,22 @@ def save(path, data):
     temp.replace(path)
 
 
+def trace_storage(policy):
+    if policy.get("schema") == "m6-warehouse-sixth-v1":
+        from sixth import replay_storage
+        return replay_storage
+    if policy.get("schema") == "m6-warehouse-seventh-v1":
+        from seventh import replay_storage
+        return replay_storage
+    return None
+
+
 def score_attempt(folder, job, policy, evidence):
     # Keep archive failures outside the native unknown-outcome handling. Resolve the original
     # filename for the frozen scorer; do not change any older study or either nonlearned arm.
-    uses_archive = policy.get("schema") == "m6-warehouse-sixth-v1" and job[1] == "operational"
-    if uses_archive:
-        from sixth.replay_storage import materialized
-        scope = materialized(folder)
+    storage = trace_storage(policy) if job[1] == "operational" else None
+    if storage:
+        scope = storage.materialized(folder)
     else:
         scope = nullcontext(folder)
     with scope as source:
@@ -296,7 +305,7 @@ def score_attempt(folder, job, policy, evidence):
             result = score(source, job, policy, evidence)
         except (ValueError, KeyError, RuntimeError, OSError, TypeError) as exc:
             return {"outcome":"unknown", "detail":str(exc)}
-        if uses_archive and result["outcome"] in MEASURED:
+        if storage and result["outcome"] in MEASURED:
             replay = source/"replay.jsonl"
             result.update(replay_bytes=replay.stat().st_size, replay_sha256=file_hash(replay))
     return result
@@ -322,12 +331,12 @@ def execute(args, policy, evidence, bundle, schedule):
         deadline = manifest["started_unix"] + 3600 * limit
         rows = []
         prior_rows = []
-        if policy.get("schema") == "m6-warehouse-sixth-v1" and (out/"results.json").is_file():
+        if trace_storage(policy) and (out/"results.json").is_file():
             previous = read(out/"results.json")
             prior_rows = previous["rows"]
             if (previous["plan"] != plan or
                     [(r["mission"],r["arm"],r["repeat"]) for r in prior_rows] != schedule[:len(prior_rows)]):
-                raise ValueError("invalid sixth-study resume index")
+                raise ValueError("invalid registered resume index")
         for index, job in enumerate(schedule):
             result = {"outcome": "missing"}
             for attempt in range(1 + policy["pre_dispatch_retries"]):
@@ -347,6 +356,8 @@ def execute(args, policy, evidence, bundle, schedule):
                         cmd.extend(("--confirmation-gate", args.confirmation_gate))
                     if getattr(args, "replication_operations", None):
                         cmd.extend(("--replication-operations", args.replication_operations))
+                    if getattr(args, "seventh_operations", None):
+                        cmd.extend(("--seventh-operations", args.seventh_operations))
                     if getattr(args, "sixth_operations", None):
                         cmd.extend(("--sixth-operations", args.sixth_operations))
                     if getattr(args, "worldchecked_operations", None):
@@ -370,7 +381,7 @@ def execute(args, policy, evidence, bundle, schedule):
                     break
             rows.append({"mission": job[0], "arm": job[1], "repeat": job[2], **result})
             if index < len(prior_rows) and prior_rows[index]["outcome"] in MEASURED and rows[-1] != prior_rows[index]:
-                raise ValueError("observations differ from the sealed sixth-study slot")
+                raise ValueError("observations differ from the sealed study slot")
             # Keep the complete prior index available to the archiver across an interrupted resume.
             if len(rows) >= len(prior_rows):
                 save(out / "results.json", {"plan": plan, "rows": rows})
@@ -387,6 +398,7 @@ def main():
     gates.add_argument("--confirmation-gate", help="committed development gate for the fresh follow-up study")
     gates.add_argument("--operations-report", help="committed operational evidence for the selected winner")
     operations = parser.add_mutually_exclusive_group()
+    operations.add_argument("--seventh-operations", help="operational verification for the registered seventh candidate")
     operations.add_argument("--sixth-operations", help="new operational report for the registered sixth study")
     operations.add_argument("--worldchecked-operations", help="verified M5 report for the world-validated eight-route study")
     operations.add_argument("--multiroute-operations", help="verified M5 report for the registered eight-route study")
@@ -398,10 +410,12 @@ def main():
     args = parser.parse_args()
     if args.mode == "preflight" and (args.trial is not None or args.attempt):
         parser.error("preflight does not accept a trial or attempt")
-    if args.sixth_operations or args.worldchecked_operations or args.multiroute_operations or args.replication_operations:
+    if args.seventh_operations or args.sixth_operations or args.worldchecked_operations or args.multiroute_operations or args.replication_operations:
         if not args.confirmation_gate or args.mode not in ("primary", "reference"):
             parser.error("replication requires the development gate and a primary or reference phase")
-        if args.sixth_operations:
+        if args.seventh_operations:
+            from seventh import study
+        elif args.sixth_operations:
             from sixth import study
         elif args.worldchecked_operations:
             from worldchecked import study
