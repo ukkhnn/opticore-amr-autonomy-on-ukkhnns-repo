@@ -3,7 +3,6 @@ from collections import Counter
 import json
 import os
 from pathlib import Path
-import subprocess
 import sys
 
 import numpy as np
@@ -69,7 +68,8 @@ def test_full_warehouse_recovers_fault_and_new_draw():
 def test_same_qualified_candidate_and_preflight_report_required(tmp_path):
     p=runner.read(study.PROTOCOL)
     image=runner.read(geometry.ROOT/p['development_gate_path'])['docker_image_id']
-    revision=subprocess.check_output(['git','rev-parse','HEAD'],cwd=geometry.ROOT,text=True).strip()
+    publication = runner.read(geometry.HERE.parent / 'worldchecked-results/verification.json')
+    revision = publication['evidence']['autonomy_revision']
     evidence=study.evidence_at(revision,p['development_gate_path'],p['operations_report_path'],p,image)
     assert evidence['preregistered_revision']==study.PREREGISTERED
     assert all(evidence[name]['autonomy_revision']==p['frozen_candidate'] for name in ('development_gate','operations_report'))
