@@ -114,3 +114,41 @@ def test_reversing_an_established_lane_needs_motion_and_a_visible_sweep(side):
     assert choose(-.20, .078, curved=True).track_id is None
     assert choose(-.85, .21, curved=True).track_id == 3
     assert choose(-.85, .21, blocked=True, curved=True).track_id is None
+
+
+@pytest.mark.parametrize("heading", [0., 2.3])
+@pytest.mark.parametrize("side", [-1., 1.])
+def test_reversing_a_visible_lane_at_a_bend_uses_motion_across_the_downstream_aisle(heading, side):
+    c, s = math.cos(heading), math.sin(heading)
+    world = np.array([[c, -s], [s, c]])
+    robot = RobotState(1., -1., heading, .35, 0.)
+    position = np.array([robot.x, robot.y])
+    path = [tuple(position + world @ [x, side * y])
+            for x, y in ((0., 0.), (1.7, 0.), (5., -.825), (12., -2.575))]
+    state = path_state(path, robot, .65)
+    angles = np.linspace(-math.pi, math.pi, 720)
+    coverage = angles, np.ones(720, dtype=bool), np.array([.25, 0.]), np.full(720, 8.)
+
+    def choice(lateral, *, blocked_side=0.):
+        guide = OncomingPass()
+        stamp = guide.stamp = 1.5
+        center = position + world @ [6.4, side * -1.17]
+        velocity = world @ [-.8, side * lateral]
+        track = SimpleNamespace(track_id=4, x=center[0], y=center[1], vx=velocity[0],
+                                vy=velocity[1], radius=.23, last_seen=stamp)
+        guide.tracker.tracks = [track]
+        guide.history[4] = [(t, center + velocity * (t-stamp)) for t in np.linspace(0., stamp, 16)]
+        points = np.array([[.8, side * blocked_side]]) if blocked_side else np.empty((0, 2))
+        guide.acquire(robot, path, state, heading, 13., side * .8, points, coverage)
+        return guide
+
+    # Both exits are visible. The measured object is approaching directly
+    # along the actual downstream A*, despite crossing the robot's tangent.
+    assert choice(.2).track_id is None
+    # A real transfer across both tangents can still require reversing.
+    crossing = choice(.36)
+    assert crossing.track_id == 4 and crossing.offset * side < 0.
+    # A newly closed incumbent cannot claim to be a retained open lane.
+    assert choice(.2, blocked_side=.68).track_id == 4
+    # The opposite exit still requires the ordinary full raw sweep.
+    assert choice(.36, blocked_side=-.68).track_id is None

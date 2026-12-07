@@ -11,7 +11,7 @@ from amr_learned_planner.core.oncoming_band import OncomingBand
 from amr_learned_planner.core.scan_detour import ScanDetour, observed_passage
 from amr_learned_planner.core.static_aisle_return import static_aisle_return
 from amr_learned_planner.core.visible_rejoin import VisibleRejoin, observed_approach
-from amr_lite.planning.path_utils import path_state, remaining_path_distance, sample_ahead
+from amr_lite.planning.path_utils import nearest_segment, path_state, remaining_path_distance, sample_ahead
 from amr_lite.planning.scan_shield import ScanObstacleTracker
 
 
@@ -216,6 +216,38 @@ class PassingAisle:
         return "YIELD", None
 
 
+def lateral_steps(centers, normal, lateral):
+    thirds = [np.median(group) for group in np.array_split(centers @ normal, 3)]
+    return np.sign(lateral) * np.diff(thirds)
+
+
+def crossing_at_track(path, state, center, axis, centers, lateral, radius):
+    """Check lateral displacement on the actual forward A* section nearest the moving face."""
+    route = np.asarray([state.projection, *path[state.segment_index + 1:]])
+    if len(route) < 2:
+        return None
+    arc = np.r_[0., np.cumsum(np.linalg.norm(np.diff(route, axis=0), axis=1))]
+    index, x, y, _ = nearest_segment(route, *center)
+    end = np.array([x, y])
+    station = arc[index] + np.linalg.norm(end - route[index])
+    approach = np.vstack((route[:index + 1], end))
+    if (not 2.1 <= station <= 8. or np.linalg.norm(center - end) > 1.8
+            or np.any(np.diff(approach @ axis) < -.01)):
+        return None
+    start = np.array([np.interp(station - 2.1, arc, dim) for dim in route.T])
+    direction = end - start
+    length = np.linalg.norm(direction)
+    if length < 2.1 - .12 or direction @ axis < .85 * length:
+        return None
+    direction /= length
+    normal = np.array([-direction[1], direction[0]])
+    vertices = route[(arc > station - 2.1) & (arc < station)]
+    if np.max(np.abs((vertices - start) @ normal), initial=0.) > .12:
+        return None
+    steps = lateral_steps(centers, normal, lateral)
+    return bool(np.min(steps) > 0. and np.sum(steps) > .5 * radius)
+
+
 class OncomingPass:
     """Preserve an observed axial passing lane or choose the departing side of an oblique track."""
 
@@ -271,7 +303,8 @@ class OncomingPass:
             # A single change in the face seen by the scanner is a noisy lateral velocity.
             times = np.array([t for t, _ in samples])
             times -= times.mean()
-            velocity = times @ np.asarray([p for _, p in samples]) / (times @ times)
+            centers = np.asarray([p for _, p in samples])
+            velocity = times @ centers / (times @ times)
             closing = -velocity @ axis
             lateral = velocity @ normal
             if not .25 < closing <= 1.65:
@@ -321,9 +354,7 @@ class OncomingPass:
                                                         path, state, points, coverage) is not None
                 else:
                     prior_visible = aisle.observes_entry(position, body, normal, incumbent, points, coverage)
-                across = np.asarray([p for _, p in samples]) @ normal
-                thirds = [np.median(group) for group in np.array_split(across, 3)]
-                steps = np.sign(lateral) * np.diff(thirds)
+                steps = lateral_steps(centers, normal, lateral)
                 # A changing view of a compact face can shift its centroid.
                 # Two consecutive displacements past its surface uncertainty
                 # support an actual crossing of the established lane.
@@ -333,6 +364,12 @@ class OncomingPass:
                 threatens = np.min(steps) > 0. and abs(predicted - incumbent) < .49
                 if (sign * (.92 * sign - predicted) < .49 + track.radius
                         or prior_visible and not (sustained or threatens)):
+                    continue
+                if (aisle is None and prior_visible and abs(cross - incumbent) > .49 + track.radius
+                        and crossing_at_track(path, state, center, axis, centers, lateral, track.radius) is False):
+                    # A bend can make an object following the downstream aisle
+                    # appear to cross the short tangent at the robot. Require the
+                    # same motion at the object before abandoning a measured exit.
                     continue
                 if aisle is None or not aisle.observes_entry(position, body, normal, .92 * sign, points, coverage):
                     # Oblique traffic can require a larger heading change. The
