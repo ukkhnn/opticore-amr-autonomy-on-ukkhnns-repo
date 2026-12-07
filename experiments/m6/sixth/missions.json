@@ -1,0 +1,259 @@
+{
+  "version": 1,
+  "frame": "map",
+  "start_yaw_rad": 0.0,
+  "timeout_sec": 120.0,
+  "map_sha256": "9c05eb3ca202e7d370830ef1abf9c86a8757a12e4606bb4b3096a289d5ddc7ea",
+  "stations": {
+    "sixth-static-1-start": [
+      54.75,
+      -9.75
+    ],
+    "sixth-static-1-goal": [
+      6.0,
+      -11.25
+    ],
+    "sixth-crossing-1-start": [
+      7.0,
+      22.0
+    ],
+    "sixth-crossing-1-goal": [
+      56.0,
+      20.75
+    ],
+    "sixth-head_on-1-start": [
+      54.75,
+      18.25
+    ],
+    "sixth-head_on-1-goal": [
+      6.25,
+      17.25
+    ],
+    "sixth-blockage-1-start": [
+      35.0,
+      -4.25
+    ],
+    "sixth-blockage-1-goal": [
+      19.5,
+      -4.25
+    ],
+    "sixth-static-2-start": [
+      50.5,
+      24.25
+    ],
+    "sixth-static-2-goal": [
+      2.0,
+      23.0
+    ],
+    "sixth-crossing-2-start": [
+      4.5,
+      -11.5
+    ],
+    "sixth-crossing-2-goal": [
+      50.5,
+      -12.75
+    ],
+    "sixth-head_on-2-start": [
+      3.5,
+      19.75
+    ],
+    "sixth-head_on-2-goal": [
+      52.25,
+      19.75
+    ],
+    "sixth-blockage-2-start": [
+      20.0,
+      -2.0
+    ],
+    "sixth-blockage-2-goal": [
+      36.25,
+      -2.0
+    ]
+  },
+  "missions": [
+    {
+      "id": "sixth-static-1",
+      "split": "test",
+      "family": "static",
+      "from": "sixth-static-1-start",
+      "to": "sixth-static-1-goal",
+      "actor": null
+    },
+    {
+      "id": "sixth-crossing-1",
+      "split": "test",
+      "family": "crossing",
+      "from": "sixth-crossing-1-start",
+      "to": "sixth-crossing-1-goal",
+      "actor": {
+        "size": [
+          0.5,
+          0.5,
+          1.3
+        ],
+        "knots": [
+          [
+            0,
+            16.560665,
+            24.256919
+          ],
+          [
+            17,
+            16.560665,
+            24.256919
+          ],
+          [
+            25,
+            16.433155,
+            19.258545
+          ]
+        ]
+      }
+    },
+    {
+      "id": "sixth-head_on-1",
+      "split": "test",
+      "family": "head_on",
+      "from": "sixth-head_on-1-start",
+      "to": "sixth-head_on-1-goal",
+      "actor": {
+        "size": [
+          0.5,
+          0.5,
+          1.3
+        ],
+        "knots": [
+          [
+            0,
+            33.754462,
+            17.817102
+          ],
+          [
+            2,
+            33.754462,
+            17.817102
+          ],
+          [
+            25,
+            51.750637,
+            18.188157
+          ]
+        ]
+      }
+    },
+    {
+      "id": "sixth-blockage-1",
+      "split": "test",
+      "family": "blockage",
+      "from": "sixth-blockage-1-start",
+      "to": "sixth-blockage-1-goal",
+      "actor": {
+        "size": [
+          0.6,
+          1.8,
+          1.0
+        ],
+        "knots": [
+          [
+            0,
+            26.5,
+            -4.25
+          ]
+        ],
+        "remove_at": 25
+      }
+    },
+    {
+      "id": "sixth-static-2",
+      "split": "test",
+      "family": "static",
+      "from": "sixth-static-2-start",
+      "to": "sixth-static-2-goal",
+      "actor": null
+    },
+    {
+      "id": "sixth-crossing-2",
+      "split": "test",
+      "family": "crossing",
+      "from": "sixth-crossing-2-start",
+      "to": "sixth-crossing-2-goal",
+      "actor": {
+        "size": [
+          0.5,
+          0.5,
+          1.3
+        ],
+        "knots": [
+          [
+            0,
+            15.313943,
+            -9.292935
+          ],
+          [
+            20,
+            15.313943,
+            -9.292935
+          ],
+          [
+            28,
+            15.178123,
+            -14.291089
+          ]
+        ]
+      }
+    },
+    {
+      "id": "sixth-head_on-2",
+      "split": "test",
+      "family": "head_on",
+      "from": "sixth-head_on-2-start",
+      "to": "sixth-head_on-2-goal",
+      "actor": {
+        "size": [
+          0.5,
+          0.5,
+          1.3
+        ],
+        "knots": [
+          [
+            0,
+            24.5,
+            19.75
+          ],
+          [
+            2,
+            24.5,
+            19.75
+          ],
+          [
+            25,
+            6.5,
+            19.75
+          ]
+        ]
+      }
+    },
+    {
+      "id": "sixth-blockage-2",
+      "split": "test",
+      "family": "blockage",
+      "from": "sixth-blockage-2-start",
+      "to": "sixth-blockage-2-goal",
+      "actor": {
+        "size": [
+          0.6,
+          1.8,
+          1.0
+        ],
+        "knots": [
+          [
+            0,
+            28.25,
+            -2.0
+          ]
+        ],
+        "remove_at": 24
+      }
+    }
+  ]
+}
