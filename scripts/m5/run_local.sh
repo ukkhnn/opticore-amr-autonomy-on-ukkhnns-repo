@@ -4,7 +4,7 @@ set -euo pipefail
 repo=$(cd "$(dirname "$0")/../.." && pwd -P)
 suite=${1:-all}
 [[ $# -le 1 ]] || { echo "Expected at most one suite name." >&2; exit 2; }
-case "$suite" in paired|baseline|blockage|all|faults|pair|fleet|transport|sequence|selected|m6-smoke|m6-preflight|m6-primary|m6-reference|m6-development|m6-confirm-primary|m6-confirm-reference|m6-replication-primary|m6-replication-reference|m6-multiroute-primary|m6-multiroute-reference|m6-worldchecked-preflight|m6-worldchecked-primary|m6-worldchecked-reference) ;; *) echo "Usage: $0 [paired|baseline|blockage|all|faults|pair|fleet|transport|sequence|selected|m6-smoke|m6-preflight|m6-primary|m6-reference|m6-development|m6-confirm-primary|m6-confirm-reference|m6-replication-primary|m6-replication-reference|m6-multiroute-primary|m6-multiroute-reference|m6-worldchecked-preflight|m6-worldchecked-primary|m6-worldchecked-reference]" >&2; exit 2;; esac
+case "$suite" in paired|baseline|blockage|all|faults|pair|fleet|transport|sequence|selected|m6-smoke|m6-preflight|m6-primary|m6-reference|m6-development|m6-confirm-primary|m6-confirm-reference|m6-replication-primary|m6-replication-reference|m6-multiroute-primary|m6-multiroute-reference|m6-worldchecked-preflight|m6-worldchecked-primary|m6-worldchecked-reference|m6-sixth-preflight|m6-sixth-primary|m6-sixth-reference) ;; *) echo "Usage: $0 [paired|baseline|blockage|all|faults|pair|fleet|transport|sequence|selected|m6-smoke|m6-preflight|m6-primary|m6-reference|m6-development|m6-confirm-primary|m6-confirm-reference|m6-replication-primary|m6-replication-reference|m6-multiroute-primary|m6-multiroute-reference|m6-worldchecked-preflight|m6-worldchecked-primary|m6-worldchecked-reference|m6-sixth-preflight|m6-sixth-primary|m6-sixth-reference]" >&2; exit 2;; esac
 if [[ $suite == selected ]]; then
   [[ -n ${M6_SELECTION_REPORT:-} && -z ${M5_SEED:-} && -z ${M5_CANDIDATE_SET:-} ]] || {
     echo "Set M6_SELECTION_REPORT to the committed winner report for the selected suite." >&2; exit 2;
@@ -12,10 +12,10 @@ if [[ $suite == selected ]]; then
 elif [[ -n ${M6_SELECTION_REPORT:-} ]]; then
   echo "M6_SELECTION_REPORT requires the selected suite." >&2; exit 2
 fi
-if [[ $suite == m6-preflight || $suite == m6-primary || $suite == m6-reference || $suite == m6-replication-* || $suite == m6-multiroute-* || $suite == m6-worldchecked-* ]]; then
+if [[ $suite == m6-preflight || $suite == m6-primary || $suite == m6-reference || $suite == m6-replication-* || $suite == m6-multiroute-* || $suite == m6-worldchecked-* || $suite == m6-sixth-* ]]; then
   [[ -n ${M6_OPERATIONS_REPORT:-} ]] || { echo "Set M6_OPERATIONS_REPORT to the selected winner's committed seven-condition report." >&2; exit 2; }
 fi
-if [[ ( $suite == m6-confirm-* || $suite == m6-replication-* || $suite == m6-multiroute-* || $suite == m6-worldchecked-* ) && -z ${M6_DEVELOPMENT_GATE:-} ]]; then
+if [[ ( $suite == m6-confirm-* || $suite == m6-replication-* || $suite == m6-multiroute-* || $suite == m6-worldchecked-* || $suite == m6-sixth-* ) && -z ${M6_DEVELOPMENT_GATE:-} ]]; then
   echo "Set M6_DEVELOPMENT_GATE to the committed eight-mission candidate development report." >&2
   exit 2
 fi
@@ -58,6 +58,8 @@ if [[ $suite == m6-* ]]; then
   seeds=()
   if [[ $suite == m6-smoke || $suite == m6-preflight || $suite == m6-development ]]; then
     study_dir="$run/output/study"
+  elif [[ $suite == m6-sixth-* ]]; then
+    study_dir=${M6_SIXTH_DIR:-"$repo/.cowork/m6/sixth"}
   elif [[ $suite == m6-worldchecked-* ]]; then
     study_dir=${M6_WORLDCHECKED_DIR:-"$repo/.cowork/m6/worldchecked"}
   elif [[ $suite == m6-multiroute-* ]]; then
