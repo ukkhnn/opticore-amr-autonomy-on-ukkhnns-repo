@@ -1,0 +1,62 @@
+{
+  "mode": "reference",
+  "counts": {
+    "b0": {
+      "collision": 15,
+      "timeout": 42,
+      "arrival_outside_radius": 23
+    }
+  },
+  "integrity_errors": [],
+  "route_counts": {
+    "worldchecked-static-1": {
+      "b0": {
+        "timeout": 12
+      }
+    },
+    "worldchecked-static-2": {
+      "b0": {
+        "arrival_outside_radius": 7,
+        "timeout": 1
+      }
+    },
+    "worldchecked-crossing-1": {
+      "b0": {
+        "timeout": 7,
+        "arrival_outside_radius": 3
+      }
+    },
+    "worldchecked-crossing-2": {
+      "b0": {
+        "collision": 4,
+        "timeout": 1,
+        "arrival_outside_radius": 5
+      }
+    },
+    "worldchecked-head_on-1": {
+      "b0": {
+        "collision": 6,
+        "timeout": 5
+      }
+    },
+    "worldchecked-head_on-2": {
+      "b0": {
+        "timeout": 2,
+        "collision": 5,
+        "arrival_outside_radius": 2
+      }
+    },
+    "worldchecked-blockage-1": {
+      "b0": {
+        "timeout": 6,
+        "arrival_outside_radius": 1
+      }
+    },
+    "worldchecked-blockage-2": {
+      "b0": {
+        "arrival_outside_radius": 5,
+        "timeout": 8
+      }
+    }
+  }
+}

@@ -1,0 +1,366 @@
+{
+  "autonomy_revision": "e2f8ff885f052e7e589adace5d64fa70be8c8843",
+  "docker_image_id": "sha256:80c1de731d0aa032aec28e2ab6d49a819326ae1a5aec6557f250c356f67f388b",
+  "upstream": "e8c9197ac2801c2770c83a7ee696b2b992d473b8",
+  "environment_sha256": {
+    "autonomy.sha": "7e774402f4ebb139773356ad212692554b2e2e6afb1603e0350867fb6c217f41",
+    "upstream.sha": "e3de963dfb18400fed91ee0ee5eea9c1ec2e2dae4d0a3b14bafb0be28e63d094",
+    "docker-image-id": "8f683ec256fb889cc5e2f036a94ae0fe822ab0120ba3790fd14a27192beaa6f0",
+    "registered-contact-tests.json": "e20f74e072bfa97971e61b0ded6ab9a9070d15226d91afd1c74f6647c9a0cecf",
+    "contact-calibration.log": "bd29ec5a6021e5bc549c4b4327a4e815570ee0ae46d3dc8af50e96099615a30f"
+  },
+  "manifest_sha256": "3b6fca7bb29dc8a868c26a5be42ea2b1db2600664615ea8ab9f6f71b4dd9a1a4",
+  "map_sha256": "9c05eb3ca202e7d370830ef1abf9c86a8757a12e4606bb4b3096a289d5ddc7ea",
+  "contact_calibration_sha256": "bd29ec5a6021e5bc549c4b4327a4e815570ee0ae46d3dc8af50e96099615a30f",
+  "registered_contact_tests_sha256": "e20f74e072bfa97971e61b0ded6ab9a9070d15226d91afd1c74f6647c9a0cecf",
+  "scope": "registered no-goal spawn readiness",
+  "verdict": "passed",
+  "world_model_sha256": {
+    "maps/warehouse_map.pgm": "9c05eb3ca202e7d370830ef1abf9c86a8757a12e4606bb4b3096a289d5ddc7ea",
+    "maps/warehouse_map.yaml": "6c8c41a2579f6c84284d5556d6ff1ff195cfd97e81a02f55b2ff67667682c363",
+    "worlds/warehouse.world": "13cc2f4a829f1a54a4e4aa23db8bff2ac333407a411425d8435c60aaf520de9a",
+    "models/pickup/model.config": "d3499b0adb4dce33998532a7a41225cfb9f50e56b8e3b453a9354d8c6aa2b022",
+    "models/pickup/model.sdf": "d9974d5036af9487a65d41d42f7726b0f0388cdd2eabf70fee6176a0e053e415",
+    "models/standing_person/model.config": "5867d0c4417ded2c20d6d70857ac638eb5c16b460a0af3140dc9552c2f9e5a34",
+    "models/standing_person/model.sdf": "731e562d4bbff116c4b1161754edec62a7ee329559153fd5dce35c6f8bb3dfc0",
+    "urdf/amr_robot.urdf.xacro": "c4d33d6b0c3ae4ae1437aa516016052679ba9d10ba28b431ec0d2696af362cfe"
+  },
+  "observations": [
+    {
+      "start_index": 0,
+      "map_xy": [
+        52.25,
+        7.5
+      ],
+      "world_xy": [
+        55.25,
+        22.5
+      ],
+      "start_yaw_rad": 0.0,
+      "goal_count": 0,
+      "contact_samples_with_collision_history": 0,
+      "contact_models": [],
+      "topic_counts": {
+        "/amr1/goal_pose": 0,
+        "/amr1/m2/contacts": 97,
+        "/amr1/ground_truth": 255,
+        "/amr1/lidar": 52,
+        "/clock": 1277,
+        "/tf": 403
+      },
+      "bag_sha256": {
+        "metadata.yaml": "a110ac63057b20fcbdd2ccfd7467403a85d986b424950e297805f907131f79d8",
+        "bag_0.db3": "df4dda67d9f7ca1b356d43066320e9bce71562fb67ed7aab68502cd7f82d2439"
+      },
+      "window_sim_s": [
+        2.1,
+        5.1
+      ],
+      "contact_samples_in_window": 59,
+      "truth_samples_in_window": 152,
+      "max_world_error_m": 0.0,
+      "max_initial_yaw_error_rad": 0.0,
+      "max_map_error_m": 0.009469594,
+      "contact_coverage_epochs": [
+        0
+      ],
+      "clear": true,
+      "installed_sha256": "c66505cfbb8cce4966c0f7c12ffefc813f7e2d36660cd62f8dfcbc2be7600b21",
+      "capture_sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+    },
+    {
+      "start_index": 1,
+      "map_xy": [
+        2.5,
+        21.0
+      ],
+      "world_xy": [
+        5.5,
+        36.0
+      ],
+      "start_yaw_rad": 0.0,
+      "goal_count": 0,
+      "contact_samples_with_collision_history": 0,
+      "contact_models": [],
+      "topic_counts": {
+        "/amr1/goal_pose": 0,
+        "/amr1/m2/contacts": 175,
+        "/amr1/ground_truth": 375,
+        "/amr1/lidar": 104,
+        "/clock": 1877,
+        "/tf": 587
+      },
+      "bag_sha256": {
+        "metadata.yaml": "006d860efd129605d2eaa212f189add3dbc7181c03eb7d8d4e36aa117e77bcfc",
+        "bag_0.db3": "65bf7cab02230750855395ba504e12bd194b147bd82e0c2f3db13edef08de376"
+      },
+      "window_sim_s": [
+        7.4,
+        10.4
+      ],
+      "contact_samples_in_window": 59,
+      "truth_samples_in_window": 152,
+      "max_world_error_m": 0.0,
+      "max_initial_yaw_error_rad": 0.0,
+      "max_map_error_m": 0.008172699,
+      "contact_coverage_epochs": [
+        0
+      ],
+      "clear": true,
+      "installed_sha256": "c66505cfbb8cce4966c0f7c12ffefc813f7e2d36660cd62f8dfcbc2be7600b21",
+      "capture_sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+    },
+    {
+      "start_index": 2,
+      "map_xy": [
+        50.75,
+        11.5
+      ],
+      "world_xy": [
+        53.75,
+        26.5
+      ],
+      "start_yaw_rad": 0.0,
+      "goal_count": 0,
+      "contact_samples_with_collision_history": 0,
+      "contact_models": [],
+      "topic_counts": {
+        "/amr1/goal_pose": 0,
+        "/amr1/m2/contacts": 214,
+        "/amr1/ground_truth": 497,
+        "/amr1/lidar": 126,
+        "/clock": 2491,
+        "/tf": 690
+      },
+      "bag_sha256": {
+        "metadata.yaml": "fd580363c91bf75abba2440ce902c986da55f58535698d1e3003d90e39a34097",
+        "bag_0.db3": "7e934d5d67ceadde1cba6cafd3a6c0682bea37d1b013d766f2f838ae89d32df5"
+      },
+      "window_sim_s": [
+        9.5,
+        12.5
+      ],
+      "contact_samples_in_window": 59,
+      "truth_samples_in_window": 152,
+      "max_world_error_m": 0.0,
+      "max_initial_yaw_error_rad": 0.0,
+      "max_map_error_m": 0.010315055,
+      "contact_coverage_epochs": [
+        0
+      ],
+      "clear": true,
+      "installed_sha256": "c66505cfbb8cce4966c0f7c12ffefc813f7e2d36660cd62f8dfcbc2be7600b21",
+      "capture_sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+    },
+    {
+      "start_index": 3,
+      "map_xy": [
+        42.5,
+        -1.5
+      ],
+      "world_xy": [
+        45.5,
+        13.5
+      ],
+      "start_yaw_rad": 0.0,
+      "goal_count": 0,
+      "contact_samples_with_collision_history": 0,
+      "contact_models": [],
+      "topic_counts": {
+        "/amr1/goal_pose": 0,
+        "/amr1/m2/contacts": 329,
+        "/amr1/ground_truth": 809,
+        "/amr1/lidar": 189,
+        "/clock": 3999,
+        "/tf": 1068
+      },
+      "bag_sha256": {
+        "metadata.yaml": "522e74603d59fc8cbd2b842aa6dfd309c0cf417df63a7454a0479da42a80d3ad",
+        "bag_0.db3": "572f2322a975139ec023e24bb1b33d66798dfd3163bb1c252dd9895039b4467e"
+      },
+      "window_sim_s": [
+        15.8,
+        18.8
+      ],
+      "contact_samples_in_window": 59,
+      "truth_samples_in_window": 152,
+      "max_world_error_m": 0.0,
+      "max_initial_yaw_error_rad": 0.0,
+      "max_map_error_m": 0.070565027,
+      "contact_coverage_epochs": [
+        0
+      ],
+      "clear": true,
+      "installed_sha256": "c66505cfbb8cce4966c0f7c12ffefc813f7e2d36660cd62f8dfcbc2be7600b21",
+      "capture_sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+    },
+    {
+      "start_index": 4,
+      "map_xy": [
+        54.25,
+        22.25
+      ],
+      "world_xy": [
+        57.25,
+        37.25
+      ],
+      "start_yaw_rad": 0.0,
+      "goal_count": 0,
+      "contact_samples_with_collision_history": 0,
+      "contact_models": [],
+      "topic_counts": {
+        "/amr1/goal_pose": 0,
+        "/amr1/m2/contacts": 237,
+        "/amr1/ground_truth": 508,
+        "/amr1/lidar": 102,
+        "/clock": 2538,
+        "/tf": 685
+      },
+      "bag_sha256": {
+        "metadata.yaml": "602a9f8c403931e6b7b4da319c2fd8a89ab96e303933a010548a8c42e7be8889",
+        "bag_0.db3": "cba4c69e8042d2c61b8f8145d2113526a4caba51a7a3aecc6cf78a40f5dd7be9"
+      },
+      "window_sim_s": [
+        9.8,
+        12.8
+      ],
+      "contact_samples_in_window": 60,
+      "truth_samples_in_window": 152,
+      "max_world_error_m": 0.0,
+      "max_initial_yaw_error_rad": 0.0,
+      "max_map_error_m": 0.010210613,
+      "contact_coverage_epochs": [
+        0
+      ],
+      "clear": true,
+      "installed_sha256": "c66505cfbb8cce4966c0f7c12ffefc813f7e2d36660cd62f8dfcbc2be7600b21",
+      "capture_sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+    },
+    {
+      "start_index": 5,
+      "map_xy": [
+        3.5,
+        11.75
+      ],
+      "world_xy": [
+        6.5,
+        26.75
+      ],
+      "start_yaw_rad": 0.0,
+      "goal_count": 0,
+      "contact_samples_with_collision_history": 0,
+      "contact_models": [],
+      "topic_counts": {
+        "/amr1/goal_pose": 0,
+        "/amr1/m2/contacts": 182,
+        "/amr1/ground_truth": 412,
+        "/amr1/lidar": 100,
+        "/clock": 2061,
+        "/tf": 597
+      },
+      "bag_sha256": {
+        "metadata.yaml": "bbc5b2c692883346e6a9343d19b074a71d1a4af72419a27890c8a70076bdc495",
+        "bag_0.db3": "da303fc5902ecd4c5dcb7c93ee86077f4f0621cc31fd683ce05f2707eacf3723"
+      },
+      "window_sim_s": [
+        7.8,
+        10.8
+      ],
+      "contact_samples_in_window": 60,
+      "truth_samples_in_window": 152,
+      "max_world_error_m": 0.0,
+      "max_initial_yaw_error_rad": 0.0,
+      "max_map_error_m": 0.010142178,
+      "contact_coverage_epochs": [
+        0
+      ],
+      "clear": true,
+      "installed_sha256": "c66505cfbb8cce4966c0f7c12ffefc813f7e2d36660cd62f8dfcbc2be7600b21",
+      "capture_sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+    },
+    {
+      "start_index": 6,
+      "map_xy": [
+        7.0,
+        -13.0
+      ],
+      "world_xy": [
+        10.0,
+        2.0
+      ],
+      "start_yaw_rad": 0.0,
+      "goal_count": 0,
+      "contact_samples_with_collision_history": 0,
+      "contact_models": [],
+      "topic_counts": {
+        "/amr1/goal_pose": 0,
+        "/amr1/m2/contacts": 237,
+        "/amr1/ground_truth": 541,
+        "/amr1/lidar": 133,
+        "/clock": 2685,
+        "/tf": 755
+      },
+      "bag_sha256": {
+        "metadata.yaml": "cdde456262e26b9336b0a49d45f8fa9789e7bca2a0c7ed364113e834918ac78c",
+        "bag_0.db3": "a68bb0fdbeb2c72680f87de5467d769068a64acbda7bd01c57d511ea3fff6535"
+      },
+      "window_sim_s": [
+        10.2,
+        13.2
+      ],
+      "contact_samples_in_window": 60,
+      "truth_samples_in_window": 152,
+      "max_world_error_m": 0.0,
+      "max_initial_yaw_error_rad": 0.0,
+      "max_map_error_m": 0.012074392,
+      "contact_coverage_epochs": [
+        0
+      ],
+      "clear": true,
+      "installed_sha256": "c66505cfbb8cce4966c0f7c12ffefc813f7e2d36660cd62f8dfcbc2be7600b21",
+      "capture_sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+    },
+    {
+      "start_index": 7,
+      "map_xy": [
+        13.5,
+        -2.5
+      ],
+      "world_xy": [
+        16.5,
+        12.5
+      ],
+      "start_yaw_rad": 0.0,
+      "goal_count": 0,
+      "contact_samples_with_collision_history": 0,
+      "contact_models": [],
+      "topic_counts": {
+        "/amr1/goal_pose": 0,
+        "/amr1/m2/contacts": 195,
+        "/amr1/ground_truth": 449,
+        "/amr1/lidar": 116,
+        "/clock": 2248,
+        "/tf": 650
+      },
+      "bag_sha256": {
+        "metadata.yaml": "fcb54183e8acf930d4b42c42834fbb488d81c30353a490a6fd2ff6dc8c20720a",
+        "bag_0.db3": "76fec3aae62b830248cfec71273cad957cf08f2623fe5eeb3ec7394907281248"
+      },
+      "window_sim_s": [
+        8.5,
+        11.5
+      ],
+      "contact_samples_in_window": 60,
+      "truth_samples_in_window": 152,
+      "max_world_error_m": 0.0,
+      "max_initial_yaw_error_rad": 0.0,
+      "max_map_error_m": 0.042006568,
+      "contact_coverage_epochs": [
+        0
+      ],
+      "clear": true,
+      "installed_sha256": "c66505cfbb8cce4966c0f7c12ffefc813f7e2d36660cd62f8dfcbc2be7600b21",
+      "capture_sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2"
+    }
+  ]
+}

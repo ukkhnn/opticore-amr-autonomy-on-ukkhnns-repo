@@ -1,0 +1,304 @@
+{
+  "mode": "primary",
+  "counts": {
+    "operational": {
+      "success": 412,
+      "timeout": 88,
+      "collision": 16,
+      "arrival_outside_radius": 4
+    },
+    "b1": {
+      "arrival_outside_radius": 173,
+      "timeout": 291,
+      "collision": 56
+    }
+  },
+  "integrity_errors": [],
+  "metrics": {
+    "dynamic_completion": {
+      "worst_best": [
+        0.6458333333333334,
+        0.6458333333333334
+      ],
+      "discordant_by_mission": [
+        {
+          "candidate_only": 11,
+          "b1_only": 0,
+          "known_pairs": 96
+        },
+        {
+          "candidate_only": 79,
+          "b1_only": 0,
+          "known_pairs": 96
+        },
+        {
+          "candidate_only": 96,
+          "b1_only": 0,
+          "known_pairs": 96
+        }
+      ],
+      "paired_estimate": 0.6458333333333334,
+      "interval_95": [
+        0.5074934393910486,
+        0.7125617624809167
+      ],
+      "bootstrap_95": [
+        0.6111111111111112,
+        0.6805555555555555
+      ],
+      "finite_sample_95": [
+        0.5074934393910486,
+        0.7125617624809167
+      ]
+    },
+    "all_contacts": {
+      "worst_best": [
+        -0.10416666666666667,
+        -0.10416666666666667
+      ],
+      "discordant_by_mission": [
+        {
+          "candidate_only": 0,
+          "b1_only": 0,
+          "known_pairs": 232
+        },
+        {
+          "candidate_only": 0,
+          "b1_only": 9,
+          "known_pairs": 96
+        },
+        {
+          "candidate_only": 12,
+          "b1_only": 43,
+          "known_pairs": 96
+        },
+        {
+          "candidate_only": 0,
+          "b1_only": 0,
+          "known_pairs": 96
+        }
+      ],
+      "paired_estimate": -0.10416666666666667,
+      "interval_95": [
+        -0.2069661534081064,
+        0.010756863346120341
+      ],
+      "bootstrap_95": [
+        -0.140625,
+        -0.06510416666666667
+      ],
+      "finite_sample_95": [
+        -0.2069661534081064,
+        0.010756863346120341
+      ]
+    },
+    "static_completion": {
+      "worst_best": [
+        0.9741379310344828,
+        0.9741379310344828
+      ],
+      "discordant_by_mission": [
+        {
+          "candidate_only": 226,
+          "b1_only": 0,
+          "known_pairs": 232
+        }
+      ],
+      "paired_estimate": 0.9741379310344828,
+      "interval_95": [
+        0.9211126955675789,
+        0.991857707110697
+      ],
+      "bootstrap_95": [
+        0.9525862068965517,
+        0.9913793103448276
+      ],
+      "finite_sample_95": [
+        0.9211126955675789,
+        0.991857707110697
+      ]
+    },
+    "static_timeout": {
+      "worst_best": [
+        -0.6422413793103449,
+        -0.6422413793103449
+      ],
+      "discordant_by_mission": [
+        {
+          "candidate_only": 0,
+          "b1_only": 149,
+          "known_pairs": 232
+        }
+      ],
+      "paired_estimate": -0.6422413793103449,
+      "interval_95": [
+        -0.7121339395929634,
+        -0.5489756222519263
+      ],
+      "bootstrap_95": [
+        -0.7025862068965517,
+        -0.5818965517241379
+      ],
+      "finite_sample_95": [
+        -0.7121339395929634,
+        -0.5489756222519263
+      ]
+    }
+  },
+  "arrival_radius_sensitivity": {
+    "physical_radius_m": 0.4,
+    "dynamic_completion": {
+      "worst_best": [
+        0.3923611111111111,
+        0.3923611111111111
+      ],
+      "discordant_by_mission": [
+        {
+          "candidate_only": 8,
+          "b1_only": 26,
+          "known_pairs": 96
+        },
+        {
+          "candidate_only": 62,
+          "b1_only": 10,
+          "known_pairs": 96
+        },
+        {
+          "candidate_only": 79,
+          "b1_only": 0,
+          "known_pairs": 96
+        }
+      ],
+      "paired_estimate": 0.3923611111111111,
+      "interval_95": [
+        0.1863012635714153,
+        0.5558525611416579
+      ],
+      "bootstrap_95": [
+        0.3263888888888889,
+        0.45486111111111116
+      ],
+      "finite_sample_95": [
+        0.1863012635714153,
+        0.5558525611416579
+      ]
+    },
+    "static_completion": {
+      "worst_best": [
+        0.7241379310344828,
+        0.7241379310344828
+      ],
+      "discordant_by_mission": [
+        {
+          "candidate_only": 170,
+          "b1_only": 2,
+          "known_pairs": 232
+        }
+      ],
+      "paired_estimate": 0.7241379310344828,
+      "interval_95": [
+        0.6275015435001935,
+        0.7950901906077371
+      ],
+      "bootstrap_95": [
+        0.6637931034482759,
+        0.7844827586206896
+      ],
+      "finite_sample_95": [
+        0.6275015435001935,
+        0.7950901906077371
+      ]
+    }
+  },
+  "paired_success_times": [],
+  "decision": "insufficient",
+  "family_strata_in_order": [
+    "static",
+    "crossing",
+    "head_on",
+    "blockage"
+  ],
+  "route_counts": {
+    "worldchecked-static-1": {
+      "b1": {
+        "timeout": 102,
+        "arrival_outside_radius": 3
+      },
+      "operational": {
+        "success": 103,
+        "timeout": 2
+      }
+    },
+    "worldchecked-static-2": {
+      "b1": {
+        "arrival_outside_radius": 78,
+        "timeout": 49
+      },
+      "operational": {
+        "success": 123,
+        "arrival_outside_radius": 4
+      }
+    },
+    "worldchecked-crossing-1": {
+      "b1": {
+        "arrival_outside_radius": 15,
+        "timeout": 37,
+        "collision": 3
+      },
+      "operational": {
+        "success": 11,
+        "timeout": 44
+      }
+    },
+    "worldchecked-crossing-2": {
+      "b1": {
+        "collision": 6,
+        "timeout": 14,
+        "arrival_outside_radius": 21
+      },
+      "operational": {
+        "timeout": 41
+      }
+    },
+    "worldchecked-head_on-1": {
+      "b1": {
+        "collision": 28,
+        "timeout": 11,
+        "arrival_outside_radius": 2
+      },
+      "operational": {
+        "success": 40,
+        "timeout": 1
+      }
+    },
+    "worldchecked-head_on-2": {
+      "b1": {
+        "timeout": 9,
+        "collision": 19,
+        "arrival_outside_radius": 27
+      },
+      "operational": {
+        "collision": 16,
+        "success": 39
+      }
+    },
+    "worldchecked-blockage-1": {
+      "b1": {
+        "timeout": 32,
+        "arrival_outside_radius": 13
+      },
+      "operational": {
+        "success": 45
+      }
+    },
+    "worldchecked-blockage-2": {
+      "b1": {
+        "arrival_outside_radius": 14,
+        "timeout": 37
+      },
+      "operational": {
+        "success": 51
+      }
+    }
+  }
+}
